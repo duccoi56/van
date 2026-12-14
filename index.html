@@ -3029,7 +3029,7 @@
     // ===================== STATE & STORAGE =====================
 
     // Dán URL Cloudflare Worker của bạn vào dòng dưới đây trước khi đẩy lên GitHub (KHÔNG chứa API Key):
-    const DEFAULT_AI_PROXY_URL = 'https://tram-van-ai.THAY-TEN-CUA-BAN.workers.dev';
+    const DEFAULT_AI_PROXY_URL = 'https://tram-van-ai.lolwildriftthail.workers.dev';
     const STORAGE_KEY = 'tram_van_8plus_minimal_v2';
 
     let appState = {
@@ -7549,7 +7549,8 @@ Trình bày ngắn gọn, rõ ràng:
       let model = (appState.aiModel || 'gemini-4-hydrogen').trim();
       if (model.toLowerCase() === 'hydrogen') model = 'gemini-4-hydrogen';
       const apiKey = (appState.aiApiKey || '').trim();
-      const proxyUrl = (appState.aiProxyUrl || DEFAULT_AI_PROXY_URL || '').trim();
+      let proxyUrl = (appState.aiProxyUrl || DEFAULT_AI_PROXY_URL || '').trim();
+      if (proxyUrl && !/^https?:\/\//i.test(proxyUrl)) proxyUrl = 'https://' + proxyUrl;
 
       const parts = [{ text: promptText }];
       if (Array.isArray(imageParts) && imageParts.length) {
@@ -8436,7 +8437,9 @@ Trình bày ngắn gọn, rõ ràng:
       });
       document.getElementById('ai-save-cfg-btn').addEventListener('click', () => {
         const pEl = document.getElementById('ai-proxy-input');
-        appState.aiProxyUrl = pEl ? pEl.value.trim() : '';
+        let _p = pEl ? pEl.value.trim() : '';
+        if (_p && !/^https?:\/\//i.test(_p)) _p = 'https://' + _p;
+        appState.aiProxyUrl = _p;
         appState.aiModel = document.getElementById('ai-model-input').value.trim() || 'gemini-4-hydrogen';
         appState.aiApiKey = document.getElementById('ai-key-input').value.trim();
         saveState(true);
