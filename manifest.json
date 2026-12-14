@@ -1,0 +1,32 @@
+{
+  "name": "Trạm Văn 8+ — Ôn thi Ngữ văn vào lớp 10",
+  "short_name": "Trạm Văn 8+",
+  "description": "Ứng dụng tự học Ngữ văn lớp 9 ôn thi vào lớp 10 chuẩn GDPT 2018: Lộ trình 6 Chuyên đề, 16 Đề dài Đọc hiểu 4đ, 25 đề Xưởng viết, 10 Đề thi thử 120p và Chấm AI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F3EC",
+  "theme_color": "#183152",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
