@@ -78,3 +78,18 @@ TRẠM VĂN 8+ — HƯỚNG DẪN ĐƯA LÊN WEB & CẬP NHẬT CACHE TỰ ĐỘ
 - Chuyển cơ chế chấm AI mặc định sang gọi Cloudflare Worker Proxy qua hằng số DEFAULT_AI_PROXY_URL (chỉ cần thay link workers.dev của bạn vào 1 dòng duy nhất trong index.html, hoặc dán trong mục Phụ huynh -> AI & Cloud).
 - Bỏ qua cache cho tên miền workers.dev trong sw.js và nâng CACHE_VERSION = 'v19c'.
 - Sửa các lỗi UX & biên tập nhỏ: tự động mở hộp Chặng 1 khi bấm CTA bắt đầu, thêm hộp xác nhận trước khi Xóa bài đang viết, đồng bộ nhãn Đề dài 4đ (16), manifest.json và mục dẫn chứng e11.
+
+
+=== CẬP NHẬT v20 (Trọn bộ 4 Phương án Động lực Học tập — 100% Offline) ===
+- Phương án 1 (Vi-tương tác & Âm thanh êm): Pháo giấy mềm Canvas, hiệu ứng nảy/rung nhẹ khi làm bài, âm thanh tổng hợp Web Audio API (0 KB, có nút 🔊/🔇 trên thanh tiêu đề).
+- Phương án 2 (Chuỗi 7 ngày & Danh hiệu lớp 9): Lịch nhịp tự học 7 ngày gần nhất, 6 cấp bậc học thuật (Khởi hành -> Thủ khoa 9+) và tự động ghi nhận phá kỷ lục điểm.
+- Phương án 3 (Gắn kết cùng Bố Mẹ): Hệ thống tích sao chống gian lận (không tính sao khi bấm Điền mẫu 8+), kho đổi quà thực tế & Thiệp lời nhắn bí mật có thể tùy chỉnh trong mục Phụ huynh -> Tiến độ.
+- Phương án 4 (Không gian tập trung sâu): Âm thanh nền Tiếng mưa nhẹ / Ồn ấm 100% offline ở Xưởng viết & Phòng thi thử 120 phút, kèm thanh tiến độ chữ tích cực.
+- Giữ nguyên Cloudflare Worker Proxy mặc định (tram-van-ai.lolwildriftthail.workers.dev), tự động chuẩn hóa https://, không chứa API Key cứng, nâng CACHE_VERSION = 'v20'.
+
+
+=== CẬP NHẬT v20.1 (Phủ 100% 12/12 khu vực cộng sao chống farm + Huy hiệu +⭐ bay lên) ===
+- Sửa triệt để lỗi lệch thuộc tính ở 5 bộ trắc nghiệm (Test gốc, 14 câu Đọc hiểu, Sửa lỗi, Chẩn đoán 6 câu, 6 Chuyên đề) và khóa cộng sao theo ID từng câu hỏi (chống cày sao lặp lại).
+- Bổ sung cộng sao & pháo giấy cho 7 khu vực còn thiếu: Chốt Chuyên đề (+20⭐), Hoàn thành Chặng 1–4 (+25⭐), Tự viết Đọc hiểu 8 bài (+5⭐), Tự chấm Đề dài 4đ (+15⭐), Chấm AI/Ảnh Xưởng viết (+10⭐ + Kỷ lục Viết bài), Chấm AI/Ảnh Thi thử 120p (+30⭐), Sửa Sổ lỗi (+3⭐ + pháo giấy khi sạch 0 lỗi), và Nhánh 9+ (+10⭐).
+- Thêm huy hiệu nổi '+X⭐' trượt nhẹ ở đầu màn hình trên mọi tab và mở khóa âm thanh lần chạm đầu cho Safari iOS.
+- Nâng CACHE_VERSION = 'v20.1'.

@@ -208,6 +208,50 @@
         background: white;
       }
     }
+
+    /* v20 Motivation Micro-Interactions */
+    @keyframes fx-pop-bounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.06); }
+      70% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+    @keyframes fx-gentle-shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      55% { transform: translateX(5px); }
+      80% { transform: translateX(-2px); }
+    }
+    @keyframes fx-fade-up {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fx-bounce { animation: fx-pop-bounce 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fx-shake { animation: fx-gentle-shake 0.28s ease-in-out; }
+    .fx-fade-up { animation: fx-fade-up 0.32s ease-out; }
+    #fx-confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+    @keyframes fx-star-rise {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.92); }
+      18% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+      82% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
+    }
+    .fx-star-pill {
+      position: fixed;
+      top: 4.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      pointer-events: none;
+      animation: fx-star-rise 1.65s ease-out forwards;
+    }
   </style>
   <meta name="theme-color" content="#183152" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -255,6 +299,9 @@
         </span>
         <button type="button" id="toggle-layout-btn" title="Chuyển chế độ giao diện PC / Mobile" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-200 bg-paper text-xs font-semibold text-ink hover:bg-notebook transition-colors">
           PC
+        </button>
+        <button type="button" id="toggle-sound-btn" title="Bật / Tắt âm thanh hiệu ứng" class="whitespace-nowrap px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors" aria-label="Âm thanh hiệu ứng">
+          🔊
         </button>
         <button type="button" id="toggle-fontsize-btn" title="Đổi cỡ chữ đọc (Vừa / Lớn)" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors">
           A+
@@ -390,6 +437,53 @@
           <div id="roadmap-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <!-- Populated by JS -->
           </div>
+        </div>
+      </div>
+
+      <!-- v20 Motivation Hub: Chuỗi 7 ngày · Danh hiệu lớp 9 · Sao đổi quà & Lời nhắn Bố Mẹ -->
+      <div id="motivation-hub-card" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="mot-rank-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-royal">🌱 Khởi hành</span>
+              <span id="mot-star-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">⭐ 0 sao</span>
+              <span id="mot-streak-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-xs font-semibold text-chalk">🔥 0 ngày liên tiếp</span>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <div class="w-40 sm:w-52 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="mot-rank-bar" class="h-full bg-royal transition-all duration-500" style="width: 5%"></div>
+              </div>
+              <span id="mot-rank-next" class="text-[11px] text-muted">Còn 50⭐ lên Vững nền</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="mot-parent-note-btn" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-crimson hover:bg-rose-100 transition-colors">
+              💌 Lời nhắn Bố Mẹ
+            </button>
+            <button type="button" id="mot-rewards-toggle-btn" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 hover:bg-amber-100 transition-colors">
+              🎁 Đổi sao cùng Bố Mẹ
+            </button>
+          </div>
+        </div>
+
+        <!-- 7-Day Weekly Streak Strip -->
+        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <span class="text-xs font-medium text-muted">Nhịp tự học 7 ngày gần nhất:</span>
+          <div id="mot-week-dots" class="flex items-center gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <!-- Personal Best Strip -->
+        <div id="mot-records-strip" class="hidden pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs"></div>
+
+        <!-- Collapsible Family Reward Shelf -->
+        <div id="mot-rewards-panel" class="hidden pt-3 border-t border-slate-100 space-y-3 fx-fade-up">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-ink">Kho quà thưởng cùng Bố Mẹ (chỉnh sửa trong mục Phụ huynh)</span>
+            <span id="mot-rewards-avail" class="text-xs font-semibold text-amber-900">Đang có: 0⭐</span>
+          </div>
+          <div id="mot-rewards-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          <div id="mot-rewards-history" class="text-[11px] text-muted"></div>
         </div>
       </div>
 
@@ -690,14 +784,19 @@
           <h2 class="font-serif text-2xl font-bold text-ink">Viết bài theo từng bước barem</h2>
           <p class="text-sm text-muted mt-0.5">Hoàn thành từng ô nhỏ một — hệ thống tự ghép thành bài hoàn chỉnh.</p>
         </div>
-        <!-- Compact Exam Timer -->
-        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5 self-start sm:self-auto">
+        <!-- Compact Exam Timer + Focus Ambient Sound -->
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button type="button" id="writing-ambient-btn" class="focus-ambient-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors" title="Âm thanh nền tập trung 100% offline">
+            🌧️ Tập trung: Tắt
+          </button>
+        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5">
           <span id="timer-display" class="font-serif font-bold text-base text-ink tabular-nums">30:00</span>
           <button type="button" data-mins="20" class="timer-preset-btn text-xs text-muted hover:text-ink px-1">20p</button>
           <button type="button" data-mins="30" class="timer-preset-btn text-xs text-muted hover:text-ink px-1">30p</button>
           <button type="button" data-mins="60" class="timer-preset-btn text-xs text-muted hover:text-ink px-1">60p</button>
           <button type="button" id="timer-toggle-btn" class="px-2.5 py-1 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-blue-800">Chạy</button>
           <button type="button" id="timer-reset-btn" class="text-xs text-muted hover:text-ink">Đặt lại</button>
+        </div>
         </div>
       </div>
 
@@ -798,6 +897,12 @@
             <span id="builder-word-count" class="font-medium text-muted">0 chữ</span>
             <span id="builder-est-score" class="font-serif font-bold text-lg text-chalk">0.00 / 4.00đ</span>
           </div>
+        </div>
+        <div id="builder-word-progress-wrap" class="space-y-1">
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="builder-word-progress-bar" class="h-full bg-royal transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="builder-word-milestone" class="text-[11px] font-medium text-muted">Bắt đầu từng ô nhỏ — đủ độ dài chuẩn hệ thống sẽ báo xanh nhé!</div>
         </div>
 
         <!-- Live Quality Scanner Badges -->
@@ -975,7 +1080,8 @@
           </select>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="mock-ambient-btn" class="focus-ambient-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-paper text-xs font-semibold text-muted hover:text-ink transition-colors" title="Bật tiếng mưa nhẹ / ồn ấm giúp tập trung 120p">🌧️ Tập trung: Tắt</button>
           <span id="mock-phase-badge" class="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-blue-50 text-royal">Mốc 1: Đọc hiểu (0–25p)</span>
           <span id="mock-timer-display" class="font-serif font-bold text-lg text-ink tabular-nums">120:00</span>
           <button type="button" id="mock-timer-toggle" class="px-3 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-blue-800">Bắt đầu thi</button>
@@ -1073,6 +1179,28 @@
           <div id="parent-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
           <div id="parent-weak-box" class="p-4 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-1.5 text-sm text-ink"></div>
           <div id="parent-praise-box" class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-1.5 text-sm text-teal-950"></div>
+
+          <!-- v20 Parent Motivation Settings: Quà đổi sao & Lời nhắn bí mật -->
+          <details class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-3">
+            <summary class="cursor-pointer font-serif font-bold text-sm text-ink select-none flex items-center justify-between">
+              <span>🎁 Thiết lập Quà đổi sao &amp; Lời nhắn bí mật cho con</span>
+              <span class="text-xs font-sans font-medium text-royal">Mở chỉnh sửa ▾</span>
+            </summary>
+            <div class="pt-3 border-t border-amber-200/70 space-y-4">
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold text-ink">Danh sách quà thưởng (mỗi dòng 1 quà theo mẫu: <code class="bg-white px-1 rounded">Số sao | Tên phần thưởng</code>)</label>
+                <textarea id="parent-rewards-input" rows="3" class="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-royal"></textarea>
+              </div>
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold text-ink">Lời nhắn bí mật từ Bố Mẹ (mỗi dòng 1 câu, hiện ngẫu nhiên khi con mở thiệp)</label>
+                <textarea id="parent-notes-input" rows="3" class="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-royal"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="parent-redeemed-summary" class="text-xs text-muted"></span>
+                <button type="button" id="save-parent-motivation-btn" class="px-3.5 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-blue-800">Lưu quà &amp; lời nhắn</button>
+              </div>
+            </div>
+          </details>
         </div>
 
         <!-- View 2: AI Grading Config & Firebase Cloud Sync -->
@@ -1187,6 +1315,25 @@
       </div>
     </div>
   </div>
+
+  <!-- Secret Parent Note Modal (v20) -->
+  <div id="parent-note-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-amber-200 shadow-xl p-6 space-y-4 text-center fx-fade-up">
+      <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-2xl flex items-center justify-center mx-auto">💌</div>
+      <div class="space-y-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-crimson">Lời nhắn dành riêng cho con</div>
+        <h3 class="font-serif text-lg font-bold text-ink">Từ Bố Mẹ đồng hành vào lớp 10</h3>
+      </div>
+      <div id="parent-note-modal-text" class="ruled-paper rounded-xl p-4 pl-5 font-serif italic text-base text-ink text-left"></div>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button type="button" id="parent-note-next-btn" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-50">Xem lời nhắn khác</button>
+        <button type="button" id="parent-note-close-btn" class="px-4 py-2 rounded-xl bg-royal text-white text-xs font-semibold hover:bg-blue-800">Con cảm ơn Bố Mẹ!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Confetti Canvas -->
+  <canvas id="fx-confetti-canvas" class="hidden"></canvas>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-5 z-50 hidden bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg text-center sm:text-left max-w-md mx-auto"></div>
@@ -3098,7 +3245,25 @@
       syncCode: 'hocsinh-van9',
       autoSync: true,
       lastSync: '',
-      studyDates: []
+      studyDates: [],
+      soundEnabled: true,
+      starLedger: {},
+      starsSpent: 0,
+      bestScores: { reading: 0, writing: 0, mock: 0 },
+      sampleFilledKeys: {},
+      wordMilestonesHit: {},
+      rewardHistory: [],
+      familyRewards: [
+        { id: 'rw1', cost: 50, title: '1 ly trà sữa / đồ uống con thích' },
+        { id: 'rw2', cost: 120, title: '1 buổi xem phim hoặc đi chơi cuối tuần' },
+        { id: 'rw3', cost: 250, title: 'Món quà đặc biệt con tự chọn khi đạt 8+' }
+      ],
+      parentNotes: [
+        'Bố mẹ rất tự hào vì con đang tự giác ôn bài từng chút mỗi ngày. Cứ bình tĩnh bước từng chặng nhỏ nhé!',
+        'Không cần hoàn hảo ngay hôm nay — chỉ cần hôm nay con hiểu rõ hơn hôm qua một ý là đã thắng lớn rồi.',
+        'Mỗi 15 phút con tập trung lúc này là một viên gạch chắc chắn mở cánh cửa lớp 10. Cố lên con yêu!',
+        'Học xong nhớ đứng dậy uống ngụm nước và thư giãn mắt nhé. Bố mẹ luôn ở ngay phía sau cổ vũ con!'
+      ]
     };
 
     function loadState() {
@@ -3118,6 +3283,7 @@
       if (!Array.isArray(appState.studyDates)) appState.studyDates = [];
       if (!appState.studyDates.includes(todayKey)) {
         appState.studyDates.push(todayKey);
+        if (typeof awardStars === 'function') awardStars('day:' + todayKey, 5, 'Giữ nhịp học hôm nay');
       }
       const sp = document.getElementById('header-streak-pill');
       if (sp) sp.textContent = `${appState.studyDates.length} ngày học`;
@@ -3363,6 +3529,19 @@
       rail.querySelectorAll('.stage-rail-btn').forEach(btn => {
         btn.addEventListener('click', () => stages[parseInt(btn.dataset.stageIdx, 10)].action());
       });
+      if (typeof awardStars === 'function') {
+        let _celebrate = false;
+        stages.forEach(st => {
+          if (st.done && awardStars('stage:' + st.id, 25, 'Hoàn thành ' + st.num)) _celebrate = true;
+        });
+        if (typeof READING_MODULES !== 'undefined') {
+          READING_MODULES.forEach(m => {
+            if (getModuleStats(m).mastered && awardStars('mod_master:' + m.id, 20, 'Chốt ' + m.shortName)) _celebrate = true;
+          });
+        }
+        if (_celebrate && typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+      }
+      if (typeof renderMotivationHub === 'function') renderMotivationHub();
     }
 
     function updateScoreSimulator() {
@@ -3501,6 +3680,7 @@
           const idx = parseInt(btn.dataset.bopt, 10);
           appState.basicsQuizAnswers[q.id] = idx;
           syncMistake('bq:' + q.id, 'Test gốc', q.q, q.options, idx);
+          if (typeof triggerQuizFX === 'function') triggerQuizFX(!!(q.options[idx] && q.options[idx].correct), 'bq:' + q.id, 2, 'Đúng câu Test gốc', document.getElementById('bq-card'));
           saveState();
           renderBasicsQuizStep();
           renderMissionAndRail();
@@ -4779,6 +4959,7 @@
         const oi = Number(btn.dataset.oi);
         appState.modQuizAnswers[qid] = oi;
         const qObj = (cur.quiz || []).find(x => x.id === qid);
+        if (qObj && typeof triggerQuizFX === 'function') triggerQuizFX(oi === qObj.answer, 'modq:' + qid, 2, 'Đúng câu ' + cur.shortName, document.getElementById('rmod-detail'));
         if (qObj) {
           syncMistake('modq_' + qid, 'Đọc hiểu · ' + cur.shortName, qObj.q, qObj.options.map((t, idx) => ({ text: t, correct: idx === qObj.answer })), oi);
         }
@@ -5057,6 +5238,7 @@ Trình bày ngắn gọn, rõ ràng:
         btn.addEventListener('click', () => {
           const idx = parseInt(btn.dataset.dopt, 10);
           appState.drillAnswers[d.id] = idx;
+          if (typeof triggerQuizFX === 'function') triggerQuizFX(!!(d.options[idx] && d.options[idx].correct), 'drill:' + d.id, 2, 'Đúng Trắc nghiệm Đọc hiểu', document.getElementById('drill-card'));
           syncMistake('dr:' + d.id, 'Đọc hiểu', d.excerpt + ' — ' + d.question, d.options.map(o => ({ text: o.label + '. ' + o.text, correct: o.correct, note: o.feedback })), idx);
           saveState();
           renderReadingDrillStep();
@@ -5456,6 +5638,7 @@ Trình bày ngắn gọn, rõ ràng:
       ta.addEventListener('input', () => {
         if (!appState.builderInputs[draftKey]) appState.builderInputs[draftKey] = {};
         appState.builderInputs[draftKey][step.key] = ta.value;
+        if (appState.sampleFilledKeys && appState.sampleFilledKeys[draftKey]) delete appState.sampleFilledKeys[draftKey];
         saveState();
         updateWritingPreview();
       });
@@ -5591,6 +5774,42 @@ Trình bày ngắn gọn, rõ ràng:
       else if (!q.hasProof) fb.textContent = 'Đã đủ khung ý! Hãy bổ sung thêm ' + q.proofLabel.replace('Thiếu ', '') + ' để bứt phá lên 8+.';
       else if (words < tpl.targetWords[0]) fb.textContent = `Đã đủ các bước! Viết thêm khoảng ${tpl.targetWords[0] - words} chữ nữa để đạt độ dài chuẩn.`;
       else fb.textContent = 'Rất tốt! Đã đủ khung barem, độ dài và các tín hiệu diễn đạt chuẩn 8+.';
+
+      // v20 Positive Word-Count Progress Bar & Milestones
+      const wpBar = document.getElementById('builder-word-progress-bar');
+      const wpMsg = document.getElementById('builder-word-milestone');
+      if (wpBar && wpMsg) {
+        const minTarget = tpl.targetWords[0] || (isPara ? 150 : 350);
+        const pct = Math.min(100, Math.round((words / minTarget) * 100));
+        wpBar.style.width = pct + '%';
+        wpBar.className = 'h-full transition-all duration-300 ' + (words >= minTarget ? 'bg-chalk' : (words >= Math.round(minTarget * 0.5) ? 'bg-amber-500' : 'bg-royal'));
+        const isSample = !!(appState.sampleFilledKeys && appState.sampleFilledKeys[getDraftKey()]);
+        if (words === 0) {
+          wpMsg.textContent = `Mục tiêu: ${minTarget}–${tpl.targetWords[1]} chữ. Cứ viết từng ô nhỏ, hệ thống sẽ cổ vũ theo từng mốc!`;
+          wpMsg.className = 'text-[11px] font-medium text-muted';
+        } else if (isSample) {
+          wpMsg.textContent = 'Đang hiển thị bài mẫu tham khảo (hãy tự viết bằng lời của con để nhận +15⭐ nhé!).';
+          wpMsg.className = 'text-[11px] font-medium text-amber-800';
+        } else if (words < Math.round(minTarget * 0.45)) {
+          wpMsg.textContent = `Khởi động tốt (${words}/${minTarget} chữ) — tiếp tục triển khai ý tiếp theo nhé!`;
+          wpMsg.className = 'text-[11px] font-medium text-royal';
+        } else if (words < minTarget) {
+          wpMsg.textContent = `🔥 Đã đi quá nửa chặng đường (${words}/${minTarget} chữ) — còn khoảng ${minTarget - words} chữ nữa là đạt chuẩn!`;
+          wpMsg.className = 'text-[11px] font-semibold text-amber-800';
+        } else {
+          wpMsg.textContent = isPara
+            ? `✨ Xuất sắc! Đã đạt chuẩn đoạn văn ~200 chữ (${words} chữ) — nhớ kiểm tra liền mạch 1 đoạn nhé!`
+            : `🏆 Tuyệt vời! Đã đạt chuẩn độ dài bài văn 4.0đ (${words} chữ) — sẵn sàng bấm Chấm điểm AI!`;
+          wpMsg.className = 'text-[11px] font-semibold text-chalk';
+          const mKey = 'write_target:' + getDraftKey();
+          if (!appState.wordMilestonesHit) appState.wordMilestonesHit = {};
+          if (!appState.wordMilestonesHit[mKey]) {
+            appState.wordMilestonesHit[mKey] = true;
+            if (typeof awardStars === 'function') awardStars(mKey, 15, 'Tự viết đạt chuẩn độ dài');
+            if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+          }
+        }
+      }
 
       renderMissionAndRail();
     }
@@ -5734,6 +5953,7 @@ Trình bày ngắn gọn, rõ ràng:
           const idx = parseInt(btn.dataset.copt, 10);
           appState.clinicQuizAnswers[q.id] = idx;
           syncMistake('cq:' + q.id, 'Sửa lỗi câu', q.weak, q.options, idx);
+          if (typeof triggerQuizFX === 'function') triggerQuizFX(!!(q.options[idx] && q.options[idx].correct), 'cq:' + q.id, 2, 'Cứu câu thành công', document.getElementById('clinic-quiz-card'));
           saveState();
           renderClinicQuizStep();
           renderMissionAndRail();
@@ -6087,6 +6307,10 @@ Trình bày ngắn gọn, rõ ràng:
             appState.swAiHistory[item.id] = { attempt1: { score: parsedScore, text: out.text }, attempt2: null };
           }
           syncSelfWriteMistake(item, globalIdx, parsedScore);
+          if (typeof parsedScore === 'number' && parsedScore >= 0.75) {
+            if (typeof awardStars === 'function') awardStars('sw:' + item.id, 5, 'Tự viết Đọc hiểu đạt ' + parsedScore.toFixed(2) + 'đ');
+            if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+          }
           saveState();
           renderSelfWriteStep();
           renderMissionAndRail();
@@ -6114,6 +6338,9 @@ Trình bày ngắn gọn, rõ ràng:
           appState.swChecks[item.id][ev.target.dataset.rid] = ev.target.checked;
           let newPts = 0;
           item.rubric.forEach(r => { if (appState.swChecks[item.id][r.id]) newPts += r.pts; });
+          if (newPts >= 0.75 && typeof awardStars === 'function' && awardStars('sw:' + item.id, 5, 'Tự viết Đọc hiểu đạt chuẩn')) {
+            if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+          }
           syncSelfWriteMistake(item, globalIdx, newPts);
           saveState();
           renderSelfWriteStep();
@@ -6494,6 +6721,16 @@ Trình bày ngắn gọn, rõ ràng:
           if (!appState.fpChecks) appState.fpChecks = {};
           if (!appState.fpChecks[p.id]) appState.fpChecks[p.id] = {};
           appState.fpChecks[p.id][ev.target.dataset.fprid] = ev.target.checked;
+          const _fpSum = p.rubric.reduce((acc, r) => acc + (appState.fpChecks[p.id][r.id] ? r.pts : 0), 0);
+          if (_fpSum >= 3.25 && typeof awardStars === 'function') {
+            if (awardStars('fp:' + p.id, 15, 'Đề dài Đọc hiểu đạt ' + _fpSum.toFixed(2) + 'đ')) {
+              if (typeof StudyFX !== 'undefined') {
+                if (_fpSum >= 3.5) { StudyFX.play('milestone'); StudyFX.confetti(); }
+                else StudyFX.play('correct');
+              }
+            }
+            if (typeof checkPersonalBest === 'function') checkPersonalBest('reading', _fpSum, 4);
+          }
           saveState();
           renderFullPassageView();
           renderMissionAndRail();
@@ -6526,6 +6763,11 @@ Trình bày ngắn gọn, rõ ràng:
         const out = await callHydrogenAI(prompt);
         if (out.ok) {
           const parsedScore = extractScoreFromAiText(out.text, 4.0);
+          if (typeof parsedScore === 'number') {
+            if (parsedScore >= 3.25 && typeof awardStars === 'function') awardStars('fp:' + p.id, 15, 'Đọc hiểu đạt ' + parsedScore.toFixed(2) + 'đ');
+            if (parsedScore >= 3.5 && typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+            if (typeof checkPersonalBest === 'function') checkPersonalBest('reading', parsedScore, 4);
+          }
           if (!appState.fpAiHistory) appState.fpAiHistory = {};
           if (isAttempt2) {
             appState.fpAiHistory[p.id].attempt2 = { score: parsedScore, text: out.text };
@@ -6835,10 +7077,14 @@ Trình bày ngắn gọn, rõ ràng:
           const opt = m.options[parseInt(btn.dataset.midx, 10)];
           if (opt && opt.correct) {
             delete appState.mistakes[m.key];
+            if (typeof awardStars === 'function') awardStars('fix:' + m.key, 3, 'Sửa sạch lỗi sai');
+            const _rem = Object.keys(appState.mistakes || {}).length;
+            if (_rem === 0 && typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); showToast('🎉 Xuất sắc! Con đã xóa sạch toàn bộ Sổ lỗi cá nhân!'); }
+            else { if (typeof StudyFX !== 'undefined') StudyFX.play('correct'); showToast('Tuyệt vời! Con đã sửa đúng và xóa sạch 1 lỗi sai.'); }
             saveState();
-            showToast('Tuyệt vời! Con đã sửa đúng và xóa sạch 1 lỗi sai.');
             renderMistakesView();
           } else {
+            if (typeof StudyFX !== 'undefined') StudyFX.play('wrong');
             showToast('Chưa đúng — ' + (opt ? opt.note : 'Con thử đọc kỹ lại nhé!'));
           }
         });
@@ -7243,7 +7489,10 @@ Trình bày ngắn gọn, rõ ràng:
       listEl.querySelectorAll('.diag-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (!appState.diagAnswers) appState.diagAnswers = {};
-          appState.diagAnswers[btn.dataset.dgid] = parseInt(btn.dataset.dgidx, 10);
+          const _dgIdx = parseInt(btn.dataset.dgidx, 10);
+          appState.diagAnswers[btn.dataset.dgid] = _dgIdx;
+          const _dgObj = DIAG_QUESTIONS.find(x => x.id === btn.dataset.dgid);
+          if (_dgObj && typeof triggerQuizFX === 'function') triggerQuizFX(!!(_dgObj.options[_dgIdx] && _dgObj.options[_dgIdx].correct), 'diag:' + _dgObj.id, 2, 'Đúng câu Chẩn đoán', btn.closest('#diag-questions-list'));
           saveState();
           renderReadingDiagnostic();
         });
@@ -7526,6 +7775,7 @@ Trình bày ngắn gọn, rõ ràng:
         <div class="font-semibold text-chalk text-xs">Gợi ý 1 câu động viên cho bố mẹ hôm nay:</div>
         <p class="font-serif italic text-sm">${praise}</p>
       `;
+      if (typeof syncParentMotivationInputs === 'function') syncParentMotivationInputs();
     }
 
     // ===================== AI GRADING ENGINE (HYDROGEN) & FIREBASE BRIDGE =====================
@@ -7978,6 +8228,10 @@ Trình bày ngắn gọn, rõ ràng:
           if (!appState.adv9Checks) appState.adv9Checks = {};
           if (!appState.adv9Checks[id]) appState.adv9Checks[id] = {};
           appState.adv9Checks[id][rid] = c.checked;
+          const _advDone = Object.values(appState.adv9Checks[id]).filter(Boolean).length;
+          if (_advDone >= 3 && typeof awardStars === 'function' && awardStars('adv9:' + id, 10, 'Chinh phục bài phân hóa 9+')) {
+            if (typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+          }
           saveState();
           renderAdv9View();
         });
@@ -8043,6 +8297,7 @@ Trình bày ngắn gọn, rõ ràng:
       const flip = () => {
         isCardFlipped = !isCardFlipped;
         document.getElementById('flashcard-inner').classList.toggle('flipped', isCardFlipped);
+        if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
       };
       document.getElementById('flashcard-inner').addEventListener('click', flip);
       document.getElementById('fc-flip-btn').addEventListener('click', flip);
@@ -8050,9 +8305,18 @@ Trình bày ngắn gọn, rõ ràng:
       document.getElementById('fc-next-btn').addEventListener('click', () => { appState.fcIndex = (appState.fcIndex + 1) % BASIC_FLASHCARDS.length; saveState(); renderFlashcard(); });
       document.getElementById('fc-master-btn').addEventListener('click', () => {
         const c = BASIC_FLASHCARDS[appState.fcIndex];
-        appState.fcMastered[c.id] = !appState.fcMastered[c.id];
+        const nextVal = !appState.fcMastered[c.id];
+        appState.fcMastered[c.id] = nextVal;
+        if (nextVal) {
+          if (typeof awardStars === 'function') awardStars('fc:' + c.id, 3, 'Thuộc thẻ ' + c.term);
+          if (typeof StudyFX !== 'undefined') {
+            StudyFX.play('correct');
+            StudyFX.bounce(document.getElementById('fc-master-btn'));
+          }
+        }
         saveState();
         renderFlashcard();
+        if (typeof renderMotivationHub === 'function') renderMotivationHub();
       });
 
       document.getElementById('bq-prev-btn').addEventListener('click', () => { if (appState.bqIndex > 0) { appState.bqIndex--; saveState(); renderBasicsQuizStep(); } });
@@ -8163,6 +8427,8 @@ Trình bày ngắn gọn, rõ ràng:
         const tpl = getTpl(), topic = getTopic(), k = getDraftKey();
         appState.builderInputs[k] = {};
         tpl.steps.forEach((s, i) => { appState.builderInputs[k][s.key] = topic.sample[i] || ''; });
+        if (!appState.sampleFilledKeys) appState.sampleFilledKeys = {};
+        appState.sampleFilledKeys[k] = true;
         saveState();
         renderWritingWizard();
         showToast('Đã điền bài mẫu 8+ vào tất cả các bước');
@@ -8170,7 +8436,9 @@ Trình bày ngắn gọn, rõ ràng:
       document.getElementById('clear-builder-btn').addEventListener('click', () => {
         const cur = Object.values(appState.builderInputs[getDraftKey()] || {}).join('').trim();
         if (cur && !confirm('Xóa toàn bộ bài đang viết của đề này để làm lại từ đầu?')) return;
-        appState.builderInputs[getDraftKey()] = {};
+        const _dk = getDraftKey();
+        appState.builderInputs[_dk] = {};
+        if (appState.sampleFilledKeys) delete appState.sampleFilledKeys[_dk];
         appState.builderStepIdx = 0;
         saveState();
         renderWritingWizard();
@@ -8211,6 +8479,14 @@ Trình bày ngắn gọn, rõ ràng:
         const out = await callHydrogenAI(prompt);
         if (out.ok) {
           box.innerHTML = formatAiFeedbackHtml('Nhận xét & Điểm từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', out.text);
+          const _wScore = extractScoreFromAiText(out.text, tpl.maxScore);
+          if (typeof _wScore === 'number') {
+            if (typeof checkPersonalBest === 'function') checkPersonalBest('writing', _wScore, tpl.maxScore);
+            if (_wScore / tpl.maxScore >= 0.8) {
+              if (typeof awardStars === 'function') awardStars('essay_ai:' + getDraftKey(), 10, 'Bài viết AI chấm 8+');
+              if (typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+            } else if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+          }
         } else {
           box.innerHTML = `<div class="text-crimson font-medium">Không kết nối được AI (${escapeHtml(out.error)}). Con vẫn có thể xem điểm ước lượng theo bộ quét chất lượng và nút "So sánh mẫu 8+" ở trên nhé!</div>`;
         }
@@ -8312,6 +8588,14 @@ Trình bày ngắn gọn, rõ ràng:
             const out = await callHydrogenAI(prompt, imgParts);
             if (out.ok) {
               box.innerHTML = formatAiFeedbackHtml('Kết quả chấm bài viết tay từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', out.text);
+              const _wpScore = extractScoreFromAiText(out.text, tpl.maxScore);
+              if (typeof _wpScore === 'number') {
+                if (typeof checkPersonalBest === 'function') checkPersonalBest('writing', _wpScore, tpl.maxScore);
+                if (_wpScore / tpl.maxScore >= 0.8) {
+                  if (typeof awardStars === 'function') awardStars('essay_photo:' + getDraftKey(), 10, 'Bài viết tay đạt 8+');
+                  if (typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+                } else if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+              }
             } else {
               box.innerHTML = `<div class="text-crimson font-medium">Không chấm được ảnh (${escapeHtml(out.error)}). Con hãy kiểm tra API Key hoặc mạng rồi thử lại nhé!</div>`;
             }
@@ -8352,6 +8636,12 @@ Trình bày ngắn gọn, rõ ràng:
             if (out.ok) {
               const m = out.text.match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
               const parsedScore = m ? Math.min(10, Math.max(0, parseFloat(m[1].replace(',', '.')))) : null;
+              if (parsedScore !== null) {
+                if (typeof awardStars === 'function') awardStars('mock_ai:' + exId, 30, 'Chấm AI đề thi 120p');
+                if (typeof checkPersonalBest === 'function') checkPersonalBest('mock', parsedScore, 10);
+                if (parsedScore >= 8 && typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+                else if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+              }
               box.innerHTML = formatAiFeedbackHtml('Kết quả chấm bài thi viết tay từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', out.text) +
                 (parsedScore !== null ? `<div class="pt-3 border-t border-blue-200/70 flex items-center justify-between"><span class="text-xs text-muted">Điểm AI nhận diện: <strong class="text-chalk">${parsedScore.toFixed(2)}/10đ</strong></span><button type="button" id="save-ai-mock-photo-score-btn" class="px-3.5 py-1.5 rounded-lg bg-chalk text-white text-xs font-semibold hover:bg-teal-800">Lưu điểm này vào lịch sử</button></div>` : '');
               const saveBtn = document.getElementById('save-ai-mock-photo-score-btn');
@@ -8360,7 +8650,7 @@ Trình bày ngắn gọn, rõ ràng:
                   if (!appState.mockHistory) appState.mockHistory = [];
                   const d = new Date();
                   const dateStr = `${d.getDate()}/${d.getMonth() + 1}`;
-                  appState.mockHistory.push({ examId: exId, examShort: (exId === 'exam1' ? 'Đề 1' : exId === 'exam2' ? 'Đề 2' : 'Đề 3') + ' (Ảnh giấy)', score: parsedScore, date: dateStr });
+                  appState.mockHistory.push({ examId: exId, examShort: 'Đề ' + exId.replace('exam', '') + ' (Ảnh giấy)', score: parsedScore, date: dateStr });
                   saveState();
                   renderMockHistory();
                   showToast(`Đã lưu điểm chấm ảnh (${parsedScore.toFixed(2)}/10đ) vào lịch sử!`);
@@ -8409,6 +8699,12 @@ Trình bày ngắn gọn, rõ ràng:
           // Try extracting numeric score out of 10 to offer 1-click history save
           const m = out.text.match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
           const parsedScore = m ? Math.min(10, Math.max(0, parseFloat(m[1].replace(',', '.')))) : null;
+          if (parsedScore !== null) {
+            if (typeof awardStars === 'function') awardStars('mock_ai:' + exId, 30, 'Chấm AI đề thi 120p');
+            if (typeof checkPersonalBest === 'function') checkPersonalBest('mock', parsedScore, 10);
+            if (parsedScore >= 8 && typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+            else if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+          }
           box.innerHTML = formatAiFeedbackHtml('Kết quả chấm đề thi thử từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', out.text) +
             (parsedScore !== null ? `<div class="pt-3 border-t border-blue-200/70 flex items-center justify-between"><span class="text-xs text-muted">Điểm AI nhận diện: <strong class="text-chalk">${parsedScore.toFixed(2)}/10đ</strong></span><button type="button" id="save-ai-mock-score-btn" class="px-3.5 py-1.5 rounded-lg bg-chalk text-white text-xs font-semibold hover:bg-teal-800">Lưu điểm này vào lịch sử</button></div>` : '');
           const saveBtn = document.getElementById('save-ai-mock-score-btn');
@@ -8609,10 +8905,15 @@ Trình bày ngắn gọn, rõ ràng:
         if (!appState.mockHistory) appState.mockHistory = [];
         const d = new Date();
         const dateStr = `${d.getDate()}/${d.getMonth() + 1}`;
-        appState.mockHistory.push({ examId: exId, examShort: exId === 'exam1' ? 'Đề 1' : (exId === 'exam2' ? 'Đề 2' : 'Đề 3'), score, date: dateStr });
+        appState.mockHistory.push({ examId: exId, examShort: 'Đề ' + exId.replace('exam', ''), score, date: dateStr });
+        if (typeof awardStars === 'function') awardStars('mock:' + exId + ':' + appState.mockHistory.length, 30, 'Hoàn thành thi thử 120p');
+        if (typeof checkPersonalBest === 'function') checkPersonalBest('mock', score, 10);
+        if (score >= 8 && typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+        else if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
         saveState();
         renderMockHistory();
-        showToast(`Đã lưu kết quả thi thử: ${score.toFixed(2)}/10đ!`);
+        if (typeof renderMotivationHub === 'function') renderMotivationHub();
+        showToast(`Đã lưu kết quả thi thử: ${score.toFixed(2)}/10đ! (+30⭐)`);
       });
       updateMockTimerUI();
       renderMockExam();
@@ -8791,7 +9092,508 @@ Trình bày ngắn gọn, rõ ràng:
       switchTab(appState.activeTab || 'today');
     }
 
-    document.addEventListener('DOMContentLoaded', initApp);
+
+    // ===================== v20 MOTIVATION ENGINE (4 PILLARS · 100% OFFLINE) =====================
+    const StudyFX = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          try { ctx.resume(); } catch (e) {}
+        }
+        return ctx;
+      }
+
+      function play(type) {
+        if (appState.soundEnabled === false) return;
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const beep = (freq, start, dur, gainVal, wave) => {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = wave || 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(gainVal, start + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          osc.connect(g);
+          g.connect(ac.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        };
+        if (type === 'flip') {
+          beep(320, now, 0.06, 0.04, 'triangle');
+        } else if (type === 'correct') {
+          beep(523.25, now, 0.14, 0.08, 'sine');
+          beep(659.25, now + 0.08, 0.18, 0.08, 'sine');
+        } else if (type === 'wrong') {
+          beep(196, now, 0.16, 0.06, 'triangle');
+        } else if (type === 'milestone') {
+          beep(523.25, now, 0.15, 0.08, 'sine');
+          beep(659.25, now + 0.09, 0.15, 0.08, 'sine');
+          beep(783.99, now + 0.18, 0.18, 0.09, 'sine');
+          beep(1046.5, now + 0.28, 0.30, 0.09, 'sine');
+        }
+      }
+
+      function bounce(el) {
+        if (!el) return;
+        el.classList.remove('fx-bounce');
+        void el.offsetWidth;
+        el.classList.add('fx-bounce');
+      }
+
+      function shake(el) {
+        if (!el) return;
+        el.classList.remove('fx-shake');
+        void el.offsetWidth;
+        el.classList.add('fx-shake');
+      }
+
+      function confetti() {
+        const canvas = document.getElementById('fx-confetti-canvas');
+        if (!canvas) return;
+        const c = canvas.getContext('2d');
+        if (!c) return;
+        canvas.classList.remove('hidden');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const palette = ['#2B547E', '#236B5E', '#D97706', '#B83A4B', '#F59E0B', '#0D9488'];
+        const pieces = Array.from({ length: 68 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 120,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.6 + Math.random() * 3.6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        }));
+        const start = performance.now();
+        function frame(ts) {
+          const elapsed = ts - start;
+          c.clearRect(0, 0, canvas.width, canvas.height);
+          const alpha = elapsed > 1600 ? Math.max(0, 1 - (elapsed - 1600) / 650) : 1;
+          c.globalAlpha = alpha;
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.04;
+            p.rot += p.vrot;
+            c.save();
+            c.translate(p.x, p.y);
+            c.rotate(p.rot);
+            c.fillStyle = p.color;
+            c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            c.restore();
+          });
+          if (elapsed < 2300) requestAnimationFrame(frame);
+          else {
+            c.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.classList.add('hidden');
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      return { play, bounce, shake, confetti };
+    })();
+
+    const FocusAudio = (() => {
+      let ac = null, src = null, gain = null, mode = 'off';
+      const modes = ['off', 'rain', 'brown'];
+      const labels = { off: '🌧️ Tập trung: Tắt', rain: '🌧️ Mưa nhẹ (Đang bật)', brown: '🎧 Ồn ấm (Đang bật)' };
+
+      function stop() {
+        if (src) { try { src.stop(); src.disconnect(); } catch (e) {} src = null; }
+        if (gain) { try { gain.disconnect(); } catch (e) {} gain = null; }
+      }
+
+      function start(kind) {
+        stop();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+
+        const bufSize = ac.sampleRate * 3;
+        const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        if (kind === 'rain') {
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < bufSize; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            data[i] = (b0 + b1 + b2 + w * 0.015) * 0.65;
+          }
+        } else {
+          let last = 0;
+          for (let i = 0; i < bufSize; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.02 * w) / 1.02;
+            data[i] = last * 2.2;
+          }
+        }
+        const noise = ac.createBufferSource();
+        noise.buffer = buf;
+        noise.loop = true;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = kind === 'rain' ? 'bandpass' : 'lowpass';
+        filter.frequency.value = kind === 'rain' ? 950 : 380;
+        filter.Q.value = kind === 'rain' ? 0.55 : 0.7;
+
+        gain = ac.createGain();
+        gain.gain.setValueAtTime(0.001, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(kind === 'rain' ? 0.14 : 0.18, ac.currentTime + 0.4);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ac.destination);
+        noise.start();
+        src = noise;
+      }
+
+      function updateButtons() {
+        document.querySelectorAll('.focus-ambient-btn').forEach(btn => {
+          btn.textContent = labels[mode];
+          btn.className = mode === 'off'
+            ? 'focus-ambient-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors'
+            : 'focus-ambient-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-chalk hover:bg-teal-100 transition-colors';
+        });
+      }
+
+      function cycle() {
+        const nextIdx = (modes.indexOf(mode) + 1) % modes.length;
+        mode = modes[nextIdx];
+        if (mode === 'off') stop();
+        else start(mode);
+        updateButtons();
+        showToast(mode === 'off' ? 'Đã tắt âm thanh nền tập trung' : (mode === 'rain' ? 'Đang bật tiếng mưa nhẹ giúp tập trung (100% offline)' : 'Đang bật tiếng ồn ấm giúp viết bài sâu (100% offline)'));
+      }
+
+      return { cycle, stop, updateButtons };
+    })();
+
+    const MOT_RANKS = [
+      { min: 0, icon: '🌱', name: 'Khởi hành' },
+      { min: 50, icon: '📘', name: 'Vững nền' },
+      { min: 120, icon: '🎯', name: 'Thợ săn 4.0 Đọc hiểu' },
+      { min: 220, icon: '✍️', name: 'Cây bút 8+' },
+      { min: 350, icon: '⏱️', name: 'Bản lĩnh 120 phút' },
+      { min: 500, icon: '🏆', name: 'Thủ khoa 9+' }
+    ];
+
+    function getTotalEarnedStars() {
+      const ledger = appState.starLedger || {};
+      return Object.values(ledger).reduce((s, v) => s + (Number(v) || 0), 0);
+    }
+
+    function getAvailableStars() {
+      return Math.max(0, getTotalEarnedStars() - (Number(appState.starsSpent) || 0));
+    }
+
+    function showFloatingStarPill(amount, label) {
+      const pill = document.createElement('div');
+      pill.className = 'fx-star-pill px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-300 shadow-md text-xs sm:text-sm font-bold text-amber-900 flex items-center gap-1.5 whitespace-nowrap';
+      pill.textContent = `+${amount}⭐` + (label ? ` · ${label}` : '');
+      document.body.appendChild(pill);
+      setTimeout(() => { try { pill.remove(); } catch (e) {} }, 1750);
+    }
+
+    function awardStars(key, amount, label) {
+      if (!key || !amount) return false;
+      if (!appState.starLedger) appState.starLedger = {};
+      if (appState.starLedger[key]) return false;
+      appState.starLedger[key] = amount;
+      saveState();
+      showFloatingStarPill(amount, label);
+      if (typeof renderMotivationHub === 'function') renderMotivationHub();
+      return true;
+    }
+
+    function triggerQuizFX(isCorrect, starKey, starAmt, starLabel, containerEl) {
+      if (isCorrect) {
+        StudyFX.play('correct');
+        if (containerEl) setTimeout(() => StudyFX.bounce(containerEl), 30);
+        if (starKey && starAmt) awardStars(starKey, starAmt, starLabel);
+      } else {
+        StudyFX.play('wrong');
+        if (containerEl) setTimeout(() => StudyFX.shake(containerEl), 30);
+      }
+    }
+
+    function checkPersonalBest(category, score, maxScore) {
+      if (typeof score !== 'number' || isNaN(score) || score <= 0) return;
+      if (!appState.bestScores) appState.bestScores = { reading: 0, writing: 0, mock: 0 };
+      const prev = Number(appState.bestScores[category]) || 0;
+      if (score > prev) {
+        appState.bestScores[category] = score;
+        saveState();
+        const catName = category === 'reading' ? 'Đọc hiểu' : (category === 'writing' ? 'Viết bài' : 'Thi thử 120p');
+        if (prev > 0) {
+          showToast(`🏆 Kỷ lục mới ${catName}: ${score.toFixed(2)}/${maxScore}đ (+${(score - prev).toFixed(2)}đ so với mốc cũ)!`);
+          StudyFX.play('milestone');
+          StudyFX.confetti();
+        } else if (score / maxScore >= 0.8) {
+          showToast(`🏆 Cột mốc đầu tiên ấn tượng ở ${catName}: ${score.toFixed(2)}/${maxScore}đ!`);
+          StudyFX.play('milestone');
+          StudyFX.confetti();
+        }
+        if (typeof renderMotivationHub === 'function') renderMotivationHub();
+      }
+    }
+
+    function computeCurrentStreak() {
+      const dates = new Set(appState.studyDates || []);
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (dates.has(key)) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else if (i === 0) {
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderMotivationHub() {
+      const totalStars = getTotalEarnedStars();
+      const availStars = getAvailableStars();
+      const streak = computeCurrentStreak();
+
+      let curRank = MOT_RANKS[0];
+      let nextRank = MOT_RANKS[1];
+      for (let i = 0; i < MOT_RANKS.length; i++) {
+        if (totalStars >= MOT_RANKS[i].min) {
+          curRank = MOT_RANKS[i];
+          nextRank = MOT_RANKS[i + 1] || null;
+        }
+      }
+
+      const rankBadge = document.getElementById('mot-rank-badge');
+      const starPill = document.getElementById('mot-star-pill');
+      const streakBadge = document.getElementById('mot-streak-badge');
+      const rankBar = document.getElementById('mot-rank-bar');
+      const rankNext = document.getElementById('mot-rank-next');
+      if (rankBadge) rankBadge.textContent = `${curRank.icon} ${curRank.name}`;
+      if (starPill) starPill.textContent = `⭐ ${availStars} sao`;
+      if (streakBadge) streakBadge.textContent = `🔥 ${streak} ngày liên tiếp`;
+      if (rankBar && rankNext) {
+        if (nextRank) {
+          const span = Math.max(1, nextRank.min - curRank.min);
+          const pct = Math.max(5, Math.min(100, Math.round(((totalStars - curRank.min) / span) * 100)));
+          rankBar.style.width = pct + '%';
+          rankNext.textContent = `Còn ${nextRank.min - totalStars}⭐ lên ${nextRank.name}`;
+        } else {
+          rankBar.style.width = '100%';
+          rankNext.textContent = 'Đã đạt danh hiệu cao nhất!';
+        }
+      }
+
+      const dotsEl = document.getElementById('mot-week-dots');
+      if (dotsEl) {
+        const dates = new Set(appState.studyDates || []);
+        const dayNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+        const cells = [];
+        for (let offset = 6; offset >= 0; offset--) {
+          const d = new Date();
+          d.setDate(d.getDate() - offset);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const done = dates.has(key);
+          const isToday = offset === 0;
+          cells.push(`
+            <div class="flex flex-col items-center gap-0.5">
+              <div class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold border transition-all ${done ? 'bg-chalk text-white border-chalk' : (isToday ? 'bg-blue-50 text-royal border-royal/50' : 'bg-paper text-muted border-slate-200')}">
+                ${done ? '✓' : dayNames[d.getDay()]}
+              </div>
+              <span class="text-[10px] ${isToday ? 'font-bold text-royal' : 'text-muted'}">${isToday ? 'Nay' : dayNames[d.getDay()]}</span>
+            </div>
+          `);
+        }
+        dotsEl.innerHTML = cells.join('');
+      }
+
+      const recEl = document.getElementById('mot-records-strip');
+      if (recEl) {
+        const bs = appState.bestScores || {};
+        const badges = [];
+        if (bs.reading > 0) badges.push(`<span class="px-2.5 py-1 rounded-lg bg-paper border border-slate-200 text-ink">🏅 Kỷ lục Đọc hiểu: <strong class="text-chalk">${Number(bs.reading).toFixed(2)}/4đ</strong></span>`);
+        if (bs.writing > 0) badges.push(`<span class="px-2.5 py-1 rounded-lg bg-paper border border-slate-200 text-ink">🏅 Kỷ lục Viết bài: <strong class="text-chalk">${Number(bs.writing).toFixed(2)}đ</strong></span>`);
+        if (bs.mock > 0) badges.push(`<span class="px-2.5 py-1 rounded-lg bg-paper border border-slate-200 text-ink">🏅 Kỷ lục Thi thử 120p: <strong class="text-royal">${Number(bs.mock).toFixed(2)}/10đ</strong></span>`);
+        if (badges.length) {
+          recEl.classList.remove('hidden');
+          recEl.innerHTML = badges.join('');
+        } else {
+          recEl.classList.add('hidden');
+        }
+      }
+
+      const availEl = document.getElementById('mot-rewards-avail');
+      const listEl = document.getElementById('mot-rewards-list');
+      const histEl = document.getElementById('mot-rewards-history');
+      if (availEl) availEl.textContent = `Đang có: ${availStars}⭐ (Tổng tích lũy: ${totalStars}⭐)`;
+      if (listEl) {
+        const rewards = Array.isArray(appState.familyRewards) && appState.familyRewards.length ? appState.familyRewards : [];
+        listEl.innerHTML = rewards.map((rw, idx) => {
+          const canRedeem = availStars >= rw.cost;
+          return `
+            <div class="p-3 rounded-xl border ${canRedeem ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-paper'} flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-bold text-amber-900">⭐ ${rw.cost} sao</div>
+                <div class="text-xs sm:text-sm font-medium text-ink mt-0.5 leading-snug">${escapeHtml(rw.title)}</div>
+              </div>
+              <button type="button" data-redeem-idx="${idx}" ${canRedeem ? '' : 'disabled'} class="redeem-reward-btn w-full py-1.5 rounded-lg text-xs font-semibold transition-colors ${canRedeem ? 'bg-amber-700 text-white hover:bg-amber-800' : 'bg-slate-200/70 text-muted cursor-not-allowed'}">
+                ${canRedeem ? 'Đổi thưởng ngay' : `Cần thêm ${rw.cost - availStars}⭐`}
+              </button>
+            </div>
+          `;
+        }).join('');
+        listEl.querySelectorAll('.redeem-reward-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rw = rewards[parseInt(btn.dataset.redeemIdx, 10)];
+            if (!rw || getAvailableStars() < rw.cost) return;
+            if (!confirm(`Đổi ${rw.cost}⭐ để nhận "${rw.title}" từ Bố Mẹ nhé?`)) return;
+            appState.starsSpent = (Number(appState.starsSpent) || 0) + rw.cost;
+            if (!Array.isArray(appState.rewardHistory)) appState.rewardHistory = [];
+            const d = new Date();
+            appState.rewardHistory.unshift({ title: rw.title, cost: rw.cost, date: `${d.getDate()}/${d.getMonth() + 1}` });
+            saveState();
+            StudyFX.play('milestone');
+            StudyFX.confetti();
+            renderMotivationHub();
+            showToast(`🎉 Đã đổi thành công "${rw.title}"! Đưa màn hình này cho Bố Mẹ xem nhé!`);
+          });
+        });
+      }
+      if (histEl) {
+        const rh = appState.rewardHistory || [];
+        histEl.textContent = rh.length
+          ? 'Quà đã đổi gần đây: ' + rh.slice(0, 3).map(x => `${x.title} (${x.date})`).join(' · ')
+          : 'Mẹo: Thuộc thẻ nhớ (+3⭐), đúng trắc nghiệm (+2⭐), tự viết đạt chuẩn (+15⭐), thi thử 120p (+30⭐).';
+      }
+    }
+
+    function syncParentMotivationInputs() {
+      const rwIn = document.getElementById('parent-rewards-input');
+      const ntIn = document.getElementById('parent-notes-input');
+      const sumEl = document.getElementById('parent-redeemed-summary');
+      if (rwIn) {
+        const list = Array.isArray(appState.familyRewards) ? appState.familyRewards : [];
+        rwIn.value = list.map(r => `${r.cost} | ${r.title}`).join('\n');
+      }
+      if (ntIn) {
+        const notes = Array.isArray(appState.parentNotes) ? appState.parentNotes : [];
+        ntIn.value = notes.join('\n');
+      }
+      if (sumEl) {
+        const rh = appState.rewardHistory || [];
+        sumEl.textContent = rh.length ? `Con đã đổi ${rh.length} quà (gần nhất: ${rh[0].title}).` : 'Con chưa đổi phần thưởng nào.';
+      }
+    }
+
+    let parentNoteCursor = 0;
+    function openParentNoteModal() {
+      const notes = (Array.isArray(appState.parentNotes) && appState.parentNotes.length)
+        ? appState.parentNotes
+        : ['Bố mẹ luôn tự hào vì sự cố gắng mỗi ngày của con!'];
+      const textEl = document.getElementById('parent-note-modal-text');
+      if (textEl) textEl.textContent = '"' + notes[parentNoteCursor % notes.length] + '"';
+      parentNoteCursor++;
+      const modal = document.getElementById('parent-note-modal');
+      if (modal) modal.classList.remove('hidden');
+      StudyFX.play('correct');
+    }
+
+    function initMotivationV20() {
+      const sBtn = document.getElementById('toggle-sound-btn');
+      const syncSoundBtn = () => {
+        if (!sBtn) return;
+        const on = appState.soundEnabled !== false;
+        sBtn.textContent = on ? '🔊' : '🔇';
+        sBtn.title = on ? 'Âm thanh hiệu ứng: Đang bật (bấm để tắt)' : 'Âm thanh hiệu ứng: Đang tắt (bấm để bật)';
+      };
+      syncSoundBtn();
+      if (sBtn) {
+        sBtn.addEventListener('click', () => {
+          appState.soundEnabled = appState.soundEnabled === false ? true : false;
+          saveState(true);
+          syncSoundBtn();
+          if (appState.soundEnabled) StudyFX.play('correct');
+          showToast(appState.soundEnabled ? 'Đã bật âm thanh hiệu ứng nhẹ' : 'Đã tắt âm thanh hiệu ứng');
+        });
+      }
+
+      const rwToggle = document.getElementById('mot-rewards-toggle-btn');
+      const rwPanel = document.getElementById('mot-rewards-panel');
+      if (rwToggle && rwPanel) {
+        rwToggle.addEventListener('click', () => {
+          rwPanel.classList.toggle('hidden');
+          renderMotivationHub();
+        });
+      }
+      const noteBtn = document.getElementById('mot-parent-note-btn');
+      if (noteBtn) noteBtn.addEventListener('click', openParentNoteModal);
+      const noteNext = document.getElementById('parent-note-next-btn');
+      if (noteNext) noteNext.addEventListener('click', openParentNoteModal);
+      const noteClose = document.getElementById('parent-note-close-btn');
+      if (noteClose) noteClose.addEventListener('click', () => document.getElementById('parent-note-modal')?.classList.add('hidden'));
+      const noteModal = document.getElementById('parent-note-modal');
+      if (noteModal) noteModal.addEventListener('click', (e) => { if (e.target === noteModal) noteModal.classList.add('hidden'); });
+
+      const saveMotBtn = document.getElementById('save-parent-motivation-btn');
+      if (saveMotBtn) {
+        saveMotBtn.addEventListener('click', () => {
+          const rwRaw = (document.getElementById('parent-rewards-input')?.value || '').trim();
+          const ntRaw = (document.getElementById('parent-notes-input')?.value || '').trim();
+          const parsedRewards = rwRaw.split('\n').map((line, i) => {
+            const parts = line.split('|');
+            if (parts.length < 2) return null;
+            const cost = Math.max(5, parseInt(parts[0].trim(), 10) || 50);
+            const title = parts.slice(1).join('|').trim();
+            return title ? { id: 'rw' + (i + 1), cost, title } : null;
+          }).filter(Boolean);
+          const parsedNotes = ntRaw.split('\n').map(s => s.trim()).filter(Boolean);
+          if (parsedRewards.length) appState.familyRewards = parsedRewards;
+          if (parsedNotes.length) appState.parentNotes = parsedNotes;
+          saveState();
+          renderMotivationHub();
+          showToast('Đã lưu danh sách quà thưởng & lời nhắn bí mật cho con!');
+        });
+      }
+
+      document.querySelectorAll('.focus-ambient-btn').forEach(btn => {
+        btn.addEventListener('click', () => FocusAudio.cycle());
+      });
+
+      // Mở khóa Web Audio trên lần chạm đầu tiên của Safari iOS để âm thanh đầu tiên không bị câm
+      const unlockIosAudio = () => {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) { const tmp = new AC(); if (tmp.state === 'suspended') tmp.resume(); setTimeout(() => { try { tmp.close(); } catch (e) {} }, 250); }
+        } catch (e) {}
+        document.removeEventListener('touchstart', unlockIosAudio);
+        document.removeEventListener('pointerdown', unlockIosAudio);
+      };
+      document.addEventListener('touchstart', unlockIosAudio, { passive: true, once: true });
+      document.addEventListener('pointerdown', unlockIosAudio, { passive: true, once: true });
+
+      renderMotivationHub();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV20(); });
   </script>
   <!-- Firebase SDK v13.4.0 (App + Analytics + Firestore Cloud Sync) -->
   <script type="module">
