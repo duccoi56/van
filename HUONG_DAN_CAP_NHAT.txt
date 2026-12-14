@@ -93,3 +93,45 @@ TRẠM VĂN 8+ — HƯỚNG DẪN ĐƯA LÊN WEB & CẬP NHẬT CACHE TỰ ĐỘ
 - Bổ sung cộng sao & pháo giấy cho 7 khu vực còn thiếu: Chốt Chuyên đề (+20⭐), Hoàn thành Chặng 1–4 (+25⭐), Tự viết Đọc hiểu 8 bài (+5⭐), Tự chấm Đề dài 4đ (+15⭐), Chấm AI/Ảnh Xưởng viết (+10⭐ + Kỷ lục Viết bài), Chấm AI/Ảnh Thi thử 120p (+30⭐), Sửa Sổ lỗi (+3⭐ + pháo giấy khi sạch 0 lỗi), và Nhánh 9+ (+10⭐).
 - Thêm huy hiệu nổi '+X⭐' trượt nhẹ ở đầu màn hình trên mọi tab và mở khóa âm thanh lần chạm đầu cho Safari iOS.
 - Nâng CACHE_VERSION = 'v20.1'.
+
+
+=== CẬP NHẬT v20.2 (Từ nền v20.1 — Thêm Tab Cẩm nang 8–9đ tinh gọn) ===
+- Giữ nguyên giao diện giấy kem ấm áp (#F6F3EC), toàn bộ 12/12 khu vực cộng sao chống farm và Cloudflare Worker mặc định của bản v20.1.
+- Bổ sung Tab thứ 5: 'Cẩm nang' (5 tab gọn gàng trên cả PC & thanh đáy iPhone) chia 4 phân mục sát mục tiêu 8.0–9.0đ:
+  1) Kiến thức gốc GDPT 2018 (Bảng 8 thể loại + 5 cặp dễ nhầm + Phép liên kết/Thành phần biệt lập).
+  2) Công thức Đọc hiểu 3.5–4.0đ (6 dạng câu hỏi trọng tâm).
+  3) Khung Dàn ý 5 dạng bài chuẩn barem Sở (có nút Sao chép khung & nhảy thẳng vào Xưởng viết).
+  4) Mẹo 8.5–9đ & 120 phút (3 Mở bài gián tiếp đa năng, 6 nhận định ngắn 1 dòng, 15 cụm từ đắt, 7 lỗi mất điểm oan, chiến thuật 120p & gỡ bí 2 phút).
+- Tích hợp tìm kiếm nhanh toàn Cẩm nang, nút In nhanh PDF, và nút 'Con đã nắm chắc mục này' (+5⭐/mục, pháo giấy khi chốt 4/4 mục).
+- Nâng CACHE_VERSION = 'v20.2'.
+
+--------------------------------------------------
+CẬP NHẬT v20.3 (NÂNG CẤP CẨM NANG: MẤT GỐC → 8–9Đ)
+--------------------------------------------------
+- Bổ sung Bảng 10 Biện pháp tu từ cốt lõi (dấu hiệu 3 giây + khung nêu tác dụng chuẩn 8.5đ).
+- Bổ sung Bảng 6 Phương thức biểu đạt và Tiếng Việt lớp 6–9 hay ra đề (Lời dẫn trực tiếp/gián tiếp, Câu đơn/ghép, Hán Việt, Điển tích/Chơi chữ).
+- Thêm ví dụ đối chiếu 5đ (thiếu ý) vs 8.5–9đ (đủ barem) ngay dưới cả 6 công thức Đọc hiểu.
+- Thêm Công thức 3 bước thoát lỗi "diễn xuôi thơ / kể lại truyện" + 2 Đoạn văn mẫu 8.5đ gắn nhãn màu từng câu theo khung 200 chữ.
+- Thêm 12 câu Kiểm tra nhanh 30 giây (3 câu cuối mỗi mục) phải đạt 3/3 mới mở khóa +5⭐ (chống đọc lướt).
+- Nâng CACHE_VERSION sw.js lên v20.3 để tự động cập nhật trên Safari/iPhone.
+
+--------------------------------------------------
+CẬP NHẬT v20.4 (BỘ 7 NÂNG CẤP ĐỘNG LỰC HỌC TẬP)
+--------------------------------------------------
+- PA1: Cửa hàng Giao diện đổi bằng sao (Giấy Kem, Xanh Matcha, Hoàng Hôn, Đèn Bàn Tối - Dark Mode).
+- PA2: Chậu cây "Ươm mầm vào 10" tự lớn theo 5 giai đoạn tiến độ & nhắc tưới cây khi nghỉ 3 ngày.
+- PA3: Đồng hồ Pomodoro 25/5 thưởng +3⭐/phiên + bổ sung tiếng Lửa trại tí tách & Đồng hồ tích tắc (100% offline).
+- PA4: Hiệu ứng Combo vào guồng (x3, x5...) với âm báo tăng cao độ dần khi trả lời đúng liên tiếp.
+- PA5: Nhiệm vụ 5 phút chống lười mỗi ngày (+5⭐) phá vỡ sức ỳ lúc bắt đầu.
+- PA6: Đếm ngược ngày thi vào 10 (tùy chỉnh trong mục Phụ huynh) + thanh tiến độ chặng đường 8–9đ.
+- PA7: Bộ 8 Huy hiệu sưu tầm + Hộp quà mốc tuần (50⭐ / 7 ngày streak) mở Phiếu đặc quyền tùy chỉnh.
+- Nâng CACHE_VERSION sw.js lên v20.4 để Safari/iPhone tự cập nhật.
+
+--------------------------------------------------
+CẬP NHẬT v20.5 (CHẶNG 1 + CHẶNG 2: VÁ LỖI + ZALO + TỐI ƯU)
+--------------------------------------------------
+- Vá lỗi điều hướng Nhiệm vụ 5 phút ('notebook' -> 'handbook') đảm bảo hoạt động 7/7 ngày.
+- Phủ kín 100% lớp màu phụ cho Dark Mode (Đèn Bàn Tối) trên cả 5 tab, chống chói và chống chìm chữ.
+- Thêm nút "📤 Gửi Zalo" (Báo cáo tự học 1 chạm hỗ trợ Share Sheet trực tiếp trên iPhone hoặc sao chép nhanh).
+- Hiển thị số lượng đề trực tiếp trên từng nút lọc Thể loại trong 16 đề Đọc hiểu & ghi rõ hỗ trợ chấm ảnh viết tay 1–4 trang.
+- Nâng CACHE_VERSION sw.js lên v20.5 để Safari/iPhone tự cập nhật.
