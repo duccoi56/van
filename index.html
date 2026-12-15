@@ -724,7 +724,7 @@
         <div id="mot-countdown-strip" class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2 text-xs sm:text-sm">
             <span class="font-semibold text-ink" id="mot-countdown-text">📅 Còn ... ngày đến kỳ thi vào 10</span>
-            <button type="button" id="mot-edit-examdate-btn" class="text-[11px] text-royal underline hover:opacity-80" title="Đổi ngày thi dự kiến">Đổi ngày</button>
+            <button type="button" id="mot-edit-examdate-btn" class="text-[11px] text-royal underline hover:opacity-80" title="Đổi ngày thi dự kiến">Đổi ngày</button><input type="date" id="mot-inline-examdate" class="hidden rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
           </div>
           <div class="flex items-center gap-2">
             <span class="text-[11px] font-semibold text-muted whitespace-nowrap" id="mot-readiness-label">Chặng đường 8–9đ: 0%</span>
@@ -9801,6 +9801,10 @@ Trình bày ngắn gọn, rõ ràng:
       const totalStars = getTotalEarnedStars();
       const availStars = getAvailableStars();
       const streak = computeCurrentStreak();
+      if (streak > (Number(appState.maxStreak) || 0)) {
+        appState.maxStreak = streak;
+        saveState(true);
+      }
 
       let curRank = MOT_RANKS[0];
       let nextRank = MOT_RANKS[1];
@@ -9973,7 +9977,9 @@ Trình bày ngắn gọn, rõ ràng:
       const rwPanel = document.getElementById('mot-rewards-panel');
       if (rwToggle && rwPanel) {
         rwToggle.addEventListener('click', () => {
-          rwPanel.classList.toggle('hidden');
+          const willShow = rwPanel.classList.contains('hidden');
+          ['mot-themes-panel', 'mot-badges-panel', 'mot-pomo-panel'].forEach(pid => document.getElementById(pid)?.classList.add('hidden'));
+          rwPanel.classList.toggle('hidden', !willShow);
           renderMotivationHub();
         });
       }
@@ -10557,7 +10563,7 @@ Trình bày ngắn gọn, rõ ràng:
                       ${it.steps.map(st => `<li>• ${st}</li>`).join('')}
                     </ol>
                     <div class="flex flex-wrap justify-end gap-2">
-                      <button type="button" data-copy-outline="${idx}" class="guide-copy-outline-btn px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-ink hover:bg-slate-50">Sao chép khung ý</button>
+                      <button type="button" data-copy-outline-mode="${it.mode}" class="guide-copy-outline-btn px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-ink hover:bg-slate-50">Sao chép khung ý</button>
                       <button type="button" data-go-write="${it.mode}" class="guide-go-write-btn px-3 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-blue-800">Vào Xưởng viết luyện dạng này</button>
                     </div>
                   </div>
@@ -10684,7 +10690,7 @@ Trình bày ngắn gọn, rõ ràng:
       });
       area.querySelectorAll('.guide-copy-outline-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const item = GUIDE_DATA.outlines.blocks[0].items[parseInt(btn.dataset.copyOutline, 10)];
+          const item = GUIDE_DATA.outlines.blocks[0].items.find(x => x.mode === btn.dataset.copyOutlineMode);
           if (item) copyText(item.title + '\n' + item.steps.join('\n'), 'Đã sao chép khung dàn ý!');
         });
       });
@@ -10693,7 +10699,7 @@ Trình bày ngắn gọn, rõ ràng:
           const mode = btn.dataset.goWrite;
           if (mode && BUILDER_TEMPLATES[mode]) {
             appState.builderMode = mode;
-            appState.builderTopicIdx = 0;
+            appState.builderTopicId = (BUILDER_TEMPLATES[mode].topics && BUILDER_TEMPLATES[mode].topics[0]) ? BUILDER_TEMPLATES[mode].topics[0].id : '';
             appState.builderStepIdx = 0;
             saveState();
           }
@@ -10826,8 +10832,8 @@ Trình bày ngắn gọn, rõ ràng:
 
     const BADGE_CATALOG = [
       { id: 'first-star', icon: '🌟', name: 'Khởi động 8+', desc: 'Đạt 10⭐ đầu tiên', check: (st) => st.totalStars >= 10 },
-      { id: 'streak-3', icon: '🔥', name: 'Giữ nhịp 3 ngày', desc: 'Chuỗi 3 ngày liên tiếp', check: (st) => st.streak >= 3 },
-      { id: 'streak-7', icon: '⚡', name: 'Chiến binh 7 ngày', desc: 'Chuỗi 7 ngày liên tiếp', check: (st) => st.streak >= 7 },
+      { id: 'streak-3', icon: '🔥', name: 'Giữ nhịp 3 ngày', desc: 'Chuỗi 3 ngày liên tiếp', check: (st) => Math.max(st.streak, appState.maxStreak || 0) >= 3 },
+      { id: 'streak-7', icon: '⚡', name: 'Chiến binh 7 ngày', desc: 'Chuỗi 7 ngày liên tiếp', check: (st) => Math.max(st.streak, appState.maxStreak || 0) >= 7 },
       { id: 'guide-master', icon: '📘', name: 'Thuộc Cẩm nang', desc: 'Nắm trọn 4/4 mục Cẩm nang', check: (st) => st.guideDone >= 4 },
       { id: 'combo-5', icon: '🎯', name: 'Vào guồng x5', desc: 'Đúng liên tiếp 5 câu', check: (st) => (appState.maxCombo || 0) >= 5 },
       { id: 'pomo-1', icon: '⏱️', name: 'Tập trung sâu', desc: 'Xong 1 phiên Pomodoro 25p', check: () => (appState.pomoCompleted || 0) >= 1 },
@@ -10877,8 +10883,9 @@ Trình bày ngắn gọn, rõ ràng:
 
     function getTotalEarnedBoxes() {
       const totalStars = getTotalEarnedStars();
-      const streak = computeCurrentStreak();
-      return Math.floor(totalStars / 50) + Math.floor(streak / 7);
+      const curStreak = computeCurrentStreak();
+      const bestStreak = Math.max(Number(appState.maxStreak) || 0, curStreak);
+      return Math.floor(totalStars / 50) + Math.floor(bestStreak / 7);
     }
 
     function renderMotivationV204() {
@@ -11213,19 +11220,29 @@ Trình bày ngắn gọn, rõ ràng:
         renderMotivationHub();
       });
 
-      // PA6 Quick Edit Exam Date
-      document.getElementById('mot-edit-examdate-btn')?.addEventListener('click', () => {
-        const cur = appState.examDate || '2027-06-06';
-        const val = prompt('Nhập ngày thi vào 10 dự kiến theo mẫu YYYY-MM-DD (VD: 2027-06-06):', cur);
-        if (val && /^\d{4}-\d{2}-\d{2}$/.test(val.trim())) {
-          appState.examDate = val.trim();
-          saveState();
-          renderMotivationV204();
-          showToast('Đã cập nhật ngày thi vào 10!');
-        } else if (val !== null) {
-          showToast('Định dạng ngày chưa đúng (hãy nhập YYYY-MM-DD, ví dụ 2027-06-06).');
-        }
-      });
+      // PA6 Quick Edit Exam Date (native date picker, no clunky prompt)
+      const editDateBtn = document.getElementById('mot-edit-examdate-btn');
+      const inlineDateIn = document.getElementById('mot-inline-examdate');
+      if (editDateBtn && inlineDateIn) {
+        editDateBtn.addEventListener('click', () => {
+          inlineDateIn.value = appState.examDate || '2027-06-06';
+          inlineDateIn.classList.toggle('hidden');
+          if (!inlineDateIn.classList.contains('hidden')) {
+            inlineDateIn.focus();
+            try { if (inlineDateIn.showPicker) inlineDateIn.showPicker(); } catch (e) {}
+          }
+        });
+        inlineDateIn.addEventListener('change', () => {
+          if (inlineDateIn.value) {
+            appState.examDate = inlineDateIn.value;
+            saveState();
+            inlineDateIn.classList.add('hidden');
+            renderMotivationV204();
+            if (typeof syncParentMotivationInputs === 'function') syncParentMotivationInputs();
+            showToast('📅 Đã cập nhật ngày thi vào 10!');
+          }
+        });
+      }
 
       // PA7 Open Weekly Mystery Box
       document.getElementById('mot-open-box-btn')?.addEventListener('click', () => {

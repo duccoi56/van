@@ -135,3 +135,13 @@ CẬP NHẬT v20.5 (CHẶNG 1 + CHẶNG 2: VÁ LỖI + ZALO + TỐI ƯU)
 - Thêm nút "📤 Gửi Zalo" (Báo cáo tự học 1 chạm hỗ trợ Share Sheet trực tiếp trên iPhone hoặc sao chép nhanh).
 - Hiển thị số lượng đề trực tiếp trên từng nút lọc Thể loại trong 16 đề Đọc hiểu & ghi rõ hỗ trợ chấm ảnh viết tay 1–4 trang.
 - Nâng CACHE_VERSION sw.js lên v20.5 để Safari/iPhone tự cập nhật.
+
+--------------------------------------------------
+CẬP NHẬT v20.5.1 (BẢN VÁ ỔN ĐỊNH TRIỆT ĐỂ)
+--------------------------------------------------
+- Vá lỗi sao chép nhầm khung dàn ý khi đang lọc tìm kiếm trong Cẩm nang.
+- Lưu vĩnh viễn maxStreak: huy hiệu chuỗi 3/7 ngày không bị khóa ngược và không mất quyền mở Hộp quà 50⭐ khi nghỉ 1 ngày.
+- Đồng bộ đóng/mở gọn gàng giữa cả 4 ngăn trên tab Hôm nay (Đổi sao, Giao diện, Huy hiệu, Pomodoro), không mở chồng trên iPhone.
+- Chuyển từ Cẩm nang sang Xưởng viết cập nhật chuẩn builderTopicId.
+- Thay hộp thoại nhập tay ngày thi bằng bộ chọn lịch trực tiếp gọn đẹp trên Safari iPhone.
+- Nâng CACHE_VERSION sw.js lên v20.5.1.
