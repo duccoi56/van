@@ -145,3 +145,37 @@ CẬP NHẬT v20.5.1 (BẢN VÁ ỔN ĐỊNH TRIỆT ĐỂ)
 - Chuyển từ Cẩm nang sang Xưởng viết cập nhật chuẩn builderTopicId.
 - Thay hộp thoại nhập tay ngày thi bằng bộ chọn lịch trực tiếp gọn đẹp trên Safari iPhone.
 - Nâng CACHE_VERSION sw.js lên v20.5.1.
+
+--------------------------------------------------
+CẬP NHẬT v21.0 (TRẠM TÀU ĐÊM × SÂN CHƠI TRI THỨC)
+--------------------------------------------------
+- Mở khóa MIỄN PHÍ ngay từ đầu 2 giao diện mới:
+  + ☀️ Ga Nắng Sáng (tươi vui kiểu Duolingo-Lite, nút bấm nổi 3D nhấn lún êm tay).
+  + 🌙 Trạm Tàu Đêm (Lo-fi chàm đêm ấm #171926 + ánh đèn bàn vàng hổ phách #F4B860, êm mắt khi ôn buổi tối).
+- Tự động chọn Ga Nắng Sáng (ban ngày) hoặc Trạm Tàu Đêm (buổi tối) cho lần đầu vào web + nút chuyển nhanh 1 chạm trên thanh tiêu đề.
+- Thêm Banner Bạn đồng hành "Toa Tàu Cú Mực" ngay đầu tab Hôm nay (đổi cảnh ngày/đêm, đổi biểu cảm theo chuỗi ngày & lời chào theo khung giờ).
+- Làm dịu giọng văn giao diện sang phong cách đồng hành lớp 9 & bổ sung vuốt trái/phải cho Thẻ nhớ 5 giây trên điện thoại.
+- Nâng CACHE_VERSION sw.js lên v21.0 để Safari iPhone / Android / PC tự động cập nhật không mất dữ liệu học tập.
+
+--------------------------------------------------
+CẬP NHẬT v21.1 (VÁ 6 LỖI KỸ THUẬT + CÚ MỰC SỐNG ĐỘNG & TỦ PHỤ KIỆN)
+--------------------------------------------------
+- Vá 6 lỗi kỹ thuật thực tế:
+  1) Gọn thanh tiêu đề trên màn hình iPhone/Android hẹp (360px-390px) không bị tràn.
+  2) Chống xung đột chạm-lật khi vuốt chuyển Thẻ nhớ 5 giây trên điện thoại.
+  3) Nâng cấp Đồng hồ Pomodoro tính theo thời gian thực (không bị đứng giờ khi khóa màn hình điện thoại).
+  4) Đồng bộ chính xác nhãn Ga 1..4 của Cú Mực với tiến độ 4 Chặng thực tế.
+  5) Phủ kín 100% lớp màu phụ & độ tương phản chữ nút trong chế độ Trạm Tàu Đêm.
+  6) Phóng rõ SVG chậu cây & tự mở sẵn giao diện miễn phí mới khi đồng bộ từ Cloud cũ.
+- Nâng cấp Bạn đồng hành Cú Mực sống động (100% SVG + CSS siêu nhẹ):
+  + Tự chớp mắt, thở nhẹ, vẫy cánh khi chạm vào, mây trôi ban ngày, mưa rơi chéo khi bật Tiếng mưa, ánh lửa trại ấm, tự đeo tai nghe Lo-fi khi bật Pomodoro 25p.
+  + Chạm vào Cú Mực (Tap-to-Chat) để nhận mẹo 5 giây, dẫn chứng NLXH 1 dòng và lời động viên.
+  + Tủ phụ kiện 5 món đổi bằng sao (Kính học giả, Khăn len đỏ, Tai nghe Lo-fi, Trà sữa cửa sổ, Mũ Thủ khoa 9+).
+- Nâng CACHE_VERSION sw.js lên v21.1.
+
+--------------------------------------------------
+CẬP NHẬT v25.1 (SỬA TRIỆT ĐỂ STUDY WITH ME, THOÁT ZEN MOBILE, WRAPPED & PHONG BÌ)
+--------------------------------------------------
+- Đưa toàn bộ 4 thành phần nổi (#v237-swm-modal, #v212-zen-pill, #v23-wrapped-modal, #v23-envelope-modal) ra đúng cây DOM thật của trang.
+- Nút "🎧 Study With Me", nút "Thoát Zen" trên mobile (có khoảng đệm safe-area iPhone + viền nổi Dark Mode), Thẻ tổng kết Wrapped và Phong bì lời khen đều hoạt động tức thì.
+- Nâng CACHE_VERSION sw.js lên v25.1.
