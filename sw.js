@@ -3,7 +3,7 @@
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // (ví dụ: 'v12' -> 'v13') là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v31.8';
+const CACHE_VERSION = 'v33.3';
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 
 const CORE_ASSETS = [

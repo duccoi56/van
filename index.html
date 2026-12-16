@@ -2589,8 +2589,509 @@
       color: #99F6E4 !important;
     }
 
+  
+    /* ===================== v32.0 TAB CU RE-ARCHITECTURE & SLIM HEADER ===================== */
+    #v320-owl-ai-drawer {
+      border: 1px solid #e2e8f0;
+      border-radius: 0.85rem;
+      background: rgba(248, 250, 252, 0.9);
+      padding: 0.55rem 0.75rem;
+    }
+    #v320-owl-ai-drawer > summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    #v320-owl-ai-drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+    #v320-owl-ai-drawer[open] .v320-chev {
+      transform: rotate(180deg);
+    }
+    .v320-chev {
+      transition: transform 0.2s ease;
+    }
+    body.theme-lofi #v320-owl-ai-drawer,
+    body.theme-night #v320-owl-ai-drawer {
+      background: rgba(15, 23, 42, 0.55) !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+    }
+
+  
+    /* ===================== v32.1 UNIFIED ARCADE & SMART RECOMMENDATION ===================== */
+    #v321-smart-game-tip {
+      background: linear-gradient(135deg, rgba(238, 242, 255, 0.9), rgba(240, 253, 250, 0.9));
+      border: 1px solid #C7D2FE;
+    }
+    body.theme-lofi #v321-smart-game-tip,
+    body.theme-night #v321-smart-game-tip {
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.34), rgba(19, 78, 74, 0.28)) !important;
+      border-color: rgba(165, 180, 252, 0.34) !important;
+    }
+    .v321-recommended-tile {
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.38);
+      border-color: #6366F1 !important;
+    }
+
+  
+    /* ===================== v32.2 LIVING STORYBOOK & SMART CONTEXT OWL ===================== */
+    #v322-owl-context-strip {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.72), rgba(238, 242, 255, 0.78));
+      border: 1px solid #FDE68A;
+    }
+    body.theme-lofi #v322-owl-context-strip,
+    body.theme-night #v322-owl-context-strip {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(99, 102, 241, 0.2)) !important;
+      border-color: rgba(251, 191, 36, 0.34) !important;
+    }
+    body.theme-lofi #v314-diary-reader .v322-ep-title,
+    body.theme-night #v314-diary-reader .v322-ep-title {
+      color: #C7D2FE !important;
+    }
+    body.theme-lofi #v314-diary-reader .v322-ep-quote,
+    body.theme-night #v314-diary-reader .v322-ep-quote {
+      background: rgba(245, 158, 11, 0.14) !important;
+      color: #FDE68A !important;
+      border-left-color: #FBBF24 !important;
+    }
+
+  
+    /* ===================== v32.3 iOS 60FPS PERF, STICKY SUBTABS & CHILL 2.0 ===================== */
+    #tab-owl .v26-owl-pane:not(.hidden),
+    #v26-owl-pane-story:not(.hidden) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 520px;
+    }
+    #v26-owl-subtabs {
+      position: sticky;
+      top: 56px;
+      z-index: 20;
+    }
+    body.theme-lofi #v26-owl-subtabs,
+    body.theme-night #v26-owl-subtabs {
+      background: rgba(23, 25, 38, 0.92) !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+    }
+    #v323-chill-sync-bar {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+  
+    /* ===================== v32.4 SWIPE TAB GESTURE & GAME POPUP MODAL ===================== */
+    @keyframes v324SlideFromRight {
+      from { opacity: 0.45; transform: translateX(26px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes v324SlideFromLeft {
+      from { opacity: 0.45; transform: translateX(-26px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .v324-slide-from-right { animation: v324SlideFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .v324-slide-from-left  { animation: v324SlideFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes v324ModalPopIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #v324-game-modal-card {
+      animation: v324ModalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+    }
+    body.theme-lofi #v324-game-modal-card,
+    body.theme-night #v324-game-modal-card {
+      background: #171926 !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+      color: #eef2ff !important;
+    }
+    #v324-game-modal-body > div {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    #v324-game-modal-body [id$="-close"],
+    #v324-game-modal-body #v321-order-close {
+      display: none !important;
+    }
+
+  
+    /* ===================== v330-stationery-tokens: SỔ TAY NHÀ GA (60-30-10 & TYPOGRAPHY) ===================== */
+    :root {
+      --tv-bg: #F6F8FB;
+      --tv-surface: #FFFFFF;
+      --tv-surface-2: #F0F4FA;
+      --tv-border: rgba(20, 27, 45, 0.09);
+      --tv-ink: #141B2D;
+      --tv-muted: #5A657D;
+      --tv-accent: #2563EB;
+      --tv-gold: #D97706;
+      --tv-teal: #0F766E;
+      --tv-rose: #B83A4B;
+      --tv-radius-sm: 10px;
+      --tv-radius-md: 16px;
+      --tv-radius-lg: 22px;
+    }
+    body.theme-sunplay {
+      background-color: var(--tv-bg) !important;
+      color: var(--tv-ink) !important;
+    }
+    body.theme-lofi,
+    body.theme-night {
+      --tv-bg: #151824;
+      --tv-surface: #1D2132;
+      --tv-surface-2: #171B29;
+      --tv-border: rgba(238, 241, 248, 0.09);
+      --tv-ink: #EEF1F8;
+      --tv-muted: #9AA4BD;
+      --tv-accent: #F4B860;
+      --tv-gold: #F4B860;
+      --tv-teal: #5EC2B7;
+      --tv-rose: #FB7185;
+      background-color: var(--tv-bg) !important;
+      color: var(--tv-ink) !important;
+    }
+
+    /* Editorial typography & literary reading measure */
+    h1, h2, h3, .font-serif {
+      font-family: 'Lora', Georgia, serif;
+      letter-spacing: -0.012em;
+    }
+    p, li {
+      max-width: 72ch;
+    }
+    #v314-diary-reader p,
+    #v310-mock-modal .font-serif,
+    .ruled-paper {
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.78;
+    }
+
+    /* Replace rainbow pastel gradients with disciplined Stationery surfaces + crisp 3px left accent */
+    #v310-mock-banner,
+    #v312-frames-card,
+    #v313-smart-drill-box,
+    #v321-smart-game-tip,
+    #v322-owl-context-strip {
+      background: var(--tv-surface) !important;
+      border: 1px solid var(--tv-border) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+      border-radius: var(--tv-radius-md) !important;
+    }
+    #v310-mock-banner {
+      border-left: 3px solid var(--tv-accent) !important;
+    }
+    #v312-frames-card,
+    #v322-owl-context-strip {
+      border-left: 3px solid var(--tv-gold) !important;
+    }
+    #v313-smart-drill-box {
+      border-left: 3px solid var(--tv-rose) !important;
+    }
+    #v321-smart-game-tip {
+      border-left: 3px solid var(--tv-teal) !important;
+    }
+
+    /* Calm surface hierarchy & restrained shadows (no generic SaaS card-glow) */
+    .v22-game-tile,
+    #v314-diary-card,
+    #v314-order-card,
+    #v282-passport-card,
+    #v262-postcards-card,
+    #v22-arcade-card,
+    .v315-panel {
+      border-radius: var(--tv-radius-md) !important;
+      border-color: var(--tv-border) !important;
+      box-shadow: none !important;
+    }
+    .v22-game-tile {
+      background: var(--tv-surface-2) !important;
+      transition: border-color 0.16s ease, background-color 0.16s ease !important;
+      transform: none !important;
+    }
+    .v22-game-tile:hover {
+      transform: none !important;
+      border-color: var(--tv-accent) !important;
+    }
+
+    /* 3-tier radius consistency for popup modals */
+    #v324-game-modal-card,
+    #v310-mock-modal > div {
+      border-radius: var(--tv-radius-lg) !important;
+    }
+    #v324-game-modal-header {
+      background: var(--tv-surface-2) !important;
+      color: var(--tv-ink) !important;
+      border-bottom: 1px solid var(--tv-border) !important;
+    }
+    #v324-game-modal-sub {
+      color: var(--tv-muted) !important;
+    }
+    #v324-game-modal-icon {
+      background: var(--tv-surface) !important;
+      border: 1px solid var(--tv-border) !important;
+    }
+    #v324-game-modal-close {
+      background: var(--tv-surface) !important;
+      border: 1px solid var(--tv-border) !important;
+      color: var(--tv-ink) !important;
+    }
+    #v324-game-modal-close:hover {
+      border-color: var(--tv-accent) !important;
+    }
+
+    /* Calm, non-ALL-CAPS editorial pill tags */
+    .v330-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--tv-radius-sm);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      background: var(--tv-surface-2);
+      color: var(--tv-ink);
+      border: 1px solid var(--tv-border);
+    }
+
+  
+    /* ===================== v331-svg-icons & CLEAN 4-ACTION MOBILE HEADER ===================== */
+    .v331-svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: -2px;
+    }
+    #v331-header-more-btn {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      #toggle-layout-btn,
+      #toggle-zen-btn,
+      #toggle-sound-btn,
+      #toggle-fontsize-btn {
+        display: none !important;
+      }
+      #v331-header-more-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+      }
+      #header-utility-bar {
+        justify-content: flex-end !important;
+        gap: 0.35rem !important;
+      }
+    }
+    body.layout-mobile #toggle-layout-btn,
+    body.layout-mobile #toggle-zen-btn,
+    body.layout-mobile #toggle-sound-btn,
+    body.layout-mobile #toggle-fontsize-btn {
+      display: none !important;
+    }
+    body.layout-mobile #v331-header-more-btn {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    body.layout-mobile #header-utility-bar {
+      justify-content: flex-end !important;
+      gap: 0.35rem !important;
+    }
+    #v331-more-popover {
+      background: var(--tv-surface, #ffffff);
+      border: 1px solid var(--tv-border, rgba(20, 27, 45, 0.12));
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+    }
+    .v331-pop-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--tv-ink, #141B2D);
+      transition: background-color 0.14s ease;
+    }
+    .v331-pop-row:hover {
+      background: var(--tv-surface-2, #F0F4FA);
+    }
+
+  
+    /* ===================== v332-exam-paper-layout: TRANG GIẤY THI & TINH GỌN THẺ LỒNG THẺ ===================== */
+    /* Flatten heavy SaaS shadows across main workspace */
+    main .rounded-2xl {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+      border-color: var(--tv-border) !important;
+    }
+
+    /* Serene Exam-Paper surface for Reading & Writing workspaces */
+    #tab-reading #fp-card,
+    #tab-reading #sw-card,
+    #tab-reading #drill-card,
+    #tab-writing #builder-prompt-box,
+    #tab-writing #builder-preview {
+      background: var(--tv-surface) !important;
+      border: 1px solid var(--tv-border) !important;
+      border-radius: var(--tv-radius-md) !important;
+    }
+    #tab-writing textarea,
+    #tab-reading textarea,
+    #v310-mock-modal textarea {
+      background: var(--tv-surface) !important;
+      border: 1px solid var(--tv-border) !important;
+      border-radius: 12px !important;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.72;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    #tab-writing textarea:focus,
+    #tab-reading textarea:focus,
+    #v310-mock-modal textarea:focus {
+      outline: none !important;
+      border-color: var(--tv-accent) !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+    }
+    body.theme-lofi #tab-writing textarea:focus,
+    body.theme-night #tab-writing textarea:focus,
+    body.theme-lofi #tab-reading textarea:focus,
+    body.theme-night #tab-reading textarea:focus,
+    body.theme-lofi #v310-mock-modal textarea:focus,
+    body.theme-night #v310-mock-modal textarea:focus {
+      box-shadow: 0 0 0 3px rgba(244, 184, 96, 0.18) !important;
+    }
+
+    /* Flatten card-in-card nesting inside Arcade & Story panes */
+    #v24-daily-quests-box,
+    #v24-review-bar,
+    #v314-weekly-quest {
+      background: var(--tv-surface-2) !important;
+      border: 1px solid var(--tv-border) !important;
+      border-radius: 12px !important;
+      box-shadow: none !important;
+    }
+
+    /* Cleaner breathing room on mobile 375px */
+    @media (max-width: 640px) {
+      main {
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+      }
+      #v22-arcade-card {
+        padding: 0.9rem !important;
+      }
+    }
+
+  
+    /* ===================== v333-notebook-margin: SỔ VĂN & LƯỚI TRÒ CHƠI ĐỒNG ĐỀU ===================== */
+    /* Subtle literary notebook margin line on essay previews & reading passages */
+    #tab-writing #builder-preview,
+    #tab-reading #fp-card {
+      border-left: 3px solid rgba(184, 58, 75, 0.28) !important;
+      padding-left: 1.15rem !important;
+    }
+    body.theme-lofi #tab-writing #builder-preview,
+    body.theme-night #tab-writing #builder-preview,
+    body.theme-lofi #tab-reading #fp-card,
+    body.theme-night #tab-reading #fp-card {
+      border-left-color: rgba(244, 184, 96, 0.34) !important;
+    }
+
+    /* Uniform, serene card rhythm for all 6 Arcade Game tiles */
+    #v22-arcade-card .v22-game-tile {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Quiet sentence-case eyebrows (no shouting ALL-CAPS chrome) */
+    #mission-next-strip .uppercase,
+    #tab-today .uppercase.tracking-wider {
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+
   </style>
   <meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
@@ -2920,21 +3421,42 @@
         <button type="button" id="quick-vibe-btn" title="Đổi nhanh Ga Nắng Sáng / Trạm Tàu Đêm" class="whitespace-nowrap px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-200 bg-paper text-xs font-semibold text-ink hover:bg-notebook transition-colors">
           <span id="quick-vibe-icon">🌙</span><span id="quick-vibe-label" class="hidden sm:inline ml-1">Tàu Đêm</span>
         </button>
-        <button type="button" id="toggle-zen-btn" title="Bật chế độ Tập trung (ẩn thanh điều hướng)" class="whitespace-nowrap px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors" aria-label="Chế độ tập trung Zen">
-          🧘
+        <button type="button" id="toggle-zen-btn" title="Bật chế độ Tập trung (ẩn thanh điều hướng)" class="whitespace-nowrap px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors inline-flex items-center justify-center" aria-label="Chế độ tập trung Zen">
+          <svg class="v331-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
-        <button type="button" id="toggle-sound-btn" title="Bật / Tắt âm thanh hiệu ứng" class="whitespace-nowrap px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors" aria-label="Âm thanh hiệu ứng">
-          🔊
+        <button type="button" id="toggle-sound-btn" title="Bật / Tắt âm thanh hiệu ứng" class="whitespace-nowrap px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors inline-flex items-center justify-center" aria-label="Âm thanh hiệu ứng">
+          <svg class="v331-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         </button>
         <button type="button" id="toggle-fontsize-btn" title="Đổi cỡ chữ đọc (Vừa / Lớn)" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors">
           A+
         </button>
+        <button type="button" id="v331-header-more-btn" title="Tùy chọn hiển thị (PC/Mobile, Tập trung, Cỡ chữ, Âm thanh)" aria-label="Tùy chọn hiển thị" class="w-8 h-8 rounded-xl border border-slate-200 bg-paper text-ink hover:bg-notebook transition-colors shrink-0"><svg class="v331-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button>
         <button type="button" id="open-teacher-drawer-btn" class="whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-muted hover:text-ink hover:bg-slate-50 transition-colors">
           Phụ huynh
         </button>
       </div>
     </div>
   </header>
+  <!-- v33.1 Mobile Quick Utility Popover -->
+  <div id="v331-more-popover" class="hidden fixed right-3 top-14 z-40 w-64 p-2 space-y-1" role="menu" aria-label="Tùy chọn hiển thị">
+    <button type="button" id="v331-pop-layout" class="v331-pop-row">
+      <span>Khung giao diện</span>
+      <span id="v331-pop-layout-val" class="text-xs font-semibold text-royal">Mobile</span>
+    </button>
+    <button type="button" id="v331-pop-zen" class="v331-pop-row">
+      <span>Chế độ Tập trung</span>
+      <span id="v331-pop-zen-val" class="text-xs font-semibold text-muted">Tắt</span>
+    </button>
+    <button type="button" id="v331-pop-sound" class="v331-pop-row">
+      <span>Âm thanh hiệu ứng</span>
+      <span id="v331-pop-sound-val" class="text-xs font-semibold text-royal">Bật</span>
+    </button>
+    <button type="button" id="v331-pop-font" class="v331-pop-row">
+      <span>Cỡ chữ đọc văn</span>
+      <span id="v331-pop-font-val" class="text-xs font-semibold text-muted">Vừa</span>
+    </button>
+  </div>
+
 
   <!-- Centered Calm Reading Workspace -->
   <main id="app-main" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6 transition-all">
@@ -2951,7 +3473,7 @@
             <div id="v231-mini-owl-stats" class="text-[11px] text-muted truncate">⭐ 0 sao · 🔥 0 ngày · 🛡️ 0 khiên</div>
           </div>
         </div>
-        <span class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-royal whitespace-nowrap">Vào chơi →</span>
+        <span class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-royal whitespace-nowrap">Mở góc Cú</span>
       </button>
 
       <!-- Single Primary Focus Card: Today's 15-Minute Mission -->
@@ -3402,7 +3924,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wide">12 Đề Chuẩn</span>
+              <span class="v330-tag">12 đề chuẩn GDPT 2018</span>
               <span id="v310-banner-progress" class="text-xs font-bold text-indigo-800">0/12 đề đã nộp</span>
               <span id="v311-banner-avg" class="text-xs font-semibold text-emerald-700 hidden"></span>
             </div>
@@ -3422,7 +3944,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold uppercase tracking-wide">Bí kíp 9+ · Mở – Chuyển – Kết</span>
+              <span class="v330-tag">Khung mở – chuyển – kết 9+</span>
               <span class="text-xs font-bold text-amber-900">12 chủ đề nóng thi vào 10</span>
             </div>
             <h3 class="font-serif text-base sm:text-lg font-bold text-ink mt-1">✨ 12 Bộ khung Mở bài – Chuyển ý – Kết bài 9+</h3>
@@ -3669,27 +4191,38 @@
 
         <!-- Tầng 3 (v30.0): Bảng Hỏi Cú Mực AI + 5 Chip 1 Hàng + 2 Nút Hành Động Chính -->
         <div id="v300-owl-controls-card" class="p-3 sm:p-3.5 rounded-2xl space-y-3">
-          <!-- Ô Hỏi Cú Mực AI đặt ngay dưới Bong bóng thoại -->
-          <div class="space-y-2">
-            <div class="flex items-center gap-1.5">
-              <input type="text" id="v281-ai-input" maxlength="160" placeholder="🤖 Hỏi Cú Mực AI (vd: Mở bài NLXH lòng biết ơn...)" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm text-ink focus:outline-none focus:border-royal" />
-              <button type="button" id="v281-ai-send-btn" class="shrink-0 px-4 py-2 rounded-xl bg-royal text-white text-xs sm:text-sm font-bold hover:opacity-95 transition-opacity whitespace-nowrap">Hỏi Cú</button>
-            </div>
-            <div class="flex items-center gap-1.5 overflow-x-auto v300-no-scrollbar v301-fade-x pr-4 pb-0.5">
-              <button type="button" data-ai-prompt="Gợi ý 1 mở đoạn NLXH 200 chữ thật ấn tượng về lòng biết ơn" class="v281-ai-suggest shrink-0">Mở đoạn biết ơn</button>
-              <button type="button" data-ai-prompt="Phân biệt ngắn gọn Ẩn dụ và Hoán dụ kèm 1 ví dụ dễ nhớ" class="v281-ai-suggest shrink-0">Ẩn dụ vs Hoán dụ</button>
-              <button type="button" data-ai-prompt="Cho mình 1 câu phản đề sắc bén cho đề nghị lực vượt khó" class="v281-ai-suggest shrink-0">Phản đề nghị lực</button>
-            </div>
+          <!-- v32.2: Phản hồi thông minh của Cú Mực theo thành tích thực tế -->
+          <div id="v322-owl-context-strip" class="px-3 py-2 rounded-xl flex items-center justify-between gap-2">
+            <div id="v322-owl-context-text" class="text-xs font-medium text-ink leading-snug min-w-0">🦉 Cú Mực đang theo dõi hành trình vào 10 của bạn...</div>
+            <button type="button" id="v322-owl-context-next" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/85 border border-amber-300/80 text-[11px] font-bold text-amber-900 hover:bg-white transition-colors whitespace-nowrap">💬 Đổi lời</button>
           </div>
-
-          <!-- 5 nút hỏi nhanh 1 chạm: 1 hàng cuộn ngang gọn gàng, đồng bộ màu -->
-          <div id="v27-owl-action-row" class="flex items-center gap-1.5 overflow-x-auto v300-no-scrollbar pt-2 border-t border-slate-200/70">
-            <button type="button" id="v27-btn-tip" data-owl-ask="tip" class="v27-owl-chip">💡 Mẹo 9+</button>
-            <button type="button" id="v27-btn-vocab" data-owl-ask="vocab" class="v27-owl-chip">✨ Từ đắt</button>
-            <button type="button" id="v281-btn-ev" data-owl-ask="evidence" class="v27-owl-chip">📚 Dẫn chứng</button>
-            <button type="button" id="v27-btn-quiz" data-owl-ask="quiz" class="v27-owl-chip">❓ Đố 10s</button>
-            <button type="button" id="v27-btn-cheer" data-owl-ask="cheer" class="v27-owl-chip">💛 Động viên</button>
-          </div>
+          <!-- v32.0: Ngăn mở gọn Hỏi Cú Mực AI & 5 Mẹo nhanh 1 chạm -->
+          <details id="v320-owl-ai-drawer">
+            <summary class="flex items-center justify-between gap-2 select-none">
+              <span class="text-xs font-bold text-ink">🤖 Hỏi Cú Mực AI · Mẹo 9+ · Từ đắt · Đố 10s</span>
+              <span class="v320-chev text-[11px] font-semibold text-royal shrink-0">Mở nhanh ▾</span>
+            </summary>
+            <div class="pt-2.5 mt-2 border-t border-slate-200/70 space-y-2.5">
+              <div class="space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <input type="text" id="v281-ai-input" maxlength="160" placeholder="🤖 Hỏi Cú Mực AI (vd: Mở bài NLXH lòng biết ơn...)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm text-ink focus:outline-none focus:border-royal" />
+                  <button type="button" id="v281-ai-send-btn" class="shrink-0 px-3.5 py-2 rounded-xl bg-royal text-white text-xs sm:text-sm font-bold hover:opacity-95 transition-opacity whitespace-nowrap">Hỏi Cú</button>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto v300-no-scrollbar v301-fade-x pr-4 pb-0.5">
+                  <button type="button" data-ai-prompt="Gợi ý 1 mở đoạn NLXH 200 chữ thật ấn tượng về lòng biết ơn" class="v281-ai-suggest shrink-0">Mở đoạn biết ơn</button>
+                  <button type="button" data-ai-prompt="Phân biệt ngắn gọn Ẩn dụ và Hoán dụ kèm 1 ví dụ dễ nhớ" class="v281-ai-suggest shrink-0">Ẩn dụ vs Hoán dụ</button>
+                  <button type="button" data-ai-prompt="Cho mình 1 câu phản đề sắc bén cho đề nghị lực vượt khó" class="v281-ai-suggest shrink-0">Phản đề nghị lực</button>
+                </div>
+              </div>
+              <div id="v27-owl-action-row" class="flex items-center gap-1.5 overflow-x-auto v300-no-scrollbar pt-2 border-t border-slate-200/70">
+                <button type="button" id="v27-btn-tip" data-owl-ask="tip" class="v27-owl-chip">💡 Mẹo 9+</button>
+                <button type="button" id="v27-btn-vocab" data-owl-ask="vocab" class="v27-owl-chip">✨ Từ đắt</button>
+                <button type="button" id="v281-btn-ev" data-owl-ask="evidence" class="v27-owl-chip">📚 Dẫn chứng</button>
+                <button type="button" id="v27-btn-quiz" data-owl-ask="quiz" class="v27-owl-chip">❓ Đố 10s</button>
+                <button type="button" id="v27-btn-cheer" data-owl-ask="cheer" class="v27-owl-chip">💛 Động viên</button>
+              </div>
+            </div>
+          </details>
 
           <!-- 2 nút hành động chính cân đối 2 cột -->
           <div class="grid grid-cols-2 gap-2 pt-1">
@@ -3733,6 +4266,8 @@
           </div>
         </div>
 
+        <!-- v32.0: Gộp gọn Cấp độ & Tâm trạng Cú Mực thành 1 hàng 2 cột -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <!-- v25.0: Thanh tiến hóa 3 cấp Cú Mực (Fixed zero overlap on small mobile!) -->
         <div id="v235-tier-strip" class="px-3 py-2.5 rounded-xl bg-paper border border-slate-200/80 space-y-2">
           <div class="flex flex-nowrap items-center justify-between gap-2">
@@ -3773,21 +4308,26 @@
           </div>
           <div id="v263-mood-hint" class="text-[11px] text-muted leading-snug">Học thêm 1 bài nhỏ hoặc chạm Cú Mực / đồ trong toa để Cú Hưng phấn ✨</div>
         </div>
+        </div>
 
       </div>
 
-      <!-- v26.0 CHẶNG A: Thanh chuyển 3 phân khu Bạn Cú gọn gàng trên mobile & desktop -->
-      <div id="v26-owl-subtabs" role="tablist" aria-label="Phân khu Bạn Cú" class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm">
+      <!-- v32.0: Thanh chuyển 4 phân khu Bạn Cú chuẩn hóa (Sân chơi · Cốt truyện · Toa tàu · Kho quà) -->
+      <div id="v26-owl-subtabs" role="tablist" aria-label="Phân khu Bạn Cú" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm">
         <button type="button" role="tab" aria-selected="true" data-owl-subtab="arcade" class="v26-owl-subtab-btn is-active">
-          <span class="truncate">🎮 Sân chơi</span>
+          <span class="truncate inline-flex items-center"><svg class="v331-svg mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="0.8" fill="currentColor"/><circle cx="17.5" cy="13" r="0.8" fill="currentColor"/></svg>Sân chơi</span>
           <span id="v26-badge-arcade" class="v26-owl-subtab-badge">0/3</span>
         </button>
+        <button type="button" role="tab" aria-selected="false" data-owl-subtab="story" class="v26-owl-subtab-btn">
+          <span class="truncate inline-flex items-center"><svg class="v331-svg mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-7a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h8z"/></svg>Cốt truyện</span>
+          <span id="v26-badge-story" class="v26-owl-subtab-badge">1/16</span>
+        </button>
         <button type="button" role="tab" aria-selected="false" data-owl-subtab="room" class="v26-owl-subtab-btn">
-          <span class="truncate">🎒 Phòng &amp; Bưu thiếp</span>
+          <span class="truncate inline-flex items-center"><svg class="v331-svg mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="M8 21l2-4"/><path d="M16 21l-2-4"/></svg>Toa tàu</span>
           <span id="v26-badge-room" class="v26-owl-subtab-badge">0/24</span>
         </button>
         <button type="button" role="tab" aria-selected="false" data-owl-subtab="rewards" class="v26-owl-subtab-btn">
-          <span class="truncate">⭐ Kho Sao &amp; Quà</span>
+          <span class="truncate inline-flex items-center"><svg class="v331-svg mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Kho quà</span>
           <span id="v26-badge-rewards" class="v26-owl-subtab-badge">0⭐</span>
         </button>
       </div>
@@ -3813,10 +4353,25 @@
           <div id="v24-quest-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5"></div>
         </div>
 
+        <!-- v32.1: Gộp Nhiệm vụ Tuần (+15⭐) chung khu Nhiệm vụ Sân chơi -->
+        <div id="v314-weekly-quest" class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-amber-900">🏆 Nhiệm vụ Tuần (+15⭐ thưởng tuần)</div>
+              <div id="v314-wq-items" class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-ink"></div>
+            </div>
+            <button type="button" id="v314-wq-claim-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600 disabled:opacity-50" disabled>Chưa đủ mục tiêu</button>
+          </div>
+
         <!-- v24.0 Đợt 3B: Thanh truy cập nhanh Kho Ôn câu từng sai -->
         <div id="v24-review-bar" class="px-3 py-2 rounded-xl bg-paper border border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-ink font-medium" id="v24-review-summary">✅ Chưa có câu sai nào cần ôn — phản xạ đang rất chắc!</div>
           <button type="button" id="v24-open-review-btn" class="px-3 py-1 rounded-lg bg-royal text-white text-[11px] font-bold hover:opacity-90 transition-opacity">🔁 Ôn câu từng sai</button>
+        </div>
+
+        <!-- v32.1: Gợi ý trò chơi hôm nay theo điểm yếu thực tế -->
+        <div id="v321-smart-game-tip" class="px-3 py-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2">
+          <div id="v321-smart-tip-text" class="text-xs font-medium text-ink min-w-0">🎯 Gợi ý hôm nay: Khởi động 1 vòng 60 giây để mở nhịp học thật nhẹ nhàng!</div>
+          <button type="button" id="v321-smart-tip-go" class="shrink-0 px-3 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold hover:bg-indigo-700 transition-colors">Chơi ngay</button>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -3858,7 +4413,8 @@
         </div>
 
         <!-- v28.2 Đợt 3: Nút mở Mini-game thứ 4 — Bắt bệnh câu văn 30 giây (24 câu) -->
-        <button type="button" id="v282-doctor-open-btn" class="w-full text-left p-3.5 rounded-2xl bg-paper border border-slate-200 hover:border-royal transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" id="v282-doctor-open-btn" class="w-full text-left p-3.5 rounded-2xl bg-paper border border-slate-200 hover:border-royal transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="space-y-0.5">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-xs font-bold text-ink">🩺 Bắt bệnh câu văn 30 giây (24 câu thực chiến)</span>
@@ -3868,6 +4424,17 @@
           </div>
           <div id="v282-doctor-progress-lbl" class="text-[11px] font-bold text-royal shrink-0">Đã chữa: 0/24 câu →</div>
         </button>
+          <button type="button" id="v321-open-order-btn" class="v22-game-tile w-full text-left p-3.5 rounded-2xl bg-paper border border-slate-200 hover:border-indigo-500 transition-all flex flex-col justify-between gap-1.5">
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-sm font-bold text-ink">🧩 Xếp Mạch Lập Luận 60s</span>
+                <span class="text-[11px] font-bold text-amber-800 shrink-0">+6⭐/ngày</span>
+              </div>
+              <p class="text-xs text-muted leading-snug">20 đề NLXH &amp; NLVH · Chạm đúng thứ tự 4 bước lập luận.</p>
+            </div>
+            <div id="v321-order-tile-lbl" class="text-[11px] font-semibold text-indigo-700">Đã xếp: 0/20 đề</div>
+          </button>
+        </div>
 
         <!-- Panel A: ⚡ Speed Blitz 60s (v23.2: 96 câu · 4 gói chuyên đề) -->
         <div id="v22-blitz-panel" class="hidden pt-3 border-t border-slate-100 space-y-3 fx-fade-up">
@@ -3965,6 +4532,76 @@
           <div id="v282-doctor-stage" class="p-4 rounded-xl bg-paper border border-slate-200 space-y-3"></div>
         </div>
       </div>
+      
+        <!-- v32.0: Xếp Mạch Lập Luận 60 Giây trong Sân chơi -->
+        <div id="v314-order-card" class="hidden bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+            <div>
+              <div class="text-sm font-bold text-ink">🧩 Xếp Mạch Lập Luận 60 Giây (20 Đề)</div>
+              <p class="text-xs text-muted">Chạm theo thứ tự đúng (1 → 4): Mở ý → Giải thích/Phân tích → Dẫn chứng/Phản đề → Chốt bài học (+6⭐/ngày).</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="v314-order-timer" class="font-serif text-sm font-bold text-indigo-700 tabular-nums px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200">60s</span>
+              <span id="v314-order-progress" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">0/20 đề</span>
+              <button type="button" id="v321-order-close" class="px-2 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink">Đóng</button>
+            </div>
+          </div>
+          <div id="v314-order-stage" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- v32.0 SUB-TAB 2: CỐT TRUYỆN & HỘ CHIẾU CHUYẾN TÀU -->
+      <div id="v26-owl-pane-story" class="hidden space-y-5">
+        <div id="v314-diary-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+            <div>
+              <div class="text-sm font-bold text-ink">📖 Nhật ký Chuyến Tàu Vào 10 (16 Tập Giai Thoại)</div>
+              <p class="text-xs text-muted">Mỗi 15⭐ tích lũy sẽ mở khóa thêm 1 tập truyện ngắn &amp; câu văn 9+ bỏ túi từ Cú Mực.</p>
+            </div>
+            <span id="v314-diary-pill" class="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900 shrink-0">1/16 tập</span>
+          </div>
+
+          
+          
+
+          <div id="v314-diary-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div id="v314-diary-reader" class="rounded-xl bg-paper border border-slate-200/80 p-3.5 space-y-2"></div>
+        </div>
+        <div id="v282-passport-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+            <div>
+              <div class="text-sm font-bold text-ink">🛂 Hộ chiếu Chuyến Tàu Văn học (8 Dấu Mộc)</div>
+              <p class="text-xs text-muted">Tự động đóng dấu mộc danh dự khi bạn chinh phục từng cột mốc ôn thi vào 10.</p>
+            </div>
+            <span id="v282-passport-pill" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 shrink-0">0/8 dấu mộc</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
+            <div id="v282-passport-bar" class="h-full bg-royal rounded-full transition-all duration-500" style="width: 4%"></div>
+          </div>
+          <div id="v282-passport-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+        <div id="v262-postcards-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">
+            <div>
+              <div class="text-sm font-bold text-ink">📮 Album 24 Bưu thiếp Văn học 9+</div>
+              <p class="text-xs text-muted">Sưu tầm 24 trích dẫn kinh điển (Việt Nam &amp; Thế giới) &amp; mẹo đưa vào bài thi 9đ qua các cột mốc học tập.</p>
+            </div>
+            <span id="v262-pc-progress-pill" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 shrink-0">Đã mở: 1/24</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
+              <div id="v262-pc-progress-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 8%"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" id="v262-pc-filters" role="group" aria-label="Lọc bưu thiếp văn học">
+              <button type="button" data-pc-filter="all" class="v262-pc-filter-btn is-active">Tất cả (12)</button>
+              <button type="button" data-pc-filter="unlocked" class="v262-pc-filter-btn">Đã mở</button>
+              <button type="button" data-pc-filter="locked" class="v262-pc-filter-btn">Chưa mở</button>
+            </div>
+          </div>
+
+          <div id="v262-pc-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
       </div>
 
       <!-- SUB-TAB 2: PHÒNG TOA TÀU & TỦ PHỤ KIỆN -->
@@ -4016,28 +4653,7 @@
         </div>
 
         <!-- v26.2 Chặng C: Album 12 Bưu thiếp Văn học 9+ -->
-        <div id="v262-postcards-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">
-            <div>
-              <div class="text-sm font-bold text-ink">📮 Album 24 Bưu thiếp Văn học 9+</div>
-              <p class="text-xs text-muted">Sưu tầm 24 trích dẫn kinh điển (Việt Nam &amp; Thế giới) &amp; mẹo đưa vào bài thi 9đ qua các cột mốc học tập.</p>
-            </div>
-            <span id="v262-pc-progress-pill" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 shrink-0">Đã mở: 1/24</span>
-          </div>
-
-          <div class="space-y-2">
-            <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
-              <div id="v262-pc-progress-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 8%"></div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5" id="v262-pc-filters" role="group" aria-label="Lọc bưu thiếp văn học">
-              <button type="button" data-pc-filter="all" class="v262-pc-filter-btn is-active">Tất cả (12)</button>
-              <button type="button" data-pc-filter="unlocked" class="v262-pc-filter-btn">Đã mở</button>
-              <button type="button" data-pc-filter="locked" class="v262-pc-filter-btn">Chưa mở</button>
-            </div>
-          </div>
-
-          <div id="v262-pc-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        </div>
+        
 
         <!-- v27.3 Đợt 4: Ghim Mục tiêu tuần & Nhật ký hành trình cùng Cú -->
         <div id="v273-weekly-goal-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
@@ -4081,19 +4697,7 @@
       <!-- SUB-TAB 3: KHO SAO, BẢN ĐỒ GA & QUÀ TẶNG -->
       <div id="v26-owl-pane-rewards" class="v26-owl-pane hidden space-y-5 fx-fade-up">
         <!-- v28.2 Đợt 3: Hộ chiếu Chuyến Tàu Văn học (8 Dấu Mộc tròn SVG) -->
-        <div id="v282-passport-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
-            <div>
-              <div class="text-sm font-bold text-ink">🛂 Hộ chiếu Chuyến Tàu Văn học (8 Dấu Mộc)</div>
-              <p class="text-xs text-muted">Tự động đóng dấu mộc danh dự khi bạn chinh phục từng cột mốc ôn thi vào 10.</p>
-            </div>
-            <span id="v282-passport-pill" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 shrink-0">0/8 dấu mộc</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
-            <div id="v282-passport-bar" class="h-full bg-royal rounded-full transition-all duration-500" style="width: 4%"></div>
-          </div>
-          <div id="v282-passport-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-        </div>
+        
 
       <!-- v20 Motivation Hub: Chuỗi 7 ngày · Danh hiệu lớp 9 · Sao đổi quà & Lời nhắn Bố Mẹ -->
       <div id="motivation-hub-card" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
@@ -4352,7 +4956,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wide">Ôn thông minh · 5 phút</span>
+                <span class="v330-tag">Ôn lỗi sai 5 phút</span>
                 <span id="v313-smart-stats" class="text-xs font-bold text-rose-800">0 lỗi trắc nghiệm · 0 lỗi đã chữa khỏi</span>
               </div>
               <h3 class="font-serif text-lg font-bold text-ink mt-1">⚡ Sổ Lỗi Sai Thông Minh — Ôn nhanh 5 phút</h3>
@@ -4406,6 +5010,23 @@
 </section>
 
   </main>
+  <!-- v32.4 Modal: 🎮 Popup Trò Chơi Sân Chơi Bạn Cú -->
+  <div id="v324-game-modal" class="hidden fixed inset-0 z-[91] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="v324-game-modal-title">
+    <div id="v324-game-modal-card" class="w-full max-w-2xl max-h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div id="v324-game-modal-header" class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-white shrink-0" style="background: linear-gradient(135deg, #4f46e5, #2563eb);">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="v324-game-modal-icon" class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center text-lg shrink-0">🎮</span>
+          <div class="min-w-0">
+            <h3 id="v324-game-modal-title" class="font-serif font-bold text-base sm:text-lg leading-tight truncate">Sân chơi Bạn Cú</h3>
+            <p id="v324-game-modal-sub" class="text-[11px] sm:text-xs text-white/85 truncate">Tập trung 1–2 phút · Gom sao thưởng ngay</p>
+          </div>
+        </div>
+        <button type="button" id="v324-game-modal-close" aria-label="Đóng trò chơi" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold text-sm flex items-center justify-center shrink-0 transition-colors">✕</button>
+      </div>
+      <div id="v324-game-modal-body" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3"></div>
+    </div>
+  </div>
+
 
   <!-- v31.0 Modal: 📝 Phòng Thi Thử Vào 10 (120 Phút · Chuẩn GDPT 2018) -->
   <div id="v310-mock-modal" class="hidden fixed inset-0 z-[92] bg-slate-900/70 flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-label="Phòng Thi Thử Vào 10 120 phút">
@@ -4556,43 +5177,11 @@
   <!-- v23.0 Modal: 💌 Phong Bì Lời Khen Mở Theo Mốc -->
   <!-- v26.2 Chặng C: Collector Postcard Reader Modal -->
   
-        <!-- v31.4: 📖 Nhật ký Chuyến Tàu Vào 10 (16 tập) + 🏆 Nhiệm vụ Tuần -->
-        <div id="v314-diary-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
-            <div>
-              <div class="text-sm font-bold text-ink">📖 Nhật ký Chuyến Tàu Vào 10 (16 Tập Giai Thoại)</div>
-              <p class="text-xs text-muted">Mỗi 15⭐ tích lũy sẽ mở khóa thêm 1 tập truyện ngắn &amp; câu văn 9+ bỏ túi từ Cú Mực.</p>
-            </div>
-            <span id="v314-diary-pill" class="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900 shrink-0">1/16 tập</span>
-          </div>
-
-          <!-- Weekly Quest strip -->
-          <div id="v314-weekly-quest" class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="space-y-1">
-              <div class="text-xs font-bold text-amber-900">🏆 Nhiệm vụ Tuần (+15⭐ thưởng tuần)</div>
-              <div id="v314-wq-items" class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-ink"></div>
-            </div>
-            <button type="button" id="v314-wq-claim-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600 disabled:opacity-50" disabled>Chưa đủ mục tiêu</button>
-          </div>
-
-          <div id="v314-diary-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-          <div id="v314-diary-reader" class="rounded-xl bg-paper border border-slate-200/80 p-3.5 space-y-2"></div>
-        </div>
+        
+        
 
         <!-- v31.4: 🧩 Mini-game Xếp Mạch Lập Luận 60 Giây (20 Đề) -->
-        <div id="v314-order-card" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
-            <div>
-              <div class="text-sm font-bold text-ink">🧩 Xếp Mạch Lập Luận 60 Giây (20 Đề)</div>
-              <p class="text-xs text-muted">Chạm theo thứ tự đúng (1 → 4): Mở ý → Giải thích/Phân tích → Dẫn chứng/Phản đề → Chốt bài học (+6⭐/ngày).</p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="v314-order-timer" class="font-serif text-sm font-bold text-indigo-700 tabular-nums px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200">60s</span>
-              <span id="v314-order-progress" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">0/20 đề</span>
-            </div>
-          </div>
-          <div id="v314-order-stage" class="space-y-2.5"></div>
-        </div>
+        
 
         <div id="v262-postcard-modal" class="hidden fixed inset-0 z-50 bg-ink/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div id="v262-pm-box" class="bg-white border border-slate-200 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl fx-fade-up">
@@ -4687,6 +5276,19 @@
 
     <!-- Center Panoramic Cabin Stage -->
     <div id="v283-chill-body" class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-2 gap-4 overflow-hidden">
+      <!-- v32.3 Góc Chill 2.0: Đồng bộ Nhạc Studio & Pomodoro chạy nền -->
+      <div id="v323-chill-sync-bar" class="v283-chill-hud w-full max-w-4xl px-3 py-2 rounded-2xl bg-white/10 border border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" id="v323-chill-bgm-toggle" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-500/80 hover:bg-indigo-500 text-white font-bold transition-colors whitespace-nowrap">▶ Phát nhạc</button>
+          <button type="button" id="v323-chill-bgm-next" class="shrink-0 px-2 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 font-semibold transition-colors" title="Chuyển bài tiếp theo">⏭</button>
+          <span id="v323-chill-track-name" class="text-slate-100/90 font-medium truncate">🌧️ Mưa Đêm Toa Tàu · Studio</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="v323-chill-pomo-time" class="font-serif font-bold text-amber-200 tabular-nums px-2 py-0.5 rounded-lg bg-black/25">25:00</span>
+          <button type="button" id="v323-chill-pomo-btn" class="px-2.5 py-1 rounded-full bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/40 text-amber-100 font-bold transition-colors whitespace-nowrap">⏱️ Bắt đầu</button>
+          <button type="button" id="v323-chill-pomo-reset" class="px-2 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 font-semibold" title="Đặt lại 25 phút">↺</button>
+        </div>
+      </div>
       <div id="v283-chill-stage" class="w-full max-w-4xl aspect-[320/185] rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-slate-950/60"></div>
       <div class="v283-chill-hud max-w-2xl text-center space-y-1.5 px-3">
         <p id="v283-chill-quote" class="text-sm sm:text-base font-medium text-amber-100/95 leading-relaxed italic">“Khi ta ở, chỉ là nơi đất ở / Khi ta đi, đất đã hóa tâm hồn!”</p>
@@ -7613,7 +8215,7 @@
           nextFn = () => { switchTab('handbook'); setHandbookView('mistakes'); };
         } else if (fcDone < 8) {
           nextLabel = `Lật thuộc thêm ${8 - fcDone} thẻ nhớ 5 giây (đang ${fcDone}/${BASIC_FLASHCARDS.length} thẻ).`;
-          nextCta = 'Lật thẻ ngay →';
+          nextCta = 'Lật thẻ ngay';
           nextFn = () => { switchTab('today'); setBasicsView('cards'); const _ba = document.getElementById('basics-anchor'); if (_ba) { _ba.open = true; _ba.scrollIntoView({ behavior: 'smooth' }); } };
         } else if (bqDone < 6) {
           nextLabel = `Hoàn thành Test chắc gốc (đang đúng ${bqDone}/${BASICS_QUIZ.length}, cần ≥ 6 câu).`;
@@ -12455,6 +13057,8 @@ Trình bày ngắn gọn, rõ ràng:
             if (typeof renderV310BannerPills === 'function') renderV310BannerPills();
             if (typeof updateV313SmartStats === 'function') updateV313SmartStats();
             if (typeof renderV314DiaryAndQuest === 'function') renderV314DiaryAndQuest();
+            if (typeof updateV321ArcadeHub === 'function') updateV321ArcadeHub();
+            if (typeof renderV322SmartOwlContext === 'function') renderV322SmartOwlContext();
             if (typeof renderParentSummary === 'function' && !document.getElementById('teacher-modal')?.classList.contains('hidden')) renderParentSummary();
         showToast('Đã tải tiến độ từ Firebase về máy!');
       } catch (err) {
@@ -14115,7 +14719,9 @@ Trình bày ngắn gọn, rõ ràng:
       const syncSoundBtn = () => {
         if (!sBtn) return;
         const on = appState.soundEnabled !== false;
-        sBtn.textContent = on ? '🔊' : '🔇';
+        sBtn.innerHTML = on
+          ? '<svg class="v331-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+          : '<svg class="v331-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
         sBtn.title = on ? 'Âm thanh hiệu ứng: Đang bật (bấm để tắt)' : 'Âm thanh hiệu ứng: Đang tắt (bấm để bật)';
       };
       syncSoundBtn();
@@ -16802,7 +17408,10 @@ Trình bày ngắn gọn, rõ ràng:
       const miniStats = document.getElementById('v231-mini-owl-stats');
       if (miniStats) {
         const sh = Number(appState.streakShields) || 0;
-        miniStats.textContent = `⭐ ${totalStars} sao · 🔥 ${streak} ngày · 🛡️ ${sh} khiên`;
+        const epUnlocked = (typeof V314_TRAIN_DIARY !== 'undefined')
+          ? V314_TRAIN_DIARY.filter(e => ((typeof getTotalEarnedStars === 'function') ? getTotalEarnedStars() : totalStars) >= e.reqStars).length
+          : 1;
+        miniStats.textContent = `⭐ ${totalStars} sao · 🔥 ${streak} ngày · 🛡️ ${sh} khiên · 📖 ${epUnlocked}/16 tập`;
       }
 
       // v23.5: Sync 3-tier Evolution bar & 4-scene pill
@@ -18555,7 +19164,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
       };
 
       window.setOwlSubTab = function(tabKey, shouldScroll) {
-        const valid = ['arcade', 'room', 'rewards'];
+        const valid = ['arcade', 'story', 'room', 'rewards'];
         const target = valid.includes(tabKey) ? tabKey : 'arcade';
         window._v26OwlSubTab = target;
 
@@ -18569,6 +19178,11 @@ ${tier.icon} Danh hiệu: ${tier.name}
           if (pane) pane.classList.toggle('hidden', k !== target);
         });
 
+        if (target === 'story') {
+          if (typeof renderV314DiaryAndQuest === 'function') renderV314DiaryAndQuest();
+          if (typeof renderV282Passport === 'function') renderV282Passport();
+          if (typeof renderV262Postcards === 'function') renderV262Postcards();
+        }
         if (target === 'room' && typeof renderOwlWardrobe === 'function') renderOwlWardrobe();
         if (target === 'rewards' && typeof renderMotivationHub === 'function') renderMotivationHub();
         if (typeof updateV26OwlSubTabBadges === 'function') updateV26OwlSubTabBadges();
@@ -24603,6 +25217,8 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         const unlockedCount = V314_TRAIN_DIARY.filter(ep => totalEarned >= ep.reqStars).length;
         const pillEl = document.getElementById('v314-diary-pill');
         if (pillEl) pillEl.textContent = `${unlockedCount}/${V314_TRAIN_DIARY.length} tập`;
+        const storyTabBadge = document.getElementById('v26-badge-story');
+        if (storyTabBadge) storyTabBadge.textContent = `${unlockedCount}/${V314_TRAIN_DIARY.length}`;
 
         const pillsEl = document.getElementById('v314-diary-pills');
         const readerEl = document.getElementById('v314-diary-reader');
@@ -24628,11 +25244,70 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         }
         if (readerEl) {
           const ep = V314_TRAIN_DIARY[_v314ActiveEp] || V314_TRAIN_DIARY[0];
+          const nextLocked = V314_TRAIN_DIARY.find(x => totalEarned < x.reqStars);
+          const unlockHint = nextLocked
+            ? `Còn ${nextLocked.reqStars - totalEarned}⭐ để mở Tập ${nextLocked.ep}`
+            : '🎉 Đã mở trọn bộ 16 tập Nhật ký!';
+          const savedList = Array.isArray(appState.savedQuotes) ? appState.savedQuotes : [];
+          const alreadySaved = savedList.some(q => q && q.text === ep.quote);
+          const canPrev = _v314ActiveEp > 0;
+          const canNext = (_v314ActiveEp + 1 < V314_TRAIN_DIARY.length) && (totalEarned >= V314_TRAIN_DIARY[_v314ActiveEp + 1].reqStars);
+
           readerEl.innerHTML = `
-            <div class="text-xs sm:text-sm font-bold text-indigo-800">${escapeHtml(ep.title)}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="v322-ep-title text-xs sm:text-sm font-bold text-indigo-800">${escapeHtml(ep.title)}</div>
+              <span class="text-[11px] font-semibold text-muted">${unlockHint}</span>
+            </div>
             <p class="text-xs sm:text-sm text-ink leading-relaxed">${escapeHtml(ep.story)}</p>
-            <div class="text-xs italic font-semibold text-amber-800 bg-amber-50/80 border-l-2 border-amber-400 pl-2.5 py-1.5 rounded-r-lg">${escapeHtml(ep.quote)}</div>
+            <div class="v322-ep-quote text-xs italic font-semibold text-amber-800 bg-amber-50/80 border-l-2 border-amber-400 pl-2.5 py-2 rounded-r-lg space-y-2">
+              <div>${escapeHtml(ep.quote)}</div>
+              <div class="flex flex-wrap items-center gap-1.5 not-italic pt-0.5">
+                <button type="button" id="v322-save-quote-btn" class="px-2.5 py-1 rounded-lg ${alreadySaved ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white hover:bg-amber-700'} text-[11px] font-bold transition-colors">
+                  ${alreadySaved ? '✓ Đã lưu Tủ câu đắt' : '⭐ Lưu vào Tủ câu đắt'}
+                </button>
+                <button type="button" id="v322-copy-quote-btn" class="px-2.5 py-1 rounded-lg border border-amber-300 bg-white/90 text-amber-900 text-[11px] font-semibold hover:bg-white transition-colors">📋 Chép câu hay</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" id="v322-ep-prev" ${canPrev ? '' : 'disabled'} class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-50 disabled:opacity-40">← Tập trước</button>
+              <span class="text-[11px] font-semibold text-muted">Tập ${ep.ep} / ${V314_TRAIN_DIARY.length}</span>
+              <button type="button" id="v322-ep-next" ${canNext ? '' : 'disabled'} class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-50 disabled:opacity-40">Tập sau →</button>
+            </div>
           `;
+
+          document.getElementById('v322-save-quote-btn')?.addEventListener('click', () => {
+            if (!Array.isArray(appState.savedQuotes)) appState.savedQuotes = [];
+            if (!appState.savedQuotes.some(q => q && q.text === ep.quote)) {
+              appState.savedQuotes.unshift({ id: 'diary-ep-' + ep.ep + '-' + Date.now(), tag: 'Nhật ký Tập ' + ep.ep, text: ep.quote });
+              saveState();
+              if (typeof renderV225QuoteVault === 'function') renderV225QuoteVault();
+              if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+              if (typeof showToast === 'function') showToast('⭐ Đã lưu câu 9+ vào Tủ câu đắt (dùng ngay ở Tab Viết bài)!');
+              renderV314DiaryAndQuest();
+            } else {
+              if (typeof showToast === 'function') showToast('Câu văn này đã có sẵn trong Tủ câu đắt của bạn rồi!');
+            }
+          });
+          document.getElementById('v322-copy-quote-btn')?.addEventListener('click', () => {
+            const done = () => { if (typeof showToast === 'function') showToast('📋 Đã chép câu văn 9+!'); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(ep.quote).then(done).catch(() => {
+                const ta = document.createElement('textarea'); ta.value = ep.quote; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (e) {} ta.remove(); done();
+              });
+            } else {
+              const ta = document.createElement('textarea'); ta.value = ep.quote; document.body.appendChild(ta); ta.select();
+              try { document.execCommand('copy'); } catch (e) {} ta.remove(); done();
+            }
+          });
+          document.getElementById('v322-ep-prev')?.addEventListener('click', () => {
+            if (_v314ActiveEp > 0) { _v314ActiveEp--; renderV314DiaryAndQuest(); }
+          });
+          document.getElementById('v322-ep-next')?.addEventListener('click', () => {
+            if (_v314ActiveEp + 1 < V314_TRAIN_DIARY.length && totalEarned >= V314_TRAIN_DIARY[_v314ActiveEp + 1].reqStars) {
+              _v314ActiveEp++; renderV314DiaryAndQuest();
+            }
+          });
         }
 
         // Weekly Quest status
@@ -24799,7 +25474,512 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         initV312Frames();
         initV313SmartMistakes();
         initV314Owl2();
-        initV315Parent2(); });
+
+    // ===================== v32.1 UNIFIED ARCADE, SMART GAME TIP & WEEKLY QUEST SYNC =====================
+    function updateV321ArcadeHub() {
+      // 1. Update Xếp Mạch tile stats
+      const solvedCount = Object.keys(appState.v314OrderSolved || {}).length;
+      const todayKey = (typeof getTodayDateKey === 'function') ? getTodayDateKey() : new Date().toISOString().slice(0, 10);
+      const earnedToday = Boolean(appState.starLedger && appState.starLedger['v314_order_' + todayKey]);
+      const tileLbl = document.getElementById('v321-order-tile-lbl');
+      if (tileLbl) {
+        tileLbl.textContent = `Đã xếp: ${solvedCount}/20 đề` + (earnedToday ? ' · ✓ Đã nhận +6⭐ hôm nay' : '');
+      }
+
+      // 2. Smart weak-skill game recommendation
+      const smartErrs = Object.values(appState.smartMistakes || {}).filter(x => x && !x.cured).length;
+      const legacyErrs = Object.values(appState.mistakes || {}).length;
+      const totalErrs = smartErrs + legacyErrs;
+      const docDone = Object.keys(appState.v282DoctorSolved || {}).length;
+
+      let targetBtnId = 'v321-open-order-btn';
+      let tipHtml = '🎯 <strong>Gợi ý hôm nay:</strong> Luyện mạch lập luận NLXH &amp; NLVH cực nhanh với <strong>🧩 Xếp Mạch 60s</strong> (+6⭐/ngày).';
+      if (totalErrs >= 2) {
+        targetBtnId = 'v22-open-blitz-btn';
+        tipHtml = `🎯 <strong>Gợi ý hôm nay:</strong> Đang có ${totalErrs} câu dễ nhầm — thử 1 vòng <strong>⚡ Đấu trường 60s</strong> để khóa chắc điểm Tiếng Việt!`;
+      } else if (docDone < 6) {
+        targetBtnId = 'v282-doctor-open-btn';
+        tipHtml = '🎯 <strong>Gợi ý hôm nay:</strong> Luyện mắt soát lỗi diễn đạt cực nhanh với <strong>🩺 Bắt bệnh câu văn 30s</strong>.';
+      } else if (solvedCount >= 10) {
+        targetBtnId = 'v22-open-upgrade-btn';
+        tipHtml = '🎯 <strong>Gợi ý hôm nay:</strong> Nền đã chắc — nâng tầm câu văn lên 8.5–9+ với <strong>✨ Nâng cấp 5→9đ</strong>!';
+      }
+
+      const tipEl = document.getElementById('v321-smart-tip-text');
+      if (tipEl) tipEl.innerHTML = tipHtml;
+
+      ['v22-open-blitz-btn', 'v22-open-puzzle-btn', 'v22-open-upgrade-btn', 'v282-doctor-open-btn', 'v321-open-order-btn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle('v321-recommended-tile', id === targetBtnId);
+      });
+
+      const goBtn = document.getElementById('v321-smart-tip-go');
+      if (goBtn) goBtn.dataset.targetBtn = targetBtnId;
+    }
+
+    function initV321UnifiedArcade() {
+      const openOrderBtn = document.getElementById('v321-open-order-btn');
+      const closeOrderBtn = document.getElementById('v321-order-close');
+      const orderCard = document.getElementById('v314-order-card');
+
+      if (openOrderBtn && orderCard && !openOrderBtn.dataset.v321Bound) {
+        openOrderBtn.dataset.v321Bound = '1';
+        openOrderBtn.addEventListener('click', () => {
+          ['v22-blitz-panel', 'v22-puzzle-panel', 'v22-upgrade-panel', 'v22-shield-panel', 'v24-review-panel', 'v282-doctor-panel'].forEach(pid => {
+            document.getElementById(pid)?.classList.add('hidden');
+          });
+          const wasHidden = orderCard.classList.contains('hidden');
+          orderCard.classList.toggle('hidden', !wasHidden);
+          if (wasHidden) {
+            if (typeof renderV314OrderGame === 'function') renderV314OrderGame();
+            orderCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+      if (closeOrderBtn && orderCard && !closeOrderBtn.dataset.v321Bound) {
+        closeOrderBtn.dataset.v321Bound = '1';
+        closeOrderBtn.addEventListener('click', () => {
+          orderCard.classList.add('hidden');
+        });
+      }
+
+      // Close orderCard when opening any other arcade game
+      ['v22-open-blitz-btn', 'v22-open-puzzle-btn', 'v22-open-upgrade-btn', 'v22-open-shield-btn', 'v24-open-review-btn', 'v282-doctor-open-btn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b && !b.dataset.v321CloseOrder) {
+          b.dataset.v321CloseOrder = '1';
+          b.addEventListener('click', () => {
+            orderCard?.classList.add('hidden');
+          });
+        }
+      });
+
+      const goBtn = document.getElementById('v321-smart-tip-go');
+      if (goBtn && !goBtn.dataset.v321Bound) {
+        goBtn.dataset.v321Bound = '1';
+        goBtn.addEventListener('click', () => {
+          const tid = goBtn.dataset.targetBtn || 'v321-open-order-btn';
+          document.getElementById(tid)?.click();
+        });
+      }
+
+      updateV321ArcadeHub();
+    }
+
+        initV315Parent2();
+
+    // ===================== v32.2 SMART CONTEXTUAL OWL REACTIONS =====================
+    let _v322CtxCursor = 0;
+
+    function getV322ContextualMessages() {
+      const msgs = [];
+      const mockDone = Object.values(appState.mockExams || {}).filter(e => e && e.submitted).length;
+      const cured = Number(appState.curedMistakeCount || 0);
+      const orderDone = Object.keys(appState.v314OrderSolved || {}).length;
+      const streak = (typeof getStudyStreak === 'function') ? getStudyStreak() : (Array.isArray(appState.studyDates) ? appState.studyDates.length : 0);
+      const totalEarned = (typeof getTotalEarnedStars === 'function') ? getTotalEarnedStars() : 0;
+      const epUnlocked = (typeof V314_TRAIN_DIARY !== 'undefined') ? V314_TRAIN_DIARY.filter(e => totalEarned >= e.reqStars).length : 1;
+
+      if (mockDone > 0) {
+        msgs.push(`🎉 Cú Mực vỗ cánh khen! Bạn đã nộp ${mockDone}/12 đề thi thử 120 phút — giữ bản lĩnh phòng thi nhé!`);
+      }
+      if (cured > 0) {
+        msgs.push(`🩺 Tuyệt vời! Bạn đã chữa dứt điểm ${cured} lỗi hay nhầm trong Sổ Lỗi Sai Thông Minh rồi đó!`);
+      }
+      if (streak >= 3) {
+        msgs.push(`🔥 Chuỗi ${streak} ngày tự học liên tiếp! Cứ đều đặn 15 phút mỗi tối là vé vào 10 cực chắc!`);
+      }
+      if (orderDone > 0) {
+        msgs.push(`🧩 Bạn đã xếp chuẩn ${orderDone}/20 mạch lập luận 60 giây — viết bài NLXH/NLVH sẽ cực kỳ sắc nét!`);
+      }
+      if (epUnlocked >= 2) {
+        msgs.push(`📖 Chuyến tàu đã mở khóa ${epUnlocked}/16 tập Nhật ký — ghé mục Cốt truyện đọc & lưu câu 9+ nhé!`);
+      }
+      msgs.push('🦉 Chào bạn! Hôm nay bật 1 bản nhạc Studio êm dịu và làm 1 nhiệm vụ nhỏ 5 phút cùng Cú Mực nha!');
+      msgs.push('✨ Mẹo của Cú Mực: Mỗi tập Nhật ký ở mục Cốt truyện đều có 1 câu văn 9+ có thể lưu thẳng sang Tab Viết bài!');
+      return msgs;
+    }
+
+    function renderV322SmartOwlContext() {
+      const txtEl = document.getElementById('v322-owl-context-text');
+      if (!txtEl) return;
+      const msgs = getV322ContextualMessages();
+      txtEl.textContent = msgs[_v322CtxCursor % msgs.length];
+    }
+
+    function initV322SmartOwl() {
+      const btn = document.getElementById('v322-owl-context-next');
+      if (btn && !btn.dataset.v322Bound) {
+        btn.dataset.v322Bound = '1';
+        btn.addEventListener('click', () => {
+          _v322CtxCursor++;
+          renderV322SmartOwlContext();
+          if (typeof StudyFX !== 'undefined') StudyFX.play('click');
+        });
+      }
+      renderV322SmartOwlContext();
+    }
+
+        initV321UnifiedArcade();
+
+    // ===================== v32.3 GOC CHILL 2.0 AUDIO/POMODORO SYNC & LAZY SUBTAB PERF =====================
+    let _v323PomoSec = 25 * 60;
+    let _v323PomoTimer = null;
+
+    function syncV323ChillAudioUI() {
+      const titleSrc = document.getElementById('v301-bgm-title');
+      const chillTitle = document.getElementById('v323-chill-track-name');
+      if (titleSrc && chillTitle) chillTitle.textContent = titleSrc.textContent || '🌧️ Nhạc Studio học bài';
+
+      const bgmBtn = document.getElementById('v301-bgm-toggle');
+      const chillBtn = document.getElementById('v323-chill-bgm-toggle');
+      if (chillBtn && bgmBtn) {
+        const isPlaying = bgmBtn.classList.contains('is-playing') || (bgmBtn.innerHTML && bgmBtn.innerHTML.includes('rect'));
+        chillBtn.textContent = isPlaying ? '⏸ Tạm dừng' : '▶ Phát nhạc';
+      }
+    }
+
+    function renderV323ChillPomo() {
+      const timeEl = document.getElementById('v323-chill-pomo-time');
+      const btnEl = document.getElementById('v323-chill-pomo-btn');
+      if (timeEl) {
+        const m = String(Math.floor(_v323PomoSec / 60)).padStart(2, '0');
+        const s = String(_v323PomoSec % 60).padStart(2, '0');
+        timeEl.textContent = `${m}:${s}`;
+      }
+      if (btnEl) {
+        btnEl.textContent = _v323PomoTimer ? '⏸ Tạm dừng' : (_v323PomoSec < 25 * 60 ? '▶ Tiếp tục' : '⏱️ Bắt đầu');
+      }
+    }
+
+    function initV323PerfAndChill2() {
+      // 1. Chill 2.0 Audio controls wired directly to unified Study BGM player
+      const chillToggle = document.getElementById('v323-chill-bgm-toggle');
+      if (chillToggle && !chillToggle.dataset.v323Bound) {
+        chillToggle.dataset.v323Bound = '1';
+        chillToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.getElementById('v301-bgm-toggle')?.click();
+          setTimeout(syncV323ChillAudioUI, 80);
+        });
+      }
+      const chillNext = document.getElementById('v323-chill-bgm-next');
+      if (chillNext && !chillNext.dataset.v323Bound) {
+        chillNext.dataset.v323Bound = '1';
+        chillNext.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const btns = Array.from(document.querySelectorAll('[data-bgm-idx]'));
+          if (!btns.length) return;
+          const curIdx = btns.findIndex(b => b.classList.contains('is-active'));
+          const nextBtn = btns[(curIdx + 1) % btns.length];
+          nextBtn?.click();
+          setTimeout(syncV323ChillAudioUI, 100);
+        });
+      }
+
+      // 2. Persistent Pomodoro 25:00 inside Góc Chill (never resets when closing/reopening Chill!)
+      const pomoBtn = document.getElementById('v323-chill-pomo-btn');
+      if (pomoBtn && !pomoBtn.dataset.v323Bound) {
+        pomoBtn.dataset.v323Bound = '1';
+        pomoBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (_v323PomoTimer) {
+            clearInterval(_v323PomoTimer);
+            _v323PomoTimer = null;
+          } else {
+            if (_v323PomoSec <= 0) _v323PomoSec = 25 * 60;
+            _v323PomoTimer = setInterval(() => {
+              _v323PomoSec--;
+              if (_v323PomoSec <= 0) {
+                clearInterval(_v323PomoTimer);
+                _v323PomoTimer = null;
+                _v323PomoSec = 0;
+                if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+                if (typeof showToast === 'function') showToast('🎉 Tuyệt vời! Bạn vừa hoàn thành trọn vẹn 1 phiên tập trung 25 phút!');
+              }
+              renderV323ChillPomo();
+            }, 1000);
+          }
+          renderV323ChillPomo();
+        });
+      }
+      const pomoReset = document.getElementById('v323-chill-pomo-reset');
+      if (pomoReset && !pomoReset.dataset.v323Bound) {
+        pomoReset.dataset.v323Bound = '1';
+        pomoReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (_v323PomoTimer) { clearInterval(_v323PomoTimer); _v323PomoTimer = null; }
+          _v323PomoSec = 25 * 60;
+          renderV323ChillPomo();
+        });
+      }
+
+      // Sync UI whenever Chill opens or track changes
+      document.getElementById('v283-chill-open-btn')?.addEventListener('click', () => {
+        setTimeout(() => { syncV323ChillAudioUI(); renderV323ChillPomo(); }, 50);
+      });
+      document.getElementById('v301-bgm-toggle')?.addEventListener('click', () => setTimeout(syncV323ChillAudioUI, 80));
+      document.querySelectorAll('[data-bgm-idx]').forEach(b => {
+        b.addEventListener('click', () => setTimeout(syncV323ChillAudioUI, 100));
+      });
+
+      syncV323ChillAudioUI();
+      renderV323ChillPomo();
+    }
+
+        initV322SmartOwl();
+
+    // ===================== v32.4 SWIPE TAB GESTURE & GAME POPUP MODAL PORTAL =====================
+    const V324_GAME_META = {
+      'v22-blitz-panel': {
+        icon: '⚡', title: 'Đấu trường 60 giây',
+        sub: '96 câu · 4 gói chuyên đề & giải thích ngay khi sai (+8⭐)',
+        grad: 'linear-gradient(135deg, #2563eb, #4f46e5)'
+      },
+      'v22-puzzle-panel': {
+        icon: '🧩', title: 'Xếp hình đoạn văn 200 chữ',
+        sub: '16 đoạn NLXH & NLVH · Chế độ 9+ lọc câu nhiễu (+6⭐/đoạn)',
+        grad: 'linear-gradient(135deg, #0d9488, #0f766e)'
+      },
+      'v22-upgrade-panel': {
+        icon: '✨', title: 'Nâng cấp câu văn 5 → 9đ',
+        sub: '30 tình huống · 5 kỹ năng viết + mẹo ăn điểm 9+ (+6⭐)',
+        grad: 'linear-gradient(135deg, #7c3aed, #6d28d9)'
+      },
+      'v22-shield-panel': {
+        icon: '🛡️', title: 'Khiên giữ chuỗi ngày học',
+        sub: 'Tự động bảo vệ chuỗi ngày học nếu lỡ bận nghỉ 1 hôm',
+        grad: 'linear-gradient(135deg, #d97706, #b45309)'
+      },
+      'v24-review-panel': {
+        icon: '🔁', title: 'Kho Ôn câu từng sai',
+        sub: 'Chữa dứt điểm các câu phản xạ từng nhầm để khóa điểm chắc',
+        grad: 'linear-gradient(135deg, #e11d48, #be123c)'
+      },
+      'v282-doctor-panel': {
+        icon: '🩺', title: 'Bắt bệnh câu văn 30 giây',
+        sub: '24 câu thực chiến · Soát lỗi mất điểm oan & lấy câu 9+ (+6⭐/ngày)',
+        grad: 'linear-gradient(135deg, #db2777, #9333ea)'
+      },
+      'v314-order-card': {
+        icon: '🧩', title: 'Xếp Mạch Lập Luận 60 giây',
+        sub: '20 đề NLXH & NLVH · Chạm đúng thứ tự 4 bước lập luận (+6⭐/ngày)',
+        grad: 'linear-gradient(135deg, #4f46e5, #0284c7)'
+      }
+    };
+
+    let _v324ActiveGamePanel = null;
+    let _v324OriginParent = null;
+    let _v324OriginNext = null;
+
+    function closeV324GameModal() {
+      const modal = document.getElementById('v324-game-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (typeof V22Blitz !== 'undefined' && typeof V22Blitz.stop === 'function') {
+        try { V22Blitz.stop(); } catch (e) {}
+      }
+      if (_v324ActiveGamePanel) {
+        _v324ActiveGamePanel.classList.add('hidden');
+        if (_v324OriginParent) {
+          if (_v324OriginNext && _v324OriginNext.parentNode === _v324OriginParent) {
+            _v324OriginParent.insertBefore(_v324ActiveGamePanel, _v324OriginNext);
+          } else {
+            _v324OriginParent.appendChild(_v324ActiveGamePanel);
+          }
+        }
+        _v324ActiveGamePanel = null;
+        _v324OriginParent = null;
+        _v324OriginNext = null;
+      }
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openV324GameModal(panelId) {
+      const panel = document.getElementById(panelId);
+      const modal = document.getElementById('v324-game-modal');
+      const body = document.getElementById('v324-game-modal-body');
+      if (!panel || !modal || !body) return;
+
+      // Return any previously mounted panel first
+      if (_v324ActiveGamePanel && _v324ActiveGamePanel !== panel) {
+        closeV324GameModal();
+      }
+      if (_v324ActiveGamePanel !== panel) {
+        _v324OriginParent = panel.parentNode;
+        _v324OriginNext = panel.nextSibling;
+        _v324ActiveGamePanel = panel;
+        body.appendChild(panel);
+      }
+      panel.classList.remove('hidden');
+
+      const meta = V324_GAME_META[panelId] || { icon: '🎮', title: 'Sân chơi Bạn Cú', sub: '', grad: 'linear-gradient(135deg, #4f46e5, #2563eb)' };
+      const hdr = document.getElementById('v324-game-modal-header');
+      const iconEl = document.getElementById('v324-game-modal-icon');
+      const titleEl = document.getElementById('v324-game-modal-title');
+      const subEl = document.getElementById('v324-game-modal-sub');
+      if (hdr) hdr.style.background = meta.grad;
+      if (iconEl) iconEl.textContent = meta.icon;
+      if (titleEl) titleEl.textContent = meta.title;
+      if (subEl) subEl.textContent = meta.sub;
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      body.scrollTop = 0;
+    }
+
+    function initV324SwipeAndGameModal() {
+      // 1. Wire modal close controls
+      document.getElementById('v324-game-modal-close')?.addEventListener('click', closeV324GameModal);
+      document.getElementById('v324-game-modal')?.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'v324-game-modal') closeV324GameModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeV324GameModal();
+      });
+
+      // 2. Wire all 7 Arcade Game buttons to pop up in #v324-game-modal
+      const btnToPanel = [
+        ['v22-open-blitz-btn', 'v22-blitz-panel'],
+        ['v22-open-puzzle-btn', 'v22-puzzle-panel'],
+        ['v22-open-upgrade-btn', 'v22-upgrade-panel'],
+        ['v22-open-shield-btn', 'v22-shield-panel'],
+        ['v24-open-review-btn', 'v24-review-panel'],
+        ['v282-doctor-open-btn', 'v282-doctor-panel'],
+        ['v321-open-order-btn', 'v314-order-card']
+      ];
+      btnToPanel.forEach(([btnId, panelId]) => {
+        const btn = document.getElementById(btnId);
+        if (btn && !btn.dataset.v324ModalBound) {
+          btn.dataset.v324ModalBound = '1';
+          btn.addEventListener('click', () => {
+            setTimeout(() => {
+              openV324GameModal(panelId);
+            }, 0);
+          });
+        }
+      });
+
+      // 3. Swipe Left / Right Gesture to switch between the 5 main tabs
+      const mainEl = document.querySelector('main');
+      if (mainEl && !mainEl.dataset.v324SwipeBound) {
+        mainEl.dataset.v324SwipeBound = '1';
+        const TAB_ORDER = ['today', 'reading', 'writing', 'handbook', 'owl'];
+        const MODAL_IDS = ['v324-game-modal', 'v310-mock-modal', 'v283-chill-overlay', 'teacher-modal', 'mock-room-overlay', 'v262-postcard-modal', 'parent-note-modal'];
+        let sx = 0, sy = 0, st = 0, blocked = false;
+
+        function isInsideHorizScrollOrInput(target) {
+          let el = target;
+          while (el && el !== mainEl && el !== document.body) {
+            const tag = (el.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'option') return true;
+            if (el.scrollWidth && el.clientWidth && (el.scrollWidth - el.clientWidth > 6)) {
+              const ovx = window.getComputedStyle(el).overflowX;
+              if (ovx === 'auto' || ovx === 'scroll') return true;
+            }
+            el = el.parentElement;
+          }
+          return false;
+        }
+
+        mainEl.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) { blocked = true; return; }
+          const anyModalOpen = MODAL_IDS.some(id => {
+            const m = document.getElementById(id);
+            return m && !m.classList.contains('hidden');
+          });
+          if (anyModalOpen || isInsideHorizScrollOrInput(e.target)) {
+            blocked = true;
+            return;
+          }
+          blocked = false;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+          st = Date.now();
+        }, { passive: true });
+
+        mainEl.addEventListener('touchend', (e) => {
+          if (blocked || !e.changedTouches || !e.changedTouches.length) return;
+          const dt = Date.now() - st;
+          if (dt > 650) return;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) < 68 || Math.abs(dx) < Math.abs(dy) * 1.65) return;
+
+          const cur = appState.activeTab || 'today';
+          const idx = TAB_ORDER.indexOf(cur);
+          if (idx === -1) return;
+          const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+          if (nextIdx < 0 || nextIdx >= TAB_ORDER.length) return;
+
+          const nextTab = TAB_ORDER[nextIdx];
+          if (typeof switchTab === 'function') {
+            switchTab(nextTab);
+            const panel = document.getElementById('tab-' + nextTab);
+            if (panel) {
+              const cls = dx < 0 ? 'v324-slide-from-right' : 'v324-slide-from-left';
+              panel.classList.remove('v324-slide-from-right', 'v324-slide-from-left');
+              void panel.offsetWidth;
+              panel.classList.add(cls);
+              setTimeout(() => panel.classList.remove(cls), 260);
+            }
+            if (typeof StudyFX !== 'undefined') StudyFX.play('click');
+          }
+        }, { passive: true });
+      }
+    }
+
+        initV323PerfAndChill2();
+
+    // ===================== v33.1 MOBILE UTILITY POPOVER CONTROLLER =====================
+    function syncV331PopoverLabels() {
+      const isMob = document.body.classList.contains('layout-mobile');
+      const isZen = document.body.classList.contains('zen-mode');
+      const isLarge = Boolean(appState.largeText);
+      const soundOn = appState.soundEnabled !== false;
+      const lv = document.getElementById('v331-pop-layout-val');
+      const zv = document.getElementById('v331-pop-zen-val');
+      const sv = document.getElementById('v331-pop-sound-val');
+      const fv = document.getElementById('v331-pop-font-val');
+      if (lv) lv.textContent = isMob ? 'Mobile' : 'PC';
+      if (zv) zv.textContent = isZen ? 'Đang bật' : 'Tắt';
+      if (sv) sv.textContent = soundOn ? 'Bật' : 'Tắt';
+      if (fv) fv.textContent = isLarge ? 'Lớn (A+)' : 'Vừa';
+    }
+
+    function initV331HeaderPopover() {
+      const btn = document.getElementById('v331-header-more-btn');
+      const pop = document.getElementById('v331-more-popover');
+      if (!btn || !pop || btn.dataset.v331Bound) return;
+      btn.dataset.v331Bound = '1';
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        syncV331PopoverLabels();
+        pop.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!pop.classList.contains('hidden') && !pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+          pop.classList.add('hidden');
+        }
+      });
+
+      const wire = (popId, realId) => {
+        document.getElementById(popId)?.addEventListener('click', () => {
+          document.getElementById(realId)?.click();
+          setTimeout(syncV331PopoverLabels, 40);
+          pop.classList.add('hidden');
+        });
+      };
+      wire('v331-pop-layout', 'toggle-layout-btn');
+      wire('v331-pop-zen', 'toggle-zen-btn');
+      wire('v331-pop-sound', 'toggle-sound-btn');
+      wire('v331-pop-font', 'toggle-fontsize-btn');
+      syncV331PopoverLabels();
+    }
+
+        initV324SwipeAndGameModal();
+        initV331HeaderPopover(); });
   </script>
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
