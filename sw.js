@@ -3,7 +3,7 @@
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // (ví dụ: 'v12' -> 'v13') là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v25.1';
+const CACHE_VERSION = 'v30.1';
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 
 const CORE_ASSETS = [
@@ -14,7 +14,8 @@ const CORE_ASSETS = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './audio/bgm1.mp3'
 ];
 
 const EXTERNAL_UI_HOSTS = [
