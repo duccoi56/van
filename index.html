@@ -1982,9 +1982,10 @@
       border-color: rgba(165, 180, 252, 0.28) !important;
     }
     .v301-track-btn {
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 9999px;
-      font-size: 11px;
+      font-size: 14px;
+      line-height: 1;
       font-weight: 700;
       border: 1px solid rgba(99, 102, 241, 0.28);
       background: rgba(255, 255, 255, 0.85);
@@ -2009,8 +2010,64 @@
       border-color: #F4B860 !important;
       color: #171926 !important;
     }
+
+    /* ===================== v30.5: SỬA LỖI KẸT CHẾ ĐỘ PC TRÊN MOBILE ===================== */
+    @media (max-width: 960px) {
+      body.layout-pc #app-header-inner {
+        flex-wrap: wrap !important;
+        row-gap: 6px;
+      }
+      body.layout-pc #header-utility-bar {
+        order: 2;
+        flex: 1 1 auto !important;
+        justify-content: flex-end !important;
+        overflow-x: auto !important;
+        max-width: 100%;
+      }
+      body.layout-pc #desktop-nav {
+        order: 3;
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        justify-content: flex-start !important;
+      }
+      body.layout-pc #desktop-nav::-webkit-scrollbar { display: none; }
+    }
   </style>
   <meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
@@ -2188,7 +2245,7 @@
 
       <!-- 4 Core Student Tabs (Desktop) -->
       <nav id="desktop-nav" class="hidden md:flex items-center gap-1 bg-notebook p-1 rounded-xl" aria-label="Điều hướng học tập">
-        <button type="button" data-tab="today" class="nav-btn whitespace-nowrap px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-white text-royal shadow-xs">
+        <button type="button" data-tab="today" class="nav-btn whitespace-nowrap px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-white text-royal shadow-sm">
           Hôm nay
         </button>
         <button type="button" data-tab="reading" class="nav-btn whitespace-nowrap px-4 py-1.5 rounded-lg text-sm font-medium transition-colors text-muted hover:text-ink">
@@ -2213,6 +2270,7 @@
         <span id="header-stage-pill" class="hidden items-center px-2.5 py-1 rounded-full bg-teal-50 text-chalk text-xs font-semibold">
           0/4 chặng
         </span>
+        <button type="button" id="v302-header-bgm-btn" title="Bật/Tắt nhạc nền học bài xuyên suốt 5 tab" class="whitespace-nowrap px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900 hover:opacity-90 transition-opacity shrink-0">🎵</button>
         <button type="button" id="toggle-layout-btn" title="Chuyển chế độ giao diện PC / Mobile" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-200 bg-paper text-xs font-semibold text-ink hover:bg-notebook transition-colors">
           PC
         </button>
@@ -2398,7 +2456,7 @@
         <div class="mt-5 pt-5 border-t border-slate-100 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="inline-flex bg-notebook p-1 rounded-xl self-start">
-            <button type="button" data-basics-view="cards" class="basics-view-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-ink shadow-xs">
+            <button type="button" data-basics-view="cards" class="basics-view-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-ink shadow-sm">
               Thẻ nhớ 5 giây (16)
             </button>
             <button type="button" data-basics-view="quiz" class="basics-view-btn px-4 py-1.5 rounded-lg text-sm font-medium text-muted hover:text-ink">
@@ -2514,7 +2572,7 @@
           </div>
         </div>
         <div class="reading-subtabs grid grid-cols-2 sm:inline-flex gap-1 bg-notebook p-1 rounded-xl w-full sm:w-auto">
-          <button type="button" data-reading-view="formulas" class="reading-view-btn text-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs">
+          <button type="button" data-reading-view="formulas" class="reading-view-btn text-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">
             Lộ trình 6 CĐ
           </button>
           <button type="button" data-reading-view="drills" class="reading-view-btn text-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">
@@ -2549,7 +2607,7 @@
       <div id="reading-formulas-view" class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="inline-flex items-center gap-1 bg-notebook p-1 rounded-xl">
-            <button type="button" id="rmode-modules-btn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs">Lộ trình 6 Chuyên đề</button>
+            <button type="button" id="rmode-modules-btn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">Lộ trình 6 Chuyên đề</button>
             <button type="button" id="rmode-quick-btn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Tra nhanh 11 Công thức</button>
           </div>
           <span id="rmod-overall-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-chalk border border-emerald-200">Thành thạo: 0 / 6 chuyên đề</span>
@@ -2966,28 +3024,30 @@
           <div id="v301-bgm-bar" class="p-2.5 rounded-xl space-y-2">
             <div class="flex flex-nowrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <button type="button" id="v301-bgm-toggle" class="shrink-0 w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-xs hover:opacity-95" aria-label="Phát hoặc tạm dừng nhạc học bài">▶️</button>
+                <button type="button" id="v301-bgm-toggle" class="shrink-0 w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-sm hover:opacity-95" aria-label="Phát hoặc tạm dừng nhạc học bài">▶️</button>
                 <div class="min-w-0">
-                  <div class="text-[11px] font-bold text-ink truncate" id="v301-bgm-title">🎵 1. Mưa Đêm Toa Tàu (Lofi Piano)</div>
+                  <div class="text-[11px] font-bold text-ink truncate" id="v301-bgm-title">🌧️ Mưa Đêm Toa Tàu · Lofi Piano</div>
                   <div class="text-[10px] text-muted truncate" id="v301-bgm-status">Nhạc nền học bài không lời · Chạm ▶️ để nghe</div>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="v301-bgm-loop" title="Đổi chế độ lặp: Vòng 3 bài / Lặp 1 bài" class="px-2 py-1 rounded-lg bg-white/80 border border-indigo-200 text-[10px] font-bold text-indigo-900 whitespace-nowrap">🔁 Vòng 3 bài</button>
+                <button type="button" id="v301-bgm-loop" title="Đổi chế độ lặp: Vòng 6 bài / Lặp 1 bài" class="px-2 py-1 rounded-lg bg-white/80 border border-indigo-200 text-[10px] font-bold text-indigo-900 whitespace-nowrap">🔁 Vòng 6 bài</button>
               </div>
             </div>
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1 overflow-x-auto v300-no-scrollbar">
-                <button type="button" data-bgm-idx="0" class="v301-track-btn is-active">🌧️ Bài 1</button>
-                <button type="button" data-bgm-idx="1" class="v301-track-btn">🍂 Bài 2</button>
-                <button type="button" data-bgm-idx="2" class="v301-track-btn">🌌 Bài 3</button>
+              <div class="flex items-center gap-1 overflow-x-auto v300-no-scrollbar v301-fade-x pr-3">
+                <button type="button" data-bgm-idx="0" title="Mưa Đêm Toa Tàu · Lofi Piano" aria-label="Mưa Đêm Toa Tàu" class="v301-track-btn is-active">🌧️</button>
+                <button type="button" data-bgm-idx="1" title="Chiều Thu Ghibli · Guitar & Hộp nhạc" aria-label="Chiều Thu Ghibli" class="v301-track-btn">🍂</button>
+                <button type="button" data-bgm-idx="2" title="Đêm Sao Tập Trung · Rhodes" aria-label="Đêm Sao Tập Trung" class="v301-track-btn">🌌</button>
+                <button type="button" data-bgm-idx="3" title="Piano Nỉ Êm Dịu · Solo" aria-label="Piano Nỉ Êm Dịu" class="v301-track-btn">🎹</button>
+                <button type="button" data-bgm-idx="4" title="Trà Chiều Quán Sách · Jazzhop" aria-label="Trà Chiều Quán Sách" class="v301-track-btn">🍵</button>
+                <button type="button" data-bgm-idx="5" title="Khúc Hát Mùa Xuân · Harp & Sáo" aria-label="Khúc Hát Mùa Xuân" class="v301-track-btn">🌸</button>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <span class="text-[11px]" aria-hidden="true">🔊</span>
                 <input type="range" id="v301-bgm-vol" min="10" max="100" value="60" aria-label="Âm lượng nhạc học bài" class="w-16 sm:w-20 accent-indigo-600 cursor-pointer" />
               </div>
             </div>
-            <audio id="v301-bgm-audio" preload="none" playsinline></audio>
           </div>
         </div>
 
@@ -3529,7 +3589,7 @@
         </div>
         <div class="mobile-scroll-strip no-scrollbar bg-notebook p-1.5 rounded-xl self-start w-full sm:w-auto">
           <button type="button" data-hb-view="guide" class="hb-view-btn hb-guide-featured px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">📘 Cẩm nang 8–9đ ★</button>
-          <button type="button" data-hb-view="clinic" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs">Phòng khám (8)</button>
+          <button type="button" data-hb-view="clinic" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">Phòng khám (8)</button>
           <button type="button" data-hb-view="fixquiz" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Thử cứu câu</button>
           <button type="button" data-hb-view="mistakes" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Sổ lỗi (<span id="mistake-count-badge">0</span>)</button>
           <button type="button" data-hb-view="evidence" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Dẫn chứng (14)</button>
@@ -3816,6 +3876,8 @@
     </div>
   </div>
 
+  <audio id="v301-bgm-audio" preload="none" playsinline></audio>
+
   <!-- v28.3 Đợt 4: Góc Chill Toàn Màn Hình -->
   <div id="v283-chill-overlay" class="hidden fixed inset-0 z-[95] flex flex-col justify-between text-slate-100 select-none" role="dialog" aria-modal="true" aria-label="Góc Chill Toàn Màn Hình">
     <!-- Top HUD -->
@@ -4026,7 +4088,7 @@
       <div class="p-6 overflow-y-auto space-y-5">
         <!-- Modal 3-Tab Switcher -->
         <div class="grid grid-cols-3 gap-1 bg-notebook p-1 rounded-xl w-full">
-          <button type="button" data-modal-view="parent" class="modal-view-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs whitespace-nowrap">Tiến độ</button>
+          <button type="button" data-modal-view="parent" class="modal-view-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm whitespace-nowrap">Tiến độ</button>
           <button type="button" data-modal-view="sync" class="modal-view-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink whitespace-nowrap">AI &amp; Cloud</button>
           <button type="button" data-modal-view="worksheet" class="modal-view-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink whitespace-nowrap">Phiếu in</button>
         </div>
@@ -6227,7 +6289,7 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tabId;
         btn.className = active
-          ? 'nav-btn whitespace-nowrap px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-white text-royal shadow-xs'
+          ? 'nav-btn whitespace-nowrap px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-white text-royal shadow-sm'
           : 'nav-btn whitespace-nowrap px-4 py-1.5 rounded-lg text-sm font-medium transition-colors text-muted hover:text-ink';
       });
 
@@ -6473,7 +6535,7 @@
       document.querySelectorAll('.basics-view-btn').forEach(btn => {
         const active = btn.dataset.basicsView === view;
         btn.className = active
-          ? 'basics-view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs'
+          ? 'basics-view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm'
           : 'basics-view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink';
       });
     }
@@ -6575,7 +6637,7 @@
       document.querySelectorAll('.reading-view-btn').forEach(btn => {
         const active = btn.dataset.readingView === view;
         btn.className = active
-          ? 'reading-view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs'
+          ? 'reading-view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm'
           : 'reading-view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink';
       });
     }
@@ -7465,12 +7527,12 @@
       if (quickWrap) quickWrap.classList.toggle('hidden', mode !== 'quick');
       if (mBtn) {
         mBtn.className = mode === 'modules'
-          ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs'
+          ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm'
           : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink';
       }
       if (qBtn) {
         qBtn.className = mode === 'quick'
-          ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs'
+          ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm'
           : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink';
       }
       renderReadingModules();
@@ -7578,9 +7640,9 @@
             <span class="px-2 py-0.5 rounded-lg ${curStats.writePass ? 'bg-emerald-50 text-chalk font-semibold' : 'bg-paper text-muted'}">${curStats.writePass ? '✓' : '○'} 3. Tự viết (${curStats.writeBest.toFixed(2)}đ)</span>
           </div>
           <div class="grid grid-cols-3 gap-1 bg-notebook p-1 rounded-xl">
-            <button type="button" data-mstep="theory" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'theory' ? 'font-semibold bg-white text-ink shadow-xs' : 'font-medium text-muted hover:text-ink'}">1. Lý thuyết</button>
-            <button type="button" data-mstep="quiz" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'quiz' ? 'font-semibold bg-white text-ink shadow-xs' : 'font-medium text-muted hover:text-ink'}">2. Trắc nghiệm (${cur.quiz.length})</button>
-            <button type="button" data-mstep="write" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'write' ? 'font-semibold bg-white text-ink shadow-xs' : 'font-medium text-muted hover:text-ink'}">3. Tự viết (${cur.writes.length})</button>
+            <button type="button" data-mstep="theory" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'theory' ? 'font-semibold bg-white text-ink shadow-sm' : 'font-medium text-muted hover:text-ink'}">1. Lý thuyết</button>
+            <button type="button" data-mstep="quiz" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'quiz' ? 'font-semibold bg-white text-ink shadow-sm' : 'font-medium text-muted hover:text-ink'}">2. Trắc nghiệm (${cur.quiz.length})</button>
+            <button type="button" data-mstep="write" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'write' ? 'font-semibold bg-white text-ink shadow-sm' : 'font-medium text-muted hover:text-ink'}">3. Tự viết (${cur.writes.length})</button>
           </div>
         </div>
       `;
@@ -8700,7 +8762,7 @@ Trình bày ngắn gọn, rõ ràng:
             : 'hb-view-btn hb-guide-featured px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all';
         } else {
           b.className = active
-            ? 'hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs'
+            ? 'hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm'
             : 'hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink';
         }
       });
@@ -10593,7 +10655,7 @@ Trình bày ngắn gọn, rõ ràng:
       document.querySelectorAll('.modal-view-btn').forEach(btn => {
         const active = btn.dataset.modalView === view;
         btn.className = active
-          ? 'modal-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs'
+          ? 'modal-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm'
           : 'modal-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink';
       });
       if (view === 'parent') renderParentSummary();
@@ -21215,7 +21277,12 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const hudBtn = document.getElementById('v283-chill-hud-toggle');
         if (hudBtn) hudBtn.textContent = '👁️ Ẩn thanh';
         _v283ChillQuoteIdx = Math.floor(Math.random() * (Array.isArray(V262_POSTCARDS) ? V262_POSTCARDS.length : 1));
+        if (typeof renderV21Companion === 'function') renderV21Companion(false);
         syncV283ChillStage();
+        requestAnimationFrame(() => {
+          syncV283ChillStage();
+          setTimeout(syncV283ChillStage, 80);
+        });
         updateV283ChillClock();
         renderV283ChillQuote(0);
         if (_v283ChillClockTimer) clearInterval(_v283ChillClockTimer);
@@ -21286,17 +21353,22 @@ ${tier.icon} Danh hiệu: ${tier.name}
       // =================== END v28.3 ĐỢT 4 ===================
 
     
-      // ===================== v30.1: TRẠM NHẠC HỌC BÀI 3 BÀI (STUDIO MP3 + FALLBACK MƯỢT) =====================
+      // ===================== v30.2: TRẠM NHẠC HỌC BÀI 2.0 (6 BÀI STUDIO + TỰ PHÁT MẶC ĐỊNH + XUYÊN 5 TAB) =====================
       const V301_BGM_TRACKS = [
-        { id: 'bgm1', title: '🎵 1. Mưa Đêm Toa Tàu (Lofi Piano)', src: './audio/bgm1.mp3', chords: [[261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00], [174.61, 220.00, 261.63, 349.23], [196.00, 246.94, 293.66, 392.00]], tempoMs: 3600 },
-        { id: 'bgm2', title: '🍂 2. Chiều Thu Ghibli (Acoustic)', src: './audio/bgm2.mp3', chords: [[293.66, 369.99, 440.00, 554.37], [246.94, 293.66, 369.99, 440.00], [196.00, 246.94, 293.66, 392.00], [220.00, 277.18, 329.63, 440.00]], tempoMs: 3400 },
-        { id: 'bgm3', title: '🌌 3. Đêm Sao Tập Trung (Rhodes)', src: './audio/bgm3.mp3', chords: [[246.94, 311.13, 369.99, 466.16], [207.65, 246.94, 311.13, 369.99], [164.81, 207.65, 246.94, 329.63], [185.00, 220.00, 277.18, 369.99]], tempoMs: 4000 }
+        { id: 'bgm1', title: '🌧️ Mưa Đêm Toa Tàu · Lofi Piano', src: './audio/bgm1.mp3', chords: [[261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00], [174.61, 220.00, 261.63, 349.23], [196.00, 246.94, 293.66, 392.00]], tempoMs: 3600 },
+        { id: 'bgm2', title: '🍂 Chiều Thu Ghibli · Guitar & Hộp nhạc', src: './audio/bgm2.mp3', chords: [[293.66, 369.99, 440.00, 554.37], [246.94, 293.66, 369.99, 440.00], [196.00, 246.94, 293.66, 392.00], [220.00, 277.18, 329.63, 440.00]], tempoMs: 3400 },
+        { id: 'bgm3', title: '🌌 Đêm Sao Tập Trung · Rhodes', src: './audio/bgm3.mp3', chords: [[246.94, 311.13, 369.99, 466.16], [207.65, 246.94, 311.13, 369.99], [164.81, 207.65, 246.94, 329.63], [185.00, 220.00, 277.18, 369.99]], tempoMs: 4000 },
+        { id: 'bgm4', title: '🎹 Piano Nỉ Êm Dịu · Solo', src: './audio/bgm4.mp3', chords: [[261.63, 311.13, 392.00, 523.25], [233.08, 293.66, 349.23, 466.16], [196.00, 233.08, 293.66, 392.00], [207.65, 261.63, 311.13, 415.30]], tempoMs: 3800 },
+        { id: 'bgm5', title: '🍵 Trà Chiều Quán Sách · Jazzhop', src: './audio/bgm5.mp3', chords: [[293.66, 349.23, 440.00, 523.25], [261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 440.00], [196.00, 246.94, 293.66, 392.00]], tempoMs: 3200 },
+        { id: 'bgm6', title: '🌸 Khúc Hát Mùa Xuân · Harp & Sáo', src: './audio/bgm6.mp3', chords: [[329.63, 392.00, 493.88, 587.33], [261.63, 329.63, 392.00, 523.25], [220.00, 261.63, 329.63, 440.00], [246.94, 293.66, 369.99, 493.88]], tempoMs: 3700 }
       ];
       let _v301Playing = false;
       let _v301TrackIdx = 0;
       let _v301LoopOne = false;
       let _v301SynthCtx = null;
       let _v301SynthTimer = null;
+      let _v302FadeTimer = null;
+      let _v302AutoArmed = false;
 
       function stopV301SynthFallback() {
         if (_v301SynthTimer) { clearInterval(_v301SynthTimer); _v301SynthTimer = null; }
@@ -21340,71 +21412,157 @@ ${tier.icon} Danh hiệu: ${tier.name}
         } catch (e) {}
       }
 
+      function fadeInV302Audio(audio, targetVol) {
+        if (_v302FadeTimer) { clearInterval(_v302FadeTimer); _v302FadeTimer = null; }
+        if (!audio) return;
+        audio.volume = 0.04;
+        let step = 0;
+        const totalSteps = 12;
+        _v302FadeTimer = setInterval(() => {
+          step++;
+          if (!_v301Playing || step >= totalSteps) {
+            audio.volume = Math.min(1, Math.max(0.05, targetVol));
+            clearInterval(_v302FadeTimer);
+            _v302FadeTimer = null;
+          } else {
+            audio.volume = Math.min(targetVol, (targetVol * step) / totalSteps);
+          }
+        }, 100);
+      }
+
       function updateV301BgmUI(statusMsg) {
         const track = V301_BGM_TRACKS[_v301TrackIdx] || V301_BGM_TRACKS[0];
         const titleEl = document.getElementById('v301-bgm-title');
         const statusEl = document.getElementById('v301-bgm-status');
         const toggleBtn = document.getElementById('v301-bgm-toggle');
         const loopBtn = document.getElementById('v301-bgm-loop');
+        const hdrBtn = document.getElementById('v302-header-bgm-btn');
         if (titleEl) titleEl.textContent = track.title;
         if (toggleBtn) toggleBtn.textContent = _v301Playing ? '⏸️' : '▶️';
-        if (loopBtn) loopBtn.textContent = _v301LoopOne ? '🔂 Lặp 1 bài' : '🔁 Vòng 3 bài';
+        if (loopBtn) loopBtn.textContent = _v301LoopOne ? '🔂 Lặp 1 bài' : '🔁 Vòng 6 bài';
+        if (hdrBtn) {
+          const isMuted = !!appState.bgmUserPaused;
+          hdrBtn.textContent = isMuted ? '🔇' : '🎵';
+          hdrBtn.style.opacity = isMuted ? '0.65' : '1';
+          hdrBtn.title = isMuted ? 'Nhạc nền đang tắt (Chạm để bật)' : `Nhạc nền đang bật: ${track.title} (Chạm để tắt)`;
+        }
         if (statusEl && statusMsg) statusEl.textContent = statusMsg;
         document.querySelectorAll('.v301-track-btn').forEach(btn => {
           btn.classList.toggle('is-active', Number(btn.getAttribute('data-bgm-idx')) === _v301TrackIdx);
         });
       }
 
-      window.stopV301Bgm = function() {
+      window.stopV301Bgm = function(userInitiated) {
         _v301Playing = false;
+        if (_v302FadeTimer) { clearInterval(_v302FadeTimer); _v302FadeTimer = null; }
+        if (userInitiated) {
+          appState.bgmUserPaused = true;
+          saveState();
+        }
         const audio = document.getElementById('v301-bgm-audio');
         if (audio) { try { audio.pause(); } catch (e) {} }
         stopV301SynthFallback();
-        updateV301BgmUI('Đã tạm dừng · Chạm ▶️ để nghe tiếp');
+        updateV301BgmUI('Đã tạm dừng · Chạm ▶️ hoặc 🎵 để nghe tiếp');
       };
 
-      window.playV301Track = function(idx) {
+      let _v305WakeFn = null;
+
+      function disarmV302AutoFadeIn() {
+        if (_v305WakeFn) {
+          document.removeEventListener('click', _v305WakeFn, true);
+          document.removeEventListener('touchend', _v305WakeFn, true);
+          document.removeEventListener('keydown', _v305WakeFn, true);
+          _v305WakeFn = null;
+        }
+        _v302AutoArmed = false;
+      }
+
+      window.playV301Track = function(idx, isAutoFade) {
         _v301TrackIdx = ((idx % V301_BGM_TRACKS.length) + V301_BGM_TRACKS.length) % V301_BGM_TRACKS.length;
-        _v301Playing = true;
+        appState.bgmUserPaused = false;
+        appState.bgmTrack = _v301TrackIdx;
+        saveState();
         if (typeof stopV283ChillAudio === 'function') stopV283ChillAudio();
         const track = V301_BGM_TRACKS[_v301TrackIdx];
         const audio = document.getElementById('v301-bgm-audio');
         const volEl = document.getElementById('v301-bgm-vol');
         const vol = (volEl ? Number(volEl.value) : 60) / 100;
-        appState.bgmTrack = _v301TrackIdx;
-        saveState();
         stopV301SynthFallback();
-        updateV301BgmUI('Đang phát nhạc nền học bài...');
+
         if (audio) {
-          audio.volume = vol;
+          audio.muted = false;
           audio.loop = _v301LoopOne;
-          audio.src = track.src;
+          if (!audio.getAttribute('src') || !audio.getAttribute('src').endsWith(track.src.replace('./', ''))) {
+            audio.src = track.src;
+            try { audio.load(); } catch (e) {}
+          }
+          audio.volume = vol;
           audio.onerror = () => {
-            if (_v301Playing) {
+            if (_v301Playing && !appState.bgmUserPaused) {
               startV301SynthFallback(track);
               updateV301BgmUI('Đang phát giai điệu Lo-fi êm dịu...');
             }
           };
           const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => {
-              if (_v301Playing) {
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              _v301Playing = true;
+              disarmV302AutoFadeIn();
+              if (isAutoFade) fadeInV302Audio(audio, vol);
+              updateV301BgmUI('🎧 Đang phát nhạc Studio 128kbps (xuyên suốt 5 tab)');
+            }).catch((err) => {
+              if (appState.bgmUserPaused) return;
+              const isBlocked = err && (err.name === 'NotAllowedError' || /not allowed|gesture|interact/i.test(err.message || ''));
+              if (isAutoFade || isBlocked) {
+                _v301Playing = false;
+                armV302AutoFadeIn();
+                updateV301BgmUI('Tự động phát ngay khi chạm bất kỳ nút nào ✨');
+              } else {
+                _v301Playing = true;
+                disarmV302AutoFadeIn();
                 startV301SynthFallback(track);
                 updateV301BgmUI('Đang phát giai điệu Lo-fi êm dịu...');
               }
             });
+          } else {
+            _v301Playing = true;
+            disarmV302AutoFadeIn();
+            updateV301BgmUI('🎧 Đang phát nhạc Studio 128kbps (xuyên suốt 5 tab)');
           }
         } else {
+          _v301Playing = true;
+          disarmV302AutoFadeIn();
           startV301SynthFallback(track);
+          updateV301BgmUI('Đang phát giai điệu Lo-fi êm dịu...');
         }
       };
+
+      function armV302AutoFadeIn() {
+        if (_v302AutoArmed || appState.bgmUserPaused) return;
+        _v302AutoArmed = true;
+        _v305WakeFn = (ev) => {
+          if (appState.bgmUserPaused || _v301Playing) {
+            disarmV302AutoFadeIn();
+            return;
+          }
+          const t = ev && ev.target;
+          if (t && (t.id === 'v301-bgm-toggle' || t.id === 'v302-header-bgm-btn' || (t.closest && (t.closest('#v301-bgm-toggle') || t.closest('#v302-header-bgm-btn'))))) {
+            return;
+          }
+          // Try unlocking audio directly inside trusted click/touchend gesture; disarm ONLY upon success!
+          window.playV301Track(_v301TrackIdx, false);
+        };
+        document.addEventListener('click', _v305WakeFn, true);
+        document.addEventListener('touchend', _v305WakeFn, true);
+        document.addEventListener('keydown', _v305WakeFn, true);
+      }
 
       function initV301StudyBgm() {
         if (typeof appState.bgmTrack === 'number') _v301TrackIdx = appState.bgmTrack % V301_BGM_TRACKS.length;
         if (typeof appState.bgmLoopOne === 'boolean') _v301LoopOne = appState.bgmLoopOne;
         const volEl = document.getElementById('v301-bgm-vol');
         if (volEl && typeof appState.bgmVol === 'number') volEl.value = String(appState.bgmVol);
-        updateV301BgmUI('Nhạc nền học bài không lời · Chạm ▶️ để nghe');
+        updateV301BgmUI(appState.bgmUserPaused ? 'Đã tạm dừng · Chạm ▶️ để nghe' : 'Tự động phát ngay khi chạm màn hình ✨');
 
         const audio = document.getElementById('v301-bgm-audio');
         if (audio) {
@@ -21414,15 +21572,17 @@ ${tier.icon} Danh hiệu: ${tier.name}
               audio.currentTime = 0;
               audio.play().catch(() => {});
             } else {
-              window.playV301Track(_v301TrackIdx + 1);
+              window.playV301Track(_v301TrackIdx + 1, false);
             }
           });
         }
 
-        document.getElementById('v301-bgm-toggle')?.addEventListener('click', () => {
-          if (_v301Playing) window.stopV301Bgm();
-          else window.playV301Track(_v301TrackIdx);
-        });
+        const togglePlay = () => {
+          if (_v301Playing) window.stopV301Bgm(true);
+          else window.playV301Track(_v301TrackIdx, false);
+        };
+        document.getElementById('v301-bgm-toggle')?.addEventListener('click', togglePlay);
+        document.getElementById('v302-header-bgm-btn')?.addEventListener('click', togglePlay);
 
         document.getElementById('v301-bgm-loop')?.addEventListener('click', () => {
           _v301LoopOne = !_v301LoopOne;
@@ -21430,24 +21590,30 @@ ${tier.icon} Danh hiệu: ${tier.name}
           saveState();
           const a = document.getElementById('v301-bgm-audio');
           if (a) a.loop = _v301LoopOne;
-          updateV301BgmUI(_v301Playing ? (_v301LoopOne ? 'Đang lặp lại bài này' : 'Đang phát vòng lặp 3 bài') : 'Đã đổi chế độ lặp');
+          updateV301BgmUI(_v301Playing ? (_v301LoopOne ? 'Đang lặp lại bài này' : 'Đang phát vòng lặp 6 bài') : 'Đã đổi chế độ lặp');
         });
 
         document.querySelectorAll('.v301-track-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.getAttribute('data-bgm-idx')) || 0;
-            window.playV301Track(idx);
+            window.playV301Track(idx, false);
           });
         });
 
         volEl?.addEventListener('input', () => {
           const v = Number(volEl.value) || 60;
           appState.bgmVol = v;
+          saveState();
           const a = document.getElementById('v301-bgm-audio');
           if (a) a.volume = v / 100;
         });
+
+        // Default ON: attempt immediate autoplay on load, and seamlessly arm first-tap fade-in if iOS Safari holds autoplay
+        if (!appState.bgmUserPaused) {
+          window.playV301Track(_v301TrackIdx, true);
+        }
       }
-      // =================== END v30.1 ===================
+      // =================== END v30.2 ===================
 
     document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV20(); initGuideTab(); initMotivationV204(); initV21Enhancements(); initV22Dot1(); initV225Dot2(); initV23Dot4(); initV283ChillMode(); initV301StudyBgm(); });
   </script>
