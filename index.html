@@ -1982,16 +1982,37 @@
       border-color: rgba(165, 180, 252, 0.28) !important;
     }
     .v301-track-btn {
-      padding: 5px 10px;
+      width: 32px;
+      height: 32px;
+      padding: 0 !important;
+      margin: 0;
+      -webkit-appearance: none;
+      appearance: none;
       border-radius: 9999px;
-      font-size: 14px;
-      line-height: 1;
-      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
       border: 1px solid rgba(99, 102, 241, 0.28);
-      background: rgba(255, 255, 255, 0.85);
-      color: #3730A3;
-      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.92);
+      color: #4338CA;
       transition: all 0.15s ease;
+    }
+    .v301-track-btn svg {
+      display: block;
+      width: 15px;
+      height: 15px;
+      pointer-events: none;
+    }
+    #v301-bgm-toggle, #v302-header-bgm-btn {
+      -webkit-appearance: none;
+      appearance: none;
+      padding: 0 !important;
+      display: grid;
+      place-items: center;
+    }
+    #v301-bgm-toggle svg, #v302-header-bgm-btn svg {
+      display: block;
+      pointer-events: none;
     }
     .v301-track-btn.is-active {
       background: #4F46E5;
@@ -2036,6 +2057,22 @@
     }
   </style>
   <meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
+
+
+
+
+<meta name="theme-color" content="#183152" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Trạm Văn" />
@@ -2270,7 +2307,7 @@
         <span id="header-stage-pill" class="hidden items-center px-2.5 py-1 rounded-full bg-teal-50 text-chalk text-xs font-semibold">
           0/4 chặng
         </span>
-        <button type="button" id="v302-header-bgm-btn" title="Bật/Tắt nhạc nền học bài xuyên suốt 5 tab" class="whitespace-nowrap px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900 hover:opacity-90 transition-opacity shrink-0">🎵</button>
+        <button type="button" id="v302-header-bgm-btn" title="Bật/Tắt nhạc nền học bài xuyên suốt 5 tab" aria-label="Bật hoặc tắt nhạc nền" class="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 hover:opacity-90 transition-opacity shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
         <button type="button" id="toggle-layout-btn" title="Chuyển chế độ giao diện PC / Mobile" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-200 bg-paper text-xs font-semibold text-ink hover:bg-notebook transition-colors">
           PC
         </button>
@@ -3020,32 +3057,33 @@
             </button>
           </div>
 
-          <!-- v30.1: Trạm Nhạc Học Bài (3 bài chất lượng cao, lặp 1 bài hoặc phát vòng 3 bài) -->
+          <!-- v30.8: Trạm Nhạc Học Bài (6 bài Studio 128kbps + 1 bài Lo-fi Chill tổng hợp) -->
           <div id="v301-bgm-bar" class="p-2.5 rounded-xl space-y-2">
             <div class="flex flex-nowrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <button type="button" id="v301-bgm-toggle" class="shrink-0 w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-sm hover:opacity-95" aria-label="Phát hoặc tạm dừng nhạc học bài">▶️</button>
+                <button type="button" id="v301-bgm-toggle" class="shrink-0 w-8 h-8 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center shadow-sm hover:opacity-95" aria-label="Phát hoặc tạm dừng nhạc học bài"><svg class="w-3.5 h-3.5 translate-x-[0.5px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="min-w-0">
-                  <div class="text-[11px] font-bold text-ink truncate" id="v301-bgm-title">🌧️ Mưa Đêm Toa Tàu · Lofi Piano</div>
-                  <div class="text-[10px] text-muted truncate" id="v301-bgm-status">Nhạc nền học bài không lời · Chạm ▶️ để nghe</div>
+                  <div class="text-[11px] font-bold text-ink truncate" id="v301-bgm-title">🌧️ Mưa Đêm Toa Tàu · Studio Lofi Piano</div>
+                  <div class="text-[10px] text-muted truncate" id="v301-bgm-status">6 bài Studio + 1 bài Lo-fi Chill · Chạm để nghe</div>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="v301-bgm-loop" title="Đổi chế độ lặp: Vòng 6 bài / Lặp 1 bài" class="px-2 py-1 rounded-lg bg-white/80 border border-indigo-200 text-[10px] font-bold text-indigo-900 whitespace-nowrap">🔁 Vòng 6 bài</button>
+                <button type="button" id="v301-bgm-loop" title="Đổi chế độ lặp: Vòng 7 bài / Lặp 1 bài" class="px-2 py-1 rounded-lg bg-white/80 border border-indigo-200 text-[10px] font-bold text-indigo-900 whitespace-nowrap">🔁 Vòng 7 bài</button>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1 overflow-x-auto v300-no-scrollbar v301-fade-x pr-3">
-                <button type="button" data-bgm-idx="0" title="Mưa Đêm Toa Tàu · Lofi Piano" aria-label="Mưa Đêm Toa Tàu" class="v301-track-btn is-active">🌧️</button>
-                <button type="button" data-bgm-idx="1" title="Chiều Thu Ghibli · Guitar & Hộp nhạc" aria-label="Chiều Thu Ghibli" class="v301-track-btn">🍂</button>
-                <button type="button" data-bgm-idx="2" title="Đêm Sao Tập Trung · Rhodes" aria-label="Đêm Sao Tập Trung" class="v301-track-btn">🌌</button>
-                <button type="button" data-bgm-idx="3" title="Piano Nỉ Êm Dịu · Solo" aria-label="Piano Nỉ Êm Dịu" class="v301-track-btn">🎹</button>
-                <button type="button" data-bgm-idx="4" title="Trà Chiều Quán Sách · Jazzhop" aria-label="Trà Chiều Quán Sách" class="v301-track-btn">🍵</button>
-                <button type="button" data-bgm-idx="5" title="Khúc Hát Mùa Xuân · Harp & Sáo" aria-label="Khúc Hát Mùa Xuân" class="v301-track-btn">🌸</button>
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1 overflow-x-auto v300-no-scrollbar py-0.5">
+                <button type="button" data-bgm-idx="0" title="Studio: Mưa Đêm Toa Tàu · Lofi Piano" aria-label="Studio Mưa Đêm Toa Tàu" class="v301-track-btn is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg></button>
+                <button type="button" data-bgm-idx="1" title="Studio: Chiều Thu Ghibli · Guitar & Hộp nhạc" aria-label="Studio Chiều Thu Ghibli" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></button>
+                <button type="button" data-bgm-idx="2" title="Studio: Đêm Sao Tập Trung · Rhodes" aria-label="Studio Đêm Sao Tập Trung" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></button>
+                <button type="button" data-bgm-idx="3" title="Studio: Piano Nỉ Êm Dịu · Solo" aria-label="Studio Piano Nỉ Êm Dịu" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v9"/><path d="M15 4v9"/><path d="M12 13v7"/></svg></button>
+                <button type="button" data-bgm-idx="4" title="Studio: Trà Chiều Quán Sách · Jazzhop" aria-label="Studio Trà Chiều Quán Sách" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3"/><path d="M10 2v3"/><path d="M14 2v3"/></svg></button>
+                <button type="button" data-bgm-idx="5" title="Studio: Khúc Hát Mùa Xuân · Harp & Sáo" aria-label="Studio Khúc Hát Mùa Xuân" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 2a3 3 0 0 1 2.2 5"/><path d="M12 2a3 3 0 0 0-2.2 5"/><path d="M22 12a3 3 0 0 1-5 2.2"/><path d="M22 12a3 3 0 0 0-5-2.2"/><path d="M12 22a3 3 0 0 1-2.2-5"/><path d="M12 22a3 3 0 0 0 2.2-5"/><path d="M2 12a3 3 0 0 1 5-2.2"/><path d="M2 12a3 3 0 0 0 5 2.2"/></svg></button>
+                <button type="button" data-bgm-idx="6" title="Lo-fi Chill Tổng Hợp · Nhạc nền êm dịu" aria-label="Lo-fi Chill Tổng Hợp" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></button>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <span class="text-[11px]" aria-hidden="true">🔊</span>
-                <input type="range" id="v301-bgm-vol" min="10" max="100" value="60" aria-label="Âm lượng nhạc học bài" class="w-16 sm:w-20 accent-indigo-600 cursor-pointer" />
+                <span class="text-[11px] leading-none" aria-hidden="true">🔊</span>
+                <input type="range" id="v301-bgm-vol" min="10" max="100" value="60" aria-label="Âm lượng nhạc học bài" class="w-14 sm:w-20 accent-indigo-600 cursor-pointer" />
               </div>
             </div>
           </div>
@@ -21353,15 +21391,27 @@ ${tier.icon} Danh hiệu: ${tier.name}
       // =================== END v28.3 ĐỢT 4 ===================
 
     
-      // ===================== v30.2: TRẠM NHẠC HỌC BÀI 2.0 (6 BÀI STUDIO + TỰ PHÁT MẶC ĐỊNH + XUYÊN 5 TAB) =====================
-      const V301_BGM_TRACKS = [
-        { id: 'bgm1', title: '🌧️ Mưa Đêm Toa Tàu · Lofi Piano', src: './audio/bgm1.mp3', chords: [[261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00], [174.61, 220.00, 261.63, 349.23], [196.00, 246.94, 293.66, 392.00]], tempoMs: 3600 },
-        { id: 'bgm2', title: '🍂 Chiều Thu Ghibli · Guitar & Hộp nhạc', src: './audio/bgm2.mp3', chords: [[293.66, 369.99, 440.00, 554.37], [246.94, 293.66, 369.99, 440.00], [196.00, 246.94, 293.66, 392.00], [220.00, 277.18, 329.63, 440.00]], tempoMs: 3400 },
-        { id: 'bgm3', title: '🌌 Đêm Sao Tập Trung · Rhodes', src: './audio/bgm3.mp3', chords: [[246.94, 311.13, 369.99, 466.16], [207.65, 246.94, 311.13, 369.99], [164.81, 207.65, 246.94, 329.63], [185.00, 220.00, 277.18, 369.99]], tempoMs: 4000 },
-        { id: 'bgm4', title: '🎹 Piano Nỉ Êm Dịu · Solo', src: './audio/bgm4.mp3', chords: [[261.63, 311.13, 392.00, 523.25], [233.08, 293.66, 349.23, 466.16], [196.00, 233.08, 293.66, 392.00], [207.65, 261.63, 311.13, 415.30]], tempoMs: 3800 },
-        { id: 'bgm5', title: '🍵 Trà Chiều Quán Sách · Jazzhop', src: './audio/bgm5.mp3', chords: [[293.66, 349.23, 440.00, 523.25], [261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 440.00], [196.00, 246.94, 293.66, 392.00]], tempoMs: 3200 },
-        { id: 'bgm6', title: '🌸 Khúc Hát Mùa Xuân · Harp & Sáo', src: './audio/bgm6.mp3', chords: [[329.63, 392.00, 493.88, 587.33], [261.63, 329.63, 392.00, 523.25], [220.00, 261.63, 329.63, 440.00], [246.94, 293.66, 369.99, 493.88]], tempoMs: 3700 }
+      // ===================== v30.8: TRẠM NHẠC HỌC BÀI 3.0 (6 BÀI STUDIO 128KBPS + 1 BÀI LO-FI CHILL TỔNG HỢP) =====================
+      const V308_LOFI_MIX_CHORDS = [
+        [261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 349.23], [196.00, 246.94, 293.66, 392.00],
+        [293.66, 369.99, 440.00, 554.37], [246.94, 293.66, 369.99, 440.00],
+        [196.00, 246.94, 293.66, 392.00], [220.00, 277.18, 329.63, 440.00],
+        [246.94, 311.13, 369.99, 466.16], [207.65, 246.94, 311.13, 369.99],
+        [164.81, 207.65, 246.94, 329.63], [185.00, 220.00, 277.18, 369.99]
       ];
+      const V301_BGM_TRACKS = [
+        { id: 'bgm1', title: '🌧️ Mưa Đêm Toa Tàu · Studio Lofi Piano', src: './audio/bgm1.mp3', isStudio: true, chords: V308_LOFI_MIX_CHORDS, tempoMs: 3600 },
+        { id: 'bgm2', title: '🍂 Chiều Thu Ghibli · Studio Guitar & Hộp nhạc', src: './audio/bgm2.mp3', isStudio: true, chords: V308_LOFI_MIX_CHORDS, tempoMs: 3600 },
+        { id: 'bgm3', title: '🌌 Đêm Sao Tập Trung · Studio Rhodes', src: './audio/bgm3.mp3', isStudio: true, chords: V308_LOFI_MIX_CHORDS, tempoMs: 3600 },
+        { id: 'bgm4', title: '🎹 Piano Nỉ Êm Dịu · Studio Solo', src: './audio/bgm4.mp3', isStudio: true, chords: V308_LOFI_MIX_CHORDS, tempoMs: 3600 },
+        { id: 'bgm5', title: '🍵 Trà Chiều Quán Sách · Studio Jazzhop', src: './audio/bgm5.mp3', isStudio: true, chords: V308_LOFI_MIX_CHORDS, tempoMs: 3600 },
+        { id: 'bgm6', title: '🌸 Khúc Hát Mùa Xuân · Studio Harp & Sáo', src: './audio/bgm6.mp3', isStudio: true, chords: V308_LOFI_MIX_CHORDS, tempoMs: 3600 },
+        { id: 'lofi-mix', title: '🎧 Lo-fi Chill Tổng Hợp · Giai điệu êm dịu', src: '', isStudio: false, isSynth: true, chords: V308_LOFI_MIX_CHORDS, tempoMs: 3600 }
+      ];
+      const V308_SVG_PLAY = '<svg class="w-3.5 h-3.5 translate-x-[0.5px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+      const V308_SVG_PAUSE = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+
       let _v301Playing = false;
       let _v301TrackIdx = 0;
       let _v301LoopOne = false;
@@ -21369,6 +21419,8 @@ ${tier.icon} Danh hiệu: ${tier.name}
       let _v301SynthTimer = null;
       let _v302FadeTimer = null;
       let _v302AutoArmed = false;
+      let _v308PlaySeq = 0;
+      let _v308LastWakeMs = 0;
 
       function stopV301SynthFallback() {
         if (_v301SynthTimer) { clearInterval(_v301SynthTimer); _v301SynthTimer = null; }
@@ -21384,13 +21436,16 @@ ${tier.icon} Danh hiệu: ${tier.name}
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
           const ctx = new AC();
+          if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); }
           _v301SynthCtx = ctx;
+          const chords = (track && track.chords && track.chords.length) ? track.chords : V308_LOFI_MIX_CHORDS;
+          const tempo = (track && track.tempoMs) ? track.tempoMs : 3600;
           let step = 0;
           const playChord = () => {
             if (!_v301Playing || !ctx || ctx.state === 'closed') return;
             const volEl = document.getElementById('v301-bgm-vol');
             const gainVal = ((volEl ? Number(volEl.value) : 60) / 100) * 0.05;
-            const chord = track.chords[step % track.chords.length];
+            const chord = chords[step % chords.length];
             step++;
             chord.forEach((freq, i) => {
               const osc = ctx.createOscillator();
@@ -21400,15 +21455,15 @@ ${tier.icon} Danh hiệu: ${tier.name}
               const t0 = ctx.currentTime + i * 0.09;
               g.gain.setValueAtTime(0.0001, t0);
               g.gain.exponentialRampToValueAtTime(Math.max(0.001, gainVal), t0 + 0.35);
-              g.gain.exponentialRampToValueAtTime(0.0001, t0 + (track.tempoMs / 1000) - 0.15);
+              g.gain.exponentialRampToValueAtTime(0.0001, t0 + (tempo / 1000) - 0.15);
               osc.connect(g);
               g.connect(ctx.destination);
               osc.start(t0);
-              osc.stop(t0 + (track.tempoMs / 1000));
+              osc.stop(t0 + (tempo / 1000));
             });
           };
           playChord();
-          _v301SynthTimer = setInterval(playChord, track.tempoMs);
+          _v301SynthTimer = setInterval(playChord, tempo);
         } catch (e) {}
       }
 
@@ -21438,12 +21493,14 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const loopBtn = document.getElementById('v301-bgm-loop');
         const hdrBtn = document.getElementById('v302-header-bgm-btn');
         if (titleEl) titleEl.textContent = track.title;
-        if (toggleBtn) toggleBtn.textContent = _v301Playing ? '⏸️' : '▶️';
-        if (loopBtn) loopBtn.textContent = _v301LoopOne ? '🔂 Lặp 1 bài' : '🔁 Vòng 6 bài';
+        if (toggleBtn) toggleBtn.innerHTML = _v301Playing ? V308_SVG_PAUSE : V308_SVG_PLAY;
+        if (loopBtn) loopBtn.textContent = _v301LoopOne ? '🔂 Lặp 1 bài' : '🔁 Vòng 7 bài';
         if (hdrBtn) {
           const isMuted = !!appState.bgmUserPaused;
-          hdrBtn.textContent = isMuted ? '🔇' : '🎵';
-          hdrBtn.style.opacity = isMuted ? '0.65' : '1';
+          hdrBtn.innerHTML = isMuted
+            ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>'
+            : '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+          hdrBtn.style.opacity = isMuted ? '0.6' : '1';
           hdrBtn.title = isMuted ? 'Nhạc nền đang tắt (Chạm để bật)' : `Nhạc nền đang bật: ${track.title} (Chạm để tắt)`;
         }
         if (statusEl && statusMsg) statusEl.textContent = statusMsg;
@@ -21453,6 +21510,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
       }
 
       window.stopV301Bgm = function(userInitiated) {
+        _v308PlaySeq++;
         _v301Playing = false;
         if (_v302FadeTimer) { clearInterval(_v302FadeTimer); _v302FadeTimer = null; }
         if (userInitiated) {
@@ -21462,7 +21520,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const audio = document.getElementById('v301-bgm-audio');
         if (audio) { try { audio.pause(); } catch (e) {} }
         stopV301SynthFallback();
-        updateV301BgmUI('Đã tạm dừng · Chạm ▶️ hoặc 🎵 để nghe tiếp');
+        updateV301BgmUI('Đã tạm dừng · Chạm nút phát hoặc 🎵 để nghe tiếp');
       };
 
       let _v305WakeFn = null;
@@ -21478,6 +21536,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
       }
 
       window.playV301Track = function(idx, isAutoFade) {
+        const seq = ++_v308PlaySeq;
         _v301TrackIdx = ((idx % V301_BGM_TRACKS.length) + V301_BGM_TRACKS.length) % V301_BGM_TRACKS.length;
         appState.bgmUserPaused = false;
         appState.bgmTrack = _v301TrackIdx;
@@ -21489,39 +21548,66 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const vol = (volEl ? Number(volEl.value) : 60) / 100;
         stopV301SynthFallback();
 
+        // Track 7 (index 6): Lo-fi Chill tổng hợp (built-in Web Audio, 100% offline)
+        if (track.isSynth || !track.src) {
+          if (audio) { try { audio.pause(); } catch (e) {} }
+          if (isAutoFade) {
+            _v301Playing = false;
+            armV302AutoFadeIn();
+            updateV301BgmUI('Chạm bất kỳ đâu để phát Lo-fi Chill tổng hợp ✨');
+            return;
+          }
+          _v301Playing = true;
+          disarmV302AutoFadeIn();
+          startV301SynthFallback(track);
+          updateV301BgmUI('🎧 Đang phát Lo-fi Chill tổng hợp (xuyên suốt 5 tab)');
+          return;
+        }
+
+        // Tracks 1..6: Real 128kbps Studio MP3 files
         if (audio) {
           audio.muted = false;
           audio.loop = _v301LoopOne;
-          if (!audio.getAttribute('src') || !audio.getAttribute('src').endsWith(track.src.replace('./', ''))) {
-            audio.src = track.src;
-            try { audio.load(); } catch (e) {}
-          }
           audio.volume = vol;
+          const targetRel = track.src.replace('./', '');
+          const curAttr = audio.getAttribute('src') || '';
+          if (!curAttr || !curAttr.endsWith(targetRel)) {
+            try { audio.pause(); } catch (e) {}
+            audio.src = track.src;
+          }
+          updateV301BgmUI('⏳ Đang tải bản thu Studio 128kbps...');
           audio.onerror = () => {
-            if (_v301Playing && !appState.bgmUserPaused) {
-              startV301SynthFallback(track);
-              updateV301BgmUI('Đang phát giai điệu Lo-fi êm dịu...');
-            }
+            if (seq !== _v308PlaySeq || appState.bgmUserPaused) return;
+            _v301Playing = true;
+            disarmV302AutoFadeIn();
+            startV301SynthFallback(track);
+            updateV301BgmUI(`⚠️ Không thấy ${targetRel} · Đang phát tạm Lo-fi Chill`);
           };
           const p = audio.play();
           if (p && typeof p.then === 'function') {
             p.then(() => {
+              if (seq !== _v308PlaySeq || appState.bgmUserPaused) {
+                try { audio.pause(); } catch (e) {}
+                return;
+              }
               _v301Playing = true;
               disarmV302AutoFadeIn();
               if (isAutoFade) fadeInV302Audio(audio, vol);
               updateV301BgmUI('🎧 Đang phát nhạc Studio 128kbps (xuyên suốt 5 tab)');
             }).catch((err) => {
-              if (appState.bgmUserPaused) return;
+              if (seq !== _v308PlaySeq || appState.bgmUserPaused) return;
+              // Ignore AbortError caused by rapid track switch or duplicate event
+              if (err && err.name === 'AbortError') return;
               const isBlocked = err && (err.name === 'NotAllowedError' || /not allowed|gesture|interact/i.test(err.message || ''));
               if (isAutoFade || isBlocked) {
                 _v301Playing = false;
                 armV302AutoFadeIn();
-                updateV301BgmUI('Tự động phát ngay khi chạm bất kỳ nút nào ✨');
+                updateV301BgmUI('Chạm bất kỳ nút nào để bật nhạc Studio 128kbps ✨');
               } else {
                 _v301Playing = true;
                 disarmV302AutoFadeIn();
                 startV301SynthFallback(track);
-                updateV301BgmUI('Đang phát giai điệu Lo-fi êm dịu...');
+                updateV301BgmUI(`⚠️ Chưa nạp được ${targetRel} · Đang phát tạm Lo-fi Chill`);
               }
             });
           } else {
@@ -21533,7 +21619,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
           _v301Playing = true;
           disarmV302AutoFadeIn();
           startV301SynthFallback(track);
-          updateV301BgmUI('Đang phát giai điệu Lo-fi êm dịu...');
+          updateV301BgmUI('🎧 Đang phát Lo-fi Chill tổng hợp (xuyên suốt 5 tab)');
         }
       };
 
@@ -21545,11 +21631,14 @@ ${tier.icon} Danh hiệu: ${tier.name}
             disarmV302AutoFadeIn();
             return;
           }
+          // Prevent touchend + click double-firing within 450ms (which caused AbortError on iOS!)
+          const now = Date.now();
+          if (now - _v308LastWakeMs < 450) return;
+          _v308LastWakeMs = now;
           const t = ev && ev.target;
-          if (t && (t.id === 'v301-bgm-toggle' || t.id === 'v302-header-bgm-btn' || (t.closest && (t.closest('#v301-bgm-toggle') || t.closest('#v302-header-bgm-btn'))))) {
+          if (t && (t.id === 'v301-bgm-toggle' || t.id === 'v302-header-bgm-btn' || (t.closest && (t.closest('#v301-bgm-toggle') || t.closest('#v302-header-bgm-btn') || t.closest('.v301-track-btn'))))) {
             return;
           }
-          // Try unlocking audio directly inside trusted click/touchend gesture; disarm ONLY upon success!
           window.playV301Track(_v301TrackIdx, false);
         };
         document.addEventListener('click', _v305WakeFn, true);
@@ -21562,7 +21651,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         if (typeof appState.bgmLoopOne === 'boolean') _v301LoopOne = appState.bgmLoopOne;
         const volEl = document.getElementById('v301-bgm-vol');
         if (volEl && typeof appState.bgmVol === 'number') volEl.value = String(appState.bgmVol);
-        updateV301BgmUI(appState.bgmUserPaused ? 'Đã tạm dừng · Chạm ▶️ để nghe' : 'Tự động phát ngay khi chạm màn hình ✨');
+        updateV301BgmUI(appState.bgmUserPaused ? 'Đã tạm dừng · Chạm nút phát để nghe' : 'Chạm bất kỳ nút nào để bật nhạc Studio 128kbps ✨');
 
         const audio = document.getElementById('v301-bgm-audio');
         if (audio) {
@@ -21590,7 +21679,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
           saveState();
           const a = document.getElementById('v301-bgm-audio');
           if (a) a.loop = _v301LoopOne;
-          updateV301BgmUI(_v301Playing ? (_v301LoopOne ? 'Đang lặp lại bài này' : 'Đang phát vòng lặp 6 bài') : 'Đã đổi chế độ lặp');
+          updateV301BgmUI(_v301Playing ? (_v301LoopOne ? 'Đang lặp lại bài này' : 'Đang phát vòng lặp 7 bài') : 'Đã đổi chế độ lặp');
         });
 
         document.querySelectorAll('.v301-track-btn').forEach(btn => {
@@ -21608,7 +21697,6 @@ ${tier.icon} Danh hiệu: ${tier.name}
           if (a) a.volume = v / 100;
         });
 
-        // Default ON: attempt immediate autoplay on load, and seamlessly arm first-tap fade-in if iOS Safari holds autoplay
         if (!appState.bgmUserPaused) {
           window.playV301Track(_v301TrackIdx, true);
         }
