@@ -12800,6 +12800,12 @@ Trình bày ngắn gọn, rõ ràng:
             }
             appState.coinsSpent = (Number(appState.coinsSpent) || 0) + item.cost;
             appState.owlAccessories.push(aid);
+            if (item.slot) {
+              appState.owlEquipped = appState.owlEquipped.filter(eid => {
+                const other = OWL_ACCESSORIES.find(o => o.id === eid);
+                return !other || other.slot !== item.slot;
+              });
+            }
             if (!appState.owlEquipped.includes(aid)) appState.owlEquipped.push(aid);
             saveState();
             if (typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
@@ -13002,6 +13008,9 @@ Trình bày ngắn gọn, rõ ràng:
       }
 
       renderV21Companion(true);
+      if (objKey && !['plant', 'treasure', 'window'].includes(objKey)) {
+        setTimeout(() => { if (typeof window.triggerV3924CabinFx === 'function') window.triggerV3924CabinFx(objKey); }, 45);
+      }
       clearTimeout(owlWaveTimer);
       owlWaveTimer = setTimeout(() => {
         owlTempMood = null;
@@ -13567,35 +13576,56 @@ Trình bày ngắn gọn, rõ ràng:
         const badgeEl = document.getElementById('v261-cabin-theme-badge');
         if (badgeEl) badgeEl.textContent = `Đang dùng: ${activeThemeObj.icon} ${activeThemeObj.name}`;
 
+        const CABIN_THUMBS = {
+          classic:      { frame: 'images/owl/cabin_frame.webp',       bg: 'images/owl/pano_morning.webp', cls: '' },
+          ghibli:       { frame: 'images/owl/cabin_ghibli.webp',      bg: 'images/owl/pano_morning.webp', cls: '' },
+          observatory:  { frame: 'images/owl/cabin_observatory.webp', bg: 'images/owl/pano_night.webp',   cls: '' },
+          library:      { frame: 'images/owl/cabin_frame.webp',       bg: 'images/owl/pano_sunset.webp',  cls: 'is-thumb-library' },
+          seaside:      { frame: 'images/owl/cabin_ghibli.webp',      bg: 'images/owl/pano_morning.webp', cls: 'is-thumb-seaside' },
+          sakura_night: { frame: 'images/owl/cabin_ghibli.webp',      bg: 'images/owl/pano_night.webp',   cls: 'is-thumb-sakura' }
+        };
         grid.innerHTML = V261_CABIN_THEMES.map(t => {
           const owned = appState.owlCabinThemes.includes(t.id);
           const active = appState.owlCabinTheme === t.id;
           const rankLocked = !owned && t.reqStars && totalStarsNow < t.reqStars;
           const canBuy = !rankLocked && avail >= t.cost;
+          const th = CABIN_THUMBS[t.id] || CABIN_THUMBS.classic;
           const btnLabel = active
             ? '✓ Đang bày'
-            : (owned ? 'Chọn toa này' : (rankLocked ? `🔒 Mốc ${t.reqStars}⭐ · ${t.cost}🪙` : `Mở khóa ${t.cost}🪙`));
+            : (owned ? 'Chọn toa này' : (rankLocked ? `🔒 ${t.reqStars}⭐ · ${t.cost}🪙` : `Mở ${t.cost}🪙`));
           const btnCls = active
             ? 'bg-chalk text-white'
             : (owned
                 ? 'bg-royal text-white hover:opacity-95'
                 : (canBuy ? 'bg-amber-500 text-white hover:bg-amber-600' : 'bg-notebook text-muted'));
           return `
-            <div class="v261-theme-tile ${active ? 'is-active border-royal bg-blue-50/40' : 'border-slate-200 bg-paper'} border rounded-xl p-3 flex flex-col justify-between gap-2.5 transition-all">
+            <div class="v261-theme-tile ${active ? 'is-active border-royal bg-blue-50/40' : 'border-slate-200 bg-paper'} border rounded-xl p-2.5 flex flex-col justify-between gap-2 transition-all">
               <div class="space-y-2">
-                <div class="h-10 rounded-lg border border-white/20 flex items-center justify-between px-2.5 shadow-inner" style="background: ${t.previewGrad}">
-                  <span class="text-base drop-shadow">${t.icon}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/35 text-white backdrop-blur-sm">${t.cost === 0 ? 'Miễn phí' : t.cost + '🪙'}</span>
+                <div class="v3925-cabin-thumb ${th.cls}">
+                  <img src="${th.bg}" alt="" class="v3925-thumb-bg" loading="lazy" />
+                  <img src="${th.frame}" alt="${t.name}" class="v3925-thumb-fg" loading="lazy" />
+                  <span class="v3925-thumb-cost">${t.cost === 0 ? 'Miễn phí' : t.cost + '🪙'}</span>
                 </div>
                 <div>
-                  <div class="text-xs font-bold text-ink">${t.name}</div>
+                  <div class="text-xs font-bold text-ink leading-tight">${t.icon} ${t.name}</div>
                   <p class="text-[11px] text-muted leading-snug mt-0.5">${t.desc}</p>
                 </div>
               </div>
-              <button type="button" data-cabin-theme="${t.id}" class="w-full py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all ${btnCls}">${btnLabel}</button>
+              <div class="flex items-center gap-1.5">
+                ${!active ? `<button type="button" data-preview-cabin="${t.id}" data-preview-label="${t.name}" class="v3925-try-btn shrink-0" title="Xem thử 5 giây trên toa tàu">👁️ Thử</button>` : ''}
+                <button type="button" data-cabin-theme="${t.id}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all ${btnCls}">${btnLabel}</button>
+              </div>
             </div>
           `;
         }).join('');
+
+        grid.querySelectorAll('[data-preview-cabin]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (typeof window.previewV3925CabinOrSkin === 'function') {
+              window.previewV3925CabinOrSkin('cabin', btn.getAttribute('data-preview-cabin'), btn.getAttribute('data-preview-label'));
+            }
+          });
+        });
 
         grid.querySelectorAll('[data-cabin-theme]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -14283,7 +14313,7 @@ Câu hỏi: ${q}`;
 
       // v28.0 Đợt 1: 4 Owl Feather Skins + Parallax Motion Toggle
       const V280_OWL_SKINS = [
-        { id: 'classic', icon: '🦉', name: 'Cú Mực Cổ Điển', cost: 0, desc: 'Lông xanh lam cổ điển quen thuộc.', grad: 'linear-gradient(135deg, #3B82F6 0%, #312E81 100%)' },
+        { id: 'classic', icon: '🦉', name: 'Cú Mực Cổ Điển', cost: 0, desc: 'Lông nâu hạt dẻ màu nước, kính đồng & khăn len ấm.', grad: 'linear-gradient(135deg, #92400E 0%, #451A03 100%)' },
         { id: 'snow', icon: '❄️', name: 'Cú Tuyết Trắng', cost: 90, desc: 'Lông trắng tinh khôi ánh tuyết nhẹ.', grad: 'linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%)' },
         { id: 'milktea', icon: '🧋', name: 'Cú Trà Sữa Kem', cost: 140, reqStars: 120, desc: 'Tông nâu caramel ấm áp ngọt ngào.', grad: 'linear-gradient(135deg, #D99B66 0%, #784421 100%)' },
         { id: 'galaxy', icon: '🌌', name: 'Cú Ngân Hà', cost: 260, reqStars: 220, desc: 'Lông tím vũ trụ điểm bụi sao lấp lánh.', grad: 'linear-gradient(135deg, #4338CA 0%, #1E1B4B 70%, #FDE047 100%)' }
@@ -14318,33 +14348,51 @@ Câu hỏi: ${q}`;
         const badgeEl = document.getElementById('v280-owl-skin-badge');
         if (badgeEl) badgeEl.textContent = `Đang dùng: ${activeObj.icon} ${activeObj.name}`;
 
+        const SKIN_THUMBS = {
+          classic: 'images/owl/owl_sprite.webp',
+          snow:    'images/owl/owl_sprite_snow.webp',
+          milktea: 'images/owl/owl_sprite_milktea.webp',
+          galaxy:  'images/owl/owl_sprite_galaxy.webp'
+        };
         grid.innerHTML = V280_OWL_SKINS.map(sk => {
           const owned = appState.owlSkins.includes(sk.id);
           const active = appState.owlSkin === sk.id;
           const rankLocked = !owned && sk.reqStars && totalStarsNow < sk.reqStars;
           const canBuy = !rankLocked && avail >= sk.cost;
+          const spImg = SKIN_THUMBS[sk.id] || SKIN_THUMBS.classic;
           const btnLabel = active
             ? '✓ Đang dùng'
-            : (owned ? 'Chọn màu này' : (rankLocked ? `🔒 ${sk.reqStars}⭐ · ${sk.cost}🪙` : `Mở ${sk.cost}🪙`));
+            : (owned ? 'Chọn' : (rankLocked ? `🔒 ${sk.reqStars}⭐` : `Mở ${sk.cost}🪙`));
           const btnCls = active
             ? 'bg-chalk text-white'
             : (owned ? 'bg-royal text-white hover:opacity-95' : (canBuy ? 'bg-amber-500 text-white hover:bg-amber-600' : 'bg-notebook text-muted'));
           return `
             <div class="v280-skin-tile ${active ? 'is-active border-royal bg-blue-50/40' : 'border-slate-200 bg-paper'} border rounded-xl p-2.5 flex flex-col justify-between gap-2 transition-all">
               <div class="space-y-1.5">
-                <div class="h-9 rounded-lg border border-white/25 flex items-center justify-between px-2 shadow-inner" style="background: ${sk.grad}">
-                  <span class="text-sm drop-shadow">${sk.icon}</span>
-                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-black/40 text-white">${sk.cost === 0 ? 'Miễn phí' : sk.cost + '🪙'}</span>
+                <div class="v3925-skin-thumb" style="background: ${sk.grad}">
+                  <img src="${spImg}" alt="${sk.name}" loading="lazy" />
+                  <span class="v3925-thumb-cost">${sk.cost === 0 ? 'Miễn phí' : sk.cost + '🪙'}</span>
                 </div>
                 <div>
-                  <div class="text-[11px] font-bold text-ink leading-tight">${sk.name}</div>
+                  <div class="text-[11px] font-bold text-ink leading-tight">${sk.icon} ${sk.name}</div>
                   <p class="text-[10px] text-muted leading-snug mt-0.5">${sk.desc}</p>
                 </div>
               </div>
-              <button type="button" data-owl-skin="${sk.id}" class="w-full py-1.5 px-2 rounded-lg text-[10px] font-bold transition-all ${btnCls}">${btnLabel}</button>
+              <div class="flex items-center gap-1">
+                ${!active ? `<button type="button" data-preview-skin="${sk.id}" data-preview-label="${sk.name}" class="v3925-try-btn shrink-0" title="Xem thử 5 giây">👁️ Thử</button>` : ''}
+                <button type="button" data-owl-skin="${sk.id}" class="flex-1 py-1.5 px-2 rounded-lg text-[10px] font-bold transition-all ${btnCls}">${btnLabel}</button>
+              </div>
             </div>
           `;
         }).join('');
+
+        grid.querySelectorAll('[data-preview-skin]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (typeof window.previewV3925CabinOrSkin === 'function') {
+              window.previewV3925CabinOrSkin('skin', btn.getAttribute('data-preview-skin'), btn.getAttribute('data-preview-label'));
+            }
+          });
+        });
 
         grid.querySelectorAll('[data-owl-skin]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -18126,9 +18174,42 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
     owlSprite:    'images/owl/owl_sprite.webp',
     panoMorning:  'images/owl/pano_morning.webp',
     panoSunset:   'images/owl/pano_sunset.webp',
-    panoNight:    'images/owl/pano_night.webp'
+    panoNight:    'images/owl/pano_night.webp',
+    cabinGhibli:      'images/owl/cabin_ghibli.webp',
+    cabinObservatory: 'images/owl/cabin_observatory.webp',
+    owlSpriteSnow:    'images/owl/owl_sprite_snow.webp',
+    owlSpriteMilktea: 'images/owl/owl_sprite_milktea.webp',
+    owlSpriteGalaxy:  'images/owl/owl_sprite_galaxy.webp'
   };
 };
+
+    // === v39.25 CHẶNG 2: HỆ THỐNG XEM THỬ 5 GIÂY KHÔNG TỐN XU (NỘI THẤT & MÀU LÔNG) ===
+    window.__v3925Preview = { cabin: null, skin: null, label: '', timer: null };
+    window.previewV3925CabinOrSkin = function previewV3925CabinOrSkin(kind, id, label) {
+      if (window.__v3925Preview.timer) {
+        clearTimeout(window.__v3925Preview.timer);
+        window.__v3925Preview.timer = null;
+      }
+      window.__v3925Preview.cabin = (kind === 'cabin') ? id : null;
+      window.__v3925Preview.skin = (kind === 'skin') ? id : null;
+      window.__v3925Preview.label = label || '';
+      if (typeof renderV21Companion === 'function') renderV21Companion(true);
+      const winEl = document.getElementById('v21-mascot-window');
+      if (winEl && typeof winEl.scrollIntoView === 'function') {
+        winEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
+      if (typeof showToast === 'function') {
+        showToast('👁️ Đang xem thử ' + (label || '') + ' trong 5 giây (không tốn xu)!');
+      }
+      window.__v3925Preview.timer = setTimeout(() => {
+        window.__v3925Preview.cabin = null;
+        window.__v3925Preview.skin = null;
+        window.__v3925Preview.label = '';
+        window.__v3925Preview.timer = null;
+        if (typeof renderV21Companion === 'function') renderV21Companion(false);
+      }, 5500);
+    };
 
     // === v39.24 PHƯƠNG ÁN C: SÂN KHẤU TOA TÀU 2.5D CHUYỂN ĐỘNG THẬT + BẠN CÚ SỐNG ĐỘNG ===
     window.escapeV350Html = function escapeV350Html(str) {
@@ -18216,6 +18297,65 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
           flash.classList.add('is-flashing');
           setTimeout(() => flash.classList.remove('is-flashing'), 950);
         }
+      } else if (kind) {
+        const propEl = stage.querySelector('[data-cabin-obj="' + kind + '"]');
+        if (propEl) {
+          propEl.classList.remove('is-fx-pop');
+          void propEl.offsetWidth;
+          propEl.classList.add('is-fx-pop');
+          setTimeout(() => propEl.classList.remove('is-fx-pop'), 650);
+        }
+        if (['cookies', 'boba', 'cat', 'fox'].includes(kind)) {
+          const actor = stage.querySelector('.v3924-owl-actor');
+          if (actor) {
+            actor.classList.remove('is-hopping');
+            void actor.offsetWidth;
+            actor.classList.add('is-hopping');
+            setTimeout(() => actor.classList.remove('is-hopping'), 650);
+          }
+        }
+        if (fxLayer) {
+          const fxIconsMap = {
+            cat: ['💕', '🐾', '✨'],
+            fox: ['💕', '🍂', '✨'],
+            books: ['📖', '✨', '⭐'],
+            typewriter: ['✍️', '✨', '⭐'],
+            goalframe: ['🏆', '⭐', '✨'],
+            cookies: ['🍪', '💛', '✨'],
+            boba: ['🧋', '💛', '✨'],
+            moonlamp: ['🌙', '✨', '🌟'],
+            fairylights: ['✨', '🌟', '💡'],
+            lantern: ['🏮', '✨', '🌟'],
+            sunflower: ['🌻', '☀️', '✨'],
+            windchime: ['🎐', '🍃', '✨'],
+            snowglobe: ['❄️', '❄️', '✨'],
+            starjar: ['⭐', '🌟', '✦'],
+            telescope: ['🔭', '✦', '🌟'],
+            radio: ['🎵', '🎶', '✨']
+          };
+          const icons = fxIconsMap[kind] || ['✨', '⭐', '✨'];
+          let originLeft = 50;
+          let originBottom = 38;
+          if (propEl) {
+            const sr = stage.getBoundingClientRect();
+            const pr = propEl.getBoundingClientRect();
+            if (sr.width > 0 && sr.height > 0) {
+              originLeft = Math.max(10, Math.min(88, ((pr.left + pr.width / 2 - sr.left) / sr.width) * 100));
+              originBottom = Math.max(14, Math.min(82, ((sr.bottom - (pr.top + pr.height / 2)) / sr.height) * 100));
+            }
+          }
+          icons.forEach((ic, idx) => {
+            const sp = document.createElement('span');
+            sp.className = 'v3924-burst-particle';
+            sp.textContent = ic;
+            sp.style.left = originLeft.toFixed(1) + '%';
+            sp.style.bottom = originBottom.toFixed(1) + '%';
+            sp.style.setProperty('--dx', ((idx - 1) * 18) + 'px');
+            sp.style.setProperty('--dy', (-30 - (idx % 2) * 16) + 'px');
+            fxLayer.appendChild(sp);
+            setTimeout(() => sp.remove(), 900);
+          });
+        }
       }
     };
 
@@ -18229,8 +18369,10 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
       const sceneOverride = (typeof v235SceneOverride !== 'undefined' && v235SceneOverride) ? String(v235SceneOverride) : null;
       const weatherPref = typeof state.owlWeather === 'string' ? state.owlWeather : 'clear';
       const isMoving = state.owlMotion !== false;
-      const cabinTheme = typeof state.owlCabinTheme === 'string' ? state.owlCabinTheme : 'classic';
-      const owlSkin = typeof state.owlSkin === 'string' ? state.owlSkin : 'classic';
+      const pv = (window.__v3925Preview && typeof window.__v3925Preview === 'object') ? window.__v3925Preview : {};
+      const cabinTheme = pv.cabin || (typeof state.owlCabinTheme === 'string' ? state.owlCabinTheme : 'classic');
+      const owlSkin = pv.skin || (typeof state.owlSkin === 'string' ? state.owlSkin : 'classic');
+      const previewLabel = (pv.cabin || pv.skin) ? (pv.label || 'Chế độ xem thử') : '';
 
       // Lớp 1: Chọn cảnh panorama cuộn vô tận ngoài cửa sổ tàu
       let sceneKey = 'night';
@@ -18296,8 +18438,22 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         rain: isNight ? _art.panoNight : _art.panoMorning
       };
       const panoSrc = esc(panoSrcMap[sceneKey] || _art.panoNight);
-      const frameSrc = esc(_art.cabinFrame || 'images/owl/cabin_frame.webp');
-      const spriteSrc = esc(_art.owlSprite || 'images/owl/owl_sprite.webp');
+      const cabinFrameMap = {
+        classic:      _art.cabinFrame || 'images/owl/cabin_frame.webp',
+        ghibli:       _art.cabinGhibli || 'images/owl/cabin_ghibli.webp',
+        observatory:  _art.cabinObservatory || 'images/owl/cabin_observatory.webp',
+        library:      _art.cabinFrame || 'images/owl/cabin_frame.webp',
+        seaside:      _art.cabinGhibli || 'images/owl/cabin_ghibli.webp',
+        sakura_night: _art.cabinGhibli || 'images/owl/cabin_ghibli.webp'
+      };
+      const owlSpriteMap = {
+        classic: _art.owlSprite || 'images/owl/owl_sprite.webp',
+        snow:    _art.owlSpriteSnow || 'images/owl/owl_sprite_snow.webp',
+        milktea: _art.owlSpriteMilktea || 'images/owl/owl_sprite_milktea.webp',
+        galaxy:  _art.owlSpriteGalaxy || 'images/owl/owl_sprite_galaxy.webp'
+      };
+      const frameSrc = esc(cabinFrameMap[cabinTheme] || cabinFrameMap.classic);
+      const spriteSrc = esc(owlSpriteMap[owlSkin] || owlSpriteMap.classic);
 
       const todayKey = (typeof getTodayDateKey === 'function' && getTodayDateKey())
         ? String(getTodayDateKey())
@@ -18457,13 +18613,235 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         : '';
 
       const skinClass = 'is-skin-' + (['classic', 'snow', 'milktea', 'galaxy'].includes(owlSkin) ? owlSkin : 'classic');
-      const themeClass = 'is-cabin-' + (['classic', 'ghibli', 'observatory'].includes(cabinTheme) ? cabinTheme : 'classic');
+      const themeClass = 'is-cabin-' + (['classic', 'ghibli', 'observatory', 'library', 'seaside', 'sakura_night'].includes(cabinTheme) ? cabinTheme : 'classic');
+      const themeAmbientHtml = (cabinTheme === 'ghibli' || cabinTheme === 'sakura_night')
+        ? '<span class="v3925-petal" style="left:18%;animation-delay:0s"></span>' +
+          '<span class="v3925-petal" style="left:46%;animation-delay:1.5s"></span>' +
+          '<span class="v3925-petal" style="left:74%;animation-delay:2.9s"></span>'
+        : (cabinTheme === 'observatory'
+            ? '<span class="v3925-star-twinkle" style="top:12%;left:12%;animation-delay:0s">✦</span>' +
+              '<span class="v3925-star-twinkle" style="top:14%;right:14%;animation-delay:1.1s">✦</span>' +
+              '<span class="v3925-star-twinkle" style="top:54%;left:6%;animation-delay:2.2s">✧</span>'
+            : '');
+      // === CHẶNG 3: TỦ TRANG PHỤC BÁM SÁT CÚ MỰC + 5 VÙNG ĐỒ TRANG TRÍ + 3 BỘ COMBO ===
+      const eqList = Array.isArray(equipped) ? equipped : [];
+      const hasEq = (id) => eqList.includes(id);
+
+      // 3A. Phát hiện Bộ Combo đủ 4/4 món (V272_COMBO_SETS)
+      const comboDefs = (typeof V272_COMBO_SETS !== 'undefined' && Array.isArray(V272_COMBO_SETS))
+        ? V272_COMBO_SETS
+        : [
+            { id: 'scholar', icon: '🎓', name: 'Bộ Thủ Khoa 9+', items: ['crown', 'bowtie', 'books', 'goalframe'] },
+            { id: 'lofi', icon: '🌧️', name: 'Bộ Lo-fi Đêm Mưa', items: ['headphones', 'moonlamp', 'radio', 'boba'] },
+            { id: 'spring', icon: '🌸', name: 'Bộ Mùa Xuân Mộng Mơ', items: ['beret', 'windchime', 'sunflower', 'starjar'] }
+          ];
+      const activeCombos = comboDefs.filter(c => Array.isArray(c.items) && c.items.every(id => hasEq(id)));
+      const comboClasses = activeCombos.map(c => 'is-combo-' + c.id).join(' ');
+      const primaryCombo = activeCombos[0] || null;
+      const comboAuraHtml = activeCombos.length > 0
+        ? `<div class="v3925-combo-aura ${comboClasses}" aria-hidden="true"></div>` +
+          (activeCombos.some(c => c.id === 'spring') && cabinTheme !== 'ghibli' && cabinTheme !== 'sakura_night'
+            ? '<span class="v3925-petal" style="left:28%;animation-delay:0.4s"></span><span class="v3925-petal" style="left:64%;animation-delay:1.9s"></span>'
+            : '')
+        : '';
+      const comboShortName = primaryCombo ? String(primaryCombo.name || '').replace(/^Bộ\s+/i, '') : '';
+      const comboBadgeHtml = (!previewLabel && primaryCombo)
+        ? `<span class="v3925-combo-pill">${esc(primaryCombo.icon)} ${esc(comboShortName)}</span>`
+        : '';
+
+      // 3B. Trang phục bám sát .v3924-owl-actor (di chuyển & nhảy cùng Cú Mực)
+      const owlWearablesParts = [];
+      if (hasEq('cloak')) {
+        owlWearablesParts.push(
+          `<svg class="v3925-wear v3925-wear-cloak" viewBox="0 0 120 120" aria-hidden="true">` +
+            `<path d="M22 60 C10 74, 8 98, 16 112 L38 106 L34 66 Z" fill="#2b215a" stroke="#d4a84f" stroke-width="1.6"/>` +
+            `<path d="M98 60 C110 74, 112 98, 104 112 L82 106 L86 66 Z" fill="#2b215a" stroke="#d4a84f" stroke-width="1.6"/>` +
+            `<path d="M28 57 Q60 72 92 57 Q88 68 60 76 Q32 68 28 57 Z" fill="#3a2d78" stroke="#f5d07a" stroke-width="1.6"/>` +
+            `<circle cx="60" cy="68" r="4.2" fill="#f5c85b" stroke="#92400e" stroke-width="1"/>` +
+            `<circle cx="24" cy="86" r="1.4" fill="#fde68a"/><circle cx="95" cy="90" r="1.4" fill="#fde68a"/>` +
+          `</svg>`
+        );
+      }
+      if (hasEq('scarf')) {
+        owlWearablesParts.push(
+          `<svg class="v3925-wear v3925-wear-scarf" viewBox="0 0 120 120" aria-hidden="true">` +
+            `<path d="M28 54 Q60 68 92 54 Q96 66 60 76 Q24 66 28 54 Z" fill="#c83333" stroke="#7f1d1d" stroke-width="1.5"/>` +
+            `<path d="M36 60 Q60 71 84 60" fill="none" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="4 3"/>` +
+            `<path d="M68 66 L80 65 L86 95 L72 97 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.4"/>` +
+            `<line x1="72" y1="88" x2="84" y2="87" stroke="#fde68a" stroke-width="2"/>` +
+          `</svg>`
+        );
+      }
+      if (hasEq('bowtie')) {
+        owlWearablesParts.push(
+          `<svg class="v3925-wear v3925-wear-bowtie" viewBox="0 0 120 120" aria-hidden="true">` +
+            `<polygon points="40,56 58,64 40,72" fill="#be123c" stroke="#fde68a" stroke-width="1.4"/>` +
+            `<polygon points="80,56 62,64 80,72" fill="#be123c" stroke="#fde68a" stroke-width="1.4"/>` +
+            `<circle cx="60" cy="64" r="4.8" fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/>` +
+          `</svg>`
+        );
+      }
+      if (hasEq('headphones')) {
+        owlWearablesParts.push(
+          `<svg class="v3925-wear v3925-wear-headphones" viewBox="0 0 120 120" aria-hidden="true">` +
+            `<path d="M22 44 C22 10, 98 10, 98 44" fill="none" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>` +
+            `<path d="M24 44 C24 13, 96 13, 96 44" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>` +
+            `<rect x="14" y="34" width="13" height="22" rx="6" fill="#475569" stroke="#f59e0b" stroke-width="1.8"/>` +
+            `<rect x="93" y="34" width="13" height="22" rx="6" fill="#475569" stroke="#f59e0b" stroke-width="1.8"/>` +
+          `</svg>`
+        );
+      }
+      if (hasEq('glasses')) {
+        owlWearablesParts.push(
+          `<svg class="v3925-wear v3925-wear-glasses" viewBox="0 0 120 120" aria-hidden="true">` +
+            `<circle cx="44" cy="39" r="12.5" fill="rgba(255,251,235,0.16)" stroke="#f59e0b" stroke-width="2.4"/>` +
+            `<circle cx="76" cy="39" r="12.5" fill="rgba(255,251,235,0.16)" stroke="#f59e0b" stroke-width="2.4"/>` +
+            `<path d="M56.5 39 Q60 36.5 63.5 39" fill="none" stroke="#f59e0b" stroke-width="2.2"/>` +
+            `<path d="M37 33 L42 31" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linecap="round"/>` +
+            `<path d="M69 33 L74 31" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linecap="round"/>` +
+          `</svg>`
+        );
+      }
+      if (hasEq('starglasses')) {
+        owlWearablesParts.push(
+          `<svg class="v3925-wear v3925-wear-starglasses" viewBox="0 0 120 120" aria-hidden="true">` +
+            `<polygon points="44,24 48,34 58,34 50,40 53,50 44,44 35,50 38,40 30,34 40,34" fill="rgba(30,27,75,0.82)" stroke="#fbbf24" stroke-width="1.8"/>` +
+            `<polygon points="76,24 80,34 90,34 82,40 85,50 76,44 67,50 70,40 62,34 72,34" fill="rgba(30,27,75,0.82)" stroke="#fbbf24" stroke-width="1.8"/>` +
+            `<line x1="55" y1="36" x2="65" y2="36" stroke="#fbbf24" stroke-width="2"/>` +
+          `</svg>`
+        );
+      }
+      if (hasEq('beret')) {
+        owlWearablesParts.push(
+          `<svg class="v3925-wear v3925-wear-beret" viewBox="0 0 120 120" aria-hidden="true">` +
+            `<path d="M24 22 C30 4, 82 2, 94 18 C97 24, 86 30, 60 28 C36 27, 22 27, 24 22 Z" fill="#9f1239" stroke="#fde68a" stroke-width="1.5"/>` +
+            `<path d="M58 6 Q61 1 65 4" fill="none" stroke="#881337" stroke-width="2.6" stroke-linecap="round"/>` +
+            `<path d="M36 16 Q58 9 78 14" fill="none" stroke="rgba(255,228,230,0.45)" stroke-width="2" stroke-linecap="round"/>` +
+          `</svg>`
+        );
+      }
+      if (hasEq('crown')) {
+        owlWearablesParts.push(
+          `<svg class="v3925-wear v3925-wear-crown" viewBox="0 0 120 120" aria-hidden="true">` +
+            `<polygon points="60,2 98,14 60,25 22,14" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/>` +
+            `<path d="M38 19 L38 28 Q60 35 82 28 L82 19 Z" fill="#0f172a" stroke="#d97706" stroke-width="1.3"/>` +
+            `<path d="M88 16 Q95 24 94 34" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>` +
+            `<circle cx="94" cy="35" r="2.8" fill="#fbbf24"/>` +
+          `</svg>`
+        );
+      }
+      const owlWearablesHtml = owlWearablesParts.join('');
+
+      // 3C. 5 Vùng Neo Đồ Trang Trí trên Toa Tàu (16 món cabin & ambient)
+      const makePropTag = (id, icon, label, extraCls, innerHtml) => {
+        const safeLabel = esc(label);
+        const body = innerHtml || `<span class="v3925-prop-ico" aria-hidden="true">${icon}</span>`;
+        if (interactive) {
+          return `<button type="button" data-cabin-obj="${esc(id)}" class="v3925-prop ${extraCls || ''}" title="${safeLabel}" aria-label="${safeLabel}">${body}</button>`;
+        }
+        return `<div class="v3925-prop ${extraCls || ''}" aria-hidden="true">${body}</div>`;
+      };
+
+      const fairyLightsOn = window.__v25FairyLightsOn !== false;
+      const moonLampOn = window.__v236LampGlowOn !== false;
+
+      // Vùng 1: Khung trần cửa sổ (fairylights, windchime, lantern)
+      const zoneTopParts = [];
+      if (hasEq('fairylights')) {
+        const bulbs = [14, 26, 38, 50, 62, 74, 86].map((x, idx) =>
+          `<circle cx="${x}" cy="${Math.round(8 + Math.sin((idx / 6) * Math.PI) * 9)}" r="2.6" class="v3925-fairy-bulb" style="animation-delay:${(idx * 0.25).toFixed(2)}s"/>`
+        ).join('');
+        zoneTopParts.push(
+          makePropTag(
+            'fairylights', '✨', 'Dây đèn đom đóm — chạm bật/tắt',
+            'v3925-zone-fairylights ' + (fairyLightsOn ? 'is-lit' : 'is-dim'),
+            `<svg viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 Q50 22 96 6" fill="none" stroke="rgba(253,230,138,0.65)" stroke-width="1.1"/>${bulbs}</svg>`
+          )
+        );
+      }
+      if (hasEq('windchime')) {
+        zoneTopParts.push(makePropTag('windchime', '🎐', 'Chuông gió Nhật — chạm nghe tiếng leng keng', 'v3925-zone-windchime'));
+      }
+      if (hasEq('lantern')) {
+        zoneTopParts.push(makePropTag('lantern', '🏮', 'Đèn lồng giấy ấm — chạm tỏa ánh đèn', 'v3925-zone-lantern'));
+      }
+
+      // Vùng 2: Vách trái trên (goalframe, moonlamp)
+      const zoneWallParts = [];
+      if (hasEq('goalframe')) {
+        zoneWallParts.push(
+          makePropTag(
+            'goalframe', '🖼️', 'Khung ảnh mục tiêu 9+ Văn — chạm xem lời tiếp lửa',
+            'v3925-zone-goalframe',
+            `<span class="v3925-goal-plaque"><span>9+</span><small>Văn</small></span>`
+          )
+        );
+      }
+      if (hasEq('moonlamp')) {
+        zoneWallParts.push(
+          makePropTag(
+            'moonlamp', '🌙', 'Đèn mặt trăng — chạm bật/tắt ánh sáng ấm',
+            'v3925-zone-moonlamp ' + (moonLampOn ? 'is-lit' : 'is-dim')
+          )
+        );
+      }
+
+      // Vùng 3: Góc cửa sổ phải (telescope)
+      const zoneRightParts = [];
+      if (hasEq('telescope')) {
+        zoneRightParts.push(makePropTag('telescope', '🔭', 'Kính thiên văn mini — chạm ngắm sao tìm cảm hứng', 'v3925-zone-telescope'));
+      }
+
+      // Vùng 4: Mặt bàn gỗ giữa (books, cookies, sunflower, radio, snowglobe, boba, starjar, typewriter)
+      const deskDefs = [
+        { id: 'books', icon: '📚', title: 'Chồng sách cổ — chạm rút mẹo viết hay' },
+        { id: 'typewriter', icon: '⌨️', title: 'Máy đánh chữ cổ — chạm gõ câu mở bài 9+' },
+        { id: 'sunflower', icon: '🌻', title: 'Bình hoa hướng dương — chạm nhận năng lượng' },
+        { id: 'snowglobe', icon: '🔮', title: 'Quả cầu tuyết — chạm lắc tuyết thư giãn' },
+        { id: 'starjar', icon: '🫙', title: 'Lọ sao ước nguyện — chạm rút lời chúc 9+' },
+        { id: 'cookies', icon: '🍪', title: 'Đĩa bánh quy bơ — chạm cho Cú ăn' },
+        { id: 'boba', icon: '🧋', title: 'Trà sữa cửa sổ — chạm cho Cú uống' },
+        { id: 'radio', icon: '📻', title: 'Đài Lo-fi cổ điển — chạm đổi nhạc nền' }
+      ];
+      const activeDeskHtml = deskDefs
+        .filter(d => hasEq(d.id))
+        .map(d => makePropTag(d.id, d.icon, d.title, 'v3925-desk-token'))
+        .join('');
+      const zoneDeskHtml = activeDeskHtml
+        ? `<div class="v3925-desk-rail">${activeDeskHtml}</div>`
+        : '';
+
+      // Vùng 5: Góc thú cưng (cat, fox)
+      const petParts = [];
+      if (hasEq('cat')) {
+        petParts.push(makePropTag('cat', '🐱', 'Mèo cam ngủ cạnh bên — chạm nghe tiếng meo cổ vũ', 'v3925-pet-token'));
+      }
+      if (hasEq('fox')) {
+        petParts.push(makePropTag('fox', '🦊', 'Cáo nhỏ ngủ gật — chạm vuốt ve cáo nhỏ', 'v3925-pet-token'));
+      }
+      const zonePetHtml = petParts.length
+        ? `<div class="v3925-pet-corner">${petParts.join('')}</div>`
+        : '';
+
+      const cabinDecorLayerHtml = `
+        <div class="v3925-decor-layer">
+          ${zoneTopParts.join('')}
+          ${zoneWallParts.join('')}
+          ${zoneRightParts.join('')}
+          ${zoneDeskHtml}
+          ${zonePetHtml}
+        </div>
+      `;
+
+      const previewBadgeHtml = previewLabel
+        ? `<span class="v3925-preview-pill">👁️ Xem thử: ${esc(previewLabel)}</span>`
+        : '';
       const safeSceneLabel = esc(sceneLabel);
       const safeCaption = esc(moodCaption);
       const safeMoodTag = esc(moodTag);
 
       return `
-        <div class="v350-cabin-stage v3924-live-stage ${isMoving ? 'is-moving' : 'is-paused'} ${isRainActive ? 'is-raining' : ''} ${themeClass}">
+        <div class="v350-cabin-stage v3924-live-stage ${isMoving ? 'is-moving' : 'is-paused'} ${isRainActive ? 'is-raining' : ''} ${themeClass} ${comboClasses}">
           <!-- Lớp 1: Phong cảnh panorama cuộn mượt vô tận ngoài cửa sổ tàu -->
           <div class="v3924-pano-viewport" aria-hidden="true">
             <div class="v3924-pano-track">
@@ -18482,20 +18860,28 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
             <img src="${frameSrc}" onerror="this.onerror=null;this.src='images/owl/scene_night.webp'" alt="${safeSceneLabel}" class="v3924-cabin-frame" />
             <div class="v3924-sconce-glow"></div>
             <div class="v3924-tea-steam"><span></span><span></span></div>
+            ${themeAmbientHtml}
+            ${comboAuraHtml}
           </div>
 
+          ${previewBadgeHtml}
+          ${comboBadgeHtml}
           ${lanternGlowHtml}
           <div class="v350-cabin-vignette"></div>
           ${windowHotspotHtml}
 
+          <!-- Lớp 2.5: 5 Vùng Đồ Trang Trí tương tác trên Toa Tàu -->
+          ${cabinDecorLayerHtml}
+
           <!-- Nhãn cảnh & trạng thái -->
           <span class="v350-scene-badge">${safeSceneLabel}${eqCount > 0 ? ' · ✨ ' + eqCount + ' món' : ''}</span>
 
-          <!-- Lớp 3: Nhân vật Cú Mực màu nước tách nền chuyển động sống động (thở, nghiêng nhịp tàu, chớp mắt, nhảy khi chạm) -->
+          <!-- Lớp 3: Nhân vật Cú Mực màu nước tách nền + Trang phục bám sát chuyển động đồng bộ -->
           <div class="v3924-owl-actor ${skinClass} ${isWave ? 'is-hopping' : ''}">
             <div class="v3924-owl-aura" aria-hidden="true"></div>
             <div class="v3924-owl-shadow" aria-hidden="true"></div>
             <img src="${spriteSrc}" onerror="this.onerror=null;this.src='images/owl/owl_study.webp'" alt="Cú Mực" class="v3924-owl-sprite" />
+            ${owlWearablesHtml}
             <img src="${esc(owlPortraitSrc)}" alt="" class="v350-owl-portrait hidden" aria-hidden="true" />
           </div>
 

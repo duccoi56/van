@@ -3926,6 +3926,148 @@ html, body {
   line-height: 1;
   animation: v3924ParticleFloat 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* === v39.25 CHẶNG 2: THUMBNAIL XƯỞNG TOA TÀU, XEM THỬ 5S & HIỆU ỨNG NỘI THẤT === */
+.v3924-live-stage.is-cabin-library .v3924-cabin-frame {
+  filter: sepia(0.24) saturate(1.18) brightness(0.92);
+}
+.v3924-live-stage.is-cabin-seaside .v3924-cabin-frame {
+  filter: hue-rotate(96deg) saturate(0.84) brightness(1.08);
+}
+.v3924-live-stage.is-cabin-sakura_night .v3924-cabin-frame {
+  filter: hue-rotate(-24deg) saturate(1.14) brightness(0.82);
+}
+.v3925-petal {
+  position: absolute;
+  top: -8%;
+  width: 9px;
+  height: 6px;
+  border-radius: 70% 30% 70% 30%;
+  background: radial-gradient(circle at 30% 30%, #fbcfe8, #f472b6);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 4;
+  animation: v3925PetalDrift 6.4s ease-in-out infinite;
+}
+@keyframes v3925PetalDrift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  12%  { opacity: 0.9; }
+  85%  { opacity: 0.75; }
+  100% { transform: translate3d(34px, 195px, 0) rotate(220deg); opacity: 0; }
+}
+.v3925-star-twinkle {
+  position: absolute;
+  color: #fde68a;
+  font-size: 11px;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(253, 224, 71, 0.9);
+  pointer-events: none;
+  z-index: 4;
+  animation: v3925StarBlink 2.8s ease-in-out infinite;
+}
+@keyframes v3925StarBlink {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%      { opacity: 1; transform: scale(1.2); }
+}
+.v3925-preview-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  background: rgba(217, 119, 6, 0.92);
+  color: #fffbeb;
+  border: 1px solid rgba(254, 243, 199, 0.55);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.v3925-cabin-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #14182a;
+}
+.v3925-cabin-thumb .v3925-thumb-bg {
+  position: absolute;
+  top: 14%;
+  left: 14%;
+  width: 72%;
+  height: 72%;
+  object-fit: cover;
+}
+.v3925-cabin-thumb .v3925-thumb-fg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v3925-cabin-thumb.is-thumb-library .v3925-thumb-fg {
+  filter: sepia(0.24) saturate(1.18) brightness(0.92);
+}
+.v3925-cabin-thumb.is-thumb-seaside .v3925-thumb-fg {
+  filter: hue-rotate(96deg) saturate(0.84) brightness(1.08);
+}
+.v3925-cabin-thumb.is-thumb-sakura .v3925-thumb-fg {
+  filter: hue-rotate(-24deg) saturate(1.14) brightness(0.82);
+}
+.v3925-skin-thumb {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.v3925-skin-thumb img {
+  height: 68px;
+  width: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+.v3925-thumb-cost {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fef3c7;
+  backdrop-filter: blur(4px);
+}
+.v3925-try-btn {
+  padding: 5px 8px;
+  border-radius: 0.5rem;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  background: rgba(254, 243, 199, 0.65);
+  color: #92400e;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.v3925-try-btn:hover {
+  background: rgba(253, 230, 138, 0.9);
+}
+body.theme-night .v3925-try-btn,
+body.theme-lofi .v3925-try-btn {
+  background: rgba(217, 119, 6, 0.22);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
 @keyframes v3924ParticleFloat {
   0%   { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
   20%  { opacity: 1; }
@@ -6930,6 +7072,288 @@ body.theme-lofi .v3921-water-done-btn {
   background: rgba(16, 185, 129, 0.2);
   color: #6ee7b7;
   border-color: rgba(52, 211, 153, 0.45);
+}
+
+
+/* === v39.25 CHẶNG 3: TRANG PHỤC BÁM SÁT CÚ MỰC + 5 VÙNG ĐỒ TRANG TRÍ + 3 BỘ COMBO === */
+.v3925-wear {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.36));
+}
+.v3925-wear-cloak { z-index: 1; }
+.v3925-wear-scarf { z-index: 3; }
+.v3925-wear-bowtie { z-index: 3; }
+.v3925-wear-headphones { z-index: 4; transform: translateY(-7%); }
+.v3925-wear-glasses { z-index: 5; }
+.v3925-wear-starglasses { z-index: 5; }
+.v3925-wear-beret { z-index: 6; }
+.v3925-wear-crown { z-index: 6; }
+
+/* Lớp 5 vùng neo đồ trang trí */
+.v3925-decor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.v3925-prop {
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1.28, 0.36, 1), filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.v3925-prop:hover,
+.v3925-prop:active {
+  transform: scale(1.12);
+}
+.v3925-prop.is-fx-pop {
+  animation: v3925PropPop 0.58s cubic-bezier(0.22, 1.32, 0.36, 1) 1 !important;
+}
+@keyframes v3925PropPop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.26) rotate(-5deg); }
+  70%  { transform: scale(0.95) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+.v3925-prop-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Vùng 1: Khung trần cửa sổ */
+.v3925-zone-fairylights {
+  position: absolute;
+  top: 15%;
+  left: 24%;
+  width: 52%;
+  height: 16%;
+  z-index: 2;
+}
+.v3925-zone-fairylights svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.v3925-zone-fairylights.is-lit .v3925-fairy-bulb {
+  fill: #fef08a;
+  filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.95));
+  animation: v3925BulbTwinkle 2.4s ease-in-out infinite;
+}
+.v3925-zone-fairylights.is-dim .v3925-fairy-bulb {
+  fill: rgba(203, 213, 225, 0.45);
+}
+@keyframes v3925BulbTwinkle {
+  0%, 100% { opacity: 0.58; }
+  50%      { opacity: 1; }
+}
+
+.v3925-zone-windchime {
+  position: absolute;
+  top: 13%;
+  left: 26%;
+  font-size: 18px;
+  transform-origin: top center;
+  filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.45));
+  animation: v3925WindSway 3.4s ease-in-out infinite;
+}
+@keyframes v3925WindSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(7deg); }
+}
+
+.v3925-zone-lantern {
+  position: absolute;
+  top: 15%;
+  right: 22%;
+  font-size: 19px;
+  transform-origin: top center;
+  filter: drop-shadow(0 0 10px rgba(248, 113, 113, 0.85));
+  animation: v3925WindSway 4.2s ease-in-out infinite reverse;
+}
+
+/* Vùng 2: Vách trái trên */
+.v3925-zone-goalframe {
+  position: absolute;
+  top: 16%;
+  left: 3.5%;
+  z-index: 2;
+}
+.v3925-goal-plaque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(155deg, #fffbeb 0%, #fde68a 100%);
+  border: 2px solid #92400e;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  color: #78350f;
+  line-height: 1;
+}
+.v3925-goal-plaque span {
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.v3925-goal-plaque small {
+  font-size: 7.5px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.v3925-zone-moonlamp {
+  position: absolute;
+  top: 19%;
+  left: 14%;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  background: rgba(30, 41, 59, 0.52);
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  transition: box-shadow 0.25s ease, opacity 0.25s ease;
+}
+.v3925-zone-moonlamp.is-lit {
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.92) 0%, rgba(245, 158, 11, 0.55) 70%, transparent 100%);
+  box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.65);
+}
+.v3925-zone-moonlamp.is-dim {
+  opacity: 0.55;
+}
+
+/* Vùng 3: Góc cửa sổ phải */
+.v3925-zone-telescope {
+  position: absolute;
+  right: 6%;
+  top: 26%;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
+}
+
+/* Vùng 4: Mặt bàn gỗ giữa (xếp gọn trên bậu cửa sổ ngay trên thẻ lời dẫn) */
+.v3925-desk-rail {
+  position: absolute;
+  left: 34%;
+  right: 27%;
+  bottom: 29%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+.v3925-desk-token {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  background: rgba(24, 18, 12, 0.66);
+  border: 1px solid rgba(253, 224, 71, 0.42);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+}
+@media (min-width: 640px) {
+  .v3925-desk-token {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+}
+
+/* Vùng 5: Góc thú cưng (Mèo cam & Cáo nhỏ) */
+.v3925-pet-corner {
+  position: absolute;
+  right: 26%;
+  bottom: 42%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+.v3925-pet-token {
+  width: 27px;
+  height: 27px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  background: rgba(38, 24, 14, 0.72);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.5);
+  animation: v3925PetBreathe 3.2s ease-in-out infinite;
+}
+@keyframes v3925PetBreathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-2px) scale(1.05); }
+}
+
+/* 3 Hiệu ứng Ánh sáng & Danh hiệu Bộ Combo */
+.v3925-combo-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.v3925-combo-aura.is-combo-scholar {
+  box-shadow: inset 0 0 28px rgba(251, 191, 36, 0.42);
+  background: radial-gradient(circle at 22% 55%, rgba(254, 240, 138, 0.16) 0%, transparent 58%);
+}
+.v3925-combo-aura.is-combo-lofi {
+  box-shadow: inset 0 0 32px rgba(99, 102, 241, 0.36);
+  background: radial-gradient(circle at 72% 30%, rgba(129, 140, 248, 0.18) 0%, transparent 62%);
+}
+.v3925-combo-aura.is-combo-spring {
+  box-shadow: inset 0 0 28px rgba(244, 114, 182, 0.32);
+  background: radial-gradient(circle at 50% 25%, rgba(253, 224, 236, 0.16) 0%, transparent 64%);
+}
+.v3925-combo-pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+  max-width: 42%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 3px 7px;
+  border-radius: 9999px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #fef3c7;
+  background: rgba(120, 53, 15, 0.84);
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(5px);
+  pointer-events: none;
 }
 
 /* v39.18 Hotfix: Bảo đảm lớp tiện ích .hidden luôn thắng display:flex/inline-flex của mọi thành phần trong app.css */
