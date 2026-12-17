@@ -1,9 +1,9 @@
 // =========================================================================
-// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v39.27)
+// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v39.29)
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v39.27'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
+const CACHE_VERSION = 'v39.29'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
   './',
@@ -67,7 +67,13 @@ const CORE_ASSETS = [
   './images/owl/pano_autumn.webp',
   './images/owl/pano_snow.webp',
   './images/owl/pano_hoian.webp',
-  './images/owl/pano_galaxy.webp'
+  './images/owl/pano_galaxy.webp',
+  './images/owl/pano_teahill.webp',
+  './images/owl/pano_rainbow.webp',
+  './images/owl/pano_lavender.webp',
+  './images/owl/pano_lotus.webp',
+  './images/owl/pano_venice.webp',
+  './images/owl/pano_cloudsea.webp'
 ];
 const EXTERNAL_UI_HOSTS = [
   'fonts.googleapis.com',

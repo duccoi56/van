@@ -6,7 +6,7 @@
   <title>Trạm Văn — Tự Học Ngữ Văn 9 Lên 10</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/tailwind.min.css" />
   <link rel="stylesheet" href="./assets/app.css" />
   <meta name="theme-color" content="#171926" />
@@ -404,7 +404,7 @@
     <section id="tab-reading" class="tab-panel space-y-6 max-w-3xl mx-auto">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="font-serif text-2xl font-bold text-ink">Đọc hiểu — Chinh phục 4.0 / 4.0 điểm</h2>
+          <h2 class="font-serif text-2xl font-bold text-ink">Đọc hiểu · Mục tiêu 4.0 điểm</h2>
           <div class="flex flex-wrap items-center gap-2 mt-1">
             <p class="text-sm text-muted">Học từng chuyên đề khép kín (Lý thuyết → Bài tập) rồi luyện trọn đề 25 phút.</p>
             <button type="button" id="diag-toggle-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-xs font-semibold text-royal hover:bg-blue-100 transition-colors">
@@ -448,11 +448,11 @@
       <!-- Reading Subview A: Lộ trình 6 Chuyên đề khép kín + Tra nhanh 11 công thức -->
       <div id="reading-formulas-view" class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="inline-flex items-center gap-1 bg-notebook p-1 rounded-xl">
-            <button type="button" id="rmode-modules-btn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">Lộ trình 6 Chuyên đề</button>
-            <button type="button" id="rmode-quick-btn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Tra nhanh 11 Công thức</button>
+          <div class="inline-flex items-center gap-1 bg-notebook p-0.5 rounded-lg shrink-0">
+            <button type="button" id="rmode-modules-btn" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-ink shadow-sm">6 Chuyên đề</button>
+            <button type="button" id="rmode-quick-btn" class="px-2.5 py-1 rounded-md text-xs font-medium text-muted hover:text-ink">11 Công thức</button>
           </div>
-          <span id="rmod-overall-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-chalk border border-emerald-200">Thành thạo: 0 / 6 chuyên đề</span>
+          <span id="rmod-overall-badge" class="text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-paper text-ink border border-slate-200">0 / 6 chuyên đề</span>
         </div>
 
         <!-- Mode 1: Lộ trình 6 Chuyên đề (Học -> Trắc nghiệm -> Tự viết) -->
@@ -1088,11 +1088,11 @@
               <span class="v383-hub-tile-top">
                 <span class="flex items-center gap-1.5 min-w-0">
                   <span class="v383-hub-dot bg-amber-500" aria-hidden="true"></span>
-                  <span class="truncate">Học cùng Cú</span>
+                  <span class="truncate">Học cùng</span>
                 </span>
-                <span class="text-[10px] font-bold text-amber-700 dark:text-amber-300 shrink-0">Pomodoro</span>
+                <span class="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 shrink-0">25 phút</span>
               </span>
-              <span id="v381-hero-tea-badge" class="v383-hub-tile-sub">0 tách trà · 0/8 bảo vật</span>
+              <span id="v381-hero-tea-badge" class="v383-hub-tile-sub">0 tách trà · 0/8 đồ</span>
             </button>
 
             <button type="button" id="v382-weekend-open-btn" class="v383-hub-tile">
@@ -1110,11 +1110,11 @@
               <span class="v383-hub-tile-top">
                 <span class="flex items-center gap-1.5 min-w-0">
                   <span class="v383-hub-dot bg-rose-600" aria-hidden="true"></span>
-                  <span class="truncate">Bưu tá Cú Mực</span>
+                  <span class="truncate">Bưu tá Cú</span>
                 </span>
                 <span id="v380-postbox-unread-badge" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold leading-none shrink-0">1</span>
               </span>
-              <span class="v383-hub-tile-sub">12 lá thư tay &amp; 12 con tem</span>
+              <span class="v383-hub-tile-sub">12 thư tay · 12 tem</span>
             </button>
 
             <button type="button" id="v380-owl-mood-btn" class="v383-hub-tile">
@@ -1125,7 +1125,7 @@
                 </span>
                 <span class="text-[10px] font-semibold text-muted shrink-0">Đổi</span>
               </span>
-              <span id="v380-owl-mood-label" class="v383-hub-tile-sub">Check-in 1 chạm hôm nay</span>
+              <span id="v380-owl-mood-label" class="v383-hub-tile-sub">Check-in hôm nay</span>
             </button>
           </div>
           <!-- Dải chạm nhanh đồ vật siêu gọn 1 dòng -->
@@ -1213,7 +1213,7 @@
               </div>
             </div>
             <div class="flex items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1 overflow-x-auto v300-no-scrollbar py-0.5">
+              <div id="v301-bgm-tracks-row" class="flex items-center gap-1 overflow-x-auto v300-no-scrollbar py-0.5">
                 <button type="button" data-bgm-idx="0" title="Studio: Mưa Đêm Toa Tàu · Lofi Piano" aria-label="Studio Mưa Đêm Toa Tàu" class="v301-track-btn is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg></button>
                 <button type="button" data-bgm-idx="1" title="Studio: Chiều Thu Ghibli · Guitar & Hộp nhạc" aria-label="Studio Chiều Thu Ghibli" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></button>
                 <button type="button" data-bgm-idx="2" title="Studio: Đêm Sao Tập Trung · Rhodes" aria-label="Studio Đêm Sao Tập Trung" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></button>
@@ -1599,7 +1599,7 @@
             <span class="flex items-center gap-2 min-w-0">
               <span aria-hidden="true">🚃</span>
               <span class="truncate">Chủ đề Nội thất Toa Tàu</span>
-              <span class="text-[11px] font-medium opacity-75 hidden sm:inline">· 3 phong cách không gian</span>
+              <span class="text-[11px] font-medium opacity-75 hidden sm:inline">· 6 phong cách không gian</span>
             </span>
             <span class="tv-drawer-chevron" aria-hidden="true">▼</span>
           </summary>
@@ -1641,27 +1641,77 @@
           </div>
         </details>
 
-        <div id="v21-wardrobe-panel" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">
-            <div>
-              <div class="text-sm font-bold text-ink">🗺️ Phong Cảnh Cửa Sổ &amp; Đồ Trang Trí Toa Tàu</div>
-              <p class="text-xs text-muted">Dùng <strong>Xu Toa Tàu (🪙)</strong> để mở khóa 12 phong cảnh màu nước, trộn cảnh đồng bộ và đồ bàn học — <em>không làm giảm Sao Hạng (⭐) hay Sao đổi quà Bố Mẹ</em>.</p>
+        <!-- v39.28: Thanh Xu & Tiến độ Sưu tầm gọn gàng -->
+        <div id="v21-wardrobe-panel" class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink">🪙 Kho Sưu Tầm Toa Tàu</div>
+              <p class="text-[11.5px] text-muted">Dùng <strong>Xu Toa Tàu (🪙)</strong> mở 18 phong cảnh, 6 đĩa nhạc Studio &amp; 16 đồ trang trí — <em>không giảm Sao Hạng (⭐)</em>.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span id="v26-room-owned-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-ink">Đã mở: 3/28</span>
+              <span id="v26-room-owned-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-ink">Đã mở: 3/40</span>
               <span id="v21-wardrobe-avail" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">Đang có: 0🪙</span>
             </div>
           </div>
-          <!-- v39.27: 3 Bộ Combo Hành Trình & Bộ lọc 3 nhóm -->
-          <div id="v272-combo-strip" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
-          <div id="v272-wardrobe-filters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc nhóm trang trí toa tàu">
-            <button type="button" data-w-filter="all" class="v272-w-filter-btn is-active">Tất cả (28)</button>
-            <button type="button" data-w-filter="scenery" class="v272-w-filter-btn">🗺️ Phong cảnh (12)</button>
-            <button type="button" data-w-filter="cabin" class="v272-w-filter-btn">🪑 Đồ toa tàu (12)</button>
-            <button type="button" data-w-filter="ambient" class="v272-w-filter-btn">🦊 Thú cưng &amp; Ngoại cảnh (4)</button>
-          </div>
-          <div id="v21-wardrobe-grid" class="space-y-3"></div>
         </div>
+
+        <!-- v39.28: Ngăn cuộn gọn 1 — Kho 18 Phong Cảnh Cửa Sổ -->
+        <details id="v3928-drawer-scenery" class="tv-mobile-drawer">
+          <summary class="tv-mobile-drawer-summary">
+            <span class="flex items-center gap-2 min-w-0">
+              <span aria-hidden="true">🗺️</span>
+              <span class="truncate">Kho 18 Phong Cảnh Cửa Sổ</span>
+            </span>
+            <span id="v3928-pill-scenery" class="v3928-drawer-pill">3/18</span>
+            <span class="tv-drawer-chevron" aria-hidden="true">▼</span>
+          </summary>
+          <div class="tv-mobile-drawer-body">
+            <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-3">
+              <div id="v3928-scenery-grid" class="space-y-3"></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- v39.28: Ngăn cuộn gọn 2 — Kho Đĩa Nhạc Studio (Mua thêm) -->
+        <details id="v3928-drawer-bgm" class="tv-mobile-drawer">
+          <summary class="tv-mobile-drawer-summary">
+            <span class="flex items-center gap-2 min-w-0">
+              <span aria-hidden="true">🎵</span>
+              <span class="truncate">Kho Đĩa Nhạc Studio (Mua thêm)</span>
+            </span>
+            <span id="v3928-pill-bgm" class="v3928-drawer-pill">0/6</span>
+            <span class="tv-drawer-chevron" aria-hidden="true">▼</span>
+          </summary>
+          <div class="tv-mobile-drawer-body">
+            <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+              <div class="text-[11.5px] text-muted">6 bản hòa tấu <strong>Studio Master (90 giây)</strong> sáng tác riêng cho Trạm Văn. Bấm <strong>🎧 Nghe thử</strong> miễn phí 12 giây trước khi mở khóa — mua xong tự động thêm vào <em>Trạm Nhạc Học Bài</em>!</div>
+              <div id="v3928-bgm-shop-grid" class="space-y-2"></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- v39.28: Ngăn cuộn gọn 3 — Đồ Trang Trí Toa Tàu & 3 Bộ Combo -->
+        <details id="v3928-drawer-decor" class="tv-mobile-drawer">
+          <summary class="tv-mobile-drawer-summary">
+            <span class="flex items-center gap-2 min-w-0">
+              <span aria-hidden="true">🪑</span>
+              <span class="truncate">Đồ Trang Trí Toa Tàu &amp; 3 Bộ Combo</span>
+            </span>
+            <span id="v3928-pill-decor" class="v3928-drawer-pill">0/16</span>
+            <span class="tv-drawer-chevron" aria-hidden="true">▼</span>
+          </summary>
+          <div class="tv-mobile-drawer-body">
+            <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-3">
+              <div id="v272-combo-strip" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+              <div id="v272-wardrobe-filters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc nhóm đồ trang trí toa tàu">
+                <button type="button" data-w-filter="all" class="v272-w-filter-btn is-active">Tất cả (16)</button>
+                <button type="button" data-w-filter="cabin" class="v272-w-filter-btn">🪑 Đồ toa tàu (12)</button>
+                <button type="button" data-w-filter="ambient" class="v272-w-filter-btn">🦊 Thú cưng &amp; Ngoại cảnh (4)</button>
+              </div>
+              <div id="v21-wardrobe-grid" class="space-y-3"></div>
+            </div>
+          </div>
+        </details>
 
         <!-- v26.2 Chặng C: Album 12 Bưu thiếp Văn học 9+ -->
         
@@ -1922,12 +1972,12 @@
           <p class="text-sm text-muted mt-0.5">Phòng khám 20 ca cứu điểm thực chiến, kho 50 dẫn chứng xác thực và nhánh phân hóa 9+.</p>
         </div>
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-notebook p-1.5 rounded-xl w-full">
-          <button type="button" data-hb-view="guide" class="hb-view-btn hb-guide-featured px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Cẩm nang 8–9đ</button>
-          <button type="button" data-hb-view="clinic" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">Phòng khám (20)</button>
-          <button type="button" data-hb-view="fixquiz" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Thử cứu câu</button>
-          <button type="button" data-hb-view="mistakes" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Sổ lỗi (<span id="mistake-count-badge">0</span>)</button>
-          <button type="button" data-hb-view="evidence" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Dẫn chứng (50)</button>
-          <button type="button" data-hb-view="adv9" class="hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-royal hover:text-ink">Nhánh 9+</button>
+          <button type="button" data-hb-view="guide" class="hb-view-btn hb-guide-featured px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm transition-all">Cẩm nang</button>
+          <button type="button" data-hb-view="clinic" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-semibold bg-white text-ink shadow-sm">Khám (20)</button>
+          <button type="button" data-hb-view="fixquiz" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium text-muted hover:text-ink">Cứu câu</button>
+          <button type="button" data-hb-view="mistakes" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium text-muted hover:text-ink">Sổ lỗi (<span id="mistake-count-badge">0</span>)</button>
+          <button type="button" data-hb-view="evidence" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium text-muted hover:text-ink">Dẫn chứng</button>
+          <button type="button" data-hb-view="adv9" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium text-royal hover:text-ink">Nhánh 9+</button>
         </div>
       </div>
 
@@ -10916,7 +10966,7 @@ Trình bày ngắn gọn, rõ ràng:
           if (!w) { window.print(); return; }
           const content = document.getElementById('guide-content-area')?.innerHTML || '';
           const sec = GUIDE_DATA[appState.guideView || 'core'];
-          w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>${sec.title}</title><style>body{font-family:system-ui,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;color:#222;line-height:1.6}h2,h3{margin-top:18px}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;font-size:13px}button,#guide-quick-quiz{display:none}</style></head><body><h2>Trạm Văn — ${sec.title}</h2>${content}<script>window.print();<\/script></body></html>`);
+          w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>${sec.title}</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>body{font-family:'Be Vietnam Pro',system-ui,sans-serif;max-width:760px;margin:28px auto;padding:0 18px;color:#1C1917;line-height:1.7}h1,h2,h3,.font-serif{font-family:'Lora',Georgia,serif;line-height:1.78}h2,h3{margin-top:20px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #d6d3cd;padding:7px 9px;text-align:left;font-size:13px}button,#guide-quick-quiz{display:none}</style></head><body><h2>Trạm Văn — ${sec.title}</h2>${content}<script>window.print();<\/script></body></html>`);
           w.document.close();
         });
       }
@@ -10926,7 +10976,7 @@ Trình bày ngắn gọn, rõ ràng:
     
     // ===================== v20.4 MOTIVATION ENGINE (PA1 → PA7) =====================
     const APP_THEMES = [
-      { id: 'sunplay', name: 'Ga Nắng Sáng', cost: 0, bg: '#F3F7FC', accent: '#2563EB', text: '#1E293B', desc: 'Tươi vui · Nút nổi 3D' },
+      { id: 'sunplay', name: 'Giấy Văn Sáng', cost: 0, bg: '#FAF8F3', accent: '#1E3A5F', text: '#1C1917', desc: 'Giấy sáng · Mực Xanh Cửu Long' },
       { id: 'lofi', name: 'Trạm Tàu Đêm', cost: 0, bg: '#171926', accent: '#F4B860', text: '#F1EDE4', desc: 'Lo-fi chàm ấm · Học tối' },
       { id: 'cream', name: 'Giấy Kem', cost: 0, bg: '#F6F3EC', accent: '#2B547E', text: '#292524', desc: 'Vở cổ điển dịu mắt' },
       { id: 'matcha', name: 'Xanh Matcha', cost: 80, bg: '#EDF3EE', accent: '#1D5C43', text: '#1A2B22', desc: 'Thư viện thanh mát' },
@@ -11081,7 +11131,7 @@ Trình bày ngắn gọn, rõ ràng:
       appState.activeTheme = valid;
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute('content', valid === 'lofi' ? '#171926' : (valid === 'night' ? '#12151E' : (valid === 'sunplay' ? '#2563EB' : '#183152')));
+        metaTheme.setAttribute('content', valid === 'lofi' ? '#171926' : (valid === 'night' ? '#12151E' : (valid === 'sunplay' ? '#1E3A5F' : '#183152')));
       }
     }
 
@@ -12844,29 +12894,33 @@ Trình bày ngắn gọn, rõ ràng:
         });
       }
 
-      const wf = window._v272WardrobeFilter || 'all';
+      // v39.28: Render 18 Phong Cảnh vào ngăn cuộn gọn #v3928-scenery-grid
+      const scGrid = document.getElementById('v3928-scenery-grid') || grid;
+      const mixBarHtml = `
+        <div class="v3927-mix-bar">
+          <div class="v3927-mode-pills">
+            <button type="button" data-set-scmode="auto" class="v3927-mode-btn ${scMode === 'auto' ? 'is-active' : ''}">🕒 Tự động</button>
+            <button type="button" data-set-scmode="mix" class="v3927-mode-btn ${scMode === 'mix' ? 'is-active' : ''}">🔀 Trộn cảnh (${mixList.length})</button>
+            <button type="button" data-set-scmode="fixed" class="v3927-mode-btn ${scMode === 'fixed' ? 'is-active' : ''}">🔒 Giữ 1 cảnh</button>
+          </div>
+          ${(scMode === 'mix' || scMode === 'auto') ? '<button type="button" id="v3927-quick-next-scenery" class="v3927-next-btn">⏭️ Đổi cảnh ngay</button>' : ''}
+        </div>`;
+      if (scGrid !== grid) {
+        scGrid.innerHTML = `
+          <div class="space-y-2.5">
+            ${mixBarHtml}
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${allSceneries.map(renderSceneryCard).join('')}</div>
+          </div>`;
+      }
+
+      // v39.28: Render Kho Đĩa Nhạc Studio vào ngăn cuộn gọn #v3928-bgm-shop-grid
+      if (typeof window.renderV3928BgmShop === 'function') window.renderV3928BgmShop();
+
+      // Render Đồ Trang Trí Toa Tàu vào ngăn cuộn gọn #v21-wardrobe-grid
+      const wf = (window._v272WardrobeFilter === 'cabin' || window._v272WardrobeFilter === 'ambient') ? window._v272WardrobeFilter : 'all';
       const cabin = OWL_ACCESSORIES.filter(x => x.group === 'cabin');
       const ambient = OWL_ACCESSORIES.filter(x => x.group === 'ambient');
       const sections = [];
-      if (wf === 'all' || wf === 'scenery') {
-        const mixBarHtml = `
-          <div class="v3927-mix-bar">
-            <div class="v3927-mode-pills">
-              <button type="button" data-set-scmode="auto" class="v3927-mode-btn ${scMode === 'auto' ? 'is-active' : ''}">🕒 Tự động</button>
-              <button type="button" data-set-scmode="mix" class="v3927-mode-btn ${scMode === 'mix' ? 'is-active' : ''}">🔀 Trộn cảnh (${mixList.length})</button>
-              <button type="button" data-set-scmode="fixed" class="v3927-mode-btn ${scMode === 'fixed' ? 'is-active' : ''}">🔒 Giữ 1 cảnh</button>
-            </div>
-            ${(scMode === 'mix' || scMode === 'auto') ? '<button type="button" id="v3927-quick-next-scenery" class="v3927-next-btn">⏭️ Đổi cảnh ngay</button>' : ''}
-          </div>`;
-        sections.push(`
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-[11px] font-bold text-muted uppercase tracking-wider">🗺️ Kho 12 Phong Cảnh Cửa Sổ (${ownedSceneries.length}/${allSceneries.length} đã mở)</div>
-            </div>
-            ${mixBarHtml}
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${allSceneries.map(renderSceneryCard).join('')}</div>
-          </div>`);
-      }
       if (wf === 'all' || wf === 'cabin') {
         sections.push(`<div class="space-y-1.5"><div class="text-[11px] font-bold text-muted uppercase tracking-wider">🪑 Đồ bàn học &amp; Toa tàu (${cabin.length} món)</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${cabin.map(renderCard).join('')}</div></div>`);
       }
@@ -12875,8 +12929,8 @@ Trình bày ngắn gọn, rõ ràng:
       }
       grid.innerHTML = sections.join('');
 
-      // Bind Scenic Mix Mode Bar
-      grid.querySelectorAll('[data-set-scmode]').forEach(btn => {
+      // Bind Scenic Mix Mode Bar (inside #v3928-scenery-grid)
+      scGrid.querySelectorAll('[data-set-scmode]').forEach(btn => {
         btn.addEventListener('click', () => {
           const mode = btn.dataset.setScmode;
           if (!['auto', 'mix', 'fixed'].includes(mode)) return;
@@ -12900,7 +12954,7 @@ Trình bày ngắn gọn, rõ ràng:
         });
       });
 
-      grid.querySelector('#v3927-quick-next-scenery')?.addEventListener('click', () => {
+      scGrid.querySelector('#v3927-quick-next-scenery')?.addEventListener('click', () => {
         if (typeof window.advanceV3927Scenery === 'function') {
           window.advanceV3927Scenery('window');
           setTimeout(() => renderOwlWardrobe(), 420);
@@ -12908,7 +12962,7 @@ Trình bày ngắn gọn, rõ ràng:
       });
 
       // Bind Scenery Preview ("👁️ Thử")
-      grid.querySelectorAll('[data-preview-scenery]').forEach(btn => {
+      scGrid.querySelectorAll('[data-preview-scenery]').forEach(btn => {
         btn.addEventListener('click', (ev) => {
           ev.stopPropagation();
           if (typeof window.previewV3925CabinOrSkin === 'function') {
@@ -12918,7 +12972,7 @@ Trình bày ngắn gọn, rõ ràng:
       });
 
       // Bind Scenery Mix Toggle ("🔀 Trộn")
-      grid.querySelectorAll('[data-mix-scenery]').forEach(btn => {
+      scGrid.querySelectorAll('[data-mix-scenery]').forEach(btn => {
         btn.addEventListener('click', (ev) => {
           ev.stopPropagation();
           const sid = btn.dataset.mixScenery;
@@ -12944,7 +12998,7 @@ Trình bày ngắn gọn, rõ ràng:
       });
 
       // Bind Scenery Select / Unlock
-      grid.querySelectorAll('.v3927-scenery-btn').forEach(btn => {
+      scGrid.querySelectorAll('.v3927-scenery-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const sid = btn.dataset.sceneryId;
           const sc = window.getV3927SceneryById(sid);
@@ -12973,6 +13027,7 @@ Trình bày ngắn gọn, rõ ràng:
             appState.coinsSpent = (Number(appState.coinsSpent) || 0) + sc.cost;
             appState.owlOwnedSceneries.push(sid);
             if (!appState.owlSceneryMix.includes(sid)) appState.owlSceneryMix.push(sid);
+            if (appState.owlSceneryMode === 'auto') appState.owlSceneryMode = 'fixed';
             appState.owlSceneryId = sid;
             saveState();
             if (typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
@@ -14898,9 +14953,19 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const avail = typeof getTotalEarnedStars === 'function' ? getTotalEarnedStars() : 0;
         const ownedProps = Array.isArray(appState.owlAccessories) ? appState.owlAccessories.filter(id => OWL_ACCESSORIES.some(x => x.id === id)).length : 0;
         const ownedSc = Array.isArray(appState.owlOwnedSceneries) ? appState.owlOwnedSceneries.length : 3;
-        const owned = ownedProps + ownedSc;
+        const ownedBgm = Array.isArray(appState.owlOwnedBgm) ? appState.owlOwnedBgm.length : 0;
+        const totalProps = Array.isArray(OWL_ACCESSORIES) ? OWL_ACCESSORIES.length : 16;
+        const totalSc = Array.isArray(window.V3927_SCENERIES) ? window.V3927_SCENERIES.length : 18;
+        const totalBgm = Array.isArray(window.V3928_PRO_BGM) ? window.V3928_PRO_BGM.length : 6;
+        const owned = ownedProps + ownedSc + ownedBgm;
         const equipped = Array.isArray(appState.owlEquipped) ? appState.owlEquipped.filter(id => OWL_ACCESSORIES.some(x => x.id === id)).length : 0;
-        const totalItems = (Array.isArray(OWL_ACCESSORIES) ? OWL_ACCESSORIES.length : 16) + (Array.isArray(window.V3927_SCENERIES) ? window.V3927_SCENERIES.length : 12);
+        const totalItems = totalProps + totalSc + totalBgm;
+        const pillSc = document.getElementById('v3928-pill-scenery');
+        if (pillSc) pillSc.textContent = `${ownedSc}/${totalSc}`;
+        const pillBgm = document.getElementById('v3928-pill-bgm');
+        if (pillBgm) pillBgm.textContent = `${ownedBgm}/${totalBgm}`;
+        const pillDecor = document.getElementById('v3928-pill-decor');
+        if (pillDecor) pillDecor.textContent = `${ownedProps}/${totalProps}`;
 
         // Quest progress for arcade badge
         let doneQ = 0;
@@ -14925,7 +14990,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         if (roomHint) {
           roomHint.textContent = equipped > 0
             ? `Đang bày ${equipped} món trong toa · Chạm trực tiếp vào đồ trên khung toa tàu phía trên để tương tác.`
-            : 'Chưa gắn món nào · Mở khóa & chạm để mặc đồ cho Cú Mực hoặc bày lên bàn học.';
+            : 'Chưa bày món nào · Mở khóa & chạm để chọn Phong cảnh cửa sổ hoặc bày đồ lên bàn học.';
         }
       };
 
@@ -16964,7 +17029,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const hdrBtn = document.getElementById('v302-header-bgm-btn');
         if (titleEl) titleEl.textContent = track.title;
         if (toggleBtn) toggleBtn.innerHTML = _v301Playing ? V308_SVG_PAUSE : V308_SVG_PLAY;
-        if (loopBtn) loopBtn.textContent = _v301LoopOne ? '🔂 Lặp 1 bài' : '🔁 Vòng 7 bài';
+        if (loopBtn) { loopBtn.textContent = _v301LoopOne ? '🔂 Lặp 1 bài' : ('🔁 Vòng ' + V301_BGM_TRACKS.length + ' bài'); loopBtn.title = 'Đổi chế độ lặp: Vòng ' + V301_BGM_TRACKS.length + ' bài / Lặp 1 bài'; }
         if (hdrBtn) {
           const isMuted = !!appState.bgmUserPaused;
           hdrBtn.innerHTML = isMuted
@@ -16977,6 +17042,8 @@ ${tier.icon} Danh hiệu: ${tier.name}
         document.querySelectorAll('.v301-track-btn').forEach(btn => {
           btn.classList.toggle('is-active', Number(btn.getAttribute('data-bgm-idx')) === _v301TrackIdx);
         });
+        window._v3928CurrentTrackId = _v301Playing && track ? track.id : '';
+        if (typeof window.refreshV3928BgmPlayingState === 'function') window.refreshV3928BgmPlayingState();
       }
 
       window.stopV301Bgm = function(userInitiated) {
@@ -17011,6 +17078,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         appState.bgmUserPaused = false;
         appState.bgmTrack = _v301TrackIdx;
         saveState();
+        if (typeof window.stopV3928BgmPreview === 'function') window.stopV3928BgmPreview(true);
         if (typeof stopV283ChillAudio === 'function') stopV283ChillAudio();
         const track = V301_BGM_TRACKS[_v301TrackIdx];
         const audio = document.getElementById('v301-bgm-audio');
@@ -17116,7 +17184,221 @@ ${tier.icon} Danh hiệu: ${tier.name}
         document.addEventListener('keydown', _v305WakeFn, true);
       }
 
+
+      // ===================== v39.28: KHO 6 ĐĨA NHẠC STUDIO MUA THÊM =====================
+      const V301_BASE_STUDIO_TRACKS = V301_BGM_TRACKS.slice(0, 6);
+      const V301_LOFI_SYNTH_TRACK = V301_BGM_TRACKS[6];
+      window.V301_BGM_TRACKS = V301_BGM_TRACKS;
+
+      window.V3928_PRO_BGM = [
+        { id: 'bgm_pro1', icon: '🎻', name: 'Giao Hưởng Mùa Hạ Ghibli',    title: '🎻 Giao Hưởng Mùa Hạ Ghibli · Studio Master',    src: './audio/bgm_pro1.m4a', cost: 60,  gradient: 'linear-gradient(135deg,#34d399,#059669)', desc: 'Grand Piano & dàn dây Strings trong trẻo kiểu Joe Hisaishi — truyền năng lượng ôn bài.' },
+        { id: 'bgm_pro2', icon: '🏮', name: 'Đêm Đèn Lồng Sông Hoài',      title: '🏮 Đêm Đèn Lồng Sông Hoài · Studio Master',      src: './audio/bgm_pro2.m4a', cost: 75,  gradient: 'linear-gradient(135deg,#f59e0b,#b45309)', desc: 'Sáo trúc, Đàn hạc & Piano ngũ cung dịu dàng — thấm đẫm cảm hứng văn học Việt.' },
+        { id: 'bgm_pro3', icon: '☕', name: 'Quán Cà Phê Mưa Rơi',         title: '☕ Quán Cà Phê Mưa Rơi · Studio Master',         src: './audio/bgm_pro3.m4a', cost: 85,  gradient: 'linear-gradient(135deg,#78716c,#44403c)', desc: 'Warm Rhodes, Upright Bass & trống chổi Jazz ấm áp cho những buổi chiều mưa.' },
+        { id: 'bgm_pro4', icon: '🌸', name: 'Bản Waltz Hoa Anh Đào',       title: '🌸 Bản Waltz Hoa Anh Đào · Studio Master',       src: './audio/bgm_pro4.m4a', cost: 95,  gradient: 'linear-gradient(135deg,#f472b6,#db2777)', desc: 'Piano nhịp 3/4, Violin & Celesta bay bổng — lý tưởng khi viết mở bài & cảm thụ.' },
+        { id: 'bgm_pro5', icon: '🔥', name: 'Lò Sưởi Đêm Tuyết',           title: '🔥 Lò Sưởi Đêm Tuyết · Studio Master',           src: './audio/bgm_pro5.m4a', cost: 110, gradient: 'linear-gradient(135deg,#ea580c,#9a3412)', desc: 'Guitar thùng fingerstyle & Cello trầm ấm — giữ tập trung sâu cho bài nghị luận dài.' },
+        { id: 'bgm_pro6', icon: '🌌', name: 'Chuyến Tàu Dải Ngân Hà',      title: '🌌 Chuyến Tàu Dải Ngân Hà · Studio Master',      src: './audio/bgm_pro6.m4a', cost: 135, gradient: 'linear-gradient(135deg,#6366f1,#312e81)', desc: 'Felt Piano, Pad cực quang & chuông sao huyền ảo — đỉnh cao Chill học đêm.' }
+      ];
+
+      window.ensureV3928MusicState = function() {
+        if (typeof appState === 'undefined' || !appState) return [];
+        if (!Array.isArray(appState.owlOwnedBgm)) appState.owlOwnedBgm = [];
+        return appState.owlOwnedBgm;
+      };
+
+      window._v3928PreviewAudio = null;
+      window._v3928PreviewTimer = null;
+      window._v3928PreviewId = '';
+
+      window.stopV3928BgmPreview = function(silent) {
+        if (window._v3928PreviewTimer) { clearTimeout(window._v3928PreviewTimer); window._v3928PreviewTimer = null; }
+        if (window._v3928PreviewAudio) {
+          try { window._v3928PreviewAudio.pause(); window._v3928PreviewAudio.currentTime = 0; } catch (e) {}
+        }
+        const had = !!window._v3928PreviewId;
+        window._v3928PreviewId = '';
+        if (had && !silent && typeof window.refreshV3928BgmPlayingState === 'function') {
+          window.refreshV3928BgmPlayingState();
+        }
+      };
+
+      window.previewV3928ProTrack = function(id) {
+        const item = window.V3928_PRO_BGM.find(x => x.id === id);
+        if (!item) return;
+        if (window._v3928PreviewId === id) {
+          window.stopV3928BgmPreview(false);
+          return;
+        }
+        window.stopV3928BgmPreview(true);
+        if (_v301Playing && typeof window.stopV301Bgm === 'function') window.stopV301Bgm(false);
+        if (!window._v3928PreviewAudio) {
+          window._v3928PreviewAudio = new Audio();
+          window._v3928PreviewAudio.preload = 'none';
+        }
+        const pa = window._v3928PreviewAudio;
+        const volEl = document.getElementById('v301-bgm-vol');
+        pa.volume = Math.min(1, Math.max(0.15, (volEl ? Number(volEl.value) : 65) / 100));
+        pa.src = item.src;
+        pa.currentTime = 0;
+        window._v3928PreviewId = id;
+        if (typeof window.refreshV3928BgmPlayingState === 'function') window.refreshV3928BgmPlayingState();
+        pa.play().then(() => {
+          showToast(`🎧 Đang nghe thử 12s: ${item.icon} ${item.name}`);
+        }).catch(() => {});
+        window._v3928PreviewTimer = setTimeout(() => {
+          window.stopV3928BgmPreview(false);
+        }, 12000);
+      };
+
+      window.syncV3928BgmTracks = function() {
+        const owned = window.ensureV3928MusicState();
+        const ownedPro = window.V3928_PRO_BGM
+          .filter(x => owned.includes(x.id))
+          .map(x => ({
+            id: x.id,
+            title: x.title,
+            src: x.src,
+            icon: x.icon,
+            name: x.name,
+            isStudio: true,
+            isPro: true,
+            chords: V308_LOFI_MIX_CHORDS,
+            tempoMs: 3600
+          }));
+        const curTrackId = (V301_BGM_TRACKS[_v301TrackIdx] || {}).id || '';
+        V301_BGM_TRACKS.length = 0;
+        V301_BASE_STUDIO_TRACKS.forEach(t => V301_BGM_TRACKS.push(t));
+        ownedPro.forEach(t => V301_BGM_TRACKS.push(t));
+        V301_BGM_TRACKS.push(V301_LOFI_SYNTH_TRACK);
+        if (curTrackId) {
+          const newIdx = V301_BGM_TRACKS.findIndex(t => t.id === curTrackId);
+          if (newIdx >= 0) _v301TrackIdx = newIdx;
+        }
+        if (_v301TrackIdx >= V301_BGM_TRACKS.length) _v301TrackIdx = 0;
+
+        // Cập nhật hàng nút chọn bài trong Trạm Nhạc Học Bài
+        const row = document.getElementById('v301-bgm-tracks-row');
+        if (row) {
+          row.querySelectorAll('.v3928-pro-track-chip').forEach(el => el.remove());
+          const lofiBtn = row.querySelector('[aria-label="Lo-fi Chill Tổng Hợp"]');
+          ownedPro.forEach((tr, i) => {
+            const idx = V301_BASE_STUDIO_TRACKS.length + i;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'v301-track-btn v3928-pro-track-chip';
+            btn.setAttribute('data-bgm-idx', String(idx));
+            btn.setAttribute('title', tr.title);
+            btn.setAttribute('aria-label', tr.name);
+            btn.innerHTML = `<span style="font-size:13px;line-height:1;">${tr.icon}</span>`;
+            btn.addEventListener('click', () => window.playV301Track(idx, false));
+            if (lofiBtn) row.insertBefore(btn, lofiBtn);
+            else row.appendChild(btn);
+          });
+          if (lofiBtn) {
+            const lofiIdx = V301_BGM_TRACKS.length - 1;
+            lofiBtn.setAttribute('data-bgm-idx', String(lofiIdx));
+          }
+        }
+        const stEl = document.getElementById('v301-bgm-status');
+        if (stEl && !_v301Playing) {
+          stEl.textContent = ownedPro.length > 0
+            ? `6 bài gốc + ${ownedPro.length} đĩa Studio + 1 Lo-fi Chill · Chạm để nghe`
+            : '6 bài Studio + 1 Lo-fi Chill · Chạm để nghe';
+        }
+        updateV301BgmUI();
+      };
+
+      window.playV3928ProTrack = function(id) {
+        window.syncV3928BgmTracks();
+        const idx = V301_BGM_TRACKS.findIndex(t => t.id === id);
+        if (idx >= 0) {
+          window.playV301Track(idx, false);
+          const item = window.V3928_PRO_BGM.find(x => x.id === id);
+          if (item) showToast(`🎵 Đang phát: ${item.icon} ${item.name}`);
+        }
+      };
+
+      window.refreshV3928BgmPlayingState = function() {
+        const box = document.getElementById('v3928-bgm-shop-grid');
+        if (!box) return;
+        box.querySelectorAll('.v3928-bgm-card').forEach(card => {
+          const id = card.getAttribute('data-pro-bgm-id');
+          const isPlay = _v301Playing && window._v3928CurrentTrackId === id;
+          const isPrev = window._v3928PreviewId === id;
+          card.classList.toggle('is-playing', isPlay);
+          card.classList.toggle('is-previewing', isPrev);
+          const pBtn = card.querySelector('[data-preview-bgm]');
+          if (pBtn) {
+            pBtn.classList.toggle('is-active', isPrev);
+            pBtn.textContent = isPrev ? '⏹️ Dừng thử' : '🎧 Nghe thử';
+          }
+          const playBtn = card.querySelector('[data-play-bgm]');
+          if (playBtn) {
+            playBtn.textContent = isPlay ? '🔊 Đang phát' : '▶ Phát ngay';
+          }
+        });
+      };
+
+      window.renderV3928BgmShop = function() {
+        const box = document.getElementById('v3928-bgm-shop-grid');
+        if (!box) return;
+        const owned = window.ensureV3928MusicState();
+        const avail = typeof getAvailableCoins === 'function' ? getAvailableCoins() : 0;
+        box.innerHTML = window.V3928_PRO_BGM.map(item => {
+          const isOwned = owned.includes(item.id);
+          const isPlay = _v301Playing && window._v3928CurrentTrackId === item.id;
+          const isPrev = window._v3928PreviewId === item.id;
+          const canBuy = !isOwned && avail >= item.cost;
+          const actionHtml = isOwned
+            ? `<button type="button" data-play-bgm="${item.id}" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold whitespace-nowrap ${isPlay ? 'bg-indigo-600 text-white' : 'bg-emerald-600 text-white'}">${isPlay ? '🔊 Đang phát' : '▶ Phát ngay'}</button>`
+            : `<button type="button" data-preview-bgm="${item.id}" class="v3928-bgm-preview-btn ${isPrev ? 'is-active' : ''}">${isPrev ? '⏹️ Dừng thử' : '🎧 Nghe thử'}</button>
+               <button type="button" data-buy-bgm="${item.id}" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold whitespace-nowrap ${canBuy ? 'bg-amber-500 text-white' : 'bg-slate-200/85 text-slate-600'}">Mở ${item.cost} 🪙</button>`;
+          return `
+            <div class="v3928-bgm-card ${isPlay ? 'is-playing' : ''} ${isPrev ? 'is-previewing' : ''}" data-pro-bgm-id="${item.id}">
+              <div class="v3928-vinyl-disc" style="background:${item.gradient};" aria-hidden="true">${item.icon}</div>
+              <div class="min-w-0 flex-1">
+                <div class="v3928-bgm-title truncate">${item.name}</div>
+                <div class="v3928-bgm-desc">${item.desc}</div>
+              </div>
+              <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0">
+                ${actionHtml}
+              </div>
+            </div>`;
+        }).join('');
+
+        box.querySelectorAll('[data-preview-bgm]').forEach(btn => {
+          btn.addEventListener('click', () => window.previewV3928ProTrack(btn.dataset.previewBgm));
+        });
+        box.querySelectorAll('[data-play-bgm]').forEach(btn => {
+          btn.addEventListener('click', () => window.playV3928ProTrack(btn.dataset.playBgm));
+        });
+        box.querySelectorAll('[data-buy-bgm]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.buyBgm;
+            const item = window.V3928_PRO_BGM.find(x => x.id === id);
+            if (!item) return;
+            const curAvail = typeof getAvailableCoins === 'function' ? getAvailableCoins() : 0;
+            if (curAvail < item.cost) {
+              showToast(`Bạn cần thêm ${item.cost - curAvail}🪙 Xu Toa Tàu để mở đĩa nhạc ${item.icon} ${item.name} nhé!`);
+              if (typeof StudyFX !== 'undefined') StudyFX.play('wrong');
+              return;
+            }
+            window.stopV3928BgmPreview(true);
+            appState.coinsSpent = (Number(appState.coinsSpent) || 0) + item.cost;
+            const list = window.ensureV3928MusicState();
+            if (!list.includes(id)) list.push(id);
+            saveState();
+            window.syncV3928BgmTracks();
+            if (typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+            window.playV3928ProTrack(id);
+            renderMotivationHub();
+            renderOwlWardrobe();
+            showToast(`🎉 Đã mở khóa ${item.icon} ${item.name} & thêm vào Trạm Nhạc Học Bài!`);
+          });
+        });
+      };
+
       function initV301StudyBgm() {
+        window.syncV3928BgmTracks();
         if (typeof appState.bgmTrack === 'number') _v301TrackIdx = appState.bgmTrack % V301_BGM_TRACKS.length;
         if (typeof appState.bgmLoopOne === 'boolean') _v301LoopOne = appState.bgmLoopOne;
         const volEl = document.getElementById('v301-bgm-vol');
@@ -17149,7 +17431,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
           saveState();
           const a = document.getElementById('v301-bgm-audio');
           if (a) a.loop = _v301LoopOne;
-          updateV301BgmUI(_v301Playing ? (_v301LoopOne ? 'Đang lặp lại bài này' : 'Đang phát vòng lặp 7 bài') : 'Đã đổi chế độ lặp');
+          updateV301BgmUI(_v301Playing ? (_v301LoopOne ? 'Đang lặp lại bài này' : ('Đang phát vòng lặp ' + V301_BGM_TRACKS.length + ' bài')) : 'Đã đổi chế độ lặp');
         });
 
         document.querySelectorAll('.v301-track-btn').forEach(btn => {
@@ -18420,7 +18702,13 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
     panoAutumn:       'images/owl/pano_autumn.webp',
     panoSnow:         'images/owl/pano_snow.webp',
     panoHoian:        'images/owl/pano_hoian.webp',
-    panoGalaxy:       'images/owl/pano_galaxy.webp'
+    panoGalaxy:       'images/owl/pano_galaxy.webp',
+    panoTeahill:      'images/owl/pano_teahill.webp',
+    panoRainbow:      'images/owl/pano_rainbow.webp',
+    panoLavender:     'images/owl/pano_lavender.webp',
+    panoLotus:        'images/owl/pano_lotus.webp',
+    panoVenice:       'images/owl/pano_venice.webp',
+    panoCloudsea:     'images/owl/pano_cloudsea.webp'
   };
 };
 
@@ -18437,7 +18725,13 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
       { id: 'autumn',     icon: '🍁', name: 'Rừng Lá Đỏ Mùa Thu',       shortName: 'Lá Đỏ',       stationBadge: 'Ga Rừng Lá Đỏ',           img: 'images/owl/pano_autumn.webp',     cost: 95,  timeSlot: 'dusk',  particle: 'leaves',   desc: 'Thung lũng rừng phong đỏ rực và vàng cam phản chiếu mặt suối thu.',   quote: '"Mùa thu dạy ta biết lắng lại để cảm nhận chiều sâu của từng vần thơ."' },
       { id: 'snow',       icon: '❄️', name: 'Làng Tuyết Đêm Đông',      shortName: 'Làng Tuyết',  stationBadge: 'Ga Làng Tuyết Đêm',       img: 'images/owl/pano_snow.webp',       cost: 110, timeSlot: 'night', particle: 'snow',     desc: 'Ngôi làng gỗ mái phủ tuyết trắng, ánh đèn cửa sổ ấm áp giữa tuyết rơi.', quote: '"Ngoài kia tuyết rơi khẽ khàng, trong toa ấm áp mình ôn thêm một chặng nhé!"' },
       { id: 'hoian',      icon: '🏮', name: 'Phố Cổ Đèn Lồng Hội An',   shortName: 'Hội An',      stationBadge: 'Ga Đèn Lồng Hội An',      img: 'images/owl/pano_hoian.webp',      cost: 140, timeSlot: 'dusk',  particle: 'lanterns', desc: 'Mái ngói rêu phong, đèn lồng rực rỡ và hoa đăng trôi trên sông Hoài.', quote: '"Ánh đèn lồng phố cổ thắp sáng cảm hứng cho những trang văn giàu hồn Việt."' },
-      { id: 'galaxy',     icon: '🌌', name: 'Đường Ray Dải Ngân Hà',    shortName: 'Ngân Hà',     stationBadge: 'Ga Dải Ngân Hà',          img: 'images/owl/pano_galaxy.webp',     cost: 180, timeSlot: 'night', particle: 'stars',    desc: 'Chuyến tàu xuyên biển mây tím, cực quang xanh và dải ngân hà rực sáng.', quote: '"Đích đến lớp 10 đang sáng như một vì sao phía trước — cùng tiến tới nhé!"' }
+      { id: 'galaxy',     icon: '🌌', name: 'Đường Ray Dải Ngân Hà',    shortName: 'Ngân Hà',     stationBadge: 'Ga Dải Ngân Hà',          img: 'images/owl/pano_galaxy.webp',     cost: 180, timeSlot: 'night', particle: 'stars',    desc: 'Chuyến tàu xuyên biển mây tím, cực quang xanh và dải ngân hà rực sáng.', quote: '"Đích đến lớp 10 đang sáng như một vì sao phía trước — cùng tiến tới nhé!"' },
+      { id: 'teahill',    icon: '🍃', name: 'Đồi Chè Sương Mai',        shortName: 'Đồi Chè',     stationBadge: 'Ga Đồi Chè Sương Mai',    img: 'images/owl/pano_teahill.webp',    cost: 50,  timeSlot: 'day',   particle: 'sunmotes', desc: 'Những triền đồi chè xanh mướt uốn lượn trong nắng sớm và biển sương mai.', quote: '"Hít một hơi hương chè sớm mát lành — đầu óc sáng rõ để viết bài thật mượt!"' },
+      { id: 'rainbow',    icon: '🌈', name: 'Cầu Vồng Sau Cơn Mưa',     shortName: 'Cầu Vồng',    stationBadge: 'Ga Thảo Nguyên Cầu Vồng', img: 'images/owl/pano_rainbow.webp',    cost: 60,  timeSlot: 'day',   particle: 'sunmotes', desc: 'Thảo nguyên xanh non lấp lánh giọt mưa dưới dải cầu vồng rực rỡ.', quote: '"Sau mỗi bài tập khó luôn có một cầu vồng tiến bộ đang chờ bạn phía trước!"' },
+      { id: 'lavender',   icon: '💜', name: 'Thung Lũng Hoa Oải Hương', shortName: 'Oải Hương',   stationBadge: 'Ga Thung Lũng Oải Hương', img: 'images/owl/pano_lavender.webp',   cost: 85,  timeSlot: 'dusk',  particle: 'petals',   desc: 'Biển hoa oải hương tím biếc trải dài tới chân trời hoàng hôn ấm áp.', quote: '"Thư thả như hương oải hương chiều — cảm thụ thơ ca sẽ tự nhiên tuôn chảy."' },
+      { id: 'lotus',      icon: '🪷', name: 'Đầm Sen Chiều Quê Việt',   shortName: 'Đầm Sen',     stationBadge: 'Ga Đầm Sen Quê Việt',     img: 'images/owl/pano_lotus.webp',      cost: 100, timeSlot: 'dusk',  particle: 'petals',   desc: 'Đầm sen hồng nở rộ bên lũy tre làng và mặt nước phản chiếu nắng chiều.', quote: '"Gần bùn mà chẳng hôi tanh mùi bùn — giữ nét chữ tinh khôi và luận điểm sắc bén nhé!"' },
+      { id: 'venice',     icon: '🌙', name: 'Phố Kênh Đào Đêm Trăng',   shortName: 'Kênh Đào',    stationBadge: 'Ga Kênh Đào Đêm Trăng',   img: 'images/owl/pano_venice.webp',     cost: 130, timeSlot: 'night', particle: 'glints',   desc: 'Phố cổ ven kênh soi bóng đèn vàng ấm áp và trăng tròn trên mặt nước đêm.', quote: '"Đêm thanh vắng bên dòng kênh ánh trăng — viết thêm một đoạn văn thật giàu cảm xúc!"' },
+      { id: 'cloudsea',   icon: '☁️', name: 'Biển Mây Bình Minh',       shortName: 'Biển Mây',    stationBadge: 'Ga Biển Mây Bình Minh',   img: 'images/owl/pano_cloudsea.webp',   cost: 160, timeSlot: 'day',   particle: 'sunmotes', desc: 'Chuyến tàu lướt trên biển mây bồng bềnh đón ánh bình minh vàng rực.', quote: '"Vươn cao trên biển mây bình minh — mục tiêu 9+ Văn vào 10 đang ở ngay tầm tay!"' }
     ];
 
     window.getV3927SceneryById = function getV3927SceneryById(id) {
@@ -18734,8 +19028,6 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
 
     // === v39.26 CHẶNG 3: BẢN ĐỒ ẢNH MÀU NƯỚC TỦ ĐỒ & HỆ THỐNG XEM THỬ 5 GIÂY ===
     window.getV3926AccessoryArt = function getV3926AccessoryArt(id) {
-      const wearIds = ['glasses', 'beret', 'scarf', 'bowtie', 'headphones', 'starglasses', 'cloak', 'crown'];
-      if (wearIds.includes(id)) return 'images/owl/wear_' + id + '.webp';
       return 'images/owl/prop_' + id + '.webp';
     };
 
