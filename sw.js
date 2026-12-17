@@ -1,12 +1,11 @@
 // =========================================================================
-// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v39.31)
+// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v40.2)
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v40.1'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
+const CACHE_VERSION = 'v40.2'; // v40.2: vá lỗi chặn script chính + các lỗi chức năng
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
-  './',
   './index.html',
   './manifest.json',
   './assets/tailwind.min.css',
@@ -21,6 +20,8 @@ const CORE_ASSETS = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './icons/icon.svg',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
   './images/owl/owl_study.webp',
   './images/owl/owl_celebrate.webp',
   './images/owl/owl_sleepy.webp',
@@ -208,18 +209,23 @@ self.addEventListener('fetch', (event) => {
 
   const isExternalUi = EXTERNAL_UI_HOSTS.some((h) => url.hostname === h || url.hostname.endsWith('.' + h));
   if (isSameOrigin || isExternalUi) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const networkFetch = fetch(req)
-          .then((res) => {
-            if (res && (res.status === 200 || res.type === 'opaque')) {
-              safeCachePut(event, req, res);
-            }
-            return res;
-          })
-          .catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
-        return cached || networkFetch;
+    // Stale-While-Revalidate: trả bản cache ngay, cập nhật nền.
+    // waitUntil được gọi đồng bộ ngay trong handler (gọi muộn sau khi respondWith xong sẽ bị InvalidStateError).
+    const networkFetch = fetch(req);
+    const cacheUpdate = networkFetch
+      .then((res) => {
+        if (res && (res.status === 200 || res.type === 'opaque')) {
+          const copy = res.clone();
+          return caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return undefined;
       })
+      .catch(() => {});
+    event.waitUntil(cacheUpdate);
+    event.respondWith(
+      caches.match(req).then((cached) =>
+        cached || networkFetch.catch(() => new Response('', { status: 503, statusText: 'Offline' }))
+      )
     );
   }
 });

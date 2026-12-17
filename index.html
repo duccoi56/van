@@ -87,7 +87,7 @@
         <button type="button" id="toggle-sound-btn" title="Bật / Tắt âm thanh hiệu ứng" class="whitespace-nowrap px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors inline-flex items-center justify-center" aria-label="Âm thanh hiệu ứng">
           <svg class="v331-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         </button>
-        <button type="button" id="toggle-fontsize-btn" title="Đổi cỡ chữ đọc (Vừa / Lớn)" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors">
+        <button type="button" id="toggle-fontsize-btn" title="Phóng to toàn bộ giao diện (Vừa / Lớn)" aria-label="Phóng to toàn bộ giao diện" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors">
           A+
         </button>
         <button type="button" id="v331-header-more-btn" title="Tùy chọn hiển thị (PC/Mobile, Tập trung, Cỡ chữ, Âm thanh)" aria-label="Tùy chọn hiển thị" class="w-8 h-8 rounded-xl border border-slate-200 bg-paper text-ink hover:bg-notebook transition-colors shrink-0"><svg class="v331-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button>
@@ -113,7 +113,7 @@
       <span id="v331-pop-sound-val" class="text-xs font-semibold text-royal">Bật</span>
     </button>
     <button type="button" id="v331-pop-font" class="v331-pop-row">
-      <span>Cỡ chữ đọc văn</span>
+      <span>Phóng to giao diện</span>
       <span id="v331-pop-font-val" class="text-xs font-semibold text-muted">Vừa</span>
     </button>
   </div>
@@ -453,7 +453,7 @@
             <button type="button" id="rmode-modules-btn" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-ink shadow-sm">6 Chuyên đề</button>
             <button type="button" id="rmode-quick-btn" class="px-2.5 py-1 rounded-md text-xs font-medium text-muted hover:text-ink">11 Công thức</button>
           </div>
-          <span id="rmod-overall-badge" class="text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-paper text-ink border border-slate-200">0 / 6 chuyên đề</span>
+          <span id="rmod-overall-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-paper text-ink border border-slate-200">0 / 6 chuyên đề</span>
         </div>
 
         <!-- Mode 1: Lộ trình 6 Chuyên đề (Học -> Trắc nghiệm -> Tự viết) -->
@@ -637,13 +637,13 @@
           <div class="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
             <div class="w-full sm:w-auto space-y-1.5">
               <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-mode="nlxh-bai" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-semibold bg-ink text-white">Bài NLXH (4đ)</button>
-                <button type="button" data-mode="nlvh-tho" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLVH Thơ (4đ)</button>
-                <button type="button" data-mode="nlvh-truyen" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLVH Truyện (4đ)</button>
+                <button type="button" data-mode="nlxh-bai" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-ink text-white">Bài NLXH (4đ)</button>
+                <button type="button" data-mode="nlvh-tho" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLVH Thơ (4đ)</button>
+                <button type="button" data-mode="nlvh-truyen" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLVH Truyện (4đ)</button>
               </div>
               <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" data-mode="nlvh-doan" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">Đoạn NLVH (2đ)</button>
-                <button type="button" data-mode="nlxh-doan" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">Đoạn NLXH (2đ)</button>
+                <button type="button" data-mode="nlvh-doan" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">Đoạn NLVH (2đ)</button>
+                <button type="button" data-mode="nlxh-doan" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">Đoạn NLXH (2đ)</button>
               </div>
             </div>
             <div class="flex items-center gap-2">
@@ -1092,7 +1092,7 @@
                   <span class="v383-hub-dot bg-amber-500" aria-hidden="true"></span>
                   <span class="truncate">Học cùng</span>
                 </span>
-                <span class="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 shrink-0">25 phút</span>
+                <span class="text-xs font-bold text-amber-700 dark:text-amber-300 shrink-0">25 phút</span>
               </span>
               <span id="v381-hero-tea-badge" class="v383-hub-tile-sub">0 tách trà · 0/8 đồ</span>
             </button>
@@ -1661,7 +1661,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-sm font-bold text-ink">🪙 Kho Sưu Tầm Toa Tàu</div>
-              <p class="text-[11.5px] text-muted">Dùng <strong>Xu Toa Tàu (🪙)</strong> mở 18 phong cảnh, 6 đĩa nhạc Studio &amp; 16 đồ trang trí — <em>không giảm Sao Hạng (⭐)</em>.</p>
+              <p class="text-xs text-muted">Dùng <strong>Xu Toa Tàu (🪙)</strong> mở 18 phong cảnh, 6 đĩa nhạc Studio &amp; 16 đồ trang trí — <em>không giảm Sao Hạng (⭐)</em>.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span id="v26-room-owned-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-xs font-semibold text-ink">Đã mở: 3/40</span>
@@ -1699,7 +1699,7 @@
           </summary>
           <div class="tv-mobile-drawer-body">
             <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
-              <div class="text-[11.5px] text-muted">6 bản hòa tấu <strong>Studio Master (90 giây)</strong> sáng tác riêng cho Trạm Văn. Bấm <strong>🎧 Nghe thử</strong> miễn phí 12 giây trước khi mở khóa — mua xong tự động thêm vào <em>Trạm Nhạc Học Bài</em>!</div>
+              <div class="text-xs text-muted">6 bản hòa tấu <strong>Studio Master (90 giây)</strong> sáng tác riêng cho Trạm Văn. Bấm <strong>🎧 Nghe thử</strong> miễn phí 12 giây trước khi mở khóa — mua xong tự động thêm vào <em>Trạm Nhạc Học Bài</em>!</div>
               <div id="v3928-bgm-shop-grid" class="space-y-2"></div>
             </div>
           </div>
@@ -1961,12 +1961,12 @@
           <p class="text-sm text-muted mt-0.5">Phòng khám 20 ca cứu điểm thực chiến, kho 71 dẫn chứng xác thực và nhánh phân hóa 9+.</p>
         </div>
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-notebook p-1.5 rounded-xl w-full">
-          <button type="button" data-hb-view="guide" class="hb-view-btn hb-guide-featured px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm transition-all">Cẩm nang</button>
-          <button type="button" data-hb-view="clinic" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-semibold bg-white text-ink shadow-sm">Khám (20)</button>
-          <button type="button" data-hb-view="fixquiz" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium text-muted hover:text-ink">Cứu câu</button>
-          <button type="button" data-hb-view="mistakes" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium text-muted hover:text-ink">Sổ lỗi (<span id="mistake-count-badge">0</span>)</button>
-          <button type="button" data-hb-view="evidence" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium text-muted hover:text-ink">Dẫn chứng</button>
-          <button type="button" data-hb-view="adv9" class="hb-view-btn px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm font-medium text-royal hover:text-ink">Nhánh 9+</button>
+          <button type="button" data-hb-view="guide" class="hb-view-btn hb-guide-featured px-2 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Cẩm nang</button>
+          <button type="button" data-hb-view="clinic" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">Khám (20)</button>
+          <button type="button" data-hb-view="fixquiz" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Cứu câu</button>
+          <button type="button" data-hb-view="mistakes" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Sổ lỗi (<span id="mistake-count-badge">0</span>)</button>
+          <button type="button" data-hb-view="evidence" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Dẫn chứng</button>
+          <button type="button" data-hb-view="adv9" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-royal hover:text-ink">Nhánh 9+</button>
         </div>
       </div>
 
@@ -3012,7 +3012,7 @@
         <div id="parent-onboard-sync-wrap" class="hidden space-y-3">
           <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 space-y-1.5">
             <div class="text-xs font-bold text-ink">☁️ Lưu tiến độ của con an toàn trên mây</div>
-            <p class="text-[11.5px] text-muted leading-relaxed">Đặt một mã dễ nhớ cho riêng con (ví dụ: <code class="font-bold text-ink">hotencuacon</code> hoặc <code class="font-bold text-ink">minhan2012</code>). Nếu mã đã từng dùng trên máy khác, ứng dụng sẽ tự tải lại toàn bộ bài học của con.</p>
+            <p class="text-xs text-muted leading-relaxed">Đặt một mã dễ nhớ cho riêng con (ví dụ: <code class="font-bold text-ink">hotencuacon</code> hoặc <code class="font-bold text-ink">minhan2012</code>). Nếu mã đã từng dùng trên máy khác, ứng dụng sẽ tự tải lại toàn bộ bài học của con.</p>
           </div>
           <div>
             <label for="parent-onboard-sync-input" class="block text-xs font-semibold text-ink mb-1">Mã đồng bộ Firebase của con</label>
@@ -3034,7 +3034,7 @@
         <!-- Forgot PIN Reset Danger Box (XOA-PIN -> Reset local progress to 0, keep Firebase backup) -->
         <div id="parent-pin-reset-wrap" class="hidden tv-pin-danger-box space-y-2.5">
           <div class="text-xs font-bold">⚠️ Đặt lại PIN sẽ reset toàn bộ tiến độ trên máy về từ đầu</div>
-          <p class="text-[11.5px] leading-relaxed">Mọi <strong>Sao, Xu, Chuỗi ngày, Chuyên đề, Bài viết, Đề thi thử và Tủ Bảo vật</strong> trên máy này sẽ về 0 (bản sao lưu cũ trên Firebase nếu có vẫn được giữ nguyên cho phụ huynh). Gõ chính xác chữ <code class="font-bold px-1 py-0.5 rounded bg-white/70 text-rose-900">XOA-PIN</code> để xác nhận:</p>
+          <p class="text-xs leading-relaxed">Mọi <strong>Sao, Xu, Chuỗi ngày, Chuyên đề, Bài viết, Đề thi thử và Tủ Bảo vật</strong> trên máy này sẽ về 0 (bản sao lưu cũ trên Firebase nếu có vẫn được giữ nguyên cho phụ huynh). Gõ chính xác chữ <code class="font-bold px-1 py-0.5 rounded bg-white/70 text-rose-900">XOA-PIN</code> để xác nhận:</p>
           <input id="parent-pin-reset-input" type="text" autocomplete="off" placeholder="Gõ XOA-PIN" class="w-full rounded-lg border border-rose-300 bg-white px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500" />
         </div>
 
@@ -3091,7 +3091,7 @@
             <summary>
               <span class="flex items-center gap-2 min-w-0">
                 <span>Lịch sử hoạt động của con</span>
-                <span id="v3931-parent-log-pill" class="px-2 py-0.5 rounded-full bg-paper border border-slate-200 text-[10.5px] font-semibold text-ink tabular-nums whitespace-nowrap shrink-0">0 mục</span>
+                <span id="v3931-parent-log-pill" class="px-2 py-0.5 rounded-full bg-paper border border-slate-200 text-xs font-semibold text-ink tabular-nums whitespace-nowrap shrink-0">0 mục</span>
               </span>
               <span class="text-xs font-medium text-royal shrink-0">Thu gọn / Mở ▾</span>
             </summary>
@@ -4010,7 +4010,6 @@
     }
 
     function saveState(skipCloud) {
-      if (!skipCloud) recordStudyDay();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         _quotaWarned = false;
@@ -4071,6 +4070,21 @@
     }
 
     // ===================== NAVIGATION =====================
+
+    // v40.2: đếm đề thi thử đã làm từ cả phòng thi cũ (mockHistory) lẫn Phòng thi 16 đề (mockExams)
+    function getMockDoneCount() {
+      const legacy = new Set((Array.isArray(appState.mockHistory) ? appState.mockHistory : []).map(x => x && x.examId)).size;
+      const v310 = Object.values(appState.mockExams || {}).filter(x => x && x.submitted).length;
+      return legacy + v310;
+    }
+
+    // v40.2: không ghi trùng cùng đề + cùng ngày + cùng điểm khi bấm Lưu nhiều lần
+    function pushMockHistoryEntry(entry) {
+      if (!Array.isArray(appState.mockHistory)) appState.mockHistory = [];
+      const dup = appState.mockHistory.some(h => h && h.examId === entry.examId && h.date === entry.date && h.score === entry.score);
+      if (!dup) appState.mockHistory.push(entry);
+      return !dup;
+    }
 
     function switchTab(tabId) {
       if (tabId === 'guide') {
@@ -4145,7 +4159,7 @@
       // v39.30: 1 nguồn ngưỡng đồng bộ duy nhất cho 4 Ga, Gợi ý 15p và Lộ trình 4 tuần
       window.ROADMAP_TARGETS = { s1Fc: 8, s1Bq: 6, s2Mod: 4, s2Drill: 10, s2Sw: 4, s2Fp: 2, s3Write: 1, s4Cq: 6, s4Mock: 1 };
       const RT = window.ROADMAP_TARGETS;
-      const mockDoneCount = (appState.mockHistory || []).length;
+      const mockDoneCount = getMockDoneCount();
       const modMasteredCount = typeof READING_MODULES !== 'undefined' ? READING_MODULES.filter(m => getModuleStats(m).mastered).length : 0;
       const s2NextView = modMasteredCount < RT.s2Mod ? 'formulas' : (drillDone < RT.s2Drill ? 'drills' : (swPassed < RT.s2Sw ? 'selfwrite' : 'fullpassage'));
       const s2Done = modMasteredCount >= RT.s2Mod && drillDone >= RT.s2Drill && swPassed >= RT.s2Sw && fpPassed >= RT.s2Fp;
@@ -7425,7 +7439,7 @@ Trình bày ngắn gọn, rõ ràng:
         const p = appState.clinicQuizAnswers[q.id];
         return p !== undefined && q.options[p] && q.options[p].correct;
       }).length;
-      const mockCount = (appState.mockHistory || []).length;
+      const mockCount = getMockDoneCount();
 
       const RT = window.ROADMAP_TARGETS || { s1Fc: 8, s1Bq: 6, s2Mod: 4, s2Drill: 10, s2Sw: 4, s2Fp: 2, s3Write: 1, s4Cq: 6, s4Mock: 1 };
       const weekPctMap = {
@@ -7589,9 +7603,9 @@ Trình bày ngắn gọn, rõ ràng:
     }
 
     window.syncAllRoadmapViews = function() {
-      try { if (typeof renderRoadmap === 'function') renderRoadmap(); } catch (e) {}
+      try { if (typeof renderMissionAndRail === 'function') renderMissionAndRail(); } catch (e) {}
       try { if (typeof renderWeeksPlan === 'function') renderWeeksPlan(); } catch (e) {}
-      try { if (typeof renderV228StationTrack === 'function') renderV228StationTrack(); } catch (e) {}
+      try { if (typeof renderV228TrainTrack === 'function') renderV228TrainTrack(); } catch (e) {}
     };
 
     // ===================== 6-QUESTION READING DIAGNOSTIC =====================
@@ -8043,7 +8057,7 @@ Trình bày ngắn gọn, rõ ràng:
         });
       }
       const active7Count = days7.filter(d => d.active).length;
-      const totalStars = (typeof getTotalStars === 'function') ? getTotalStars() : Object.values(appState.starLedger || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+      const totalStars = Object.values(appState.starLedger || {}).reduce((s, v) => s + (Number(v) || 0), 0);
 
       return {
         fcDone, fcTotal, bqCorrect, bqTotal, totalMistakes, smartErrCount, curedCount,
@@ -8494,7 +8508,7 @@ Trình bày ngắn gọn, rõ ràng:
         if (typeof renderV225QuoteVault === 'function') renderV225QuoteVault();
         if (typeof renderV310BannerPills === 'function') renderV310BannerPills();
         if (typeof updateV313SmartStats === 'function') updateV313SmartStats();
-        if (typeof updateMissionBanner === 'function') updateMissionBanner();
+        if (typeof renderMissionAndRail === 'function') renderMissionAndRail();
       } catch (e) {}
     };
 
@@ -9187,6 +9201,7 @@ Trình bày ngắn gọn, rõ ràng:
       });
 
       // Helper nén & chuyển ảnh bài viết tay sang Base64 nhẹ (tối đa 1400px)
+      window.readImageFilesToParts = readImageFilesToParts; // v40.2: dùng chung cho Phòng thi (chấm ảnh giấy)
       function readImageFilesToParts(fileList, maxFiles) {
         const files = Array.from(fileList || []).slice(0, maxFiles || 4);
         return Promise.all(files.map(file => new Promise((resolve, reject) => {
@@ -9344,7 +9359,7 @@ Trình bày ngắn gọn, rõ ràng:
                   if (!appState.mockHistory) appState.mockHistory = [];
                   const d = new Date();
                   const dateStr = `${d.getDate()}/${d.getMonth() + 1}`;
-                  appState.mockHistory.push({ examId: exId, examShort: 'Đề ' + exId.replace('exam', '') + ' (Ảnh giấy)', score: parsedScore, date: dateStr });
+                  pushMockHistoryEntry({ examId: exId, examShort: 'Đề ' + exId.replace('exam', '') + ' (Ảnh giấy)', score: parsedScore, date: dateStr });
                   saveState();
                   renderMockHistory();
                   showToast(`Đã lưu điểm chấm ảnh (${parsedScore.toFixed(2)}/10đ) vào lịch sử!`);
@@ -9407,7 +9422,7 @@ Trình bày ngắn gọn, rõ ràng:
               if (!appState.mockHistory) appState.mockHistory = [];
               const d = new Date();
               const dateStr = `${d.getDate()}/${d.getMonth() + 1}`;
-              appState.mockHistory.push({ examId: exId, examShort: exId === 'exam1' ? 'Đề 1 (AI)' : (exId === 'exam2' ? 'Đề 2 (AI)' : 'Đề 3 (AI)'), score: parsedScore, date: dateStr });
+              pushMockHistoryEntry({ examId: exId, examShort: 'Đề ' + exId.replace('exam', '') + ' (AI)', score: parsedScore, date: dateStr });
               saveState();
               renderMockHistory();
               showToast(`Đã lưu điểm AI (${parsedScore.toFixed(2)}/10đ) vào lịch sử!`);
@@ -9443,7 +9458,12 @@ Trình bày ngắn gọn, rõ ràng:
           'service cloud.firestore {',
           '  match /databases/{database}/documents {',
           '    match /tram_van_8plus_progress/{syncCode} {',
-          '      allow read, write: if true;',
+          '      // Chỉ đọc được khi biết đúng mã; KHÔNG cho liệt kê hay xóa toàn bộ dữ liệu học sinh',
+          '      allow get: if syncCode.size() >= 6;',
+          '      allow create, update: if syncCode.size() >= 6',
+          '        && request.resource.data.keys().hasOnly([\'state\', \'updatedAt\'])',
+          '        && request.resource.data.state is map;',
+          '      allow list, delete: if false;',
           '    }',
           '  }',
           '}'
@@ -9459,8 +9479,10 @@ Trình bày ngắn gọn, rõ ràng:
         const a = document.createElement('a');
         a.href = url;
         a.download = 'tram_van_8plus_tiendo.json';
+        document.body.appendChild(a);
         a.click();
-        URL.revokeObjectURL(url);
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
         showToast('Đã tải tệp sao lưu tiến độ (.json)');
       });
 
@@ -9516,14 +9538,16 @@ Trình bày ngắn gọn, rõ ràng:
       // Font-size toggle
       const applyFontSize = () => {
         document.documentElement.classList.toggle('large-text', !!appState.largeText);
-        document.getElementById('toggle-fontsize-btn').textContent = appState.largeText ? 'A-' : 'A+';
+        const _fsBtn = document.getElementById('toggle-fontsize-btn');
+        _fsBtn.textContent = appState.largeText ? 'Aa−' : 'Aa+';
+        _fsBtn.setAttribute('aria-pressed', appState.largeText ? 'true' : 'false');
       };
       applyFontSize();
       document.getElementById('toggle-fontsize-btn').addEventListener('click', () => {
         appState.largeText = !appState.largeText;
         saveState();
         applyFontSize();
-        showToast(appState.largeText ? 'Đã bật cỡ chữ lớn dễ đọc' : 'Đã về cỡ chữ tiêu chuẩn');
+        showToast(appState.largeText ? 'Đã phóng to toàn bộ giao diện' : 'Đã về giao diện cỡ tiêu chuẩn');
       });
 
       const getEffectiveLayout = () => {
@@ -9603,7 +9627,7 @@ Trình bày ngắn gọn, rõ ràng:
         if (!appState.mockHistory) appState.mockHistory = [];
         const d = new Date();
         const dateStr = `${d.getDate()}/${d.getMonth() + 1}`;
-        appState.mockHistory.push({ examId: exId, examShort: 'Đề ' + exId.replace('exam', ''), score, date: dateStr });
+        pushMockHistoryEntry({ examId: exId, examShort: 'Đề ' + exId.replace('exam', ''), score, date: dateStr });
         let mockStarAwarded = false;
         if (score >= 5.0 && typeof awardStars === 'function') {
           mockStarAwarded = awardStars('mock:' + exId, 40, 'Hoàn thành thi thử 120p');
@@ -10180,6 +10204,7 @@ Trình bày ngắn gọn, rõ ràng:
       }
 
       appState.starLedger[key] = finalAmt;
+      if (cat === 'study' && !String(key).startsWith('day:')) recordStudyDay(); // v40.2: chỉ học thật mới tính ngày học
       const todayKey = (typeof getTodayDateKey === 'function') ? getTodayDateKey() : '';
       if (!Array.isArray(appState.starLog)) appState.starLog = [];
       appState.starLog.unshift({
@@ -11030,35 +11055,7 @@ Trình bày ngắn gọn, rõ ràng:
           const content = document.getElementById('guide-content-area')?.innerHTML || '';
           const sec = GUIDE_DATA[appState.guideView || 'core'];
           w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>${sec.title}</title><style>body{font-family:'Be Vietnam Pro',system-ui,sans-serif;max-width:760px;margin:28px auto;padding:0 18px;color:#1C1917;line-height:1.7}h1,h2,h3,.font-serif{font-family:'Lora',Georgia,serif;line-height:1.78}h2,h3{margin-top:20px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #d6d3cd;padding:7px 9px;text-align:left;font-size:13px}button,#guide-quick-quiz{display:none}</style></head><body><h2>Trạm Văn — ${sec.title}</h2>${content}<script>window.print();<\/script>
-<script id="v40-phase4-font-scale">
-(function () {
-  function initV40ReadScale() {
-    var scaleBtns = document.querySelectorAll('#v40-read-scale-bar .v40-scale-btn');
-    if (!scaleBtns.length) return;
-    function applyScale(pct) {
-      var n = parseInt(pct, 10) || 100;
-      document.documentElement.style.setProperty('--v40-read-scale', String(n / 100));
-      scaleBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-scale') === String(n) ? 'true' : 'false');
-      });
-      try { localStorage.setItem('tramvan_v40_read_scale', String(n)); } catch (e) {}
-    }
-    var saved = '100';
-    try { saved = localStorage.getItem('tramvan_v40_read_scale') || '100'; } catch (e) {}
-    applyScale(saved);
-    scaleBtns.forEach(function (b) {
-      b.addEventListener('click', function () { applyScale(b.getAttribute('data-scale')); });
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initV40ReadScale);
-  } else {
-    initV40ReadScale();
-  }
-})();
-</script>
-
-</body></html>`);
+<\/body><\/html>`);
           w.document.close();
         });
       }
@@ -11159,6 +11156,7 @@ Trình bày ngắn gọn, rõ ràng:
 
     function recordDailyMissionProgress(kind) {
       try {
+        if (typeof recordStudyDay === 'function') recordStudyDay(); // v40.2: vá lỗi/làm bài cũng là ngày học
         const dp = ensureDailyProgressState();
         if (kind === 'mistake') dp.mistakesFixed = (dp.mistakesFixed || 0) + 1;
         else if (kind === 'reading') dp.readingActions = (dp.readingActions || 0) + 1;
@@ -12876,7 +12874,7 @@ Trình bày ngắn gọn, rõ ràng:
             </div>
             <div class="v3926-acc-actions">
               ${!owned ? `<button type="button" data-preview-acc="${item.id}" data-preview-label="${item.name}" class="v3925-try-btn" title="Xem thử miễn phí 5 giây">👁️ Thử</button>` : ''}
-              <button type="button" data-acc-id="${item.id}" class="v21-acc-btn flex-1 py-1.5 px-2 rounded-lg text-[10.5px] font-bold transition-all ${actionBtnCls}">
+              <button type="button" data-acc-id="${item.id}" class="v21-acc-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all ${actionBtnCls}">
                 ${actionBtnText}
               </button>
             </div>
@@ -12908,7 +12906,7 @@ Trình bày ngắn gọn, rõ ràng:
                 ${owned
                   ? `<button type="button" data-mix-scenery="${sc.id}" class="v3927-mix-toggle ${inMix ? 'is-in-mix' : ''}" title="Thêm hoặc bỏ cảnh này khỏi danh sách Trộn cảnh">${inMix ? '🔀 Trộn ✓' : '🔀 Trộn'}</button>`
                   : `<button type="button" data-preview-scenery="${sc.id}" data-preview-label="${sc.name}" class="v3925-try-btn" title="Xem thử miễn phí 5 giây">👁️ Thử</button>`}
-                <button type="button" data-scenery-id="${sc.id}" class="v3927-scenery-btn flex-1 py-1.5 px-2 rounded-lg text-[10.5px] font-bold transition-all ${mainBtnCls}">
+                <button type="button" data-scenery-id="${sc.id}" class="v3927-scenery-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all ${mainBtnCls}">
                   ${mainBtnTxt}
                 </button>
               </div>
@@ -12943,7 +12941,7 @@ Trình bày ngắn gọn, rõ ràng:
             <div class="v272-combo-pill v3926-combo-card ${done ? 'is-done' : ''}">
               <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="text-[11.5px] font-bold text-ink truncate">${cs.icon} ${cs.name}</div>
+                  <div class="text-xs font-bold text-ink truncate">${cs.icon} ${cs.name}</div>
                   <div class="text-xs text-muted truncate">${done ? '✨ ' + cs.title : 'Đang bật: ' + eqCnt + '/4 · Đã mở: ' + ownedCnt + '/4'}</div>
                 </div>
                 ${actionHtml}
@@ -13843,8 +13841,7 @@ Trình bày ngắn gọn, rõ ràng:
       let _zenTimerInterval = null;
       function syncZenTimerDisplay() {
         const zt = document.getElementById('v212-zen-timer');
-        const pt = document.getElementById('pomo-timer-display');
-        if (zt && pt) zt.textContent = pt.textContent;
+        if (zt && typeof PomoTimer !== 'undefined') zt.textContent = PomoTimer.getState().formatted;
       }
       function setZenMode(on) {
         const active = !!on;
@@ -14054,6 +14051,7 @@ Trình bày ngắn gọn, rõ ràng:
       window._v262PcFilter = window._v262PcFilter || 'all';
       window._v262ActiveCardId = null;
 
+      window.getV262PostcardMetrics = getV262PostcardMetrics;
       function getV262PostcardMetrics() {
         return {
           totalStars: typeof getTotalEarnedStars === 'function' ? getTotalEarnedStars() : 0,
@@ -15221,7 +15219,8 @@ ${tier.icon} Danh hiệu: ${tier.name}
       const shields = Number(appState.streakShields) || 0;
       if (shields <= 0) return;
       const todayKey = getTodayDateKey();
-      const sorted = [...new Set(appState.studyDates)].sort();
+      const sorted = [...new Set(appState.studyDates)].filter(d => d < todayKey).sort();
+      if (!sorted.length) return;
       const lastStr = sorted[sorted.length - 1];
       const lastDate = new Date(lastStr + 'T00:00:00');
       const todayDate = new Date(todayKey + 'T00:00:00');
@@ -17440,9 +17439,9 @@ ${tier.icon} Danh hiệu: ${tier.name}
           const isPrev = window._v3928PreviewId === item.id;
           const canBuy = !isOwned && avail >= item.cost;
           const actionHtml = isOwned
-            ? `<button type="button" data-play-bgm="${item.id}" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold whitespace-nowrap ${isPlay ? 'bg-indigo-600 text-white' : 'bg-emerald-600 text-white'}">${isPlay ? '🔊 Đang phát' : '▶ Phát ngay'}</button>`
+            ? `<button type="button" data-play-bgm="${item.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap ${isPlay ? 'bg-indigo-600 text-white' : 'bg-emerald-600 text-white'}">${isPlay ? '🔊 Đang phát' : '▶ Phát ngay'}</button>`
             : `<button type="button" data-preview-bgm="${item.id}" class="v3928-bgm-preview-btn ${isPrev ? 'is-active' : ''}">${isPrev ? '⏹️ Dừng thử' : '🎧 Nghe thử'}</button>
-               <button type="button" data-buy-bgm="${item.id}" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold whitespace-nowrap ${canBuy ? 'bg-amber-500 text-white' : 'bg-slate-200/85 text-slate-600'}">Mở ${item.cost} 🪙</button>`;
+               <button type="button" data-buy-bgm="${item.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap ${canBuy ? 'bg-amber-500 text-white' : 'bg-slate-200/85 text-slate-600'}">Mở ${item.cost} 🪙</button>`;
           return `
             <div class="v3928-bgm-card ${isPlay ? 'is-playing' : ''} ${isPrev ? 'is-previewing' : ''}" data-pro-bgm-id="${item.id}">
               <div class="v3928-vinyl-disc" style="background:${item.gradient};" aria-hidden="true">${item.icon}</div>
@@ -18014,11 +18013,11 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         document.getElementById('v310-submit-exam-btn')?.addEventListener('click', () => {
           const exam = V310_MOCK_EXAMS[_v310ActiveExamIdx] || V310_MOCK_EXAMS[0];
           const st = ensureV310State(exam.id);
-          const readingWords = Object.values(st.answers || {}).reduce((sum, val) => sum + countWordsV310(val || ''), 0);
+          const readingWords = Object.values(st.answers || {}).reduce((sum, val) => sum + countV310Words(val || ''), 0);
           const totalWordsWritten =
             readingWords +
-            countWordsV310(st.write1 || '') +
-            countWordsV310(st.write2 || '');
+            countV310Words(st.write1 || '') +
+            countV310Words(st.write2 || '');
           const paperGraded = window._v391InputMode === 'paper' && !!(st.aiFeedback && String(st.aiFeedback).trim().length > 40);
           const eligibleForStars = totalWordsWritten >= 80 || paperGraded;
           st.submitted = true;
@@ -19774,6 +19773,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         if (typeof window.startV3927MixTimer === 'function') window.startV3927MixTimer();
 
     // ===================== v32.1 UNIFIED ARCADE, SMART GAME TIP & WEEKLY QUEST SYNC =====================
+    window.updateV321ArcadeHub = updateV321ArcadeHub;
     function updateV321ArcadeHub() {
       // 1. Update Xếp Mạch tile stats
       const solvedCount = Object.keys(appState.v314OrderSolved || {}).length;
@@ -19829,7 +19829,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           const wasHidden = orderCard.classList.contains('hidden');
           orderCard.classList.toggle('hidden', !wasHidden);
           if (wasHidden) {
-            if (typeof renderV314OrderGame === 'function') renderV314OrderGame();
+            if (typeof renderV314OrderStage === 'function') renderV314OrderStage();
           }
         });
       }
@@ -19897,6 +19897,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       return msgs;
     }
 
+    window.renderV322SmartOwlContext = renderV322SmartOwlContext;
     function renderV322SmartOwlContext() {
       const txtEl = document.getElementById('v322-owl-context-text');
       if (!txtEl) return;
@@ -20295,7 +20296,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             clearNavPeek();
             if (Math.abs(clampedDx) > Math.min(panelWidth * 0.22, 85)) {
               const targetTab = TAB_ORDER[targetIdx];
-              document.querySelectorAll(`.nav-btn[data-tab="${targetTab}"], .mobile-nav-btn[data-tab="${targetTab}"]`).forEach(b => b.classList.add('v344-nav-peek'));
+              document.querySelectorAll(`.nav-btn[data-tab="${targetTab}"], .nav-btn-mobile[data-tab="${targetTab}"]`).forEach(b => b.classList.add('v344-nav-peek'));
             }
           }
         }, { passive: false });
@@ -20823,7 +20824,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                 <span class="tv-mood-card-icon" aria-hidden="true">${meta.icon}</span>
                 <span class="min-w-0">
                   <span class="block text-xs font-bold text-ink leading-tight truncate">${m.label}</span>
-                  <span class="block text-[10.5px] text-muted leading-tight mt-0.5 truncate">${meta.hint}</span>
+                  <span class="block text-xs text-muted leading-tight mt-0.5 truncate">${meta.hint}</span>
                 </span>
               </button>`;
             }).join('')}
@@ -20960,7 +20961,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                 <div class="v380-letter-hero-fade"></div>
                 <div class="absolute inset-x-4 bottom-3 flex items-end justify-between gap-2 text-white">
                   <div class="min-w-0">
-                    <div class="text-[10.5px] font-bold uppercase tracking-wider text-amber-200">${meta.icon} ${active.stampName} · ${active.stampCode}</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-200">${meta.icon} ${active.stampName} · ${active.stampCode}</div>
                     <h4 class="font-serif text-base sm:text-lg font-bold leading-snug mt-0.5">${active.title}</h4>
                   </div>
                 </div>
@@ -23357,7 +23358,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         isReady: true,
         async save(syncCode, payload) {
           const ref = doc(db, "tram_van_8plus_progress", syncCode);
-          await setDoc(ref, { state: payload, updatedAt: new Date().toISOString() }, { merge: true });
+          await setDoc(ref, { state: payload, updatedAt: new Date().toISOString() });
         },
         async load(syncCode) {
           const ref = doc(db, "tram_van_8plus_progress", syncCode);
@@ -23376,10 +23377,24 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
         let refreshing = false;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
+        // v40.2: lần mở đầu (chưa có SW điều khiển) thì không tải lại trang
+        const hadController = !!navigator.serviceWorker.controller;
+        const doReload = () => {
           if (refreshing) return;
           refreshing = true;
           window.location.reload();
+        };
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing || !hadController) return;
+          const busy = document.body.classList.contains('v391-exam-locked') ||
+            (document.activeElement && document.activeElement.tagName === 'TEXTAREA');
+          if (busy) {
+            // Đang thi hoặc đang gõ bài: cập nhật khi con rời khỏi trang, không cắt ngang bài làm
+            if (typeof showToast === 'function') showToast('Đã có bản nâng cấp mới — Trạm Văn sẽ cập nhật khi con rời trang.');
+            document.addEventListener('visibilitychange', () => { if (document.hidden) doReload(); });
+            return;
+          }
+          doReload();
         });
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
           reg.update();
@@ -24085,7 +24100,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               if (resBox) resBox.innerHTML = `<div class="text-crimson font-semibold">Chưa chấm được ảnh (${esc(out ? out.error : 'Lỗi kết nối')}). Con kiểm tra API Key trong mục Phụ huynh → AI & Cloud hoặc dùng Biểu điểm chuẩn để tự chấm nhé!</div>`;
             }
           } catch (err) {
-            if (resBox) resBox.innerHTML = `<div class="text-crimson font-semibold">Không đọc được ảnh tải lên. Con thử chụp rõ nét hơn và chọn lại nhé!</div>`;
+            if (resBox) resBox.innerHTML = `<div class="text-crimson font-semibold">Chưa chấm được bài: ${esc(err && err.message ? err.message : 'Không đọc được ảnh tải lên')}. Con thử chụp rõ nét hơn hoặc kiểm tra kết nối rồi thử lại nhé!</div>`;
           } finally {
             if (btn) { btn.disabled = !_paperFiles.length; btn.textContent = 'AI chấm trọn đề viết tay (thang 10)'; }
           }
@@ -24211,6 +24226,17 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
     let failCount = 0;
     let lockUntil = 0;
+    let lockLevel = 0;
+    const PIN_LOCK_KEY = 'tram_van_parent_pin_lock';
+    function savePinLock() {
+      try { localStorage.setItem(PIN_LOCK_KEY, JSON.stringify({ failCount, lockUntil, lockLevel })); } catch (e) {}
+    }
+    try {
+      const _pl = JSON.parse(localStorage.getItem(PIN_LOCK_KEY) || '{}');
+      failCount = Number(_pl.failCount) || 0;
+      lockUntil = Number(_pl.lockUntil) || 0;
+      lockLevel = Number(_pl.lockLevel) || 0;
+    } catch (e) {}
     let lockTimer = null;
     let pinMode = 'unlock'; // 'setup' | 'unlock' | 'change' | 'reset'
     let onSuccessCb = null;
@@ -24444,6 +24470,19 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         try {
           if (window.FirebaseSync && window.FirebaseSync.isReady) {
             const existing = await window.FirebaseSync.load(code);
+            const _sumStars = (st) => Object.values((st && st.starLedger) || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+            const _localStars = (typeof appState === 'object' && appState) ? _sumStars(appState) : 0;
+            const _localDays = (typeof appState === 'object' && appState && Array.isArray(appState.studyDates)) ? appState.studyDates.length : 0;
+            if (existing && (_localStars > 0 || _localDays > 0) && !window.confirm(
+              `Mã "${code}" đã có dữ liệu trên mây (${_sumStars(existing)}⭐ · ${Array.isArray(existing.studyDates) ? existing.studyDates.length : 0} ngày học).\n` +
+              `Máy này đang có ${_localStars}⭐ · ${_localDays} ngày học.\n\n` +
+              'Bấm OK để TẢI VỀ và THAY THẾ tiến độ trên máy này.\nBấm Hủy để chọn mã khác (mã có thể đang thuộc về người khác).')) {
+              if (typeof appState === 'object' && appState) { appState.syncCode = ''; appState.autoSync = false; }
+              if (syncInputMain) syncInputMain.value = '';
+              updatePinModalView();
+              showPinError('Đã hủy. Hãy chọn một mã đồng bộ khác (nên dài và khó đoán).');
+              return;
+            }
             if (existing) {
               if (typeof pullStateFromFirebase === 'function') await pullStateFromFirebase();
               appState.autoSync = true;
@@ -24482,6 +24521,8 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         setStoredPinHash('');
         failCount = 0;
         lockUntil = 0;
+        lockLevel = 0;
+        savePinLock();
         if (typeof window.resetStudentProgressForPinReset === 'function') {
           window.resetStudentProgressForPinReset();
         }
@@ -24506,6 +24547,8 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         const hashed = await hashParentPin(pin);
         setStoredPinHash(hashed);
         failCount = 0;
+        lockLevel = 0;
+        savePinLock();
         const cb = onSuccessCb;
         closePinModal();
         if (typeof showToast === 'function') showToast(pinMode === 'change' ? 'Đã đổi mã PIN Phụ huynh!' : 'Đã thiết lập mã PIN Phụ huynh!');
@@ -24516,14 +24559,19 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       const hashed = await hashParentPin(pin);
       if (hashed === getStoredPinHash()) {
         failCount = 0;
+        lockLevel = 0;
+        savePinLock();
         const cb = onSuccessCb;
         closePinModal();
         if (cb) cb();
       } else {
         failCount++;
         if (failCount >= MAX_ATTEMPTS) {
-          lockUntil = Date.now() + LOCK_MS;
+          // 30s → 1 phút → 2 phút → ... tối đa 15 phút
+          lockUntil = Date.now() + Math.min(LOCK_MS * Math.pow(2, lockLevel), 15 * 60 * 1000);
+          lockLevel++;
           failCount = 0;
+          savePinLock();
           if (lockTimer) clearInterval(lockTimer);
           const tick = () => {
             const rem = Math.ceil((lockUntil - Date.now()) / 1000);
@@ -24532,12 +24580,13 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               lockTimer = null;
               showPinError('');
             } else {
-              showPinError(`Nhập sai quá 5 lần. Tạm khóa trong ${rem} giây.`);
+              showPinError(`Nhập sai quá ${MAX_ATTEMPTS} lần. Tạm khóa trong ${rem} giây.`);
             }
           };
           tick();
           lockTimer = setInterval(tick, 1000);
         } else {
+          savePinLock();
           showPinError(`Mã PIN chưa đúng (còn ${MAX_ATTEMPTS - failCount} lần thử).`);
         }
       }
@@ -25215,8 +25264,8 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
       // --- 5. Upgraded 16 Badges Showcase (4 journeys + progress bars + Cloud dates) ---
       function collectBadgeMetrics() {
-        const totalStars = typeof getTotalStars === 'function' ? Number(getTotalStars()) || 0 : 0;
-        const streak = typeof computeStreak === 'function' ? Number(computeStreak()) || 0 : 0;
+        const totalStars = typeof getStarBreakdown === 'function' ? getStarBreakdown().study : 0;
+        const streak = typeof computeCurrentStreak === 'function' ? computeCurrentStreak() : 0;
         const bestStreak = Math.max(streak, Number(appState.maxStreak) || 0);
         const fcDone = typeof BASIC_FLASHCARDS !== 'undefined'
           ? BASIC_FLASHCARDS.filter(f => appState.fcMastered && appState.fcMastered[f.id]).length
@@ -25227,14 +25276,15 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           READING_MODULES.forEach(m => { if (getModuleStats(m).mastered) modMastered++; });
         }
 
-        const fpDone = Object.keys(appState.fpProgress || {}).filter(k => {
-          const p = appState.fpProgress[k];
-          return p && (p.done || p.submitted || Object.keys(p.checks || {}).length >= 2);
-        }).length;
+        const fpDone = (typeof FULL_READING_PASSAGES !== 'undefined' && typeof getFpBestScore === 'function')
+          ? FULL_READING_PASSAGES.filter(p => getFpBestScore(p.id) >= 3.25).length
+          : 0;
 
         let write120 = 0;
         let maxWriteWords = 0;
-        Object.values(appState.drafts || {}).forEach(val => {
+        const _essays = Object.values(appState.builderInputs || {}).map(d => Object.values(d || {}).join(' '));
+        Object.values(appState.mockExams || {}).forEach(m => { if (m) _essays.push(m.write1 || '', m.write2 || ''); });
+        _essays.forEach(val => {
           const txt = typeof val === 'string' ? val : (val && typeof val.text === 'string' ? val.text : '');
           const wc = txt.trim() ? txt.trim().split(/\s+/).length : 0;
           if (wc >= 120) write120++;
@@ -25242,13 +25292,14 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         });
 
         let clinicRight = 0;
-        if (typeof CLINIC_QUIZ_ITEMS !== 'undefined' && appState.clinicQuizAnswers) {
-          CLINIC_QUIZ_ITEMS.forEach(q => {
-            if (appState.clinicQuizAnswers[q.id] === q.correct) clinicRight++;
+        if (typeof CLINIC_QUIZ !== 'undefined' && appState.clinicQuizAnswers) {
+          CLINIC_QUIZ.forEach(q => {
+            const p = appState.clinicQuizAnswers[q.id];
+            if (p !== undefined && q.options[p] && q.options[p].correct) clinicRight++;
           });
         }
 
-        const v310Done = Object.values(appState.v310MockExams || {}).filter(x => x && x.submitted).length;
+        const v310Done = Object.values(appState.mockExams || {}).filter(x => x && x.submitted).length;
         const histDone = Array.isArray(appState.mockHistory) ? appState.mockHistory.length : 0;
         const mockDone = Math.max(v310Done, histDone);
 
@@ -25345,6 +25396,44 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       });
     })();
   </script>
+
+<script id="v40-phase4-font-scale">
+(function () {
+  function initV40ReadScale() {
+    var scaleBtns = document.querySelectorAll('#v40-read-scale-bar .v40-scale-btn');
+    if (!scaleBtns.length) return;
+    function applyScale(pct) {
+      var n = parseInt(pct, 10) || 100;
+      document.documentElement.style.setProperty('--v40-read-scale', String(n / 100));
+      scaleBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-scale') === String(n) ? 'true' : 'false');
+      });
+      try { localStorage.setItem('tramvan_v40_read_scale', String(n)); } catch (e) {}
+    }
+    var saved = '100';
+    try { saved = localStorage.getItem('tramvan_v40_read_scale') || '100'; } catch (e) {}
+    applyScale(saved);
+    var ORDER = ['100', '112', '124'];
+    var compactMq = window.matchMedia ? window.matchMedia('(max-width: 639px)') : null;
+    scaleBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var cur = b.getAttribute('data-scale');
+        // Màn hình hẹp: chỉ nút đang chọn được hiển thị → chạm để chuyển sang cỡ kế tiếp
+        if (compactMq && compactMq.matches && b.getAttribute('aria-pressed') === 'true') {
+          applyScale(ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]);
+        } else {
+          applyScale(cur);
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV40ReadScale);
+  } else {
+    initV40ReadScale();
+  }
+})();
+</script>
 
 </body>
 </html>

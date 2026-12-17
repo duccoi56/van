@@ -119,7 +119,7 @@ details.tv-mobile-drawer > summary.tv-mobile-drawer-summary .tv-drawer-chevron {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 9999px;
-  font-size: 0.72rem;
+  font-size: 12px;
   color: var(--tv-muted);
   background: var(--tv-surface-2);
   transition: transform 0.2s ease;
@@ -1113,7 +1113,7 @@ body {
     .v272-w-filter-btn {
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid #CBD5E1;
       background: #F8FAFC;
@@ -1220,7 +1220,7 @@ body {
     .v281-ai-suggest {
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
@@ -1401,7 +1401,7 @@ body {
       gap: 2px;
       padding: 0.5rem 0.35rem;
       border-radius: 0.9rem;
-      font-size: 0.72rem;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.2;
       color: #475569;
@@ -1433,7 +1433,7 @@ body {
       justify-content: center;
       padding: 1px 6px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       background: rgba(15, 23, 42, 0.08);
       color: #334155;
@@ -1566,7 +1566,7 @@ body {
     .v262-pc-filter-btn {
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid #CBD5E1;
       background: #F8FAFC;
@@ -1651,7 +1651,7 @@ body {
       gap: 4px;
       padding: 6px 8px;
       border-radius: 0.75rem;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
@@ -2218,7 +2218,7 @@ body {
     .v310-phase-chip {
       padding: 4px 8px;
       border-radius: 8px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid #E2E8F0;
       background: #F8FAFC;
@@ -2285,7 +2285,7 @@ body {
     .v311-filter-btn {
       padding: 4px 10px;
       border-radius: 9999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid #CBD5E1;
       background: rgba(255, 255, 255, 0.85);
@@ -2324,7 +2324,7 @@ body {
     .v312-frame-pill {
       padding: 5px 10px;
       border-radius: 9999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid #FCD34D;
       background: rgba(255, 255, 255, 0.9);
@@ -2393,7 +2393,7 @@ body {
     .v314-diary-pill {
       padding: 5px 10px;
       border-radius: 10px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
@@ -2478,7 +2478,7 @@ body {
       border-radius: 0.75rem;
       border: 1px solid #e2e8f0;
       background: #f8fafc;
-      font-size: 11px;
+      font-size: 12px;
       color: #64748b;
       min-width: 0;
     }
@@ -2602,7 +2602,7 @@ body {
     @media (max-width: 640px) {
       #v317-writing-toolbar #writing-ambient-btn {
         padding: 0.35rem 0.55rem;
-        font-size: 11px;
+        font-size: 12px;
         gap: 0.25rem;
         white-space: nowrap;
       }
@@ -2615,12 +2615,12 @@ body {
       }
       #v317-writing-toolbar .timer-preset-btn,
       #v317-writing-toolbar #timer-reset-btn {
-        font-size: 11px;
+        font-size: 12px;
         padding-left: 2px;
         padding-right: 2px;
       }
       #v317-writing-toolbar #timer-toggle-btn {
-        font-size: 11px;
+        font-size: 12px;
         padding: 0.2rem 0.45rem;
       }
     }
@@ -2914,7 +2914,7 @@ body {
       #v341-dock-btn-row .v341-dock-btn {
         justify-content: center;
         padding: 0.45rem 0.35rem;
-        font-size: 11.5px;
+        font-size: 12px;
         gap: 0.25rem;
         width: 100%;
       }
@@ -3002,7 +3002,7 @@ body {
       align-items: center;
       padding: 0.15rem 0.55rem;
       border-radius: var(--tv-radius-sm);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0;
       text-transform: none;
@@ -3593,7 +3593,7 @@ html, body {
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fef3c7;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.1;
   box-shadow: 0 4px 12px rgba(10, 15, 30, 0.35);
@@ -3852,7 +3852,7 @@ html, body {
 }
 .v3924-caption-name {
   font-family: 'Lora', Georgia, serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #fde68a;
   line-height: 1.15;
@@ -3860,7 +3860,7 @@ html, body {
   flex-shrink: 0;
 }
 .v3924-caption-tag {
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.15;
   padding: 2px 6px;
@@ -3872,7 +3872,7 @@ html, body {
   text-overflow: ellipsis;
 }
 .v3924-caption-sub {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.25;
   color: rgba(241, 245, 249, 0.94);
   white-space: nowrap;
@@ -3958,7 +3958,7 @@ html, body {
 .v3925-star-twinkle {
   position: absolute;
   color: #fde68a;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   text-shadow: 0 0 8px rgba(253, 224, 71, 0.9);
   pointer-events: none;
@@ -3977,7 +3977,7 @@ html, body {
   background: rgba(217, 119, 6, 0.92);
   color: #fffbeb;
   border: 1px solid rgba(254, 243, 199, 0.55);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 9999px;
@@ -4041,7 +4041,7 @@ html, body {
   z-index: 3;
   padding: 2px 6px;
   border-radius: 9999px;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
   background: rgba(15, 23, 42, 0.72);
   color: #fef3c7;
@@ -4050,7 +4050,7 @@ html, body {
 .v3925-try-btn {
   padding: 5px 8px;
   border-radius: 0.5rem;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   border: 1px solid rgba(217, 119, 6, 0.45);
   background: rgba(254, 243, 199, 0.65);
@@ -4083,7 +4083,7 @@ body.theme-lofi .v3925-try-btn {
   -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fef3c7;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 9999px;
@@ -4141,7 +4141,7 @@ body.theme-night .v351-diary-cover {
   justify-content: space-between;
   gap: 8px;
   color: #fef3c7;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -4153,7 +4153,7 @@ body.theme-night .v351-diary-cover {
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #475569;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       text-align: center;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -4169,7 +4169,7 @@ body.theme-night .v351-diary-cover {
     }
     .v361-wd-tag {
       display: inline-block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
       padding: 1px 6px;
       border-radius: 999px;
@@ -4214,7 +4214,7 @@ body.theme-night .v351-diary-cover {
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
-      font-size: 11px;
+      font-size: 12px;
       color: #64748b;
     }
     .v370-badge-chip.earned {
@@ -4232,7 +4232,7 @@ body.theme-night .v351-diary-cover {
       border-radius: 8px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      font-size: 11px;
+      font-size: 12px;
     }
     body.theme-lofi .v370-badge-chip,
     body.theme-night .v370-badge-chip {
@@ -4278,7 +4278,7 @@ body.theme-night .v351-diary-cover {
       background: #f0fdfa;
     }
     .v371-mod-stat-label {
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #475569;
       white-space: nowrap;
@@ -4290,7 +4290,7 @@ body.theme-night .v351-diary-cover {
       color: #0f766e;
     }
     .v371-mod-stat-val {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #64748b;
       margin-top: 2px;
@@ -4433,7 +4433,7 @@ body.theme-night .v351-diary-cover {
       border-radius: 10px;
       border: 1px dashed #cbd5e1;
       background: #f8fafc;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: #64748b;
       text-align: center;
@@ -4581,7 +4581,7 @@ body.theme-night .v351-diary-cover {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       transition: left 0.5s ease;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
@@ -4590,7 +4590,7 @@ body.theme-night .v351-diary-cover {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       margin-top: 0.55rem;
-      font-size: 0.68rem;
+      font-size: 12px;
       color: var(--muted, #64748b);
     }
     .v381-treasure-grid {
@@ -4636,7 +4636,7 @@ body.theme-night .v351-diary-cover {
       border-radius: 0.6rem;
       background: rgba(15, 23, 42, 0.82);
       color: #fef3c7;
-      font-size: 0.68rem;
+      font-size: 12px;
       font-weight: 700;
       text-align: center;
       backdrop-filter: blur(4px);
@@ -4721,7 +4721,7 @@ body.theme-night .v351-diary-cover {
       background: var(--paper, #fff);
       color: var(--muted, #64748b);
       text-align: center;
-      font-size: 0.7rem;
+      font-size: 12px;
       font-weight: 700;
     }
     .v382-stage-pill.is-active {
@@ -4799,7 +4799,7 @@ body.theme-night .v351-diary-cover {
       border-radius: 0.6rem;
       background: rgba(15, 23, 42, 0.82);
       color: #fef3c7;
-      font-size: 0.68rem;
+      font-size: 12px;
       font-weight: 700;
       text-align: center;
     }
@@ -4858,7 +4858,7 @@ body.theme-night .v351-diary-cover {
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.08);
       color: rgba(241, 245, 249, 0.82);
-      font-size: 0.7rem;
+      font-size: 12px;
       font-weight: 600;
       transition: all 0.16s ease;
     }
@@ -4906,7 +4906,7 @@ body.theme-night .v351-diary-cover {
     }
     .v383-hub-tile-sub {
       width: 100%;
-      font-size: 0.67rem;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted, #64748b);
       white-space: nowrap;
@@ -5019,7 +5019,7 @@ body.theme-night .v351-diary-cover {
       margin-bottom: 0.3rem;
     }
     .v384-bubble-tag {
-      font-size: 0.68rem;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.01em;
       color: #92400e;
@@ -5049,7 +5049,7 @@ body.theme-night .v351-diary-cover {
       background: #fef3c7;
       border: 1px solid #d97706;
       color: #78350f;
-      font-size: 0.7rem;
+      font-size: 12px;
       font-weight: 700;
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
@@ -5061,7 +5061,7 @@ body.theme-night .v351-diary-cover {
       border: 1px solid rgba(148, 163, 184, 0.45);
       background: rgba(241, 245, 249, 0.9);
       color: #475569;
-      font-size: 0.7rem;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -5114,7 +5114,7 @@ body.theme-night .v351-diary-cover {
       background: rgba(254, 243, 199, 0.78);
       border: 1px solid rgba(180, 134, 58, 0.45);
       color: #78350f;
-      font-size: 0.7rem;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -5204,7 +5204,7 @@ body.theme-night .v351-diary-cover {
       border: 1px solid rgba(148, 163, 184, 0.35);
       background: #ffffff;
       color: #1e293b;
-      font-size: 0.72rem;
+      font-size: 12px;
       font-weight: 700;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
@@ -5217,7 +5217,7 @@ body.theme-night .v351-diary-cover {
       border-radius: 999px;
       background: rgba(241, 245, 249, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.35);
-      font-size: 0.7rem;
+      font-size: 12px;
       font-weight: 700;
       color: #334155;
       font-variant-numeric: tabular-nums;
@@ -5290,7 +5290,7 @@ body.theme-night .v351-diary-cover {
     .v387-grammar-table th {
       font-weight: 700;
       color: var(--muted, #64748b);
-      font-size: 0.7rem;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
@@ -5380,7 +5380,7 @@ body.theme-night .v351-diary-cover {
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
     .v390-mode-badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       padding: 1px 7px;
       border-radius: 999px;
@@ -5474,7 +5474,7 @@ body.theme-night .v351-diary-cover {
       flex: 0 0 auto;
       padding: 5px 9px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #334155;
       background: #FFFFFF;
@@ -5564,7 +5564,7 @@ body.theme-night .v351-diary-cover {
       line-height: 1.2;
     }
     .v390-kpi-lbl {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: #64748B;
       margin-top: 2px;
@@ -5813,7 +5813,7 @@ body.theme-night .v351-diary-cover {
       bottom: 4px;
       background: rgba(15, 23, 42, 0.78);
       color: #FFFFFF;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
@@ -5842,7 +5842,7 @@ body.theme-night .v351-diary-cover {
       border: 1px solid #CBD5E1;
       background: #F8FAFC;
       color: #334155;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -6195,7 +6195,7 @@ body.v391-exam-locked #v381-top-progress-bar {
   gap: 4px;
   padding: 2px 8px;
   border-radius: 9999px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #fef3c7;
@@ -6259,7 +6259,7 @@ body.v391-exam-locked #v381-top-progress-bar {
 .v381-scene-chip {
   padding: 0.18rem 0.55rem;
   border-radius: 9999px;
-  font-size: 0.68rem;
+  font-size: 12px;
   font-weight: 600;
   background: rgba(15, 23, 42, 0.55);
   color: #cbd5e1;
@@ -6342,7 +6342,7 @@ body.v391-exam-locked #v381-top-progress-bar {
 .v381-pillmode-btn {
   padding: 0.26rem 0.62rem;
   border-radius: 9999px;
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 600;
   border: 1px solid var(--tv-border);
   background: var(--tv-surface);
@@ -6376,7 +6376,7 @@ body.v391-exam-locked #v381-top-progress-bar {
   border-radius: 0.65rem;
   background: var(--tv-surface-2);
   border: 1px solid var(--tv-border);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 700;
   color: var(--tv-ink);
   margin-bottom: 0.6rem;
@@ -6395,7 +6395,7 @@ body.v391-exam-locked #v381-top-progress-bar {
   right: 0.4rem;
   padding: 0.15rem 0.42rem;
   border-radius: 9999px;
-  font-size: 0.62rem;
+  font-size: 12px;
   font-weight: 700;
   background: rgba(15, 23, 42, 0.68);
   color: #fef3c7;
@@ -6429,7 +6429,7 @@ body.v391-exam-locked #v381-top-progress-bar {
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.9) 100%);
 }
 .tv-station-greeting {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: #b45309;
@@ -6440,7 +6440,7 @@ body.v391-exam-locked #v381-top-progress-bar {
   gap: 3px;
   padding: 2px 7px;
   border-radius: 9999px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   color: #475569;
   background: rgba(255, 255, 255, 0.78);
@@ -6467,7 +6467,7 @@ body.v391-exam-locked #v381-top-progress-bar {
   gap: 4px;
   padding: 2px 8px;
   border-radius: 9999px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   color: #92400e;
   background: #fef3c7;
@@ -6635,7 +6635,7 @@ body.theme-lofi .tv-mood-reply-card {
   margin-top: 4px;
   padding: 2px 9px;
   border-radius: 9999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #475569;
   background: #f1f5f9;
@@ -6658,7 +6658,7 @@ body.theme-lofi .tv-mood-reply-card {
   gap: 6px;
   padding: 6px 10px;
   border-radius: 0.75rem;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #64748b;
   background: #f8fafc;
@@ -6811,7 +6811,7 @@ body.theme-lofi .tv-parent-drawer {
   border: 1.5px dashed rgba(148, 163, 184, 0.65);
   background: rgba(248, 250, 252, 0.85);
   color: #64748b;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
@@ -6832,7 +6832,7 @@ body.theme-lofi .tv-parent-drawer {
 .v380-stamp-code {
   font-family: 'Be Vietnam Pro', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   opacity: 0.82;
 }
@@ -6975,7 +6975,7 @@ body.theme-lofi .tv-parent-drawer {
   border-radius: 0.75rem;
   border: 1px solid rgba(203, 213, 225, 0.7);
   background: rgba(255, 255, 255, 0.75);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: #64748b;
   cursor: pointer;
@@ -7215,7 +7215,7 @@ body.theme-lofi .v3921-water-done-btn {
   line-height: 1;
 }
 .v3925-goal-plaque span {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 .v3925-goal-plaque small {
@@ -7358,7 +7358,7 @@ body.theme-lofi .v3921-water-done-btn {
   text-overflow: ellipsis;
   padding: 3px 7px;
   border-radius: 9999px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   color: #fef3c7;
   background: rgba(120, 53, 15, 0.84);
@@ -7586,7 +7586,7 @@ body.theme-lofi .v3921-water-done-btn {
   right: 5px;
   padding: 2px 6px;
   border-radius: 9999px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   color: #fef3c7;
   background: rgba(28, 25, 23, 0.78);
@@ -7603,13 +7603,13 @@ body.theme-lofi .v3921-water-done-btn {
   min-height: 34px;
 }
 .v3926-acc-name {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--ink, #1e293b);
   line-height: 1.25;
 }
 .v3926-acc-desc {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted, #64748b);
   line-height: 1.25;
 }
@@ -7662,7 +7662,7 @@ body.theme-lofi .v3921-water-done-btn {
 .v3926-combo-btn.is-equip {
   padding: 4px 9px;
   border-radius: 0.55rem;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: #ffffff;
   background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
@@ -7846,7 +7846,7 @@ body.theme-lofi .v3926-acc-desc {
 .v3927-p-star {
   position: absolute;
   color: #e0f2fe;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1;
   text-shadow: 0 0 6px rgba(168, 85, 247, 0.9);
   animation: v3927StarPulse 3.2s ease-in-out infinite;
@@ -7915,7 +7915,7 @@ body.theme-sunset .v3927-mix-bar {
 .v3927-mode-btn {
   padding: 4px 8px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   border: 1px solid rgba(148, 163, 184, 0.4);
   background: rgba(255, 255, 255, 0.85);
@@ -7945,7 +7945,7 @@ body.theme-sunset .v3927-mode-btn.is-active {
 .v3927-next-btn {
   padding: 4px 9px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   background: #059669;
   color: #ffffff;
@@ -7999,7 +7999,7 @@ body.theme-sunset .v3927-scenery-card.is-active {
   right: 6px;
   padding: 2px 7px;
   border-radius: 999px;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
   background: rgba(15, 23, 42, 0.72);
   color: #f8fafc;
@@ -8015,7 +8015,7 @@ body.theme-sunset .v3927-scenery-card.is-active {
   left: 6px;
   padding: 1.5px 6px;
   border-radius: 999px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   background: rgba(15, 23, 42, 0.62);
   color: #f1f5f9;
@@ -8029,7 +8029,7 @@ body.theme-sunset .v3927-scenery-card.is-active {
   flex: 1;
 }
 .v3927-scenery-title {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.25;
   color: #0f172a;
@@ -8048,7 +8048,7 @@ body.theme-sunset .v3927-scenery-desc {
   white-space: nowrap;
 }
 .v3927-scenery-desc {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.3;
   color: var(--muted, #64748b);
   display: -webkit-box;
@@ -8066,7 +8066,7 @@ body.theme-sunset .v3927-scenery-desc {
 .v3927-mix-toggle {
   padding: 5px 7px;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   border: 1px solid rgba(148, 163, 184, 0.45);
   background: rgba(241, 245, 249, 0.9);
@@ -8174,7 +8174,7 @@ body.theme-sunset .v3928-bgm-card.is-playing {
   line-height: 1.25;
 }
 .v3928-bgm-desc {
-  font-size: 10.5px;
+  font-size: 12px;
   color: #64748b;
   line-height: 1.3;
   margin-top: 2px;
@@ -8192,7 +8192,7 @@ body.theme-sunset .v3928-bgm-desc {
 .v3928-bgm-preview-btn {
   padding: 5px 8px;
   border-radius: 8px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   border: 1px solid rgba(99, 102, 241, 0.35);
   background: rgba(238, 242, 255, 0.92);
@@ -8214,7 +8214,7 @@ body.theme-sunset .v3928-bgm-preview-btn {
 .v3928-drawer-pill {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   background: rgba(37, 99, 235, 0.1);
   color: #1d4ed8;
@@ -8361,7 +8361,7 @@ body.theme-sunplay .bg-blue-600:hover {
   align-items: center;
   gap: 4px;
   font-family: 'Be Vietnam Pro', system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--tv-muted);
@@ -8396,7 +8396,7 @@ body.theme-sunplay .bg-blue-600:hover {
   line-height: 1.25;
 }
 .v3931-log-kpi-lbl {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--tv-muted);
   margin-top: 2px;
 }
@@ -8408,7 +8408,7 @@ body.theme-sunplay .bg-blue-600:hover {
 .v3931-log-fbtn {
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   border: 1px solid var(--tv-border);
   background: var(--tv-surface);
@@ -8446,7 +8446,7 @@ body.theme-lofi .v3931-log-fbtn.is-active {
   border-bottom: none;
 }
 .v3931-log-time {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--tv-muted);
   font-variant-numeric: tabular-nums;
@@ -8460,7 +8460,7 @@ body.theme-lofi .v3931-log-fbtn.is-active {
   flex: 1;
 }
 .v3931-log-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tv-muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -8553,7 +8553,7 @@ body.theme-lofi .v3931-log-fbtn.is-active {
   gap: 3px;
   padding: 4px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   border: 1px solid var(--tv-border, #e6e2d8);
   background: var(--tv-surface, #ffffff);
@@ -8637,7 +8637,7 @@ body.theme-lofi .v3933-mot-btn.is-primary {
 .v3933-praise-cat {
   padding: 4px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   border: 1px solid var(--tv-border, #e6e2d8);
   background: var(--tv-surface, #ffffff);
@@ -8684,7 +8684,7 @@ body.theme-lofi .v3933-praise-cat.is-active {
   gap: 4px;
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   background: var(--tv-bg, #faf8f3);
   border: 1px solid var(--tv-border, #e6e2d8);
@@ -8696,7 +8696,7 @@ body.theme-lofi .v3933-praise-cat.is-active {
   gap: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   border: 1px solid var(--tv-border, #e6e2d8);
   background: var(--tv-bg, #faf8f3);
@@ -8759,13 +8759,13 @@ body.theme-lofi .v3933-praise-cat.is-active {
   opacity: 0.65;
 }
 .v3933-badge-name {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--tv-ink, #1c1917);
   line-height: 1.25;
 }
 .v3933-badge-desc {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--tv-muted, #64748b);
   line-height: 1.3;
 }
@@ -8783,7 +8783,7 @@ body.theme-lofi .v3933-praise-cat.is-active {
   background: var(--tv-accent, #1e3a5f);
 }
 .v3933-badge-foot {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--tv-accent, #1e3a5f);
   font-variant-numeric: tabular-nums;
@@ -8928,4 +8928,26 @@ textarea:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--tv-accent, #1E3A5F);
   outline-offset: 2px;
+}
+
+
+/* ==================== v40.2: VÁ LỖI HIỂN THỊ ==================== */
+/* Lớp .hidden (!important) không được đè quy tắc bố cục và lớp hiển thị theo màn hình */
+body.layout-pc #desktop-nav { display: flex !important; }
+@media (min-width: 640px) {
+  .hidden.sm\:inline { display: inline !important; }
+  .hidden.sm\:block { display: block !important; }
+  .hidden.sm\:inline-block { display: inline-block !important; }
+}
+/* Thanh công cụ header: căn phải khi đủ chỗ, khi tràn thì cuộn được từ nút đầu tiên (không bị che) */
+#header-utility-bar { justify-content: flex-start !important; }
+#header-utility-bar::before { content: ''; margin-left: auto; }
+/* Điện thoại: thanh cỡ chữ chỉ hiện nút đang chọn, chạm để chuyển A → A+ → A++ */
+@media (max-width: 639px) {
+  #v40-read-scale-bar .v40-scale-btn[aria-pressed="false"] { display: none; }
+}
+#toggle-fontsize-btn[aria-pressed="true"] { background: var(--tv-surface-2, #EEF2FF); color: var(--tv-accent, #1E3A5F); }
+/* Lời thoại của Cú trên điện thoại: cho xuống tối đa 2 dòng thay vì cắt "…" */
+@media (max-width: 639px) {
+  .v3924-caption-sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }

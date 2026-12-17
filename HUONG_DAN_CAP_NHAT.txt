@@ -1,3 +1,39 @@
+=== CẬP NHẬT TRẠM VĂN v40.2 (BẢN VÁ LỖI TOÀN DIỆN SAU KIỂM TRA) ===
+Lỗi chặn (app không chạy):
+- Sửa lỗi nghiêm trọng của v40.1: khối script cỡ chữ A/A+/A++ bị chèn nhầm vào bên trong chuỗi in Cẩm nang,
+  làm trình duyệt cắt đôi script chính (SyntaxError) → toàn bộ app không chạy, mã JS hiện lẫn ra trang.
+  Đã đưa khối script ra đúng vị trí trước </body> và viết <\/body><\/html> trong chuỗi in.
+Lỗi chức năng:
+- Phòng thi 16 đề: bấm "Nộp bài" không còn lỗi countWordsV310 (sai tên hàm) — nộp bài, chấm điểm, +40⭐ hoạt động.
+- Ga 4 & huy hiệu thi thử: đếm cả đề làm ở Phòng thi 16 đề (trước chỉ đếm phòng thi cũ nên không bao giờ hoàn thành).
+- Chấm bài viết tay bằng ảnh trong Phòng thi: dùng được hàm đọc ảnh (trước báo lỗi vì hàm nằm trong phạm vi khác).
+- Khiên giữ chuỗi: vá đúng ngày hôm qua khi lỡ 1 ngày (trước luôn bỏ qua nên khiên không bao giờ được dùng).
+- Huy hiệu: tính đúng tổng sao, chuỗi ngày, số chữ đã viết, đề đọc hiểu, câu sửa lỗi và đề thi thử
+  (trước nhiều huy hiệu không bao giờ mở được vì đọc sai tên dữ liệu).
+- Ngày học: chỉ tính khi con thật sự học (nhận sao học tập, làm nhiệm vụ), không tự cộng khi chỉ mở app.
+- Thanh tab trên máy tính (chế độ PC) hiển thị lại; nhãn phụ trên nút hiện đúng ở màn rộng.
+- Đồng hồ Góc Zen chạy theo Pomodoro; các bảng Lộ trình/Nhà ga/Bưu thiếp/Trợ lý Cú tự làm mới đúng hàm.
+- Lưu điểm phòng thi cũ: bấm nhiều lần không ghi trùng; tên đề AI hiển thị gọn.
+- Xuất tiến độ JSON tải được trên mọi trình duyệt (Firefox/Safari).
+Bảo mật & dữ liệu phụ huynh:
+- Đồng bộ Firebase ghi đè trọn bộ tiến độ (bỏ merge) để dữ liệu đã xóa/đặt lại không "sống lại".
+- Bước 1 thiết lập Phụ huynh: nếu mã đồng bộ đã có dữ liệu trên mây mà máy cũng đang có tiến độ,
+  app hỏi xác nhận trước khi thay (bấm Hủy để giữ nguyên tiến độ trên máy).
+- Gợi ý Firestore Rules chặt hơn: cấm liệt kê/xóa, chỉ cho ghi đúng cấu trúc {state, updatedAt}.
+  (Cần dán lại Rules trong Firebase Console thì mới có hiệu lực.)
+- Khóa mã PIN sau 5 lần sai được lưu lại (tải lại trang vẫn bị khóa), thời gian khóa tăng dần tối đa 15 phút.
+Giao diện & PWA:
+- Thanh tiện ích trên đầu điện thoại không còn che nút đầu tiên; trên điện thoại nút cỡ chữ gọn thành 1 nút
+  chạm để xoay vòng A → A+ → A++.
+- Nút "Aa" cũ đổi tên rõ nghĩa "Phóng to toàn bộ giao diện" để không nhầm với thanh A/A+/A++.
+- Nâng nốt các chữ còn nhỏ hơn 12px lên tối thiểu 12px; lời thoại Cú trên điện thoại hiện 2 dòng.
+- Service worker v40.2: lần mở đầu không tự tải lại trang; nếu đang làm bài thi/đang gõ thì chờ con rời trang
+  mới cập nhật; sửa cập nhật nền ảnh/phông chữ; bỏ mục cache trùng "./".
+- manifest.json: cho phép xoay ngang (máy tính bảng), thêm biểu tượng maskable riêng cho Android.
+Việc phụ huynh/người quản trị cần tự làm (không nằm trong gói này):
+- Dán Firestore Rules mới trong Firebase Console.
+- Bảo vệ Cloudflare Worker AI (khóa nguồn gọi/giới hạn lượt) ở phía máy chủ.
+
 === CẬP NHẬT TRẠM VĂN v40.1 (BẢN VÁ 3 LỖI KỸ THUẬT GIAI ĐOẠN 4) ===
 - Di chuyển thanh chỉnh cỡ chữ đọc bài A / A+ / A++ lên thanh tiêu đề cố định (#header-utility-bar) để dùng xuyên suốt cả 5 tab.
 - Sửa quy tắc CSS .font-serif loại trừ tiêu đề h1–h4 để giữ nguyên phân cấp cỡ chữ tiêu đề bài đọc & đề thi.
