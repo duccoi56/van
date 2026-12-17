@@ -297,7 +297,7 @@
               Thẻ nhớ 5 giây (16)
             </button>
             <button type="button" data-basics-view="quiz" class="basics-view-btn px-4 py-1.5 rounded-lg text-sm font-medium text-muted hover:text-ink">
-              Test chắc gốc (9)
+              Test chắc gốc (45)
             </button>
           </div>
           <span class="text-xs text-muted">Hoàn thành Chặng 1 giúp ăn chắc 2.5–3.0đ phần Nhận biết &amp; Tiếng Việt.</span>
@@ -306,7 +306,7 @@
         <!-- Subview A: Flip Flashcard -->
         <div id="basics-cards-view" class="space-y-5">
           <div class="flex items-center justify-between text-xs text-muted">
-            <span id="flashcard-counter">Thẻ 1 / 8</span>
+            <span id="flashcard-counter">Thẻ 1 / 16</span>
             <div id="flashcard-dots" class="flex gap-1.5"></div>
           </div>
 
@@ -1969,7 +1969,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="font-serif text-2xl font-bold text-ink">Sổ tay bứt phá 8+ → 9+</h2>
-          <p class="text-sm text-muted mt-0.5">Phòng khám 20 ca cứu điểm thực chiến, kho 50 dẫn chứng xác thực và nhánh phân hóa 9+.</p>
+          <p class="text-sm text-muted mt-0.5">Phòng khám 20 ca cứu điểm thực chiến, kho 71 dẫn chứng xác thực và nhánh phân hóa 9+.</p>
         </div>
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-notebook p-1.5 rounded-xl w-full">
           <button type="button" data-hb-view="guide" class="hb-view-btn hb-guide-featured px-2 py-1.5 rounded-lg text-[11.5px] sm:text-sm transition-all">Cẩm nang</button>
@@ -3098,6 +3098,16 @@
           <div id="v315-parent-4skills" class="v315-panel space-y-3"></div>
           <div id="parent-weak-box" class="p-4 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-2 text-sm text-ink"></div>
           <div id="parent-praise-box" class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2 text-sm text-teal-950"></div>
+          <details id="v3931-parent-activity-drawer" class="tv-parent-drawer" open>
+            <summary>
+              <span class="flex items-center gap-2 min-w-0">
+                <span>Lịch sử hoạt động của con</span>
+                <span id="v3931-parent-log-pill" class="px-2 py-0.5 rounded-full bg-paper border border-slate-200 text-[10.5px] font-semibold text-ink tabular-nums whitespace-nowrap shrink-0">0 mục</span>
+              </span>
+              <span class="text-xs font-medium text-royal shrink-0">Thu gọn / Mở ▾</span>
+            </summary>
+            <div id="v3931-parent-activity-body" class="pt-3 space-y-3"></div>
+          </details>
           <details class="tv-parent-drawer">
             <summary><span>⭐ Sổ cái Sao Học thật &amp; Mini-game</span><span class="text-xs font-medium text-royal">Xem chi tiết ▾</span></summary>
             <div id="v370-parent-star-ledger" class="pt-3 space-y-3"></div>
@@ -4089,6 +4099,9 @@
           : 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-lg text-xs font-medium text-muted';
       });
 
+      if (tabId === 'today' && typeof window.syncAllRoadmapViews === 'function') {
+        window.syncAllRoadmapViews();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -4132,15 +4145,20 @@
         return Math.max(rubricPts, aiBest) >= 3.25;
       }).length;
 
+      // v39.30: 1 nguồn ngưỡng đồng bộ duy nhất cho 4 Ga, Gợi ý 15p và Lộ trình 4 tuần
+      window.ROADMAP_TARGETS = { s1Fc: 8, s1Bq: 6, s2Mod: 4, s2Drill: 10, s2Sw: 4, s2Fp: 2, s3Write: 1, s4Cq: 6, s4Mock: 1 };
+      const RT = window.ROADMAP_TARGETS;
+      const mockDoneCount = (appState.mockHistory || []).length;
       const modMasteredCount = typeof READING_MODULES !== 'undefined' ? READING_MODULES.filter(m => getModuleStats(m).mastered).length : 0;
-      const s2NextView = modMasteredCount < 4 ? 'formulas' : (drillDone < 10 ? 'drills' : (swPassed < 6 ? 'selfwrite' : 'fullpassage'));
-      const s2Done = modMasteredCount >= 4 && drillDone >= 10 && swPassed >= 6 && fpPassed >= 4;
+      const s2NextView = modMasteredCount < RT.s2Mod ? 'formulas' : (drillDone < RT.s2Drill ? 'drills' : (swPassed < RT.s2Sw ? 'selfwrite' : 'fullpassage'));
+      const s2Done = modMasteredCount >= RT.s2Mod && drillDone >= RT.s2Drill && swPassed >= RT.s2Sw && fpPassed >= RT.s2Fp;
+      const s4Done = cqDone >= RT.s4Cq && mockDoneCount >= RT.s4Mock;
 
       const stages = [
-        { id: 's1', num: 'Chặng 1', range: '0 → 5đ', label: 'Vá gốc', done: fcDone >= 8 && bqDone >= 6, title: 'Chặng 1: Vá kiến thức gốc & Tiếng Việt', desc: `Đã thuộc ${fcDone}/${BASIC_FLASHCARDS.length} thẻ nhớ và đúng ${bqDone}/${BASICS_QUIZ.length} câu test gốc. Hoàn thành ngay bên dưới để chắc nền tảng.`, action: () => { switchTab('today'); setBasicsView(fcDone >= 8 ? 'quiz' : 'cards'); const _ba = document.getElementById('basics-anchor'); if (_ba) { _ba.open = true; _ba.scrollIntoView({ behavior: 'smooth' }); } }, cta: 'Học tiếp Chặng 1' },
-        { id: 's2', num: 'Chặng 2', range: '5 → 6.5đ', label: 'Đọc hiểu', done: s2Done, title: 'Chặng 2: Làm chủ Đọc hiểu 4.0đ', desc: `Chuyên đề ${modMasteredCount}/${READING_MODULES.length} (≥4) · Trắc nghiệm ${drillDone}/${READING_DRILLS.length} (≥10) · Tự viết ${swPassed}/${SELF_WRITE_DRILLS.length} (≥6) · Đề dài ${fpPassed}/${FULL_READING_PASSAGES.length} (≥4).`, action: () => { switchTab('reading'); if (s2NextView === 'formulas') { appState.readingStudyMode = 'modules'; saveState(); } setReadingView(s2NextView); if (s2NextView === 'formulas') renderReadingStudyArea(); }, cta: s2NextView === 'fullpassage' ? 'Luyện Đề dài 4đ' : (s2NextView === 'selfwrite' ? 'Vào Tự viết & Chấm' : 'Vào luyện Đọc hiểu') },
-        { id: 's3', num: 'Chặng 3', range: '6.5 → 7.5đ', label: 'Viết bài', done: writtenCount >= 1, title: 'Chặng 3: Ghép bài văn theo từng bước', desc: 'Chọn 1 đề mẫu quen thuộc, bấm cụm từ mở khóa và ghép từng bước nhỏ để không còn sợ trắng giấy.', action: () => switchTab('writing'), cta: 'Mở xưởng Viết bài' },
-        { id: 's4', num: 'Chặng 4', range: '7.5 → 8+đ', label: 'Sửa lỗi', done: cqDone >= 8, title: 'Chặng 4: Sửa lỗi bút đỏ & Dẫn chứng', desc: `Con đã sửa đúng ${cqDone}/${CLINIC_QUIZ.length} câu văn yếu. Hoàn thiện bước cuối cùng để giữ vững phong độ 8+ điểm.`, action: () => { switchTab('handbook'); setHandbookView('fixquiz'); }, cta: 'Vào Sổ tay 8+' }
+        { id: 's1', num: 'Chặng 1', range: '0 → 5đ', label: 'Vá gốc', done: fcDone >= RT.s1Fc && bqDone >= RT.s1Bq, title: 'Chặng 1: Vá kiến thức gốc & Tiếng Việt', desc: `Đã thuộc ${fcDone}/${BASIC_FLASHCARDS.length} thẻ nhớ (≥${RT.s1Fc}) và đúng ${bqDone}/${BASICS_QUIZ.length} câu test gốc (≥${RT.s1Bq}). Hoàn thành ngay bên dưới để chắc nền tảng.`, action: () => { switchTab('today'); setBasicsView(fcDone >= RT.s1Fc ? 'quiz' : 'cards'); const _ba = document.getElementById('basics-anchor'); if (_ba) { _ba.open = true; _ba.scrollIntoView({ behavior: 'smooth' }); } }, cta: 'Học tiếp Chặng 1' },
+        { id: 's2', num: 'Chặng 2', range: '5 → 6.5đ', label: 'Đọc hiểu', done: s2Done, title: 'Chặng 2: Làm chủ Đọc hiểu 4.0đ', desc: `Chuyên đề ${modMasteredCount}/${READING_MODULES.length} (≥${RT.s2Mod}) · Trắc nghiệm ${drillDone}/${READING_DRILLS.length} (≥${RT.s2Drill}) · Tự viết ${swPassed}/${SELF_WRITE_DRILLS.length} (≥${RT.s2Sw}) · Đề dài ${fpPassed}/${FULL_READING_PASSAGES.length} (≥${RT.s2Fp}).`, action: () => { document.getElementById('reading-diag-panel')?.classList.add('hidden'); switchTab('reading'); if (s2NextView === 'formulas') { appState.readingStudyMode = 'modules'; saveState(); } setReadingView(s2NextView); if (s2NextView === 'formulas') renderReadingStudyArea(); }, cta: s2NextView === 'fullpassage' ? 'Luyện Đề dài 4đ' : (s2NextView === 'selfwrite' ? 'Vào Tự viết & Chấm' : 'Vào luyện Đọc hiểu') },
+        { id: 's3', num: 'Chặng 3', range: '6.5 → 7.5đ', label: 'Viết bài', done: writtenCount >= RT.s3Write, title: 'Chặng 3: Ghép bài văn theo từng bước', desc: `Đã viết ${writtenCount}/${RT.s3Write} bài hoàn chỉnh. Chọn 1 đề mẫu quen thuộc, bấm cụm từ mở khóa và ghép từng bước nhỏ để không còn sợ trắng giấy.`, action: () => switchTab('writing'), cta: 'Mở xưởng Viết bài' },
+        { id: 's4', num: 'Chặng 4', range: '7.5 → 8+đ', label: 'Sửa lỗi', done: s4Done, title: 'Chặng 4: Sửa lỗi bút đỏ & Thi thử 120p', desc: `Đã sửa đúng ${cqDone}/${CLINIC_QUIZ.length} câu văn yếu (≥${RT.s4Cq}) · Đề thi thử ${mockDoneCount}/${RT.s4Mock}. Hoàn thiện để chốt phong độ 8+ điểm.`, action: () => { if (cqDone < RT.s4Cq) { switchTab('handbook'); setHandbookView('fixquiz'); } else { document.getElementById('open-mock-room-btn')?.click(); } }, cta: cqDone < RT.s4Cq ? 'Vào Cứu câu 8+' : 'Vào Phòng Thi Thử' }
       ];
 
       const completedStages = stages.filter(s => s.done).length;
@@ -4175,7 +4193,7 @@
           nextLabel = `Hoàn thành Test chắc gốc (đang đúng ${bqDone}/${BASICS_QUIZ.length}, cần ≥ 6 câu).`;
           nextCta = 'Làm Test gốc →';
           nextFn = () => { switchTab('today'); setBasicsView('quiz'); const _ba = document.getElementById('basics-anchor'); if (_ba) { _ba.open = true; _ba.scrollIntoView({ behavior: 'smooth' }); } };
-        } else if (typeof READING_MODULES !== 'undefined' && modMasteredCount < READING_MODULES.length) {
+        } else if (typeof READING_MODULES !== 'undefined' && modMasteredCount < RT.s2Mod) {
           const nextMod = READING_MODULES.find(m => !getModuleStats(m).mastered) || READING_MODULES[0];
           const st = getModuleStats(nextMod);
           const stepKey = !st.theoryDone ? 'theory' : (!st.quizPass ? 'quiz' : 'write');
@@ -4184,9 +4202,10 @@
             : (stepKey === 'quiz'
               ? `Bước 2: Làm Trắc nghiệm ${nextMod.shortName} (đang ${st.quizCorrect}/${st.quizTotal}, cần ≥ 80%)`
               : `Bước 3: Làm Tự viết ${nextMod.shortName} đạt ≥ 0.75đ`);
-          nextLabel = `${stepText} (đã chốt ${modMasteredCount}/${READING_MODULES.length} chuyên đề).`;
+          nextLabel = `${stepText} (đã chốt ${modMasteredCount}/${RT.s2Mod} chuyên đề mục tiêu).`;
           nextCta = 'Học bước này →';
           nextFn = () => {
+            document.getElementById('reading-diag-panel')?.classList.add('hidden');
             appState.readingStudyMode = 'modules';
             appState.activeModuleId = nextMod.id;
             appState.activeModuleStep = stepKey;
@@ -4195,22 +4214,30 @@
             setReadingView('formulas');
             renderReadingStudyArea();
           };
-        } else if (drillDone < 10) {
-          nextLabel = `Luyện tốc độ 5 phút bộ Trắc nghiệm (đang đúng ${drillDone}/${READING_DRILLS.length}, cần ≥ 10).`;
+        } else if (drillDone < RT.s2Drill) {
+          nextLabel = `Luyện tốc độ 5 phút bộ Trắc nghiệm (đang đúng ${drillDone}/${READING_DRILLS.length}, cần ≥ ${RT.s2Drill}).`;
           nextCta = 'Làm Test 5p →';
-          nextFn = () => { switchTab('reading'); setReadingView('drills'); };
-        } else if (fpPassed < 2) {
-          nextLabel = `Thử sức Đề dài 4đ ở Chế độ Thi thật 25 phút (đang đạt ${fpPassed}/${FULL_READING_PASSAGES.length} đề ≥ 3.25đ).`;
+          nextFn = () => { document.getElementById('reading-diag-panel')?.classList.add('hidden'); switchTab('reading'); setReadingView('drills'); };
+        } else if (swPassed < RT.s2Sw) {
+          nextLabel = `Luyện Tự viết ngắn Đọc hiểu đạt ≥ 0.75đ (đang đạt ${swPassed}/${RT.s2Sw} câu mục tiêu).`;
+          nextCta = 'Vào Tự viết →';
+          nextFn = () => { document.getElementById('reading-diag-panel')?.classList.add('hidden'); switchTab('reading'); setReadingView('selfwrite'); };
+        } else if (fpPassed < RT.s2Fp) {
+          nextLabel = `Thử sức Đề dài 4đ ở Chế độ Thi thật 25 phút (đang đạt ${fpPassed}/${RT.s2Fp} đề ≥ 3.25đ).`;
           nextCta = 'Mở Đề dài 4đ →';
-          nextFn = () => { switchTab('reading'); setReadingView('fullpassage'); };
-        } else if (writtenCount < 1) {
+          nextFn = () => { document.getElementById('reading-diag-panel')?.classList.add('hidden'); switchTab('reading'); setReadingView('fullpassage'); };
+        } else if (writtenCount < RT.s3Write) {
           nextLabel = 'Ghép hoàn chỉnh bài văn đầu tiên theo khung 6 bước ở Xưởng viết.';
           nextCta = 'Mở Xưởng viết →';
           nextFn = () => switchTab('writing');
-        } else if (cqDone < 8) {
-          nextLabel = `Luyện Sửa lỗi bút đỏ trong Sổ tay (đang đúng ${cqDone}/${CLINIC_QUIZ.length} câu).`;
+        } else if (cqDone < RT.s4Cq) {
+          nextLabel = `Luyện Sửa lỗi bút đỏ trong Sổ tay (đang đúng ${cqDone}/${RT.s4Cq} câu mục tiêu).`;
           nextCta = 'Sửa lỗi ngay →';
           nextFn = () => { switchTab('handbook'); setHandbookView('fixquiz'); };
+        } else if (mockDoneCount < RT.s4Mock) {
+          nextLabel = 'Làm trọn 1 đề thi thử 120 phút trong Phòng Thi Thử để chốt Ga 4 Về đích!';
+          nextCta = 'Vào Phòng Thi →';
+          nextFn = () => document.getElementById('open-mock-room-btn')?.click();
         }
 
         nextStrip.innerHTML = `
@@ -5375,7 +5402,17 @@ Trình bày ngắn gọn, rõ ràng:
       sel.innerHTML = tpl.topics.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
       sel.value = topic.id;
 
-      document.getElementById('builder-prompt-box').textContent = topic.prompt;
+      const _pb = document.getElementById('builder-prompt-box');
+      if (_pb) {
+        _pb.textContent = topic.prompt;
+        const _wStamp = typeof window.getV3931ItemStampHtml === 'function' ? window.getV3931ItemStampHtml('write:' + getDraftKey()) : '';
+        if (_wStamp) {
+          const _wrap = document.createElement('div');
+          _wrap.className = 'v3931-write-stamp-wrap';
+          _wrap.innerHTML = _wStamp;
+          _pb.appendChild(_wrap);
+        }
+      }
       document.getElementById('builder-word-target').textContent = tpl.targetText;
       const outlineStore = (appState.builderOutlines && appState.builderOutlines[getDraftKey()]) || {};
       const o1 = document.getElementById('outline-ld1');
@@ -7393,22 +7430,34 @@ Trình bày ngắn gọn, rõ ràng:
       }).length;
       const mockCount = (appState.mockHistory || []).length;
 
+      const RT = window.ROADMAP_TARGETS || { s1Fc: 8, s1Bq: 6, s2Mod: 4, s2Drill: 10, s2Sw: 4, s2Fp: 2, s3Write: 1, s4Cq: 6, s4Mock: 1 };
       const weekPctMap = {
-        w1: Math.min(100, Math.round((Math.min(fcDone, 12) / 12) * 50 + (Math.min(bqDone, 7) / 7) * 50)),
-        w2: Math.min(100, Math.round((modMasteredCount / Math.max(1, READING_MODULES.length)) * 60 + (Math.min(fpPassed, 2) / 2) * 40)),
-        w3: Math.min(100, Math.round((Math.min(writtenCount, 2) / 2) * 100)),
-        w4: Math.min(100, Math.round((Math.min(cqDone, 3) / 3) * 50 + (Math.min(mockCount, 2) / 2) * 50))
+        w1: Math.min(100, Math.round((Math.min(fcDone, RT.s1Fc) / RT.s1Fc) * 50 + (Math.min(bqDone, RT.s1Bq) / RT.s1Bq) * 50)),
+        w2: Math.min(100, Math.round((Math.min(modMasteredCount, RT.s2Mod) / RT.s2Mod) * 60 + (Math.min(fpPassed, RT.s2Fp) / RT.s2Fp) * 40)),
+        w3: Math.min(100, Math.round((Math.min(writtenCount, RT.s3Write) / RT.s3Write) * 100)),
+        w4: Math.min(100, Math.round((Math.min(cqDone, RT.s4Cq) / RT.s4Cq) * 50 + (Math.min(mockCount, RT.s4Mock) / RT.s4Mock) * 50))
       };
 
       const weekActions = {
-        w1: () => { switchTab('today'); setBasicsView(fcDone >= 12 ? 'quiz' : 'cards'); const _ba = document.getElementById('basics-anchor'); if (_ba) { _ba.open = true; _ba.scrollIntoView({ behavior: 'smooth' }); } },
+        w1: () => { switchTab('today'); setBasicsView(fcDone >= RT.s1Fc ? 'quiz' : 'cards'); const _ba = document.getElementById('basics-anchor'); if (_ba) { _ba.open = true; _ba.scrollIntoView({ behavior: 'smooth' }); } },
         w2: () => {
+          document.getElementById('reading-diag-panel')?.classList.add('hidden');
           const nextM = READING_MODULES.find(m => !getModuleStats(m).mastered);
           if (nextM) openReadingModuleAt(nextM.id, 'theory');
           else openFullPassageById('fp1');
         },
         w3: () => switchTab('writing'),
-        w4: () => { switchTab('handbook'); setHandbookView(Object.keys(appState.mistakes || {}).length ? 'mistakes' : 'mock'); }
+        w4: () => {
+          if (Object.keys(appState.mistakes || {}).length) {
+            switchTab('handbook');
+            setHandbookView('mistakes');
+          } else if (cqDone < RT.s4Cq) {
+            switchTab('handbook');
+            setHandbookView('fixquiz');
+          } else {
+            document.getElementById('open-mock-room-btn')?.click();
+          }
+        }
       };
 
       const doneCount = STUDY_WEEKS.filter(w => (appState.weeksDone && appState.weeksDone[w.id]) || weekPctMap[w.id] >= 100).length;
@@ -7490,7 +7539,7 @@ Trình bày ngắn gọn, rõ ràng:
               if (p) { p.classList.remove('hidden'); renderReadingDiagnostic(); p.scrollIntoView({ behavior: 'smooth' }); }
             } else { openReadingModuleAt('m1', 'theory'); }
           },
-          d2: () => openReadingModuleAt(mMap.m2 ? 'm3' : 'm2', 'theory'),
+          d2: () => { document.getElementById('reading-diag-panel')?.classList.add('hidden'); openReadingModuleAt(mMap.m2 ? 'm3' : 'm2', 'theory'); },
           d3: () => {
             if (!mMap.m4) openReadingModuleAt('m4', 'theory');
             else { appState.drillSet = 'A'; appState.drillIndex = 0; saveState(); switchTab('reading'); setReadingView('drills'); renderReadingDrillStep(); }
@@ -7500,9 +7549,9 @@ Trình bày ngắn gọn, rõ ràng:
             else if (!mMap.m6) openReadingModuleAt('m6', 'theory');
             else { appState.drillSet = 'B'; appState.drillIndex = 0; saveState(); switchTab('reading'); setReadingView('drills'); renderReadingDrillStep(); }
           },
-          d5: () => openFullPassageById('fp1'),
-          d6: () => openFullPassageById('fp3'),
-          d7: () => openFullPassageById('fp5')
+          d5: () => { document.getElementById('reading-diag-panel')?.classList.add('hidden'); openFullPassageById('fp1'); },
+          d6: () => { document.getElementById('reading-diag-panel')?.classList.add('hidden'); openFullPassageById('fp3'); },
+          d7: () => { document.getElementById('reading-diag-panel')?.classList.add('hidden'); openFullPassageById('fp5'); }
         };
 
         const dDone = READING_7DAY_PLAN.filter(item => (appState.readingChecklist7d && appState.readingChecklist7d[item.id]) || dAutoMap[item.id]).length;
@@ -7541,6 +7590,12 @@ Trình bày ngắn gọn, rõ ràng:
         }));
       }
     }
+
+    window.syncAllRoadmapViews = function() {
+      try { if (typeof renderRoadmap === 'function') renderRoadmap(); } catch (e) {}
+      try { if (typeof renderWeeksPlan === 'function') renderWeeksPlan(); } catch (e) {}
+      try { if (typeof renderV228StationTrack === 'function') renderV228StationTrack(); } catch (e) {}
+    };
 
     // ===================== 6-QUESTION READING DIAGNOSTIC =====================
 
@@ -8114,6 +8169,7 @@ Trình bày ngắn gọn, rõ ràng:
     }
 
     function renderParentSummary() {
+      if (typeof window.renderV3931ParentActivityLog === 'function') window.renderV3931ParentActivityLog();
       const m = computeV315ParentMetrics();
 
       // 1. 7-day rhythm strip
@@ -8500,7 +8556,12 @@ Trình bày ngắn gọn, rõ ràng:
         }
         // Nếu bản từ Firebase là bản cũ (chưa có cờ v3912EconomyMigrated), buộc chạy lại migration Xu/Sao
         if (!safeRemote.v3912EconomyMigrated) safeRemote.v3912EconomyMigrated = false;
+        const _prevTs = (appState.itemTimestamps && typeof appState.itemTimestamps === 'object') ? appState.itemTimestamps : {};
+        const _prevLog = Array.isArray(appState.activityLog) ? appState.activityLog : [];
         appState = Object.assign(appState, safeRemote, { aiApiKey: keepKey, aiModel: keepModel, syncCode: code });
+        if (typeof window.mergeV3931ActivityState === 'function') {
+          window.mergeV3931ActivityState(_prevTs, _prevLog, safeRemote.itemTimestamps, safeRemote.activityLog);
+        }
         if (!appState.starLedger || typeof appState.starLedger !== 'object') appState.starLedger = {};
         if (!Array.isArray(appState.studyDates)) appState.studyDates = [];
         if (!Array.isArray(appState.rewardHistory)) appState.rewardHistory = [];
@@ -20745,7 +20806,16 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             saveState();
             applyV380MoodVisuals(mid);
             renderV380MoodCheckin(false);
-            if (typeof showToast === 'function') showToast('Cú Mực đã ghi nhận tâm trạng hôm nay và gợi ý gói học vừa sức cho con!');
+            if (mid === 'ready') {
+              document.getElementById('open-mock-room-btn')?.click();
+            } else if (mid === 'tired') {
+              document.getElementById('v387-sprint-open-btn')?.click();
+            } else if (mid === 'blocked') {
+              switchTab('writing');
+            } else if (mid === 'anxious') {
+              switchTab('handbook');
+              if (typeof setHandbookView === 'function') setHandbookView('guide');
+            }
           });
         });
         document.getElementById('v380-mood-cancel-btn')?.addEventListener('click', () => renderV380MoodCheckin(false));
@@ -24501,6 +24571,344 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       }
     });
   })();
+  </script>
+
+  <script>
+    // =========================================================================
+    // TRẠM VĂN v39.31 — LỊCH SỬ HOẠT ĐỘNG PHỤ HUYNH & DẤU THỜI GIAN ĐỀ MỤC
+    // (Tự đồng bộ Cloud qua appState · Tối đa 120 mục · Chống trùng 3 phút)
+    // =========================================================================
+    (function initV3931ActivityHistory() {
+      const MAX_LOG = 120;
+      const DEDUP_MS = 3 * 60 * 1000;
+      let _activeCat = 'all';
+      let _pageLimit = 15;
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function escV3931(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      window.ensureV3931ActivityState = function() {
+        if (typeof appState === 'undefined' || !appState) return;
+        if (!appState.itemTimestamps || typeof appState.itemTimestamps !== 'object') appState.itemTimestamps = {};
+        if (!Array.isArray(appState.activityLog)) appState.activityLog = [];
+        if (Array.isArray(appState.mockHistory)) {
+          appState.mockHistory.forEach(item => {
+            if (!item) return;
+            const key = 'mock:' + (item.examId || item.id || 'm01');
+            const ts = item.ts || (item.date ? Date.parse(item.date) : 0) || 0;
+            if (ts && !appState.itemTimestamps[key]) {
+              appState.itemTimestamps[key] = { last: ts, count: 1 };
+            }
+          });
+        }
+      };
+
+      window.formatV3931Stamp = function(ts, count) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return '';
+        const now = new Date();
+        const hm = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+        const yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+        let label = '';
+        if (sameDay(d, now)) label = `Hôm nay · ${hm}`;
+        else if (sameDay(d, yest)) label = `Hôm qua · ${hm}`;
+        else label = `${hm}, ${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}`;
+        if (count && count > 1) label += ` · Lần ${count}`;
+        return label;
+      };
+
+      window.getV3931ItemStampHtml = function(itemKey) {
+        window.ensureV3931ActivityState();
+        const rec = appState.itemTimestamps && appState.itemTimestamps[itemKey];
+        if (!rec || !rec.last) return '';
+        return `<span class="v3931-item-stamp" data-v3931-stamp="${itemKey}">Đã làm · ${window.formatV3931Stamp(rec.last, rec.count)}</span>`;
+      };
+
+      window.recordV3931Activity = function(itemKey, cat, title, meta) {
+        if (!itemKey || typeof appState === 'undefined' || !appState) return;
+        window.ensureV3931ActivityState();
+        const now = Date.now();
+        const prev = appState.itemTimestamps[itemKey];
+        const isRepeatWithinDedup = prev && prev.last && (now - prev.last) < DEDUP_MS;
+        appState.itemTimestamps[itemKey] = {
+          last: now,
+          count: isRepeatWithinDedup ? (prev.count || 1) : ((prev && prev.count ? prev.count : 0) + 1)
+        };
+
+        const cleanTitle = String(title || itemKey).slice(0, 80);
+        const cleanMeta = String(meta || '').slice(0, 48);
+        const top = appState.activityLog[0];
+        if (top && top.id === itemKey && (now - top.t) < DEDUP_MS) {
+          top.t = now;
+          top.title = cleanTitle;
+          if (cleanMeta) top.meta = cleanMeta;
+        } else {
+          appState.activityLog.unshift({ t: now, cat: cat || 'reading', id: itemKey, title: cleanTitle, meta: cleanMeta });
+          if (appState.activityLog.length > MAX_LOG) appState.activityLog.length = MAX_LOG;
+        }
+        if (typeof saveState === 'function') saveState();
+        window.refreshV3931DomStamps();
+        if (!document.getElementById('teacher-modal')?.classList.contains('hidden')) {
+          window.renderV3931ParentActivityLog();
+        }
+      };
+
+      window.mergeV3931ActivityState = function(localTs, localLog, remoteTs, remoteLog) {
+        window.ensureV3931ActivityState();
+        const mergedTs = Object.assign({}, localTs || {});
+        if (remoteTs && typeof remoteTs === 'object') {
+          Object.keys(remoteTs).forEach(k => {
+            const a = mergedTs[k];
+            const b = remoteTs[k];
+            if (!b || !b.last) return;
+            if (!a || !a.last) mergedTs[k] = { last: b.last, count: b.count || 1 };
+            else mergedTs[k] = { last: Math.max(a.last, b.last), count: Math.max(a.count || 1, b.count || 1) };
+          });
+        }
+        appState.itemTimestamps = mergedTs;
+
+        const seen = new Set();
+        const combined = []
+          .concat(Array.isArray(localLog) ? localLog : [])
+          .concat(Array.isArray(remoteLog) ? remoteLog : [])
+          .filter(x => x && x.t && x.id)
+          .sort((a, b) => b.t - a.t)
+          .filter(x => {
+            const k = x.id + ':' + Math.floor(x.t / 60000);
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          })
+          .slice(0, MAX_LOG);
+        appState.activityLog = combined;
+      };
+
+      window.refreshV3931DomStamps = function() {
+        window.ensureV3931ActivityState();
+        const modDetail = document.getElementById('rmod-detail');
+        if (modDetail && appState.activeModuleId) {
+          modDetail.querySelectorAll('.v3931-mod-stamp-wrap').forEach(el => el.remove());
+          const h = modDetail.querySelector('h3, h4');
+          const htmlStamp = window.getV3931ItemStampHtml('mod:' + appState.activeModuleId);
+          if (h && htmlStamp) {
+            const d = document.createElement('div');
+            d.className = 'v3931-mod-stamp-wrap';
+            d.innerHTML = htmlStamp;
+            h.insertAdjacentElement('afterend', d);
+          }
+        }
+        const fpCard = document.getElementById('fp-card');
+        if (fpCard && appState.fpActiveId) {
+          fpCard.querySelectorAll('.v3931-fp-stamp-wrap').forEach(el => el.remove());
+          const h = fpCard.querySelector('h3, h4');
+          const htmlStamp = window.getV3931ItemStampHtml('fp:' + appState.fpActiveId);
+          if (h && htmlStamp) {
+            const d = document.createElement('div');
+            d.className = 'v3931-fp-stamp-wrap';
+            d.innerHTML = htmlStamp;
+            h.insertAdjacentElement('afterend', d);
+          }
+        }
+        document.querySelectorAll('[data-v390-exam-id], [data-mock-exam-id]').forEach(card => {
+          const eid = card.getAttribute('data-v390-exam-id') || card.getAttribute('data-mock-exam-id');
+          if (!eid) return;
+          card.querySelectorAll('.v3931-mock-stamp-wrap').forEach(el => el.remove());
+          const htmlStamp = window.getV3931ItemStampHtml('mock:' + eid);
+          if (htmlStamp) {
+            const d = document.createElement('div');
+            d.className = 'v3931-mock-stamp-wrap';
+            d.innerHTML = htmlStamp;
+            card.appendChild(d);
+          }
+        });
+        const pb = document.getElementById('builder-prompt-box');
+        if (pb && typeof getDraftKey === 'function') {
+          pb.querySelectorAll('.v3931-write-stamp-wrap').forEach(el => el.remove());
+          const wStamp = window.getV3931ItemStampHtml('write:' + getDraftKey());
+          if (wStamp) {
+            const d = document.createElement('div');
+            d.className = 'v3931-write-stamp-wrap';
+            d.innerHTML = wStamp;
+            pb.appendChild(d);
+          }
+        }
+      };
+
+      window.renderV3931ParentActivityLog = function() {
+        window.ensureV3931ActivityState();
+        const body = document.getElementById('v3931-parent-activity-body');
+        const pill = document.getElementById('v3931-parent-log-pill');
+        if (!body) return;
+        const all = appState.activityLog || [];
+        if (pill) pill.textContent = `${all.length} mục`;
+
+        const now = new Date();
+        const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const start7d = startToday - 6 * 86400000;
+        const todayCnt = all.filter(x => x.t >= startToday).length;
+        const weekCnt = all.filter(x => x.t >= start7d).length;
+        let lastVal = 'Chưa có';
+        let lastSub = 'Lần gần nhất';
+        if (all.length && all[0].t) {
+          const ld = new Date(all[0].t);
+          const lhm = String(ld.getHours()).padStart(2, '0') + ':' + String(ld.getMinutes()).padStart(2, '0');
+          const lDay = new Date(ld.getFullYear(), ld.getMonth(), ld.getDate()).getTime();
+          if (lDay === startToday) {
+            lastVal = lhm;
+            lastSub = 'Gần nhất · Hôm nay';
+          } else if (lDay === startToday - 86400000) {
+            lastVal = 'Hôm qua';
+            lastSub = 'Lúc ' + lhm;
+          } else {
+            lastVal = String(ld.getDate()).padStart(2, '0') + '/' + String(ld.getMonth() + 1).padStart(2, '0');
+            lastSub = 'Lúc ' + lhm;
+          }
+        }
+
+        const cats = [
+          { id: 'all', lbl: 'Tất cả' },
+          { id: 'reading', lbl: 'Đọc hiểu' },
+          { id: 'writing', lbl: 'Viết bài' },
+          { id: 'mock', lbl: 'Thi thử' },
+          { id: 'handbook', lbl: 'Sổ tay' }
+        ];
+        const filtered = _activeCat === 'all' ? all : all.filter(x => x.cat === _activeCat || (_activeCat === 'reading' && x.cat === 'basics'));
+        const sliced = filtered.slice(0, _pageLimit);
+
+        const groups = [];
+        const gMap = {};
+        const yestStart = startToday - 86400000;
+        sliced.forEach(item => {
+          const d = new Date(item.t);
+          const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+          let dayLbl = `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+          if (dayStart === startToday) dayLbl = 'Hôm nay';
+          else if (dayStart === yestStart) dayLbl = 'Hôm qua';
+          if (!gMap[dayLbl]) { gMap[dayLbl] = []; groups.push([dayLbl, gMap[dayLbl]]); }
+          gMap[dayLbl].push(item);
+        });
+
+        const listHtml = groups.length
+          ? groups.map(([dayLbl, items]) => `
+              <div class="space-y-0.5">
+                <div class="v3931-log-day">${dayLbl}</div>
+                ${items.map(it => {
+                  const d = new Date(it.t);
+                  const hm = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+                  return `
+                    <div class="v3931-log-row">
+                      <span class="v3931-log-time">${hm}</span>
+                      <span class="v3931-log-title truncate">${escV3931(it.title)}</span>
+                      ${it.meta ? `<span class="v3931-log-meta">${escV3931(it.meta)}</span>` : ''}
+                    </div>`;
+                }).join('')}
+              </div>`).join('')
+          : `<div class="text-xs text-muted py-3 text-center">Chưa có hoạt động nào trong mục này. Khi con làm thẻ nhớ, Đọc hiểu, Viết bài hoặc Thi thử, lịch sử sẽ tự động ghi lại và đồng bộ Cloud tại đây.</div>`;
+
+        body.innerHTML = `
+          <div class="v3931-log-summary">
+            <div class="v3931-log-kpi"><div class="v3931-log-kpi-val">${todayCnt}</div><div class="v3931-log-kpi-lbl">Hôm nay</div></div>
+            <div class="v3931-log-kpi"><div class="v3931-log-kpi-val">${weekCnt}</div><div class="v3931-log-kpi-lbl">7 ngày qua</div></div>
+            <div class="v3931-log-kpi"><div class="v3931-log-kpi-val">${lastVal}</div><div class="v3931-log-kpi-lbl">${lastSub}</div></div>
+          </div>
+          <div class="v3931-log-filters">
+            ${cats.map(c => `<button type="button" data-v3931-cat="${c.id}" class="v3931-log-fbtn ${_activeCat === c.id ? 'is-active' : ''}">${c.lbl}</button>`).join('')}
+          </div>
+          <div class="space-y-2">${listHtml}</div>
+          ${filtered.length > _pageLimit ? `<button type="button" id="v3931-log-more-btn" class="v3931-log-more-btn">Xem thêm (${filtered.length - _pageLimit} mục nữa)</button>` : ''}
+        `;
+
+        body.querySelectorAll('[data-v3931-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            _activeCat = btn.getAttribute('data-v3931-cat') || 'all';
+            _pageLimit = 15;
+            window.renderV3931ParentActivityLog();
+          });
+        });
+        body.querySelector('#v3931-log-more-btn')?.addEventListener('click', () => {
+          _pageLimit += 15;
+          window.renderV3931ParentActivityLog();
+        });
+      };
+
+      document.addEventListener('click', (ev) => {
+        const t = ev.target && ev.target.closest ? ev.target : null;
+        if (!t) return;
+        if (t.closest('#fc-master-btn')) {
+          setTimeout(() => {
+            const done = typeof BASIC_FLASHCARDS !== 'undefined' ? BASIC_FLASHCARDS.filter(f => appState.fcMastered && appState.fcMastered[f.id]).length : 0;
+            window.recordV3931Activity('basics:fc', 'basics', 'Thẻ nhớ 5 giây', `${done}/16 thẻ`);
+          }, 50);
+        }
+        if (t.closest('[data-bopt]')) {
+          setTimeout(() => {
+            const ans = Object.keys(appState.basicsQuizAnswers || {}).length;
+            window.recordV3931Activity('basics:quiz', 'basics', 'Test chắc gốc (45 câu)', `Đã làm ${ans} câu`);
+          }, 50);
+        }
+        if (t.closest('#rmod-mark-theory, #rmod-detail [data-qid][data-oi], #rmod-detail input[type="checkbox"], #rmod-detail button[id*="grade"], #rmod-detail button[id*="check"]')) {
+          setTimeout(() => {
+            if (appState.activeModuleId) {
+              const mod = (typeof READING_MODULES !== 'undefined' ? READING_MODULES : []).find(m => m.id === appState.activeModuleId);
+              window.recordV3931Activity('mod:' + appState.activeModuleId, 'reading', mod ? mod.shortName : 'Chuyên đề Đọc hiểu', 'Đọc hiểu');
+            }
+          }, 80);
+        }
+        if (t.closest('#fp-card input[type="checkbox"], #fp-card button[id*="grade"], #fp-card button[id*="submit"]')) {
+          setTimeout(() => {
+            if (appState.fpActiveId) {
+              const p = (typeof FULL_READING_PASSAGES !== 'undefined' ? FULL_READING_PASSAGES : []).find(x => x.id === appState.fpActiveId);
+              window.recordV3931Activity('fp:' + appState.fpActiveId, 'reading', p ? p.title : 'Đề dài Đọc hiểu 4đ', 'Đề dài 4đ');
+            }
+          }, 80);
+        }
+        if (t.closest('#hb-fixquiz-view button[data-cqopt], #hb-fixquiz-view .cq-opt-btn')) {
+          setTimeout(() => {
+            const ans = Object.keys(appState.clinicQuizAnswers || {}).length;
+            window.recordV3931Activity('clinic:quiz', 'handbook', 'Cứu câu 8+ (Sổ tay)', `Đã làm ${ans} câu`);
+          }, 60);
+        }
+        if (t.closest('#v310-submit-exam-btn, #v310-ai-grade-btn')) {
+          setTimeout(() => {
+            const api = typeof window._v391GetExamsApi === 'function' ? window._v391GetExamsApi() : null;
+            const ex = (api && api.exams) ? api.exams[api.getActiveIdx()] : null;
+            const eid = (ex && ex.id) ? ex.id : 'm01';
+            const title = (ex && ex.title) ? ex.title : ('Đề thi thử ' + eid);
+            const meta = t.closest('#v310-ai-grade-btn') ? 'AI chấm thi thử' : 'Đã nộp thi thử';
+            window.recordV3931Activity('mock:' + eid, 'mock', title, meta);
+          }, 120);
+        }
+        if (t.closest('#rmod-pills button, #fp-pills button, [data-mstep], [data-mid], [data-fpid], [data-fpcat], #v310-open-mock-btn, [data-v310-exam-idx], [data-v390-exam-id], .nav-btn, .nav-btn-mobile')) {
+          setTimeout(() => window.refreshV3931DomStamps(), 100);
+        }
+      });
+
+      let _writeDebounce = null;
+      document.addEventListener('input', (ev) => {
+        const ta = ev.target;
+        if (!ta || ta.tagName !== 'TEXTAREA') return;
+        if (!ta.closest('#tab-writing')) return;
+        clearTimeout(_writeDebounce);
+        _writeDebounce = setTimeout(() => {
+          const words = (ta.value || '').trim().split(/\s+/).filter(Boolean).length;
+          if (words >= 25) {
+            const sel = document.getElementById('topic-select');
+            const title = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : 'Bài luyện viết';
+            const dk = typeof getDraftKey === 'function' ? getDraftKey() : ((appState.builderMode || 'nlxh') + '::' + (appState.builderTopicId || 't1'));
+            window.recordV3931Activity('write:' + dk, 'writing', title, `${words} chữ`);
+          }
+        }, 4000);
+      });
+
+      window.addEventListener('load', () => {
+        window.ensureV3931ActivityState();
+        setTimeout(() => window.refreshV3931DomStamps(), 350);
+      });
+    })();
   </script>
 </body>
 </html>

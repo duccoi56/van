@@ -6696,8 +6696,18 @@ body.theme-lofi .tv-mood-reply-card {
   gap: 8px;
   font-weight: 700;
   font-size: 13px;
-  color: var(--ink, #0f172a);
+  color: var(--tv-ink, #1c1917);
   user-select: none;
+}
+.tv-parent-drawer > summary > span:last-child,
+#v3931-parent-log-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+body.theme-night .tv-parent-drawer > summary,
+body.theme-lofi .tv-parent-drawer > summary,
+body.theme-sunset .tv-parent-drawer > summary {
+  color: var(--tv-ink, #f1f5f9);
 }
 .tv-parent-drawer > summary::-webkit-details-marker {
   display: none;
@@ -8339,4 +8349,135 @@ body.theme-sunplay .bg-blue-600:hover {
 }
 #rmode-modules-btn, #rmode-quick-btn, #rmod-overall-badge {
   white-space: nowrap;
+}
+
+
+/* =========================================================================
+   v39.31 — LỊCH SỬ HOẠT ĐỘNG PHỤ HUYNH & DẤU THỜI GIAN TỪNG ĐỀ MỤC
+   (Tối giản, chuẩn Giấy Văn & Mực Xanh, tương phản tốt cả 7 giao diện)
+   ========================================================================= */
+.v3931-item-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--tv-muted);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+.v3931-item-stamp::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tv-accent);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+.v3931-log-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.v3931-log-kpi {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--tv-border);
+  background: var(--tv-bg);
+}
+.v3931-log-kpi-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tv-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.v3931-log-kpi-lbl {
+  font-size: 10.5px;
+  color: var(--tv-muted);
+  margin-top: 2px;
+}
+.v3931-log-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.v3931-log-fbtn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--tv-border);
+  background: var(--tv-surface);
+  color: var(--tv-muted);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.v3931-log-fbtn.is-active {
+  background: var(--tv-accent);
+  border-color: var(--tv-accent);
+  color: #ffffff;
+}
+body.theme-night .v3931-log-fbtn.is-active,
+body.theme-lofi .v3931-log-fbtn.is-active {
+  color: #151824;
+}
+.v3931-log-day {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tv-accent);
+  padding: 6px 0 4px;
+  border-bottom: 1px solid var(--tv-border);
+}
+.v3931-log-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 2px;
+  border-bottom: 1px dashed var(--tv-border);
+  font-size: 12px;
+}
+.v3931-log-row:last-child {
+  border-bottom: none;
+}
+.v3931-log-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tv-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.v3931-log-title {
+  font-weight: 600;
+  color: var(--tv-ink);
+  min-width: 0;
+  flex: 1;
+}
+.v3931-log-meta {
+  font-size: 11px;
+  color: var(--tv-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3931-log-more-btn {
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--tv-border);
+  background: var(--tv-bg);
+  color: var(--tv-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.v3931-log-more-btn:hover {
+  opacity: 0.85;
 }
