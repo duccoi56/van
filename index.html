@@ -1077,7 +1077,7 @@
           </div>
           <!-- v30.0 Floating Glass Dock: 1 hàng 4 cột đều nhau không rớt dòng trên iPhone -->
           <div id="v290-cabin-glass-dock" class="rounded-2xl p-1.5 grid grid-cols-4 gap-1.5">
-            <button type="button" id="v235-scene-pill" title="Chạm để đổi 4 khung cảnh cửa sổ (Sáng · Hoàng hôn · Đêm · Khuya)" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-900 hover:opacity-90 truncate">🌅 Tự động</button>
+            <button type="button" id="v235-scene-pill" title="Chạm để chuyển chế độ phong cảnh (Tự động theo giờ · Trộn cảnh đồng bộ · Giữ 1 cảnh)" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-900 hover:opacity-90 truncate">🕒 Tự động</button>
             <button type="button" id="v271-weather-pill" title="Chạm để đổi thời tiết ngoài cửa sổ (Trong lành · Mưa lofi · Tuyết đêm · Đom đóm)" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-[11px] font-semibold text-sky-900 hover:opacity-90 truncate">🌤️ Trong lành</button>
             <button type="button" id="v280-motion-pill" title="Chạm để bật/tắt hiệu ứng tàu chạy ngoài cửa sổ" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-900 hover:opacity-90 truncate">🚂 Tàu chạy</button>
             <button type="button" id="v283-chill-open-btn" title="Mở Góc Chill toàn màn hình không áp lực thời gian" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px] font-semibold text-indigo-900 hover:opacity-90 truncate">🌙 Chill</button>
@@ -1644,19 +1644,19 @@
         <div id="v21-wardrobe-panel" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">
             <div>
-              <div class="text-sm font-bold text-ink">🎒 Tủ Trang Phục &amp; Đồ Trang Trí Toa Tàu</div>
-              <p class="text-xs text-muted">Dùng <strong>Xu Toa Tàu (🪙)</strong> để mở khóa trang phục, skin và đồ bàn học — <em>không làm giảm Sao Hạng (⭐) hay Sao đổi quà Bố Mẹ</em>.</p>
+              <div class="text-sm font-bold text-ink">🗺️ Phong Cảnh Cửa Sổ &amp; Đồ Trang Trí Toa Tàu</div>
+              <p class="text-xs text-muted">Dùng <strong>Xu Toa Tàu (🪙)</strong> để mở khóa 12 phong cảnh màu nước, trộn cảnh đồng bộ và đồ bàn học — <em>không làm giảm Sao Hạng (⭐) hay Sao đổi quà Bố Mẹ</em>.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span id="v26-room-owned-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-ink">Đã mở: 0/24</span>
+              <span id="v26-room-owned-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-ink">Đã mở: 3/28</span>
               <span id="v21-wardrobe-avail" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">Đang có: 0🪙</span>
             </div>
           </div>
-          <!-- v27.2: 3 Bộ Combo Phối đồ & Bộ lọc 3 nhóm phụ kiện -->
+          <!-- v39.27: 3 Bộ Combo Hành Trình & Bộ lọc 3 nhóm -->
           <div id="v272-combo-strip" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
-          <div id="v272-wardrobe-filters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc nhóm phụ kiện">
-            <button type="button" data-w-filter="all" class="v272-w-filter-btn is-active">Tất cả (24)</button>
-            <button type="button" data-w-filter="outfit" class="v272-w-filter-btn">👕 Trang phục (8)</button>
+          <div id="v272-wardrobe-filters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc nhóm trang trí toa tàu">
+            <button type="button" data-w-filter="all" class="v272-w-filter-btn is-active">Tất cả (28)</button>
+            <button type="button" data-w-filter="scenery" class="v272-w-filter-btn">🗺️ Phong cảnh (12)</button>
             <button type="button" data-w-filter="cabin" class="v272-w-filter-btn">🪑 Đồ toa tàu (12)</button>
             <button type="button" data-w-filter="ambient" class="v272-w-filter-btn">🦊 Thú cưng &amp; Ngoại cảnh (4)</button>
           </div>
@@ -11838,16 +11838,7 @@ Trình bày ngắn gọn, rõ ràng:
     }
 
     const OWL_ACCESSORIES = [
-      // Nhóm 1: Trang phục cho Cú (8 món — v39.12 định giá theo Xu Toa Tàu 🪙 + mốc hạng danh dự)
-      { id: 'glasses', group: 'outfit', slot: 'eyewear', icon: '👓', name: 'Kính học giả', cost: 30, desc: 'Nhìn đề cực sắc' },
-      { id: 'beret', group: 'outfit', slot: 'hat', icon: '🎨', name: 'Mũ nồi họa sĩ', cost: 40, desc: 'Chất nghệ sĩ văn chương' },
-      { id: 'scarf', group: 'outfit', slot: 'neck', icon: '🧣', name: 'Khăn len đỏ', cost: 50, desc: 'Ấm áp mùa thi' },
-      { id: 'bowtie', group: 'outfit', slot: 'neck', icon: '🎀', name: 'Cà vạt Thủ khoa', cost: 65, desc: 'Lịch lãm điểm 9+' },
-      { id: 'headphones', group: 'outfit', slot: 'ears', icon: '🎧', name: 'Tai nghe Lo-fi', cost: 80, desc: 'Vibe tập trung' },
-      { id: 'starglasses', group: 'outfit', slot: 'eyewear', icon: '🕶️', name: 'Kính mắt sao', cost: 90, desc: 'Phong cách cực chất' },
-      { id: 'cloak', group: 'outfit', slot: 'body', icon: '🧙', name: 'Áo choàng Phù thủy Văn', cost: 140, reqStars: 120, desc: 'Biến hóa ngôn từ 9+' },
-      { id: 'crown', group: 'outfit', slot: 'hat', icon: '🎓', name: 'Mũ Thủ khoa 9+', cost: 300, reqStars: 350, desc: 'Đỉnh cao 9 điểm (Mốc 350⭐)' },
-      // Nhóm 2: Đồ bàn học & Toa tàu (12 món — vị trí tách biệt hoàn toàn)
+      // Nhóm 1: Đồ bàn học & Toa tàu (12 món màu nước Studio Ghibli)
       { id: 'goalframe', group: 'cabin', icon: '🖼️', name: 'Khung ảnh 9+ Văn', cost: 40, desc: 'Treo tường tiếp lửa' },
       { id: 'books', group: 'cabin', icon: '📚', name: 'Chồng sách cổ', cost: 50, desc: 'Chạm mở mẹo viết hay' },
       { id: 'cookies', group: 'cabin', icon: '🍪', name: 'Đĩa bánh quy bơ', cost: 50, desc: 'Chạm cho Cú ăn nạp pin' },
@@ -11860,17 +11851,18 @@ Trình bày ngắn gọn, rõ ràng:
       { id: 'starjar', group: 'cabin', icon: '🫙', name: 'Lọ sao ước nguyện', cost: 100, desc: 'Chạm rút lời chúc 9+' },
       { id: 'cat', group: 'cabin', icon: '🐱', name: 'Mèo ngủ cạnh bên', cost: 120, desc: 'Chạm mèo kêu meo cổ vũ' },
       { id: 'typewriter', group: 'cabin', icon: '⌨️', name: 'Máy đánh chữ cổ', cost: 160, reqStars: 180, desc: 'Chạm gõ 1 câu mở bài 9+ (Mốc 180⭐)' },
-      // Nhóm 3: Thú cưng & Ngoại cảnh cửa sổ (4 món mới)
+      // Nhóm 2: Thú cưng & Ngoại cảnh cửa sổ (4 món)
       { id: 'windchime', group: 'ambient', icon: '🎐', name: 'Chuông gió Nhật', cost: 50, desc: 'Đung đưa góc cửa sổ' },
       { id: 'lantern', group: 'ambient', icon: '🏮', name: 'Đèn lồng giấy ấm', cost: 60, desc: 'Ánh sáng ấm góc phải' },
       { id: 'telescope', group: 'ambient', icon: '🔭', name: 'Kính thiên văn mini', cost: 200, reqStars: 220, desc: 'Chạm ngắm sao tìm cảm hứng (Mốc 220⭐)' },
       { id: 'fox', group: 'ambient', icon: '🦊', name: 'Cáo nhỏ ngủ gật', cost: 240, reqStars: 300, desc: 'Chạm vuốt ve bạn cáo nhỏ (Mốc 300⭐)' }
     ];
 
+    // v39.27: 3 Bộ Combo Hành Trình (1 Phong cảnh chủ đề + 3 Đồ trang trí toa tàu)
     const V272_COMBO_SETS = [
-      { id: 'scholar', icon: '🎓', name: 'Bộ Thủ Khoa 9+', items: ['crown', 'bowtie', 'books', 'goalframe'], title: 'Cú Thủ Khoa Toàn Diện' },
-      { id: 'lofi', icon: '🌧️', name: 'Bộ Lo-fi Đêm Mưa', items: ['headphones', 'moonlamp', 'radio', 'boba'], title: 'Chủ Toa Lo-fi Đêm Khuya' },
-      { id: 'spring', icon: '🌸', name: 'Bộ Mùa Xuân Mộng Mơ', items: ['beret', 'windchime', 'sunflower', 'starjar'], title: 'Thi Sĩ Toa Tàu Mùa Xuân' }
+      { id: 'scholar', icon: '🏮', name: 'Bộ Thủ Khoa 9+', scenery: 'hoian', props: ['books', 'goalframe', 'cat'], items: ['books', 'goalframe', 'cat'], title: 'Cú Thủ Khoa Phố Cổ' },
+      { id: 'lofi', icon: '🌧️', name: 'Bộ Lo-fi Đêm Mưa', scenery: 'night', props: ['moonlamp', 'radio', 'boba'], items: ['moonlamp', 'radio', 'boba'], title: 'Chủ Toa Lo-fi Đêm Khuya' },
+      { id: 'spring', icon: '🌸', name: 'Bộ Mùa Xuân Mộng Mơ', scenery: 'sakura', props: ['windchime', 'sunflower', 'starjar'], items: ['windchime', 'sunflower', 'starjar'], title: 'Thi Sĩ Đường Hoa Anh Đào' }
     ];
     window._v272WardrobeFilter = window._v272WardrobeFilter || 'all';
 
@@ -12690,8 +12682,15 @@ Trình bày ngắn gọn, rõ ràng:
     }
 
     function renderOwlWardrobe() {
+      if (typeof window.ensureV3927SceneryState === 'function') window.ensureV3927SceneryState();
       if (!Array.isArray(appState.owlAccessories)) appState.owlAccessories = [];
       if (!Array.isArray(appState.owlEquipped)) appState.owlEquipped = [];
+      const ownedSceneries = Array.isArray(appState.owlOwnedSceneries) ? appState.owlOwnedSceneries : ['morning', 'sunset', 'night'];
+      const mixList = Array.isArray(appState.owlSceneryMix) ? appState.owlSceneryMix : ownedSceneries;
+      const scMode = appState.owlSceneryMode || 'auto';
+      const activeSc = (typeof window.getV3927ActiveScenery === 'function') ? window.getV3927ActiveScenery() : { id: 'morning' };
+      const allSceneries = Array.isArray(window.V3927_SCENERIES) ? window.V3927_SCENERIES : [];
+
       const avail = typeof getAvailableCoins === 'function' ? getAvailableCoins() : 0;
       const totalStarsNow = typeof getTotalEarnedStars === 'function' ? getTotalEarnedStars() : 0;
       const availEl = document.getElementById('v21-wardrobe-avail');
@@ -12707,9 +12706,7 @@ Trình bày ngắn gọn, rõ ràng:
       const grid = document.getElementById('v21-wardrobe-grid');
       if (!grid) return;
 
-      const getAccImg = (id) => (typeof window.getV3926AccessoryArt === 'function')
-        ? window.getV3926AccessoryArt(id)
-        : ('images/owl/prop_' + id + '.webp');
+      const getAccImg = (id) => 'images/owl/prop_' + id + '.webp';
 
       const renderCard = (item) => {
         const owned = appState.owlAccessories.includes(item.id);
@@ -12717,13 +12714,10 @@ Trình bày ngắn gọn, rõ ràng:
         const rankLocked = !owned && item.reqStars && totalStarsNow < item.reqStars;
         const canBuy = !owned && !rankLocked && avail >= item.cost;
         const imgSrc = getAccImg(item.id);
-        const isOutfit = item.group === 'outfit';
-        const badgeText = equipped
-          ? (isOutfit ? '✓ Đang mặc' : '✓ Đang bày')
-          : (owned ? 'Đã mở' : (item.cost + ' 🪙'));
+        const badgeText = equipped ? '✓ Đang bày' : (owned ? 'Đã mở' : (item.cost + ' 🪙'));
         const actionBtnText = equipped
-          ? (isOutfit ? '✓ Đang mặc' : '✓ Đang bày')
-          : (owned ? (isOutfit ? 'Mặc ngay' : 'Bày lên toa') : (rankLocked ? ('🔒 ' + item.reqStars + '⭐') : ('Mở ' + item.cost + ' 🪙')));
+          ? '✓ Đang bày'
+          : (owned ? 'Bày lên toa' : (rankLocked ? ('🔒 ' + item.reqStars + '⭐') : ('Mở ' + item.cost + ' 🪙')));
         const actionBtnCls = equipped
           ? 'bg-emerald-600 text-white'
           : (owned
@@ -12748,15 +12742,53 @@ Trình bày ngắn gọn, rõ ràng:
           </div>`;
       };
 
-      // Render 3 Combo Set Showcase Cards with mini watercolor previews + 1-tap Mặc cả bộ / Thử cả bộ
+      const renderSceneryCard = (sc) => {
+        const owned = ownedSceneries.includes(sc.id);
+        const isCurrent = activeSc && activeSc.id === sc.id;
+        const inMix = mixList.includes(sc.id);
+        const canBuy = !owned && avail >= sc.cost;
+        const slotLbl = sc.timeSlot === 'day' ? '☀️ Ngày' : (sc.timeSlot === 'dusk' ? '🌅 Chiều' : '🌙 Đêm');
+        const badgeText = isCurrent ? '✓ Đang hiện' : (sc.cost === 0 ? 'Miễn phí' : (owned ? 'Đã mở' : (sc.cost + ' 🪙')));
+        const mainBtnCls = isCurrent
+          ? 'bg-emerald-600 text-white'
+          : (owned ? 'bg-royal text-white' : (canBuy ? 'bg-amber-500 text-white' : 'bg-slate-200/85 text-slate-600'));
+        const mainBtnTxt = isCurrent ? '✓ Đang bật' : (owned ? 'Chọn cảnh' : ('Mở ' + sc.cost + ' 🪙'));
+        return `
+          <div class="v3927-scenery-card ${isCurrent ? 'is-active' : ''}">
+            <div class="v3927-scenery-thumb">
+              <img src="${sc.img}" alt="${sc.name}" loading="lazy" />
+              <span class="v3927-scenery-slot">${slotLbl}</span>
+              <span class="v3927-scenery-badge ${isCurrent ? 'is-live' : ''}">${badgeText}</span>
+            </div>
+            <div class="v3927-scenery-body">
+              <div class="v3927-scenery-title">${sc.icon} ${sc.name}</div>
+              <div class="v3927-scenery-desc">${sc.desc}</div>
+              <div class="v3927-scenery-actions">
+                ${owned
+                  ? `<button type="button" data-mix-scenery="${sc.id}" class="v3927-mix-toggle ${inMix ? 'is-in-mix' : ''}" title="Thêm hoặc bỏ cảnh này khỏi danh sách Trộn cảnh">${inMix ? '🔀 Trộn ✓' : '🔀 Trộn'}</button>`
+                  : `<button type="button" data-preview-scenery="${sc.id}" data-preview-label="${sc.name}" class="v3925-try-btn" title="Xem thử miễn phí 5 giây">👁️ Thử</button>`}
+                <button type="button" data-scenery-id="${sc.id}" class="v3927-scenery-btn flex-1 py-1.5 px-2 rounded-lg text-[10.5px] font-bold transition-all ${mainBtnCls}">
+                  ${mainBtnTxt}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      };
+
+      // Render 3 Journey Combo Set Showcase Cards (1 Scenery + 3 Cabin Props)
       const comboStrip = document.getElementById('v272-combo-strip');
       if (comboStrip) {
         comboStrip.innerHTML = V272_COMBO_SETS.map(cs => {
-          const ownedCnt = cs.items.filter(id => appState.owlAccessories.includes(id)).length;
-          const eqCnt = cs.items.filter(id => appState.owlEquipped.includes(id)).length;
-          const allOwned = ownedCnt === cs.items.length;
-          const done = eqCnt === cs.items.length;
-          const thumbsHtml = cs.items.map(id => {
+          const propsList = Array.isArray(cs.props) ? cs.props : [];
+          const hasSc = ownedSceneries.includes(cs.scenery);
+          const scActive = activeSc && activeSc.id === cs.scenery;
+          const ownedCnt = (hasSc ? 1 : 0) + propsList.filter(id => appState.owlAccessories.includes(id)).length;
+          const eqCnt = (scActive ? 1 : 0) + propsList.filter(id => appState.owlEquipped.includes(id)).length;
+          const allOwned = ownedCnt === 4;
+          const done = eqCnt === 4;
+          const scObj = (typeof window.getV3927SceneryById === 'function') ? window.getV3927SceneryById(cs.scenery) : null;
+          const scThumb = `<span class="v3926-combo-mini is-scenery ${hasSc ? 'is-owned' : 'is-locked'}" title="${scObj ? scObj.name : cs.scenery}"><img src="${scObj ? scObj.img : ''}" alt="" loading="lazy" /></span>`;
+          const propThumbs = propsList.map(id => {
             const hasIt = appState.owlAccessories.includes(id);
             const it = OWL_ACCESSORIES.find(x => x.id === id);
             return `<span class="v3926-combo-mini ${hasIt ? 'is-owned' : 'is-locked'}" title="${it ? it.name : id}"><img src="${getAccImg(id)}" alt="" loading="lazy" /></span>`;
@@ -12764,35 +12796,30 @@ Trình bày ngắn gọn, rõ ràng:
           const actionHtml = done
             ? `<span class="px-2 py-1 rounded-full text-[10px] font-bold shrink-0 bg-amber-500 text-white">✓ Đủ bộ</span>`
             : (allOwned
-                ? `<button type="button" data-equip-combo="${cs.id}" class="v3926-combo-btn is-equip">✨ Mặc cả bộ</button>`
+                ? `<button type="button" data-equip-combo="${cs.id}" class="v3926-combo-btn is-equip">✨ Bật cả bộ</button>`
                 : `<button type="button" data-preview-combo="${cs.id}" class="v3925-try-btn">👁️ Thử bộ</button>`);
           return `
             <div class="v272-combo-pill v3926-combo-card ${done ? 'is-done' : ''}">
               <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-[11.5px] font-bold text-ink truncate">${cs.icon} ${cs.name}</div>
-                  <div class="text-[10px] text-muted truncate">${done ? '✨ ' + cs.title : 'Đang bày: ' + eqCnt + '/4 · Đã mở: ' + ownedCnt + '/4'}</div>
+                  <div class="text-[10px] text-muted truncate">${done ? '✨ ' + cs.title : 'Đang bật: ' + eqCnt + '/4 · Đã mở: ' + ownedCnt + '/4'}</div>
                 </div>
                 ${actionHtml}
               </div>
-              <div class="v3926-combo-thumbs">${thumbsHtml}</div>
+              <div class="v3926-combo-thumbs">${scThumb}${propThumbs}</div>
             </div>
           `;
         }).join('');
 
-        // Bind 1-tap "Mặc cả bộ"
+        // Bind 1-tap "Bật cả bộ" (scenery + 3 cabin props)
         comboStrip.querySelectorAll('[data-equip-combo]').forEach(btn => {
           btn.addEventListener('click', () => {
             const cs = V272_COMBO_SETS.find(x => x.id === btn.dataset.equipCombo);
             if (!cs) return;
-            cs.items.forEach(aid => {
-              const item = OWL_ACCESSORIES.find(x => x.id === aid);
-              if (item && item.slot) {
-                appState.owlEquipped = appState.owlEquipped.filter(eid => {
-                  const other = OWL_ACCESSORIES.find(o => o.id === eid);
-                  return !other || other.slot !== item.slot;
-                });
-              }
+            appState.owlSceneryMode = 'fixed';
+            appState.owlSceneryId = cs.scenery;
+            (cs.props || []).forEach(aid => {
               if (!appState.owlEquipped.includes(aid)) appState.owlEquipped.push(aid);
             });
             saveState();
@@ -12801,29 +12828,44 @@ Trình bày ngắn gọn, rõ ràng:
             renderOwlWardrobe();
             const winEl = document.getElementById('v21-mascot-window');
             if (winEl && typeof winEl.scrollIntoView === 'function') winEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            showToast(`✨ Đã mặc trọn ${cs.icon} ${cs.name}!`);
+            showToast(`✨ Đã bật trọn ${cs.icon} ${cs.name}!`);
           });
         });
 
-        // Bind "👁️ Thử bộ" (free 5.5s preview of all 4 items + Combo lighting aura!)
+        // Bind "👁️ Thử bộ" (free 5.5s preview of scenery + 3 cabin props + Combo lighting aura!)
         comboStrip.querySelectorAll('[data-preview-combo]').forEach(btn => {
           btn.addEventListener('click', () => {
             const cs = V272_COMBO_SETS.find(x => x.id === btn.dataset.previewCombo);
             if (!cs) return;
             if (typeof window.previewV3925CabinOrSkin === 'function') {
-              window.previewV3925CabinOrSkin('combo', cs.items, cs.name);
+              window.previewV3925CabinOrSkin('combo', { scenery: cs.scenery, props: cs.props }, cs.name);
             }
           });
         });
       }
 
       const wf = window._v272WardrobeFilter || 'all';
-      const outfits = OWL_ACCESSORIES.filter(x => x.group === 'outfit');
       const cabin = OWL_ACCESSORIES.filter(x => x.group === 'cabin');
       const ambient = OWL_ACCESSORIES.filter(x => x.group === 'ambient');
       const sections = [];
-      if (wf === 'all' || wf === 'outfit') {
-        sections.push(`<div class="space-y-1.5"><div class="text-[11px] font-bold text-muted uppercase tracking-wider">👕 Trang phục cho Cú Mực (${outfits.length} món)</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${outfits.map(renderCard).join('')}</div></div>`);
+      if (wf === 'all' || wf === 'scenery') {
+        const mixBarHtml = `
+          <div class="v3927-mix-bar">
+            <div class="v3927-mode-pills">
+              <button type="button" data-set-scmode="auto" class="v3927-mode-btn ${scMode === 'auto' ? 'is-active' : ''}">🕒 Tự động</button>
+              <button type="button" data-set-scmode="mix" class="v3927-mode-btn ${scMode === 'mix' ? 'is-active' : ''}">🔀 Trộn cảnh (${mixList.length})</button>
+              <button type="button" data-set-scmode="fixed" class="v3927-mode-btn ${scMode === 'fixed' ? 'is-active' : ''}">🔒 Giữ 1 cảnh</button>
+            </div>
+            ${(scMode === 'mix' || scMode === 'auto') ? '<button type="button" id="v3927-quick-next-scenery" class="v3927-next-btn">⏭️ Đổi cảnh ngay</button>' : ''}
+          </div>`;
+        sections.push(`
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold text-muted uppercase tracking-wider">🗺️ Kho 12 Phong Cảnh Cửa Sổ (${ownedSceneries.length}/${allSceneries.length} đã mở)</div>
+            </div>
+            ${mixBarHtml}
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${allSceneries.map(renderSceneryCard).join('')}</div>
+          </div>`);
       }
       if (wf === 'all' || wf === 'cabin') {
         sections.push(`<div class="space-y-1.5"><div class="text-[11px] font-bold text-muted uppercase tracking-wider">🪑 Đồ bàn học &amp; Toa tàu (${cabin.length} món)</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${cabin.map(renderCard).join('')}</div></div>`);
@@ -12832,6 +12874,119 @@ Trình bày ngắn gọn, rõ ràng:
         sections.push(`<div class="space-y-1.5"><div class="text-[11px] font-bold text-muted uppercase tracking-wider">🦊 Thú cưng &amp; Ngoại cảnh cửa sổ (${ambient.length} món)</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${ambient.map(renderCard).join('')}</div></div>`);
       }
       grid.innerHTML = sections.join('');
+
+      // Bind Scenic Mix Mode Bar
+      grid.querySelectorAll('[data-set-scmode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.setScmode;
+          if (!['auto', 'mix', 'fixed'].includes(mode)) return;
+          appState.owlSceneryMode = mode;
+          saveState();
+          if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
+          if (typeof window.syncV3927ScenePill === 'function') window.syncV3927ScenePill();
+          if (mode === 'mix') {
+            if (typeof window.advanceV3927Scenery === 'function') window.advanceV3927Scenery('mode');
+            showToast(`🔀 Đã bật Trộn cảnh đồng bộ (${appState.owlSceneryMix.length} cảnh đã chọn)!`);
+          } else if (mode === 'auto') {
+            const autoPool = window.getV3927AutoPool(appState);
+            if (autoPool.length && typeof window.switchV3927Scenery === 'function') window.switchV3927Scenery(autoPool[0], { silent: true });
+            showToast('🕒 Đã bật Hành trình tự động theo khung giờ thực!');
+          } else {
+            renderV21Companion(false);
+            const cur = window.getV3927ActiveScenery();
+            showToast(`🔒 Đang giữ cố định cảnh: ${cur.icon} ${cur.name}`);
+          }
+          renderOwlWardrobe();
+        });
+      });
+
+      grid.querySelector('#v3927-quick-next-scenery')?.addEventListener('click', () => {
+        if (typeof window.advanceV3927Scenery === 'function') {
+          window.advanceV3927Scenery('window');
+          setTimeout(() => renderOwlWardrobe(), 420);
+        }
+      });
+
+      // Bind Scenery Preview ("👁️ Thử")
+      grid.querySelectorAll('[data-preview-scenery]').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (typeof window.previewV3925CabinOrSkin === 'function') {
+            window.previewV3925CabinOrSkin('scenery', btn.dataset.previewScenery, btn.dataset.previewLabel || '');
+          }
+        });
+      });
+
+      // Bind Scenery Mix Toggle ("🔀 Trộn")
+      grid.querySelectorAll('[data-mix-scenery]').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const sid = btn.dataset.mixScenery;
+          const sc = window.getV3927SceneryById(sid);
+          if (!sc || !appState.owlOwnedSceneries.includes(sid)) return;
+          if (!Array.isArray(appState.owlSceneryMix)) appState.owlSceneryMix = appState.owlOwnedSceneries.slice();
+          if (appState.owlSceneryMix.includes(sid)) {
+            if (appState.owlSceneryMix.length <= 1) {
+              showToast('🔀 Cần giữ ít nhất 1 phong cảnh trong danh sách Trộn cảnh nhé!');
+              return;
+            }
+            appState.owlSceneryMix = appState.owlSceneryMix.filter(x => x !== sid);
+            showToast(`Đã bỏ ${sc.icon} ${sc.name} khỏi danh sách Trộn cảnh.`);
+          } else {
+            appState.owlSceneryMix.push(sid);
+            showToast(`🔀 Đã thêm ${sc.icon} ${sc.name} vào danh sách Trộn cảnh (${appState.owlSceneryMix.length} cảnh)!`);
+          }
+          saveState();
+          if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
+          if (typeof window.syncV3927ScenePill === 'function') window.syncV3927ScenePill();
+          renderOwlWardrobe();
+        });
+      });
+
+      // Bind Scenery Select / Unlock
+      grid.querySelectorAll('.v3927-scenery-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sid = btn.dataset.sceneryId;
+          const sc = window.getV3927SceneryById(sid);
+          if (!sc) return;
+          if (appState.owlOwnedSceneries.includes(sid)) {
+            appState.owlSceneryMode = 'fixed';
+            appState.owlSceneryId = sid;
+            saveState();
+            if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
+            if (typeof window.switchV3927Scenery === 'function') {
+              window.switchV3927Scenery(sid, { silent: true });
+            } else {
+              renderV21Companion(false);
+            }
+            renderOwlWardrobe();
+            const winEl = document.getElementById('v21-mascot-window');
+            if (winEl && typeof winEl.scrollIntoView === 'function') winEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`🚂 Đã chuyển tàu tới ${sc.icon} ${sc.stationBadge}!`);
+          } else {
+            const curAvail = typeof getAvailableCoins === 'function' ? getAvailableCoins() : 0;
+            if (curAvail < sc.cost) {
+              showToast(`Bạn cần thêm ${sc.cost - curAvail}🪙 Xu Toa Tàu để mở ${sc.icon} ${sc.name} nhé!`);
+              if (typeof StudyFX !== 'undefined') StudyFX.play('wrong');
+              return;
+            }
+            appState.coinsSpent = (Number(appState.coinsSpent) || 0) + sc.cost;
+            appState.owlOwnedSceneries.push(sid);
+            if (!appState.owlSceneryMix.includes(sid)) appState.owlSceneryMix.push(sid);
+            appState.owlSceneryId = sid;
+            saveState();
+            if (typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
+            if (typeof window.switchV3927Scenery === 'function') {
+              window.switchV3927Scenery(sid, { silent: true });
+            }
+            renderMotivationHub();
+            renderOwlWardrobe();
+            const winEl = document.getElementById('v21-mascot-window');
+            if (winEl && typeof winEl.scrollIntoView === 'function') winEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`🎉 Đã mở khóa ${sc.icon} ${sc.name} & tự động thêm vào danh sách Trộn cảnh!`);
+          }
+        });
+      });
       grid.querySelectorAll('[data-preview-acc]').forEach(btn => {
         btn.addEventListener('click', (ev) => {
           ev.stopPropagation();
@@ -12940,14 +13095,21 @@ Trình bày ngắn gọn, rõ ràng:
           document.getElementById('v381-costudy-open-btn')?.click();
         }
       } else if (objKey === 'window') {
-        setTimeout(() => { if (typeof window.triggerV3924CabinFx === 'function') window.triggerV3924CabinFx('window'); }, 40);
         if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
-        const winLines = [
-          '🚂 Đoàn tàu vừa lướt qua một sân ga nhỏ — giữ nhịp học thật êm nhé!',
-          '🌤️ Ánh sáng bên ngoài ô cửa sổ đang đổi sắc — thêm 1 chặng nhỏ nữa thôi!',
-          '✨ Còi tàu vang nhẹ từ xa: "Mỗi ngày 15 phút đều đặn là vé thẳng vào lớp 10!"'
-        ];
-        showToast(winLines[Math.floor(Math.random() * winLines.length)]);
+        const scState = (typeof window.ensureV3927SceneryState === 'function') ? window.ensureV3927SceneryState() : null;
+        if (scState && (scState.owlSceneryMode === 'mix' || scState.owlSceneryMode === 'auto') && typeof window.advanceV3927Scenery === 'function') {
+          const switched = window.advanceV3927Scenery('window');
+          if (switched) return;
+          if (!switched) {
+            setTimeout(() => { if (typeof window.triggerV3924CabinFx === 'function') window.triggerV3924CabinFx('window'); }, 40);
+            const curSc = (typeof window.getV3927ActiveScenery === 'function') ? window.getV3927ActiveScenery() : null;
+            showToast(curSc ? (curSc.icon + ' ' + curSc.stationBadge + ' — ' + curSc.quote) : '🚂 Đoàn tàu đang lướt êm qua sân ga!');
+          }
+        } else {
+          setTimeout(() => { if (typeof window.triggerV3924CabinFx === 'function') window.triggerV3924CabinFx('window'); }, 40);
+          const curSc = (typeof window.getV3927ActiveScenery === 'function') ? window.getV3927ActiveScenery() : null;
+          showToast(curSc ? (curSc.icon + ' ' + curSc.stationBadge + ' — ' + curSc.quote) : '🚂 Đoàn tàu vừa lướt qua một sân ga nhỏ!');
+        }
       } else if (objKey === 'cat') {
         const catLines = [
           'Mèo cam dụi mắt kêu "meo~" cổ vũ: "Cố lên nha, làm thêm 1 chặng nhỏ rồi tụi mình cùng nghỉ!"',
@@ -13260,16 +13422,8 @@ Trình bày ngắn gọn, rõ ràng:
       if (tBar) tBar.style.width = tier.pct + '%';
       if (tPct) tPct.textContent = tier.progressText;
 
-      const curScene = getV235WindowScene();
-      const scPill = document.getElementById('v235-scene-pill');
-      if (scPill) {
-        const scLabels = {
-          morning: '☀️ Sáng',
-          sunset: '🌇 Chiều',
-          night: '🌃 Đêm',
-          latenight: '😴 Khuya'
-        };
-        scPill.textContent = scLabels[curScene] || '🌅 Tự động';
+      if (typeof window.syncV3927ScenePill === 'function') {
+        window.syncV3927ScenePill();
       }
 
       renderV236CabinQuickbar(equipped);
@@ -14742,9 +14896,11 @@ ${tier.icon} Danh hiệu: ${tier.name}
       window._v26OwlSubTab = window._v26OwlSubTab || 'arcade';
       window.updateV26OwlSubTabBadges = function() {
         const avail = typeof getTotalEarnedStars === 'function' ? getTotalEarnedStars() : 0;
-        const owned = Array.isArray(appState.owlAccessories) ? appState.owlAccessories.length : 0;
-        const equipped = Array.isArray(appState.owlEquipped) ? appState.owlEquipped.length : 0;
-        const totalItems = Array.isArray(OWL_ACCESSORIES) ? OWL_ACCESSORIES.length : 12;
+        const ownedProps = Array.isArray(appState.owlAccessories) ? appState.owlAccessories.filter(id => OWL_ACCESSORIES.some(x => x.id === id)).length : 0;
+        const ownedSc = Array.isArray(appState.owlOwnedSceneries) ? appState.owlOwnedSceneries.length : 3;
+        const owned = ownedProps + ownedSc;
+        const equipped = Array.isArray(appState.owlEquipped) ? appState.owlEquipped.filter(id => OWL_ACCESSORIES.some(x => x.id === id)).length : 0;
+        const totalItems = (Array.isArray(OWL_ACCESSORIES) ? OWL_ACCESSORIES.length : 16) + (Array.isArray(window.V3927_SCENERIES) ? window.V3927_SCENERIES.length : 12);
 
         // Quest progress for arcade badge
         let doneQ = 0;
@@ -16097,13 +16253,9 @@ ${tier.icon} Danh hiệu: ${tier.name}
       window.syncV271WeatherPill();
 
       document.getElementById('v235-scene-pill')?.addEventListener('click', () => {
-        const order = [null, 'morning', 'sunset', 'night', 'latenight'];
-        const curIdx = order.indexOf(v235SceneOverride);
-        v235SceneOverride = order[(curIdx + 1) % order.length];
-        if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
-        renderV21Companion(true);
-        const names = { morning: '☀️ Sáng trong trẻo', sunset: '🌅 Hoàng hôn Ghibli', night: '🌃 Đêm đèn thành phố', latenight: '😴 Đêm khuya đội mũ ngủ' };
-        showToast(v235SceneOverride ? `Đang xem thử khung cảnh: ${names[v235SceneOverride]}` : '🕒 Đã quay về chế độ tự đổi cảnh theo giờ thực!');
+        if (typeof window.cycleV3927SceneryMode === 'function') {
+          window.cycleV3927SceneryMode();
+        }
       });
       document.getElementById('v231-today-owl-strip')?.addEventListener('click', () => {
         if (typeof switchTab === 'function') switchTab('owl');
@@ -18259,9 +18411,326 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
     cabinObservatory: 'images/owl/cabin_observatory.webp',
     owlSpriteSnow:    'images/owl/owl_sprite_snow.webp',
     owlSpriteMilktea: 'images/owl/owl_sprite_milktea.webp',
-    owlSpriteGalaxy:  'images/owl/owl_sprite_galaxy.webp'
+    owlSpriteGalaxy:  'images/owl/owl_sprite_galaxy.webp',
+    panoSunflower:    'images/owl/pano_sunflower.webp',
+    panoBamboo:       'images/owl/pano_bamboo.webp',
+    panoSeaside:      'images/owl/pano_seaside.webp',
+    panoLighthouse:   'images/owl/pano_lighthouse.webp',
+    panoSakura:       'images/owl/pano_sakura.webp',
+    panoAutumn:       'images/owl/pano_autumn.webp',
+    panoSnow:         'images/owl/pano_snow.webp',
+    panoHoian:        'images/owl/pano_hoian.webp',
+    panoGalaxy:       'images/owl/pano_galaxy.webp'
   };
 };
+
+    // === v39.27 CHẶNG 2: KHO 12 PHONG CẢNH MÀU NƯỚC & BỘ MÁY TRỘN CẢNH ĐỒNG BỘ ===
+    window.V3927_SCENERIES = [
+      { id: 'morning',    icon: '🌄', name: 'Thung Lũng Sương Sớm',     shortName: 'Sương Sớm',   stationBadge: 'Ga Sáng Sương Sớm',       img: 'images/owl/pano_morning.webp',    cost: 0,   timeSlot: 'day',   particle: 'sunmotes', desc: 'Sương sớm phủ ruộng bậc thang, nắng mai dịu nhẹ khởi đầu ngày mới.', quote: '"Một buổi sáng trong trẻo là trang giấy trắng đẹp nhất cho ý văn nảy mầm."' },
+      { id: 'sunset',     icon: '🌅', name: 'Đồi Chiều Hoàng Hôn',      shortName: 'Hoàng Hôn',   stationBadge: 'Ga Chiều Hoàng Hôn',      img: 'images/owl/pano_sunset.webp',     cost: 0,   timeSlot: 'dusk',  particle: 'sunmotes', desc: 'Ánh chiều vàng mật trải dài qua cánh đồng lúa và cây cầu cũ.',         quote: '"Hoàng hôn nhuộm vàng trang vở — thêm một đoạn nghị luận nữa là trọn vẹn!"' },
+      { id: 'night',      icon: '🌃', name: 'Tàu Đêm Đèn Vàng',         shortName: 'Tàu Đêm',     stationBadge: 'Ga Tàu Đêm Đèn Vàng',     img: 'images/owl/pano_night.webp',      cost: 0,   timeSlot: 'night', particle: 'fireflies',desc: 'Trăng lưỡi liềm soi thung lũng đêm yên tĩnh và ánh đèn xa xa.',       quote: '"Đêm yên tĩnh là lúc những câu văn sâu lắng nhất khẽ lên tiếng."' },
+      { id: 'sunflower',  icon: '🌻', name: 'Cánh Đồng Hướng Dương',    shortName: 'Hướng Dương', stationBadge: 'Ga Nắng Hướng Dương',     img: 'images/owl/pano_sunflower.webp',  cost: 45,  timeSlot: 'day',   particle: 'sunmotes', desc: 'Biển hoa hướng dương rực rỡ vươn mình dưới bầu trời mây trắng.',      quote: '"Cứ hướng về phía ánh sáng như hoa hướng dương, điểm 9+ rồi sẽ mỉm cười!"' },
+      { id: 'bamboo',     icon: '🎋', name: 'Rừng Tre Đom Đóm',         shortName: 'Rừng Tre',    stationBadge: 'Ga Rừng Tre Đom Đóm',     img: 'images/owl/pano_bamboo.webp',     cost: 55,  timeSlot: 'day',   particle: 'fireflies',desc: 'Rừng trúc xanh mát bên con suối nhỏ và những đốm sáng đom đóm.',       quote: '"Giữ tâm tĩnh như rừng trúc xanh, đọc đề kỹ từng chữ là thắng một nửa."' },
+      { id: 'seaside',    icon: '🌊', name: 'Đường Ray Ven Biển Xanh',  shortName: 'Ven Biển',    stationBadge: 'Ga Đường Ray Ven Biển',   img: 'images/owl/pano_seaside.webp',    cost: 65,  timeSlot: 'day',   particle: 'glints',   desc: 'Chuyến tàu lướt sát mặt biển ngọc trong vắt kiểu Spirited Away.',     quote: '"Mở lòng rộng như biển xanh, dẫn chứng văn học tự khắc ùa về."' },
+      { id: 'lighthouse', icon: '🗼', name: 'Vịnh Hải Đăng Chạng Vạng', shortName: 'Hải Đăng',    stationBadge: 'Ga Vịnh Hải Đăng',        img: 'images/owl/pano_lighthouse.webp', cost: 75,  timeSlot: 'dusk',  particle: 'glints',   desc: 'Ngọn hải đăng trắng đứng lặng bên vịnh biển hồng tím lúc chạng vạng.', quote: '"Luận điểm rõ ràng giống như ngọn hải đăng dẫn đường cho cả bài viết."' },
+      { id: 'sakura',     icon: '🌸', name: 'Con Đường Hoa Anh Đào',    shortName: 'Anh Đào',     stationBadge: 'Ga Đường Hoa Anh Đào',    img: 'images/owl/pano_sakura.webp',     cost: 90,  timeSlot: 'day',   particle: 'petals',   desc: 'Hàng hoa anh đào hồng phấn rủ bóng bên dòng suối và đồng cải vàng.',  quote: '"Mỗi câu chữ tinh tế như một cánh anh đào khẽ chạm vào lòng người đọc."' },
+      { id: 'autumn',     icon: '🍁', name: 'Rừng Lá Đỏ Mùa Thu',       shortName: 'Lá Đỏ',       stationBadge: 'Ga Rừng Lá Đỏ',           img: 'images/owl/pano_autumn.webp',     cost: 95,  timeSlot: 'dusk',  particle: 'leaves',   desc: 'Thung lũng rừng phong đỏ rực và vàng cam phản chiếu mặt suối thu.',   quote: '"Mùa thu dạy ta biết lắng lại để cảm nhận chiều sâu của từng vần thơ."' },
+      { id: 'snow',       icon: '❄️', name: 'Làng Tuyết Đêm Đông',      shortName: 'Làng Tuyết',  stationBadge: 'Ga Làng Tuyết Đêm',       img: 'images/owl/pano_snow.webp',       cost: 110, timeSlot: 'night', particle: 'snow',     desc: 'Ngôi làng gỗ mái phủ tuyết trắng, ánh đèn cửa sổ ấm áp giữa tuyết rơi.', quote: '"Ngoài kia tuyết rơi khẽ khàng, trong toa ấm áp mình ôn thêm một chặng nhé!"' },
+      { id: 'hoian',      icon: '🏮', name: 'Phố Cổ Đèn Lồng Hội An',   shortName: 'Hội An',      stationBadge: 'Ga Đèn Lồng Hội An',      img: 'images/owl/pano_hoian.webp',      cost: 140, timeSlot: 'dusk',  particle: 'lanterns', desc: 'Mái ngói rêu phong, đèn lồng rực rỡ và hoa đăng trôi trên sông Hoài.', quote: '"Ánh đèn lồng phố cổ thắp sáng cảm hứng cho những trang văn giàu hồn Việt."' },
+      { id: 'galaxy',     icon: '🌌', name: 'Đường Ray Dải Ngân Hà',    shortName: 'Ngân Hà',     stationBadge: 'Ga Dải Ngân Hà',          img: 'images/owl/pano_galaxy.webp',     cost: 180, timeSlot: 'night', particle: 'stars',    desc: 'Chuyến tàu xuyên biển mây tím, cực quang xanh và dải ngân hà rực sáng.', quote: '"Đích đến lớp 10 đang sáng như một vì sao phía trước — cùng tiến tới nhé!"' }
+    ];
+
+    window.getV3927SceneryById = function getV3927SceneryById(id) {
+      return window.V3927_SCENERIES.find(s => s.id === id) || window.V3927_SCENERIES[0];
+    };
+
+    window.migrateV3927OutfitsRefund = function migrateV3927OutfitsRefund() {
+      if (typeof appState === 'undefined' || !appState || typeof appState !== 'object') return 0;
+      const legacyCosts = { glasses: 30, beret: 40, scarf: 50, bowtie: 65, headphones: 80, starglasses: 90, cloak: 140, crown: 300 };
+      const legacyIds = Object.keys(legacyCosts);
+      let refund = 0;
+      let count = 0;
+      if (!appState.v3927OutfitsMigrated) {
+        if (Array.isArray(appState.owlAccessories)) {
+          appState.owlAccessories.forEach(id => {
+            if (Object.prototype.hasOwnProperty.call(legacyCosts, id)) {
+              refund += legacyCosts[id];
+              count += 1;
+            }
+          });
+          appState.owlAccessories = appState.owlAccessories.filter(id => !legacyIds.includes(id));
+        }
+        if (Array.isArray(appState.owlEquipped)) {
+          appState.owlEquipped = appState.owlEquipped.filter(id => !legacyIds.includes(id));
+        }
+        if (refund > 0) {
+          appState.coinsSpent = Math.max(0, (Number(appState.coinsSpent) || 0) - refund);
+        }
+        appState.v3927OutfitsMigrated = true;
+        if (typeof saveState === 'function') saveState();
+        if (refund > 0 && typeof showToast === 'function') {
+          setTimeout(() => showToast(`🪙 Đã hoàn trả 100% (${refund} Xu Toa Tàu từ ${count} trang phục cũ) để bạn mở Kho 12 Phong Cảnh mới!`), 900);
+        }
+      } else {
+        if (Array.isArray(appState.owlAccessories)) appState.owlAccessories = appState.owlAccessories.filter(id => !legacyIds.includes(id));
+        if (Array.isArray(appState.owlEquipped)) appState.owlEquipped = appState.owlEquipped.filter(id => !legacyIds.includes(id));
+      }
+      return refund;
+    };
+
+    window.ensureV3927SceneryState = function ensureV3927SceneryState() {
+      if (typeof appState === 'undefined' || !appState || typeof appState !== 'object') return null;
+      window.migrateV3927OutfitsRefund();
+      const freeIds = ['morning', 'sunset', 'night'];
+      const validIds = window.V3927_SCENERIES.map(s => s.id);
+      if (!Array.isArray(appState.owlOwnedSceneries)) {
+        appState.owlOwnedSceneries = freeIds.slice();
+      } else {
+        freeIds.forEach(fid => { if (!appState.owlOwnedSceneries.includes(fid)) appState.owlOwnedSceneries.push(fid); });
+        appState.owlOwnedSceneries = appState.owlOwnedSceneries.filter(id => validIds.includes(id));
+      }
+      if (!['auto', 'fixed', 'mix'].includes(appState.owlSceneryMode)) {
+        appState.owlSceneryMode = 'auto';
+      }
+      if (!Array.isArray(appState.owlSceneryMix) || appState.owlSceneryMix.length === 0) {
+        appState.owlSceneryMix = appState.owlOwnedSceneries.slice();
+      } else {
+        appState.owlSceneryMix = appState.owlSceneryMix.filter(id => appState.owlOwnedSceneries.includes(id));
+        if (appState.owlSceneryMix.length === 0) appState.owlSceneryMix = appState.owlOwnedSceneries.slice();
+      }
+      if (!appState.owlSceneryId || !appState.owlOwnedSceneries.includes(appState.owlSceneryId)) {
+        const hr = new Date().getHours();
+        appState.owlSceneryId = (hr >= 5 && hr < 15) ? 'morning' : ((hr >= 15 && hr < 18) ? 'sunset' : 'night');
+      }
+      return appState;
+    };
+
+    window.getV3927AutoPool = function getV3927AutoPool(state) {
+      const st = state || window.ensureV3927SceneryState();
+      const owned = st ? st.owlOwnedSceneries : ['morning', 'sunset', 'night'];
+      const hr = new Date().getHours();
+      const slot = (hr >= 5 && hr < 15) ? 'day' : ((hr >= 15 && hr < 19) ? 'dusk' : 'night');
+      const slotPool = window.V3927_SCENERIES.filter(s => s.timeSlot === slot && owned.includes(s.id)).map(s => s.id);
+      return slotPool.length > 0 ? slotPool : owned.slice();
+    };
+
+    window.getV3927ActiveScenery = function getV3927ActiveScenery() {
+      const pv = (window.__v3925Preview && typeof window.__v3925Preview === 'object') ? window.__v3925Preview : {};
+      if (pv.scenery) return window.getV3927SceneryById(pv.scenery);
+      const st = window.ensureV3927SceneryState();
+      if (!st) return window.V3927_SCENERIES[0];
+      if (st.owlSceneryMode === 'fixed') {
+        return window.getV3927SceneryById(st.owlSceneryId);
+      }
+      if (st.owlSceneryMode === 'mix') {
+        const pool = st.owlSceneryMix.length ? st.owlSceneryMix : st.owlOwnedSceneries;
+        if (!pool.includes(st.owlSceneryId)) st.owlSceneryId = pool[0];
+        return window.getV3927SceneryById(st.owlSceneryId);
+      }
+      // auto mode
+      const autoPool = window.getV3927AutoPool(st);
+      if (!autoPool.includes(st.owlSceneryId)) st.owlSceneryId = autoPool[0];
+      return window.getV3927SceneryById(st.owlSceneryId);
+    };
+
+    window.buildV3927ParticlesHtml = function buildV3927ParticlesHtml(sceneryId, weatherPref, isRainActive) {
+      if (isRainActive) return '';
+      const sc = window.getV3927SceneryById(sceneryId);
+      const p = sc ? sc.particle : 'none';
+      if (p === 'petals') {
+        return '<span class="v3927-p-petal" style="left:14%;animation-delay:0s;animation-duration:5.8s"></span>' +
+               '<span class="v3927-p-petal" style="left:38%;animation-delay:1.4s;animation-duration:6.6s"></span>' +
+               '<span class="v3927-p-petal" style="left:62%;animation-delay:2.6s;animation-duration:5.4s"></span>' +
+               '<span class="v3927-p-petal" style="left:82%;animation-delay:0.8s;animation-duration:6.1s"></span>';
+      }
+      if (p === 'leaves') {
+        return '<span class="v3927-p-leaf" style="left:18%;animation-delay:0s;animation-duration:5.6s"></span>' +
+               '<span class="v3927-p-leaf" style="left:45%;animation-delay:1.5s;animation-duration:6.4s"></span>' +
+               '<span class="v3927-p-leaf" style="left:70%;animation-delay:2.8s;animation-duration:5.2s"></span>' +
+               '<span class="v3927-p-leaf" style="left:88%;animation-delay:0.9s;animation-duration:6.0s"></span>';
+      }
+      if (p === 'snow') {
+        if (weatherPref === 'snow') return '';
+        return '<span class="v3922-snow-dot" style="left:16%;animation-delay:0s;animation-duration:4.6s"></span>' +
+               '<span class="v3922-snow-dot" style="left:42%;animation-delay:1.3s;animation-duration:5.3s"></span>' +
+               '<span class="v3922-snow-dot" style="left:68%;animation-delay:0.7s;animation-duration:4.9s"></span>' +
+               '<span class="v3922-snow-dot" style="left:86%;animation-delay:2.1s;animation-duration:5.5s"></span>';
+      }
+      if (p === 'fireflies') {
+        if (weatherPref === 'fireflies' || weatherPref === 'firefly') return '';
+        return '<span class="v350-firefly-dot" style="top:32%;left:26%;animation-delay:0s"></span>' +
+               '<span class="v350-firefly-dot" style="top:48%;left:54%;animation-delay:1.2s"></span>' +
+               '<span class="v350-firefly-dot" style="top:28%;left:74%;animation-delay:2.3s"></span>';
+      }
+      if (p === 'lanterns') {
+        return '<span class="v3927-p-lantern" style="left:22%;animation-delay:0s;animation-duration:6.4s"></span>' +
+               '<span class="v3927-p-lantern" style="left:50%;animation-delay:1.8s;animation-duration:7.1s"></span>' +
+               '<span class="v3927-p-lantern" style="left:76%;animation-delay:3.2s;animation-duration:6.6s"></span>';
+      }
+      if (p === 'glints') {
+        return '<span class="v3927-p-glint" style="top:66%;left:18%;animation-delay:0s"></span>' +
+               '<span class="v3927-p-glint" style="top:74%;left:48%;animation-delay:1.1s"></span>' +
+               '<span class="v3927-p-glint" style="top:68%;left:74%;animation-delay:2.2s"></span>';
+      }
+      if (p === 'stars') {
+        return '<span class="v3927-p-star" style="top:16%;left:20%;animation-delay:0s">✦</span>' +
+               '<span class="v3927-p-star" style="top:24%;left:52%;animation-delay:1.0s">✧</span>' +
+               '<span class="v3927-p-star" style="top:14%;left:78%;animation-delay:1.9s">✦</span>' +
+               '<span class="v3927-p-star" style="top:36%;left:36%;animation-delay:2.6s">✦</span>';
+      }
+      if (p === 'sunmotes') {
+        return '<span class="v3927-p-sunmote" style="top:26%;left:24%;animation-delay:0s"></span>' +
+               '<span class="v3927-p-sunmote" style="top:42%;left:58%;animation-delay:1.8s"></span>' +
+               '<span class="v3927-p-sunmote" style="top:30%;left:78%;animation-delay:3.4s"></span>';
+      }
+      return '';
+    };
+
+    window.syncV3927ScenePill = function syncV3927ScenePill() {
+      const scPill = document.getElementById('v235-scene-pill');
+      if (!scPill) return;
+      const st = window.ensureV3927SceneryState();
+      const sc = window.getV3927ActiveScenery();
+      if (!st || !sc) return;
+      if (st.owlSceneryMode === 'mix') {
+        scPill.textContent = '🔀 Trộn (' + st.owlSceneryMix.length + ')';
+      } else if (st.owlSceneryMode === 'fixed') {
+        scPill.textContent = sc.icon + ' ' + sc.shortName;
+      } else {
+        scPill.textContent = '🕒 ' + sc.shortName;
+      }
+    };
+
+    window.__v3927TunnelLock = false;
+    window.switchV3927Scenery = function switchV3927Scenery(targetId, opts) {
+      const options = (opts && typeof opts === 'object') ? opts : {};
+      const st = window.ensureV3927SceneryState();
+      const sc = window.getV3927SceneryById(targetId);
+      if (!sc) return false;
+      if (st && !options.isPreview) {
+        st.owlSceneryId = sc.id;
+        if (typeof saveState === 'function') saveState();
+      }
+      window.syncV3927ScenePill();
+      const stage = document.querySelector('#v21-mascot-window .v3924-live-stage');
+      if (!stage) {
+        if (typeof renderV21Companion === 'function') renderV21Companion(false);
+        return true;
+      }
+      const veil = stage.querySelector('.v3927-tunnel-veil');
+      const applySwap = () => {
+        stage.querySelectorAll('.v3924-pano-tile').forEach(img => { img.src = sc.img; });
+        Array.from(stage.classList).forEach(cls => {
+          if (cls.startsWith('is-scenery-')) stage.classList.remove(cls);
+        });
+        stage.classList.add('is-scenery-' + sc.id);
+        const pLayer = stage.querySelector('.v3927-scenery-particles');
+        if (pLayer) {
+          const wPref = (st && typeof st.owlWeather === 'string') ? st.owlWeather : 'clear';
+          const isRain = stage.classList.contains('is-raining');
+          pLayer.innerHTML = window.buildV3927ParticlesHtml(sc.id, wPref, isRain);
+        }
+        const badge = stage.querySelector('.v350-scene-badge');
+        if (badge) {
+          const eqCount = (st && Array.isArray(st.owlAccessories)) ? st.owlAccessories.length : 0;
+          const mixDot = (st && st.owlSceneryMode === 'mix' && !options.isPreview)
+            ? '<span class="v3927-mix-badge-dot" aria-hidden="true"></span>'
+            : '';
+          const esc = window.escapeV350Html || (s => String(s));
+          const isRain = stage.classList.contains('is-raining');
+          const lbl = isRain ? ('Mưa · ' + sc.stationBadge) : sc.stationBadge;
+          badge.innerHTML = mixDot + esc(lbl) + (eqCount > 0 ? ' · ✨ ' + eqCount + ' món' : '');
+        }
+      };
+
+      if (veil && !options.instant) {
+        window.__v3927TunnelLock = true;
+        veil.classList.remove('is-passing');
+        void veil.offsetWidth;
+        veil.classList.add('is-passing');
+        setTimeout(applySwap, 340);
+        setTimeout(() => {
+          veil.classList.remove('is-passing');
+          window.__v3927TunnelLock = false;
+        }, 940);
+      } else {
+        applySwap();
+      }
+      if (!options.silent && typeof showToast === 'function') {
+        if (options.reason === 'window') {
+          showToast(sc.icon + ' ' + sc.stationBadge + ' — ' + sc.quote);
+        } else if (options.reason === 'pomodoro') {
+          showToast('🚂 Hoàn thành chặng học! Tàu tiến vào ' + sc.stationBadge + ' ' + sc.icon);
+        }
+      }
+      return true;
+    };
+
+    window.advanceV3927Scenery = function advanceV3927Scenery(reason) {
+      if (window.__v3927TunnelLock) return false;
+      const pv = window.__v3925Preview;
+      if (pv && (pv.scenery || pv.cabin || pv.skin || (Array.isArray(pv.accIds) && pv.accIds.length))) return false;
+      const st = window.ensureV3927SceneryState();
+      if (!st) return false;
+      let pool = [];
+      if (st.owlSceneryMode === 'mix') {
+        pool = st.owlSceneryMix.length > 0 ? st.owlSceneryMix : st.owlOwnedSceneries;
+      } else if (st.owlSceneryMode === 'auto') {
+        pool = window.getV3927AutoPool(st);
+        if (pool.length <= 1 && reason === 'window') pool = st.owlOwnedSceneries;
+      } else {
+        return false;
+      }
+      if (pool.length <= 1) return false;
+      const curIdx = pool.indexOf(st.owlSceneryId);
+      const nextId = pool[(curIdx + 1) % pool.length];
+      if (!nextId || nextId === st.owlSceneryId) return false;
+      return window.switchV3927Scenery(nextId, { reason: reason || 'auto', silent: (reason === 'timer') });
+    };
+
+    window.cycleV3927SceneryMode = function cycleV3927SceneryMode() {
+      const st = window.ensureV3927SceneryState();
+      if (!st) return;
+      const order = ['auto', 'mix', 'fixed'];
+      const nextMode = order[(order.indexOf(st.owlSceneryMode) + 1) % order.length];
+      st.owlSceneryMode = nextMode;
+      if (typeof saveState === 'function') saveState();
+      if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
+      window.syncV3927ScenePill();
+      if (nextMode === 'mix') {
+        const pool = st.owlSceneryMix.length ? st.owlSceneryMix : st.owlOwnedSceneries;
+        const nextId = pool[(pool.indexOf(st.owlSceneryId) + 1) % pool.length] || pool[0];
+        window.switchV3927Scenery(nextId, { reason: 'mode', silent: true });
+        if (typeof showToast === 'function') {
+          showToast('🔀 Đã bật Trộn cảnh đồng bộ (' + pool.length + ' cảnh — tự đổi sau mỗi 40s hoặc khi chạm cửa sổ)!');
+        }
+      } else if (nextMode === 'fixed') {
+        const sc = window.getV3927ActiveScenery();
+        if (typeof renderV21Companion === 'function') renderV21Companion(false);
+        if (typeof showToast === 'function') {
+          showToast('🔒 Đang giữ cố định cảnh: ' + sc.icon + ' ' + sc.name);
+        }
+      } else {
+        const autoPool = window.getV3927AutoPool(st);
+        window.switchV3927Scenery(autoPool[0], { reason: 'mode', silent: true });
+        if (typeof showToast === 'function') {
+          showToast('🕒 Đã bật Hành trình tự động theo khung giờ thực!');
+        }
+      }
+    };
+
+    window.startV3927MixTimer = function startV3927MixTimer() {
+      if (window.__v3927MixInterval) clearInterval(window.__v3927MixInterval);
+      window.__v3927MixInterval = setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        const st = window.ensureV3927SceneryState();
+        if (!st || st.owlMotion === false) return;
+        if (st.owlSceneryMode !== 'mix' && st.owlSceneryMode !== 'auto') return;
+        const tabOwl = document.getElementById('tab-owl');
+        if (tabOwl && tabOwl.classList.contains('hidden')) return;
+        window.advanceV3927Scenery('timer');
+      }, 40000);
+    };
 
     // === v39.26 CHẶNG 3: BẢN ĐỒ ẢNH MÀU NƯỚC TỦ ĐỒ & HỆ THỐNG XEM THỬ 5 GIÂY ===
     window.getV3926AccessoryArt = function getV3926AccessoryArt(id) {
@@ -18270,7 +18739,7 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
       return 'images/owl/prop_' + id + '.webp';
     };
 
-    window.__v3925Preview = { cabin: null, skin: null, accIds: null, label: '', timer: null };
+    window.__v3925Preview = { cabin: null, skin: null, accIds: null, scenery: null, label: '', timer: null };
     window.previewV3925CabinOrSkin = function previewV3925CabinOrSkin(kind, id, label) {
       if (window.__v3925Preview.timer) {
         clearTimeout(window.__v3925Preview.timer);
@@ -18278,9 +18747,17 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
       }
       window.__v3925Preview.cabin = (kind === 'cabin') ? id : null;
       window.__v3925Preview.skin = (kind === 'skin') ? id : null;
-      window.__v3925Preview.accIds = (kind === 'acc') ? [id] : ((kind === 'combo' && Array.isArray(id)) ? id.slice() : null);
+      window.__v3925Preview.scenery = (kind === 'scenery') ? id : ((kind === 'combo' && id && !Array.isArray(id) && id.scenery) ? id.scenery : null);
+      window.__v3925Preview.accIds = (kind === 'acc') ? [id]
+        : ((kind === 'combo' && Array.isArray(id)) ? id.slice()
+        : ((kind === 'combo' && id && Array.isArray(id.props)) ? id.props.slice() : null));
       window.__v3925Preview.label = label || '';
-      if (typeof renderV21Companion === 'function') renderV21Companion(true);
+      if (kind === 'scenery' && typeof window.switchV3927Scenery === 'function') {
+        if (typeof renderV21Companion === 'function') renderV21Companion(false);
+        window.switchV3927Scenery(id, { isPreview: true, silent: true });
+      } else {
+        if (typeof renderV21Companion === 'function') renderV21Companion(true);
+      }
       const winEl = document.getElementById('v21-mascot-window');
       if (winEl && typeof winEl.scrollIntoView === 'function') {
         winEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -18293,6 +18770,7 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         window.__v3925Preview.cabin = null;
         window.__v3925Preview.skin = null;
         window.__v3925Preview.accIds = null;
+        window.__v3925Preview.scenery = null;
         window.__v3925Preview.label = '';
         window.__v3925Preview.timer = null;
         if (typeof renderV21Companion === 'function') renderV21Companion(false);
@@ -18460,41 +18938,16 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
       const pv = (window.__v3925Preview && typeof window.__v3925Preview === 'object') ? window.__v3925Preview : {};
       const cabinTheme = pv.cabin || (typeof state.owlCabinTheme === 'string' ? state.owlCabinTheme : 'classic');
       const owlSkin = pv.skin || (typeof state.owlSkin === 'string' ? state.owlSkin : 'classic');
-      const previewLabel = (pv.cabin || pv.skin || (Array.isArray(pv.accIds) && pv.accIds.length)) ? (pv.label || 'Chế độ xem thử') : '';
+      const previewLabel = (pv.cabin || pv.skin || pv.scenery || (Array.isArray(pv.accIds) && pv.accIds.length)) ? (pv.label || 'Chế độ xem thử') : '';
 
-      // Lớp 1: Chọn cảnh panorama cuộn vô tận ngoài cửa sổ tàu
-      let sceneKey = 'night';
-      let sceneLabel = 'Tàu Đêm Đèn Vàng';
+      // Lớp 1 (v39.27): Chọn cảnh panorama cuộn vô tận từ Kho 12 Phong Cảnh + Đồng bộ 4 lớp
+      const activeScenery = (typeof window.getV3927ActiveScenery === 'function')
+        ? window.getV3927ActiveScenery()
+        : { id: 'morning', stationBadge: 'Ga Sáng Sương Sớm', img: 'images/owl/pano_morning.webp' };
+      const sceneKey = activeScenery.id;
       const isRainActive = (weatherPref === 'rain' || ambientMode === 'rain');
-
-      if (sceneOverride === 'morning') {
-        sceneKey = 'morning';
-        sceneLabel = isRainActive ? 'Mưa Sáng Sân Ga' : 'Ga Sáng Sương Sớm';
-      } else if (sceneOverride === 'sunset') {
-        sceneKey = 'sunset';
-        sceneLabel = isRainActive ? 'Mưa Chiều Hoàng Hôn' : 'Chiều Hoàng Hôn';
-      } else if (sceneOverride === 'latenight') {
-        sceneKey = 'night';
-        sceneLabel = isRainActive ? 'Mưa Khuya Êm Ái' : 'Khuya Muộn Êm Ái';
-      } else if (sceneOverride === 'night') {
-        sceneKey = 'night';
-        sceneLabel = isRainActive ? 'Mưa Đêm Đèn Vàng' : 'Tàu Đêm Đèn Vàng';
-      } else if (isRainActive) {
-        sceneKey = 'rain';
-        sceneLabel = 'Mưa Rơi Kính Tàu';
-      } else {
-        const hr = new Date().getHours();
-        if (!isNight && hr >= 5 && hr < 15) {
-          sceneKey = 'morning';
-          sceneLabel = 'Ga Sáng Sương Sớm';
-        } else if (hr >= 15 && hr < 18) {
-          sceneKey = 'sunset';
-          sceneLabel = 'Chiều Hoàng Hôn';
-        } else {
-          sceneKey = 'night';
-          sceneLabel = 'Tàu Đêm Đèn Vàng';
-        }
-      }
+      const sceneLabel = isRainActive ? ('Mưa · ' + activeScenery.stationBadge) : activeScenery.stationBadge;
+      const isMixModeActive = (!pv.scenery && state.owlSceneryMode === 'mix');
 
       const defaultArt = {
         morning: 'images/owl/scene_morning.webp',
@@ -18519,13 +18972,7 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         ? Object.assign({}, defaultArt, window.getV350Art() || {})
         : defaultArt;
 
-      const panoSrcMap = {
-        morning: _art.panoMorning,
-        sunset: _art.panoSunset,
-        night: _art.panoNight,
-        rain: isNight ? _art.panoNight : _art.panoMorning
-      };
-      const panoSrc = esc(panoSrcMap[sceneKey] || _art.panoNight);
+      const panoSrc = esc(activeScenery.img || _art.panoMorning);
       const cabinFrameMap = {
         classic:      _art.cabinFrame || 'images/owl/cabin_frame.webp',
         ghibli:       _art.cabinGhibli || 'images/owl/cabin_ghibli.webp',
@@ -18730,15 +19177,19 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
       }
       const hasEq = (id) => eqList.includes(id);
 
-      // 3A. Phát hiện Bộ Combo đủ 4/4 món (V272_COMBO_SETS)
+      // 3A. Phát hiện Bộ Combo Hành Trình đủ 4/4 (1 Phong cảnh chủ đề + 3 Đồ toa tàu)
       const comboDefs = (typeof V272_COMBO_SETS !== 'undefined' && Array.isArray(V272_COMBO_SETS))
         ? V272_COMBO_SETS
         : [
-            { id: 'scholar', icon: '🎓', name: 'Bộ Thủ Khoa 9+', items: ['crown', 'bowtie', 'books', 'goalframe'] },
-            { id: 'lofi', icon: '🌧️', name: 'Bộ Lo-fi Đêm Mưa', items: ['headphones', 'moonlamp', 'radio', 'boba'] },
-            { id: 'spring', icon: '🌸', name: 'Bộ Mùa Xuân Mộng Mơ', items: ['beret', 'windchime', 'sunflower', 'starjar'] }
+            { id: 'scholar', icon: '🏮', name: 'Bộ Thủ Khoa 9+', scenery: 'hoian', props: ['books', 'goalframe', 'cat'] },
+            { id: 'lofi', icon: '🌧️', name: 'Bộ Lo-fi Đêm Mưa', scenery: 'night', props: ['moonlamp', 'radio', 'boba'] },
+            { id: 'spring', icon: '🌸', name: 'Bộ Mùa Xuân Mộng Mơ', scenery: 'sakura', props: ['windchime', 'sunflower', 'starjar'] }
           ];
-      const activeCombos = comboDefs.filter(c => Array.isArray(c.items) && c.items.every(id => hasEq(id)));
+      const activeCombos = comboDefs.filter(c => {
+        const scMatch = !c.scenery || activeScenery.id === c.scenery;
+        const propList = Array.isArray(c.props) ? c.props : [];
+        return scMatch && propList.length > 0 && propList.every(id => hasEq(id));
+      });
       const comboClasses = activeCombos.map(c => 'is-combo-' + c.id).join(' ');
       const primaryCombo = activeCombos[0] || null;
       const comboAuraHtml = activeCombos.length > 0
@@ -18752,21 +19203,8 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         ? `<span class="v3925-combo-pill">${esc(primaryCombo.icon)} ${esc(comboShortName)}</span>`
         : '';
 
-      // 3B. Trang phục Màu nước Ghibli tách nền bám sát .v3924-owl-actor (v39.26 Chặng 1)
-      const wearDefs = [
-        { id: 'cloak',       src: 'images/owl/wear_cloak.webp' },
-        { id: 'scarf',       src: 'images/owl/wear_scarf.webp' },
-        { id: 'bowtie',      src: 'images/owl/wear_bowtie.webp' },
-        { id: 'headphones',  src: 'images/owl/wear_headphones.webp' },
-        { id: 'glasses',     src: 'images/owl/wear_glasses.webp' },
-        { id: 'starglasses', src: 'images/owl/wear_starglasses.webp' },
-        { id: 'beret',       src: 'images/owl/wear_beret.webp' },
-        { id: 'crown',       src: 'images/owl/wear_crown.webp' }
-      ];
-      const owlWearablesParts = wearDefs
-        .filter(w => hasEq(w.id))
-        .map(w => `<img src="${esc(w.src)}" alt="" class="v3926-wear v3926-wear-${w.id}" aria-hidden="true" />`);
-      const owlWearablesHtml = owlWearablesParts.join('');
+      // 3B. v39.27: Giữ nhân vật Cú Mực sạch đẹp nguyên bản (4 bộ màu lông), không phủ trang phục cũ
+      const owlWearablesHtml = '';
 
       // 3C. 5 Vùng Neo Đồ Trang Trí Màu Nước Ghibli thật trên Toa Tàu (v39.26 Chặng 2 — 0 emoji vòng tròn)
       const makeWatercolorProp = (id, imgSrc, label, extraCls) => {
@@ -18870,8 +19308,13 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
       const safeCaption = esc(moodCaption);
       const safeMoodTag = esc(moodTag);
 
+      const sceneryParticlesHtml = (typeof window.buildV3927ParticlesHtml === 'function')
+        ? window.buildV3927ParticlesHtml(sceneKey, weatherPref, isRainActive)
+        : '';
+      const mixBadgeDotHtml = isMixModeActive ? '<span class="v3927-mix-badge-dot" aria-hidden="true"></span>' : '';
+
       return `
-        <div class="v350-cabin-stage v3924-live-stage ${isMoving ? 'is-moving' : 'is-paused'} ${isRainActive ? 'is-raining' : ''} ${themeClass} ${comboClasses}">
+        <div class="v350-cabin-stage v3924-live-stage is-scenery-${esc(sceneKey)} ${isMoving ? 'is-moving' : 'is-paused'} ${isRainActive ? 'is-raining' : ''} ${themeClass} ${comboClasses}">
           <!-- Lớp 1: Phong cảnh panorama cuộn mượt vô tận ngoài cửa sổ tàu -->
           <div class="v3924-pano-viewport" aria-hidden="true">
             <div class="v3924-pano-track">
@@ -18879,10 +19322,12 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
               <img src="${panoSrc}" onerror="this.onerror=null;this.src='images/owl/pano_night.webp'" alt="" class="v3924-pano-tile is-mirrored" />
               <img src="${panoSrc}" onerror="this.onerror=null;this.src='images/owl/pano_night.webp'" alt="" class="v3924-pano-tile" />
             </div>
+            <div class="v3927-scenery-particles">${sceneryParticlesHtml}</div>
             ${rainHtml}
             ${snowHtml}
             ${fireflyHtml}
             <div class="v3924-station-flash"></div>
+            <div class="v3927-tunnel-veil"></div>
           </div>
 
           <!-- Lớp 2: Khung toa tàu gỗ Ghibli đục lỗ cửa sổ trong suốt + đèn tường lung linh -->
@@ -18894,6 +19339,7 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
             ${comboAuraHtml}
           </div>
 
+          <div class="v3927-atmos-wash" aria-hidden="true"></div>
           ${previewBadgeHtml}
           ${comboBadgeHtml}
           ${lanternGlowHtml}
@@ -18904,7 +19350,7 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
           ${cabinDecorLayerHtml}
 
           <!-- Nhãn cảnh & trạng thái -->
-          <span class="v350-scene-badge">${safeSceneLabel}${eqCount > 0 ? ' · ✨ ' + eqCount + ' món' : ''}</span>
+          <span class="v350-scene-badge">${mixBadgeDotHtml}${safeSceneLabel}${eqCount > 0 ? ' · ✨ ' + eqCount + ' món' : ''}</span>
 
           <!-- Lớp 3: Nhân vật Cú Mực màu nước tách nền + Trang phục bám sát chuyển động đồng bộ -->
           <div class="v3924-owl-actor ${skinClass} ${isWave ? 'is-hopping' : ''}">
@@ -18940,6 +19386,9 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         initV312Frames();
         initV313SmartMistakes();
         initV314Owl2();
+        if (typeof window.ensureV3927SceneryState === 'function') window.ensureV3927SceneryState();
+        if (typeof window.syncV3927ScenePill === 'function') window.syncV3927ScenePill();
+        if (typeof window.startV3927MixTimer === 'function') window.startV3927MixTimer();
 
     // ===================== v32.1 UNIFIED ARCADE, SMART GAME TIP & WEEKLY QUEST SYNC =====================
     function updateV321ArcadeHub() {
@@ -20675,6 +21124,9 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
         if (typeof showToast === 'function') {
           showToast('Hoàn thành ' + preset.minutes + ' phút Học cùng Cú! +' + preset.cups + ' tách trà ấm', 'success');
+        }
+        if (typeof window.advanceV3927Scenery === 'function') {
+          setTimeout(() => window.advanceV3927Scenery('pomodoro'), 1200);
         }
 
         const modal = document.getElementById('v381-costudy-modal');
