@@ -3013,7 +3013,7 @@ window.READING_MODULES = [
       {
         id: 'm1',
         num: 1,
-        shortName: '1. Biện pháp tu từ (12)',
+        shortName: '1. Biện pháp tu từ',
         title: 'Chuyên đề 1: Trọn bộ 12 Biện pháp tu từ (8 Cốt lõi + 4 Phân loại)',
         target: 'Chắc trọn 1.0đ',
         status: 'ready',

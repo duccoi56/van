@@ -1,3 +1,13 @@
+=== CẬP NHẬT TRẠM VĂN v39.24 (TOA TÀU 2.5D CHUYỂN ĐỘNG THẬT + BẠN CÚ SỐNG ĐỘNG) ===
+- Nâng cấp Phương án C cho sân khấu Tab Bạn Cú & Góc Chill:
+  + Phong cảnh màu nước Ghibli ngoài ô cửa sổ trôi ngang vô tận (60fps), dừng/chạy thật theo nút Chạy/Dừng.
+  + Khung toa tàu gỗ đục lỗ cửa sổ trong suốt, rung nhẹ theo nhịp đường ray, đèn tường lung linh, khói trà bốc nhẹ.
+  + Nhân vật Cú Mực tách nền màu nước đặt trực tiếp trong toa: thở, nghiêng nhịp tàu, nhảy vui & tung sao khi chạm.
+  + Chạm Cây rơi giọt nước, chạm Bảo vật lóe sáng, chạm Cửa sổ lướt ánh sáng nhà ga.
+- Xóa các dấu ngoặc đếm số ở Tab Đọc hiểu cho giao diện gọn sạch.
+- Sửa đồng bộ bộ đếm tiến độ Bảo vật ở Trục 1 (Kho quà) thành đúng X/8 bảo vật.
+- Cập nhật sw.js lên v39.24 lưu sẵn toàn bộ tài nguyên 2.5D mới.
+
 === CẬP NHẬT TRẠM VĂN v39.23 (BẢN VÁ ĐỘ ỔN ĐỊNH & LOGIC TOA TÀU CÚ MỰC) ===
 - Sửa thứ tự ưu tiên hiển thị tâm trạng: 4 chân dung tâm trạng hôm nay không còn bị
   trạng thái chuỗi học >= 3 ngày hoặc >= 50 sao đè mất.

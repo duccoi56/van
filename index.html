@@ -408,7 +408,7 @@
           <div class="flex flex-wrap items-center gap-2 mt-1">
             <p class="text-sm text-muted">Học từng chuyên đề khép kín (Lý thuyết → Bài tập) rồi luyện trọn đề 25 phút.</p>
             <button type="button" id="diag-toggle-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-xs font-semibold text-royal hover:bg-blue-100 transition-colors">
-              <span>Test chẩn đoán nhanh (6 câu)</span>
+              <span>Test chẩn đoán nhanh</span>
               <span id="diag-badge" class="hidden px-1.5 py-0.5 rounded bg-white text-[11px] font-bold text-chalk"></span>
             </button>
           </div>
@@ -418,13 +418,13 @@
             Lộ trình 6 CĐ
           </button>
           <button type="button" data-reading-view="drills" class="reading-view-btn text-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">
-            Trắc nghiệm (14)
+            Trắc nghiệm
           </button>
           <button type="button" data-reading-view="selfwrite" class="reading-view-btn text-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">
-            Tự viết (18)
+            Tự viết
           </button>
           <button type="button" data-reading-view="fullpassage" class="reading-view-btn text-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">
-            Đề dài 4đ (20)
+            Đề dài 4đ
           </button>
         </div>
       </div>
@@ -1092,7 +1092,7 @@
                 </span>
                 <span class="text-[10px] font-bold text-amber-700 dark:text-amber-300 shrink-0">Pomodoro</span>
               </span>
-              <span id="v381-hero-tea-badge" class="v383-hub-tile-sub">0 tách trà · 0/4 bảo vật</span>
+              <span id="v381-hero-tea-badge" class="v383-hub-tile-sub">0 tách trà · 0/8 bảo vật</span>
             </button>
 
             <button type="button" id="v382-weekend-open-btn" class="v383-hub-tile">
@@ -1769,7 +1769,7 @@
         <div id="v3912-reward-axis-bar" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px]">
           <div class="p-2.5 rounded-xl bg-paper border border-slate-200/80 flex flex-wrap items-center justify-between gap-1.5">
             <span class="font-bold text-royal">📈 Trục 1 · Tiến bộ &amp; Bộ sưu tập</span>
-            <span id="v3912-axis-progress" class="text-muted font-medium">🛂 0/8 dấu · 📮 0/28 thiếp · 🏺 0/4 bảo vật</span>
+            <span id="v3912-axis-progress" class="text-muted font-medium">🛂 0/8 dấu · 📮 0/28 thiếp · 🏺 0/8 bảo vật</span>
           </div>
           <div class="p-2.5 rounded-xl bg-paper border border-slate-200/80 flex flex-wrap items-center justify-between gap-1.5">
             <span class="font-bold text-amber-900">🛍️ Trục 2 · Tủ đồ &amp; Quà Bố Mẹ</span>
@@ -4606,8 +4606,8 @@
           </div>
           <div class="grid grid-cols-3 gap-1 bg-notebook p-1 rounded-xl">
             <button type="button" data-mstep="theory" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'theory' ? 'font-semibold bg-white text-ink shadow-sm' : 'font-medium text-muted hover:text-ink'}">1. Lý thuyết</button>
-            <button type="button" data-mstep="quiz" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'quiz' ? 'font-semibold bg-white text-ink shadow-sm' : 'font-medium text-muted hover:text-ink'}">2. Trắc nghiệm (${cur.quiz.length})</button>
-            <button type="button" data-mstep="write" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'write' ? 'font-semibold bg-white text-ink shadow-sm' : 'font-medium text-muted hover:text-ink'}">3. Tự viết (${cur.writes.length})</button>
+            <button type="button" data-mstep="quiz" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'quiz' ? 'font-semibold bg-white text-ink shadow-sm' : 'font-medium text-muted hover:text-ink'}">2. Trắc nghiệm</button>
+            <button type="button" data-mstep="write" class="rmod-step-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm ${step === 'write' ? 'font-semibold bg-white text-ink shadow-sm' : 'font-medium text-muted hover:text-ink'}">3. Tự viết</button>
           </div>
         </div>
       `;
@@ -10212,8 +10212,12 @@ Trình bày ngắn gọn, rõ ràng:
           const pcStat = (typeof getUnifiedPostcardsCount === 'function') ? getUnifiedPostcardsCount() : { unlocked: 0, total: 28 };
           const stampMetrics = (typeof getV262PostcardMetrics === 'function') ? { ...getV262PostcardMetrics(), fixed: Array.isArray(appState.fixedSentences) ? appState.fixedSentences.length : 0, postcards: pcStat.unlocked } : null;
           const stampsEarned = (stampMetrics && typeof window.getV282EarnedStampsCount === 'function') ? window.getV282EarnedStampsCount(stampMetrics) : 0;
-          const treasEarned = (appState.v381CoStudy && Array.isArray(appState.v381CoStudy.unlockedTreasures)) ? appState.v381CoStudy.unlockedTreasures.length : 0;
-          axisProg.textContent = `🛂 ${stampsEarned}/8 dấu · 📮 ${pcStat.unlocked}/${pcStat.total} thiếp · 🏺 ${treasEarned}/4 bảo vật`;
+          const csObj = (appState.v381CoStudy && typeof appState.v381CoStudy === 'object') ? appState.v381CoStudy : null;
+          const teaCupsNow = csObj && Number.isFinite(Number(csObj.teaCups)) ? Number(csObj.teaCups) : 0;
+          const trList = Array.isArray(window.V381_TREASURES) ? window.V381_TREASURES : [];
+          const totalTreasures = trList.length || 8;
+          const treasEarned = trList.length ? trList.filter(t => teaCupsNow >= (Number(t.reqCups) || 0)).length : 0;
+          axisProg.textContent = `🛂 ${stampsEarned}/8 dấu · 📮 ${pcStat.unlocked}/${pcStat.total} thiếp · 🏺 ${treasEarned}/${totalTreasures} bảo vật`;
         }
         if (axisWallet) {
           axisWallet.textContent = `🪙 ${availCoins} xu tủ đồ · 🎁 ${availStars}⭐ quà gia đình`;
@@ -12835,11 +12839,13 @@ Trình bày ngắn gọn, rõ ràng:
         if (greetSub) greetSub.textContent = plantLines[Math.floor(Math.random() * plantLines.length)];
         owlTempMood = 'happy';
         if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
+        setTimeout(() => { if (typeof window.triggerV3924CabinFx === 'function') window.triggerV3924CabinFx('plant'); }, 40);
         showToast('💧🌱 Đã tưới chậu cây bên cửa sổ!');
       } else if (objKey === 'treasure') {
         const cs = (typeof appState !== 'undefined' && appState && appState.v381CoStudy) ? appState.v381CoStudy : null;
         const list = Array.isArray(window.V381_TREASURES) ? window.V381_TREASURES : [];
         const eq = (cs && cs.equippedTreasure) ? list.find(t => t.id === cs.equippedTreasure && (Number(cs.teaCups) || 0) >= t.reqCups) : null;
+        setTimeout(() => { if (typeof window.triggerV3924CabinFx === 'function') window.triggerV3924CabinFx('treasure'); }, 40);
         if (eq) {
           if (typeof StudyFX !== 'undefined') StudyFX.play('gift');
           showToast('✨ ' + eq.name + ': ' + eq.lore);
@@ -12847,6 +12853,15 @@ Trình bày ngắn gọn, rõ ràng:
           if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
           document.getElementById('v381-costudy-open-btn')?.click();
         }
+      } else if (objKey === 'window') {
+        setTimeout(() => { if (typeof window.triggerV3924CabinFx === 'function') window.triggerV3924CabinFx('window'); }, 40);
+        if (typeof StudyFX !== 'undefined') StudyFX.play('flip');
+        const winLines = [
+          '🚂 Đoàn tàu vừa lướt qua một sân ga nhỏ — giữ nhịp học thật êm nhé!',
+          '🌤️ Ánh sáng bên ngoài ô cửa sổ đang đổi sắc — thêm 1 chặng nhỏ nữa thôi!',
+          '✨ Còi tàu vang nhẹ từ xa: "Mỗi ngày 15 phút đều đặn là vé thẳng vào lớp 10!"'
+        ];
+        showToast(winLines[Math.floor(Math.random() * winLines.length)]);
       } else if (objKey === 'cat') {
         const catLines = [
           'Mèo cam dụi mắt kêu "meo~" cổ vũ: "Cố lên nha, làm thêm 1 chặng nhỏ rồi tụi mình cùng nghỉ!"',
@@ -13471,6 +13486,7 @@ Trình bày ngắn gọn, rõ ràng:
             handleV236CabinTap(objEl.dataset.cabinObj);
             return;
           }
+          setTimeout(() => { if (typeof window.triggerV3924CabinFx === 'function') window.triggerV3924CabinFx('owl'); }, 40);
           handleOwlTap();
         });
         owlWin.addEventListener('keydown', (e) => {
@@ -18105,11 +18121,16 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
     diaryCh1:     'images/owl/diary_ch1.webp',
     diaryCh2:     'images/owl/diary_ch2.webp',
     diaryCh3:     'images/owl/diary_ch3.webp',
-    diaryCh4:     'images/owl/diary_ch4.webp'
+    diaryCh4:     'images/owl/diary_ch4.webp',
+    cabinFrame:   'images/owl/cabin_frame.webp',
+    owlSprite:    'images/owl/owl_sprite.webp',
+    panoMorning:  'images/owl/pano_morning.webp',
+    panoSunset:   'images/owl/pano_sunset.webp',
+    panoNight:    'images/owl/pano_night.webp'
   };
 };
 
-    // === v39.23: ESCAPE HTML + SÂN KHẤU TOA TÀU MÀU NƯỚC 3 LỚP (ĐÃ VÁ TOÀN BỘ LỖI LOGIC & EDGE CASES) ===
+    // === v39.24 PHƯƠNG ÁN C: SÂN KHẤU TOA TÀU 2.5D CHUYỂN ĐỘNG THẬT + BẠN CÚ SỐNG ĐỘNG ===
     window.escapeV350Html = function escapeV350Html(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
@@ -18117,6 +18138,85 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    };
+
+    window.triggerV3924CabinFx = function triggerV3924CabinFx(kind) {
+      const stage = document.querySelector('#v21-mascot-window .v350-cabin-stage');
+      if (!stage) return;
+      const fxLayer = stage.querySelector('.v3924-fx-layer');
+      if (kind === 'owl') {
+        const actor = stage.querySelector('.v3924-owl-actor');
+        if (actor) {
+          actor.classList.remove('is-hopping');
+          void actor.offsetWidth;
+          actor.classList.add('is-hopping');
+          setTimeout(() => actor.classList.remove('is-hopping'), 650);
+        }
+        if (fxLayer) {
+          const icons = ['✨', '⭐', '🌟', '✨', '💛', '⭐'];
+          icons.forEach((ic, idx) => {
+            const sp = document.createElement('span');
+            sp.className = 'v3924-burst-particle';
+            sp.textContent = ic;
+            sp.style.left = (16 + idx * 3.8) + '%';
+            sp.style.bottom = (34 + (idx % 3) * 8) + '%';
+            sp.style.setProperty('--dx', ((idx - 2.5) * 14) + 'px');
+            sp.style.setProperty('--dy', (-38 - (idx % 2) * 18) + 'px');
+            fxLayer.appendChild(sp);
+            setTimeout(() => sp.remove(), 900);
+          });
+        }
+      } else if (kind === 'plant') {
+        const chip = stage.querySelector('[data-cabin-obj="plant"]');
+        if (chip) {
+          chip.classList.remove('is-fx-pop');
+          void chip.offsetWidth;
+          chip.classList.add('is-fx-pop');
+          setTimeout(() => chip.classList.remove('is-fx-pop'), 600);
+        }
+        if (fxLayer) {
+          ['💧', '💧', '🌱', '✨'].forEach((ic, idx) => {
+            const sp = document.createElement('span');
+            sp.className = 'v3924-burst-particle';
+            sp.textContent = ic;
+            sp.style.right = (14 + idx * 4) + '%';
+            sp.style.bottom = (28 + (idx % 2) * 8) + '%';
+            sp.style.setProperty('--dx', ((idx - 1.5) * 10) + 'px');
+            sp.style.setProperty('--dy', (idx < 2 ? 16 : -28) + 'px');
+            fxLayer.appendChild(sp);
+            setTimeout(() => sp.remove(), 850);
+          });
+        }
+      } else if (kind === 'treasure') {
+        const chip = stage.querySelector('[data-cabin-obj="treasure"]');
+        if (chip) {
+          chip.classList.remove('is-fx-pop');
+          void chip.offsetWidth;
+          chip.classList.add('is-fx-pop');
+          setTimeout(() => chip.classList.remove('is-fx-pop'), 600);
+        }
+        if (fxLayer) {
+          ['✨', '🌟', '✨'].forEach((ic, idx) => {
+            const sp = document.createElement('span');
+            sp.className = 'v3924-burst-particle';
+            sp.textContent = ic;
+            sp.style.right = (12 + idx * 5) + '%';
+            sp.style.bottom = '12%';
+            sp.style.setProperty('--dx', ((idx - 1) * 14) + 'px');
+            sp.style.setProperty('--dy', '-32px');
+            fxLayer.appendChild(sp);
+            setTimeout(() => sp.remove(), 850);
+          });
+        }
+      } else if (kind === 'window') {
+        const flash = stage.querySelector('.v3924-station-flash');
+        if (flash) {
+          flash.classList.remove('is-flashing');
+          void flash.offsetWidth;
+          flash.classList.add('is-flashing');
+          setTimeout(() => flash.classList.remove('is-flashing'), 950);
+        }
+      }
     };
 
     window.renderV350StorybookCabin = function renderV350StorybookCabin(isNight, mood, equipped, ambientMode, isWave, options) {
@@ -18132,7 +18232,7 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
       const cabinTheme = typeof state.owlCabinTheme === 'string' ? state.owlCabinTheme : 'classic';
       const owlSkin = typeof state.owlSkin === 'string' ? state.owlSkin : 'classic';
 
-      // Lớp 1: Ưu tiên sceneOverride người dùng chủ động chọn; chỉ dùng nền scene_rain khi cảnh ở chế độ Tự động
+      // Lớp 1: Chọn cảnh panorama cuộn vô tận ngoài cửa sổ tàu
       let sceneKey = 'night';
       let sceneLabel = 'Tàu Đêm Đèn Vàng';
       const isRainActive = (weatherPref === 'rain' || ambientMode === 'rain');
@@ -18166,7 +18266,6 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         }
       }
 
-      // Lớp 2: Tra cứu ảnh an toàn
       const defaultArt = {
         morning: 'images/owl/scene_morning.webp',
         sunset: 'images/owl/scene_sunset.webp',
@@ -18179,11 +18278,26 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         moodReady: 'images/owl/owl_mood_ready.webp',
         moodTired: 'images/owl/owl_mood_tired.webp',
         moodBlocked: 'images/owl/owl_mood_blocked.webp',
-        moodAnxious: 'images/owl/owl_mood_anxious.webp'
+        moodAnxious: 'images/owl/owl_mood_anxious.webp',
+        cabinFrame: 'images/owl/cabin_frame.webp',
+        owlSprite: 'images/owl/owl_sprite.webp',
+        panoMorning: 'images/owl/pano_morning.webp',
+        panoSunset: 'images/owl/pano_sunset.webp',
+        panoNight: 'images/owl/pano_night.webp'
       };
       const _art = (typeof window.getV350Art === 'function')
         ? Object.assign({}, defaultArt, window.getV350Art() || {})
         : defaultArt;
+
+      const panoSrcMap = {
+        morning: _art.panoMorning,
+        sunset: _art.panoSunset,
+        night: _art.panoNight,
+        rain: isNight ? _art.panoNight : _art.panoMorning
+      };
+      const panoSrc = esc(panoSrcMap[sceneKey] || _art.panoNight);
+      const frameSrc = esc(_art.cabinFrame || 'images/owl/cabin_frame.webp');
+      const spriteSrc = esc(_art.owlSprite || 'images/owl/owl_sprite.webp');
 
       const todayKey = (typeof getTodayDateKey === 'function' && getTodayDateKey())
         ? String(getTodayDateKey())
@@ -18197,51 +18311,62 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         : {};
       const todayMood = typeof moodMap[todayKey] === 'string' ? moodMap[todayKey] : '';
 
-      // Thứ tự ưu tiên chuẩn: Tương tác tức thời > Tâm trạng hôm nay người dùng chọn > Trạng thái tự động theo giờ/phong độ
-      let owlSrc = _art.study;
+      // Đồng bộ biểu cảm & lời dẫn (giữ đúng thứ tự ưu tiên đã vá ở v39.23)
+      let owlPortraitSrc = _art.study;
       let moodCaption = 'Cú Mực đang giữ chỗ cạnh cửa sổ';
+      let moodTag = '🦉 Sẵn sàng';
 
       if (isWave || mood === 'sip') {
-        owlSrc = _art.happy;
-        moodCaption = mood === 'sip' ? 'Nạp năng lượng rồi — học tiếp thật êm nhé!' : 'Cú Mực chào bạn nè!';
+        owlPortraitSrc = _art.happy;
+        moodCaption = mood === 'sip' ? 'Nạp năng lượng rồi — học tiếp nhé!' : 'Cú Mực chào bạn nè!';
+        moodTag = '✨ Vui vẻ';
       } else if (mood === 'focus') {
-        owlSrc = _art.study;
+        owlPortraitSrc = _art.study;
         moodCaption = 'Đang tập trung đọc cùng con';
+        moodTag = '🎧 Học sâu';
       } else if (mood === 'thirsty' || mood === 'encourage') {
-        owlSrc = _art.encourage;
+        owlPortraitSrc = _art.encourage;
         moodCaption = 'Cú Mực luôn ngồi đây cổ vũ con!';
+        moodTag = '💪 Cố lên';
       } else if (sceneOverride === 'latenight') {
-        owlSrc = _art.sleepy;
+        owlPortraitSrc = _art.sleepy;
         moodCaption = 'Khuya rồi, chốt nhẹ rồi nghỉ nhé';
+        moodTag = '🌙 Khuya rồi';
       } else if (todayMood === 'ready') {
-        owlSrc = _art.moodReady || _art.happy;
+        owlPortraitSrc = _art.moodReady || _art.happy;
         moodCaption = 'Sẵn sàng chiến — hôm nay rất sung!';
+        moodTag = '🌤️ Sẵn sàng';
       } else if (todayMood === 'tired') {
-        owlSrc = _art.moodTired || _art.sleepy;
-        moodCaption = 'Hơi mệt rồi — mình ôn nhẹ 5 phút nhé';
+        owlPortraitSrc = _art.moodTired || _art.sleepy;
+        moodCaption = 'Hơi mệt rồi — ôn nhẹ 5 phút nhé';
+        moodTag = '🍵 Hơi mệt';
       } else if (todayMood === 'blocked') {
-        owlSrc = _art.moodBlocked || _art.encourage;
+        owlPortraitSrc = _art.moodBlocked || _art.encourage;
         moodCaption = 'Đang bí ý? Mở sổ tay gỡ cùng Cú nhé';
+        moodTag = '✍️ Gỡ bí ý';
       } else if (todayMood === 'anxious') {
-        owlSrc = _art.moodAnxious || _art.study;
-        moodCaption = 'Bình tĩnh nhé — Cú Mực đồng hành cùng con';
+        owlPortraitSrc = _art.moodAnxious || _art.study;
+        moodCaption = 'Bình tĩnh nhé — Cú đồng hành cùng con';
+        moodTag = '🫂 Bình tĩnh';
       } else if (mood === 'sleepy') {
-        owlSrc = _art.sleepy;
+        owlPortraitSrc = _art.sleepy;
         moodCaption = 'Khuya rồi, chốt nhẹ rồi nghỉ nhé';
+        moodTag = '🌙 Khuya rồi';
       } else if (mood === 'happy') {
-        owlSrc = _art.happy;
+        owlPortraitSrc = _art.happy;
         moodCaption = 'Vào guồng rồi, giữ phong độ nhé!';
+        moodTag = '✨ Vào guồng';
       }
 
       if (syncMiniAvatar && !isWave) {
         const miniImg = document.getElementById('v350-mini-owl-avatar');
-        if (miniImg && miniImg.getAttribute('src') !== owlSrc) {
+        if (miniImg && miniImg.getAttribute('src') !== owlPortraitSrc) {
           miniImg.onerror = function () { this.onerror = null; this.src = 'images/owl/owl_study.webp'; };
-          miniImg.setAttribute('src', owlSrc);
+          miniImg.setAttribute('src', owlPortraitSrc);
         }
       }
 
-      // Lớp 3: Vật phẩm sống động trên bàn (Cây Tăng Trưởng mini + Bảo vật đang đeo)
+      // Lớp 3: Cây Tăng Trưởng mini + Bảo vật đang đeo
       const rawStars = (typeof getTotalEarnedStars === 'function') ? Number(getTotalEarnedStars()) : 0;
       const totalStars = Number.isFinite(rawStars) && rawStars >= 0 ? rawStars : 0;
 
@@ -18283,9 +18408,9 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
           '<span class="v3922-snow-dot" style="left:90%;animation-delay:2.6s;animation-duration:4.6s"></span>'
         : '';
       const fireflyHtml = (weatherPref === 'fireflies' || weatherPref === 'firefly' || sceneKey === 'night')
-        ? '<span class="v350-firefly-dot" style="top:24%;left:60%;animation-delay:0s"></span>' +
-          '<span class="v350-firefly-dot" style="top:40%;left:78%;animation-delay:1.1s"></span>' +
-          '<span class="v350-firefly-dot" style="top:18%;left:38%;animation-delay:2.1s"></span>'
+        ? '<span class="v350-firefly-dot" style="top:28%;left:54%;animation-delay:0s"></span>' +
+          '<span class="v350-firefly-dot" style="top:42%;left:70%;animation-delay:1.1s"></span>' +
+          '<span class="v350-firefly-dot" style="top:24%;left:36%;animation-delay:2.1s"></span>'
         : '';
       const lanternGlowHtml = (eqTreasure && eqTreasure.id === 'lantern')
         ? '<div class="v3922-lantern-glow" aria-hidden="true"></div>'
@@ -18327,35 +18452,70 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
             `<span>${pShort}</span>` +
           `</div>`;
 
+      const windowHotspotHtml = interactive
+        ? `<button type="button" data-cabin-obj="window" class="v3924-window-hotspot" aria-label="Chạm vào ô cửa sổ tàu để xem ánh đèn ga lướt qua" title="Chạm vào ô cửa sổ tàu!"></button>`
+        : '';
+
       const skinClass = 'is-skin-' + (['classic', 'snow', 'milktea', 'galaxy'].includes(owlSkin) ? owlSkin : 'classic');
       const themeClass = 'is-cabin-' + (['classic', 'ghibli', 'observatory'].includes(cabinTheme) ? cabinTheme : 'classic');
-      const bgSrc = esc(_art[sceneKey] || _art.night);
-      const safeOwlSrc = esc(owlSrc || _art.study);
       const safeSceneLabel = esc(sceneLabel);
       const safeCaption = esc(moodCaption);
+      const safeMoodTag = esc(moodTag);
 
       return `
-        <div class="v350-cabin-stage ${isMoving ? 'is-moving' : ''} ${themeClass}">
-          <img src="${bgSrc}" onerror="this.onerror=null;this.src='images/owl/scene_night.webp'" alt="${safeSceneLabel}" class="v350-cabin-bg" />
-          ${rainHtml}
-          ${snowHtml}
-          ${fireflyHtml}
+        <div class="v350-cabin-stage v3924-live-stage ${isMoving ? 'is-moving' : 'is-paused'} ${isRainActive ? 'is-raining' : ''} ${themeClass}">
+          <!-- Lớp 1: Phong cảnh panorama cuộn mượt vô tận ngoài cửa sổ tàu -->
+          <div class="v3924-pano-viewport" aria-hidden="true">
+            <div class="v3924-pano-track">
+              <img src="${panoSrc}" onerror="this.onerror=null;this.src='images/owl/pano_night.webp'" alt="" class="v3924-pano-tile" />
+              <img src="${panoSrc}" onerror="this.onerror=null;this.src='images/owl/pano_night.webp'" alt="" class="v3924-pano-tile is-mirrored" />
+              <img src="${panoSrc}" onerror="this.onerror=null;this.src='images/owl/pano_night.webp'" alt="" class="v3924-pano-tile" />
+            </div>
+            ${rainHtml}
+            ${snowHtml}
+            ${fireflyHtml}
+            <div class="v3924-station-flash"></div>
+          </div>
+
+          <!-- Lớp 2: Khung toa tàu gỗ Ghibli đục lỗ cửa sổ trong suốt + đèn tường lung linh -->
+          <div class="v3924-cabin-shell" aria-hidden="true">
+            <img src="${frameSrc}" onerror="this.onerror=null;this.src='images/owl/scene_night.webp'" alt="${safeSceneLabel}" class="v3924-cabin-frame" />
+            <div class="v3924-sconce-glow"></div>
+            <div class="v3924-tea-steam"><span></span><span></span></div>
+          </div>
+
           ${lanternGlowHtml}
           <div class="v350-cabin-vignette"></div>
+          ${windowHotspotHtml}
+
+          <!-- Nhãn cảnh & trạng thái -->
           <span class="v350-scene-badge">${safeSceneLabel}${eqCount > 0 ? ' · ✨ ' + eqCount + ' món' : ''}</span>
-          <div class="v350-owl-medallion">
-            <div class="v350-owl-avatar-frame ${skinClass}">
-              <img src="${safeOwlSrc}" onerror="this.onerror=null;this.src='images/owl/owl_study.webp'" alt="Cú Mực" class="v350-owl-portrait" />
-            </div>
-            <div class="v350-cabin-caption">
-              <div class="font-serif text-[11px] sm:text-sm font-bold text-amber-200 leading-tight whitespace-nowrap truncate">Cú Mực · Trưởng Tàu</div>
-              <div class="text-[10.5px] sm:text-xs text-slate-100/95 truncate mt-0.5">${safeCaption}</div>
-            </div>
+
+          <!-- Lớp 3: Nhân vật Cú Mực màu nước tách nền chuyển động sống động (thở, nghiêng nhịp tàu, chớp mắt, nhảy khi chạm) -->
+          <div class="v3924-owl-actor ${skinClass} ${isWave ? 'is-hopping' : ''}">
+            <div class="v3924-owl-aura" aria-hidden="true"></div>
+            <div class="v3924-owl-shadow" aria-hidden="true"></div>
+            <img src="${spriteSrc}" onerror="this.onerror=null;this.src='images/owl/owl_study.webp'" alt="Cú Mực" class="v3924-owl-sprite" />
+            <img src="${esc(owlPortraitSrc)}" alt="" class="v350-owl-portrait hidden" aria-hidden="true" />
           </div>
+
+          <!-- Thẻ lời dẫn gọn dưới giữa để giữ ô cửa sổ rộng thoáng -->
+          <div class="v3924-live-caption">
+            <div class="v3924-caption-top">
+              <span class="v3924-caption-name">Cú Mực</span>
+              <span class="v3924-caption-tag">${safeMoodTag}</span>
+            </div>
+            <div class="v3924-caption-sub">${safeCaption}</div>
+          </div>
+
+          <!-- Vật phẩm tương tác trên bàn cửa sổ -->
           <div class="v3922-desk-widgets">
             ${plantWidgetHtml}
             ${treasureWidgetHtml}
           </div>
+
+          <!-- Lớp hiệu ứng hạt khi chạm (sao vàng, giọt nước, ánh sáng) -->
+          <div class="v3924-fx-layer" aria-hidden="true"></div>
         </div>
       `;
     };
