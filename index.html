@@ -2324,33 +2324,69 @@
     </div>
   </div>
 
-  <!-- v38.1 Modal Học cùng Cú (Co-Study Pomodoro & 4 Bảo vật màu nước) -->
+  <!-- v39.17 Modal Học cùng Cú Mực (Phòng học Toa tàu 4 cảnh quan · 8 Bảo vật Triển lãm · Nút nổi Ghost Mode) -->
   <div id="v381-costudy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-paper border border-slate-200/80 rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200/70 flex items-center justify-between gap-3">
+    <div class="bg-paper border border-slate-200/80 rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-200/70 flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="font-serif font-bold text-base sm:text-lg text-ink truncate">Học cùng Cú Mực</div>
-          <div id="v381-modal-subtitle" class="text-xs text-muted truncate">Tập trung cùng tàu chạy · Tích tách trà ấm mở 4 bảo vật</div>
+          <div id="v381-modal-subtitle" class="text-xs text-muted truncate">Tập trung cùng toa tàu · Tích trà ấm mở 8 bảo vật màu nước</div>
         </div>
-        <button type="button" id="v381-costudy-close-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-muted hover:text-ink shrink-0">Đóng</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="v381-ambient-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-semibold text-muted hover:text-ink" title="Ẩn nút phụ để tập trung tối đa">🌙 Yên tĩnh</button>
+          <button type="button" id="v381-costudy-close-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-muted hover:text-ink">Đóng</button>
+        </div>
       </div>
 
-      <div class="px-4 sm:px-5 pt-3 flex items-center gap-2">
+      <div id="v381-tabs-row" class="px-4 sm:px-5 pt-3 flex items-center gap-2">
         <button type="button" id="v381-tab-timer-btn" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border border-amber-500/60 bg-amber-50 text-amber-950">Phiên tập trung</button>
-        <button type="button" id="v381-tab-treasures-btn" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-paper text-muted">Tủ Bảo vật (0/4)</button>
+        <button type="button" id="v381-tab-treasures-btn" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-paper text-muted">Tủ Bảo vật (0/8)</button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
-        <!-- Pane 1: Co-Study Timer -->
-        <div id="v381-pane-timer" class="space-y-4">
-          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200/70 bg-slate-50/70 dark:bg-slate-800/50">
-            <img id="v381-owl-portrait" src="images/owl/owl_study.webp" alt="Cú Mực học cùng" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-400/40 shrink-0" />
-            <div class="min-w-0 flex-1 space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <span id="v381-status-label" class="text-[11px] font-bold uppercase tracking-wider text-royal">Sẵn sàng khởi hành</span>
-                <span id="v381-equipped-pill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 truncate max-w-[140px]"></span>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+        <!-- Pane 1: Immersive Co-Study Cabin -->
+        <div id="v381-pane-timer" class="space-y-3.5">
+          <div id="v381-cabin-stage" class="v381-cabin-stage">
+            <img id="v381-scene-bg" src="images/owl/scene_night.webp" alt="" class="v381-scene-bg" aria-hidden="true" />
+            <div class="v381-scene-scrim" aria-hidden="true"></div>
+            <div class="v381-cabin-inner">
+              <div class="v381-scene-bar">
+                <div class="flex items-center gap-1 flex-wrap" role="group" aria-label="Chọn cảnh cửa sổ toa tàu">
+                  <button type="button" data-v381-scene="auto" class="v381-scene-chip is-active">Tự động</button>
+                  <button type="button" data-v381-scene="morning" class="v381-scene-chip">☀️ Sáng</button>
+                  <button type="button" data-v381-scene="sunset" class="v381-scene-chip">🌇 Chiều</button>
+                  <button type="button" data-v381-scene="rain" class="v381-scene-chip">🌧️ Mưa</button>
+                  <button type="button" data-v381-scene="night" class="v381-scene-chip">🌙 Đêm</button>
+                </div>
+                <span id="v381-equipped-pill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-100 truncate max-w-[140px]"></span>
               </div>
-              <p id="v381-whisper-text" class="font-serif text-xs sm:text-sm text-ink leading-relaxed">Chọn thời lượng bên dưới, Cú Mực sẽ ngồi lật sách yên lặng bên cạnh để con tập trung làm bài.</p>
+
+              <div class="flex items-center gap-3.5">
+                <div class="v381-portrait-ring-wrap">
+                  <svg class="v381-portrait-ring-svg" viewBox="0 0 84 84" aria-hidden="true">
+                    <circle cx="42" cy="42" r="38" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3.5" />
+                    <circle id="v381-ring-progress" cx="42" cy="42" r="38" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" />
+                  </svg>
+                  <img id="v381-owl-portrait" src="images/owl/owl_study.webp" alt="Cú Mực học cùng" class="v381-owl-circle" />
+                  <button type="button" id="v381-desk-treasure" class="hidden" title="Xem bảo vật đang đặt trên bàn Cú">
+                    <img id="v381-desk-treasure-img" src="" alt="Bảo vật đang đặt" />
+                  </button>
+                </div>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div id="v381-status-label" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Sẵn sàng khởi hành</div>
+                  <p id="v381-whisper-text" class="font-serif text-xs sm:text-sm text-slate-100 leading-relaxed">Chọn thời lượng bên dưới, Cú Mực sẽ ngồi lật sách yên lặng bên cạnh để con tập trung làm bài.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="v381-goal-wrap" class="space-y-1.5">
+            <div class="text-[11px] font-semibold text-muted">Mục tiêu phiên này (tùy chọn)</div>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Chọn mục tiêu phiên học">
+              <button type="button" data-v381-goal="Đọc hiểu 1 đề" class="v381-goal-chip">📖 Đọc hiểu 1 đề</button>
+              <button type="button" data-v381-goal="Viết đoạn 200 chữ" class="v381-goal-chip">✍️ Viết đoạn 200 chữ</button>
+              <button type="button" data-v381-goal="Viết bài 4.0đ" class="v381-goal-chip">📝 Viết bài 4.0đ</button>
+              <button type="button" data-v381-goal="Ôn dẫn chứng & từ đắt" class="v381-goal-chip">✨ Ôn dẫn chứng</button>
             </div>
           </div>
 
@@ -2372,7 +2408,7 @@
             </div>
           </div>
 
-          <div class="text-center py-2 space-y-2">
+          <div class="text-center py-1 space-y-1.5">
             <div id="v381-timer-clock" class="v381-timer-display font-serif font-bold text-4xl sm:text-5xl text-ink">25:00</div>
             <div id="v381-session-reward-hint" class="text-xs text-muted">Hoàn thành trọn phiên: +1 tách trà ấm &amp; +5⭐ Học thật</div>
           </div>
@@ -2400,6 +2436,16 @@
             <button type="button" id="v381-minimize-btn" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 bg-paper text-ink text-xs sm:text-sm font-semibold">Thu gọn để làm bài</button>
             <button type="button" id="v381-stop-btn" class="hidden px-3.5 py-2.5 rounded-xl border border-rose-200 text-rose-700 text-xs font-semibold">Kết thúc sớm</button>
           </div>
+
+          <div id="v381-pillmode-wrap" class="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-muted">Hiển thị khi thu gọn:</span>
+            <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Chế độ nút nổi khi thu gọn">
+              <button type="button" data-v381-pillmode="ghost" class="v381-pillmode-btn is-active">Mờ nhẹ</button>
+              <button type="button" data-v381-pillmode="topbar" class="v381-pillmode-btn">Thanh 2px trên đỉnh</button>
+              <button type="button" data-v381-pillmode="hidden" class="v381-pillmode-btn">Ẩn hoàn toàn</button>
+            </div>
+          </div>
+
           <div id="v381-stop-confirm-row" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2 text-xs text-rose-900">
             <span>Dừng giữa chừng sẽ chưa tính tách trà ấm. Con chắc chắn dừng?</span>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -2409,30 +2455,61 @@
           </div>
         </div>
 
-        <!-- Pane 2: 4 Exclusive Watercolor Treasures -->
+        <!-- Pane 2: Museum Exhibition Cabinet (8 Watercolor Treasures · 2 Shelves) -->
         <div id="v381-pane-treasures" class="hidden space-y-3.5">
           <div class="p-3 rounded-xl border border-amber-300/60 bg-amber-50/70 dark:bg-amber-950/25 flex items-center justify-between gap-3">
             <div>
-              <div class="text-xs font-bold text-ink">Kho Trà Ấm Tập Trung</div>
-              <div class="text-[11px] text-muted">4 bảo vật độc quyền — không bán bằng sao, chỉ mở khi học thật cùng Cú.</div>
+              <div class="text-xs font-bold text-ink">Tủ Kính Triển Lãm Bảo Vật</div>
+              <div class="text-[11px] text-muted">8 bảo vật màu nước độc quyền — chỉ mở bằng tách trà ấm khi học thật cùng Cú. Chạm ảnh đã mở để xem thẻ triển lãm.</div>
             </div>
             <div class="text-right shrink-0">
               <div id="v381-tea-total-num" class="font-serif font-bold text-lg text-amber-800 dark:text-amber-300">0 tách</div>
               <div id="v381-minutes-total-num" class="text-[11px] text-muted">0 phút tập trung</div>
             </div>
           </div>
-          <div id="v381-treasure-grid" class="v381-treasure-grid"></div>
+          <div id="v381-treasure-grid" class="space-y-4"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- v38.1 Floating Co-Study Pill (chỉ hiện khi phiên tập trung đang chạy ở nền) -->
+  <!-- v39.17 Lightbox Thẻ Triển lãm Bảo vật -->
+  <div id="v381-treasure-lightbox" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-paper border border-amber-400/50 rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
+      <div class="relative aspect-square bg-[#F8F5EE]">
+        <img id="v381-lb-img" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" id="v381-lb-close" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-xs font-bold">✕</button>
+        <div id="v381-lb-stamp" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-100 text-[10px] font-bold backdrop-blur-sm"></div>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div id="v381-lb-name" class="font-serif font-bold text-base text-ink"></div>
+          <span id="v381-lb-req" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0"></span>
+        </div>
+        <p id="v381-lb-lore" class="text-xs text-muted leading-relaxed"></p>
+        <div id="v381-lb-effect" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200/80 text-amber-950"></div>
+        <button type="button" id="v381-lb-equip-btn" class="w-full py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:opacity-95">Đặt lên bàn học Cú</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v39.17 Micro-Capsule Floating Co-Study Pill (tự làm mờ nhẹ khi học) -->
   <button type="button" id="v381-floating-pill" class="v381-floating-pill hidden" title="Mở lại phiên Học cùng Cú">
-    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" aria-hidden="true"></span>
+    <span class="v381-pill-ring-wrap" aria-hidden="true">
+      <svg class="v381-pill-ring-svg" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+        <circle id="v381-pill-ring-fg" cx="12" cy="12" r="10" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-dasharray="62.83" stroke-dashoffset="62.83" />
+      </svg>
+      <img src="images/owl/owl_study.webp" alt="" class="v381-pill-avatar" />
+    </span>
     <span id="v381-pill-label">Cú đang học cùng</span>
-    <span id="v381-pill-clock" class="v381-timer-display text-amber-300">25:00</span>
+    <span id="v381-pill-clock" class="v381-timer-display text-amber-200">25:00</span>
   </button>
+
+  <!-- v39.17 Thanh tiến độ mảnh 2.5px trên đỉnh màn hình (tùy chọn không nút nổi) -->
+  <div id="v381-top-progress-bar" class="hidden" title="Nhấn để mở lại phiên Học cùng Cú">
+    <div id="v381-top-progress-fill"></div>
+  </div>
 
   <div id="v380-postbox-modal" class="hidden fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="v380-postbox-title">
     <div class="w-full sm:max-w-2xl max-h-[88vh] bg-white border border-slate-200 rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
@@ -18908,35 +18985,92 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
       const V381_MAX_DAILY_COSTUDY_STARS = 40;
 
+      const V381_SCENES = {
+        morning: 'images/owl/scene_morning.webp',
+        sunset: 'images/owl/scene_sunset.webp',
+        rain: 'images/owl/scene_rain.webp',
+        night: 'images/owl/scene_night.webp'
+      };
+
       const V381_TREASURES = [
         {
           id: 'pen',
+          tier: 1,
           name: 'Bút máy ngòi vàng',
           reqCups: 3,
           img: 'images/owl/treasure_pen.webp',
-          lore: 'Chiếc bút ngòi vàng cổ điển Cú Mực gìn giữ cho những đoạn mở bài sâu sắc và mạch lạc.'
+          lore: 'Chiếc bút ngòi vàng cổ điển Cú Mực gìn giữ cho những đoạn mở bài sâu sắc và mạch lạc.',
+          effectHint: '✨ Đặt lên bàn: tặng 1 câu mở bài 9+ khi hoàn thành trọn phiên học.'
         },
         {
           id: 'notebook',
+          tier: 1,
           name: 'Sổ tay bìa da cổ',
           reqCups: 6,
           img: 'images/owl/treasure_notebook.webp',
-          lore: 'Cuốn sổ bìa da kẹp lá ngân hạnh khô, lưu giữ mọi dẫn chứng đắt giá trên hành trình vào 10.'
+          lore: 'Cuốn sổ bìa da kẹp lá ngân hạnh khô, lưu giữ mọi dẫn chứng đắt giá trên hành trình vào 10.',
+          effectHint: '✨ Đặt lên bàn: hiển thị huy hiệu Sổ tay bên cạnh Cú Mực suốt phiên.'
         },
         {
           id: 'lantern',
+          tier: 1,
           name: 'Đèn bão đồng thau',
           reqCups: 10,
           img: 'images/owl/treasure_lantern.webp',
-          lore: 'Ngọn đèn bão tỏa ánh sáng ấm áp giữ nhịp tập trung bền bỉ qua những buổi ôn luyện tối muộn.'
+          lore: 'Ngọn đèn bão tỏa ánh sáng ấm áp giữ nhịp tập trung bền bỉ qua những buổi ôn luyện tối muộn.',
+          effectHint: '✨ Đặt lên bàn: thắp quầng ánh sáng hổ phách ấm dịu quanh khung cửa sổ toa tàu.'
         },
         {
           id: 'watch',
+          tier: 1,
           name: 'Đồng hồ quả quýt Trưởng tàu',
           reqCups: 15,
           img: 'images/owl/treasure_watch.webp',
-          lore: 'Báu vật danh dự của toa tàu — biểu tượng cho bản lĩnh làm chủ thời gian phòng thi 120 phút.'
+          lore: 'Báu vật danh dự của toa tàu — biểu tượng cho bản lĩnh làm chủ thời gian phòng thi 120 phút.',
+          effectHint: '✨ Đặt lên bàn: đồng hành cùng nhịp đếm tiến độ vòng tròn của Trưởng tàu.'
+        },
+        {
+          id: 'teacup',
+          tier: 2,
+          name: 'Tách trà Hoa cúc',
+          reqCups: 22,
+          img: 'images/owl/treasure_teacup.webp',
+          lore: 'Tách sứ men kem tỏa hương hoa cúc dịu nhẹ, giữ tâm trí bình tĩnh trước mọi đề bài hóc búa.',
+          effectHint: '✨ Tầng 2 Nước rút: dấu ấn của 22 tách trà bền bỉ không bỏ cuộc.'
+        },
+        {
+          id: 'compass',
+          tier: 2,
+          name: 'La bàn Ánh sao',
+          reqCups: 30,
+          img: 'images/owl/treasure_compass.webp',
+          lore: 'Chiếc la bàn đồng khắc trăng sao giúp con giữ đúng mạch lập luận, không bao giờ lạc đề.',
+          effectHint: '✨ Tầng 2 Nước rút: biểu tượng định hướng chuẩn xác trong bài nghị luận 4.0đ.'
+        },
+        {
+          id: 'musicbox',
+          tier: 2,
+          name: 'Hộp nhạc Nhà ga',
+          reqCups: 40,
+          img: 'images/owl/treasure_musicbox.webp',
+          lore: 'Hộp nhạc gỗ óc chó lưu giữ giai điệu êm ái của những buổi tối ôn thi đầy quyết tâm.',
+          effectHint: '✨ Tầng 2 Nước rút: kỷ vật của những học sinh kiên trì qua 40 tách trà ấm.'
+        },
+        {
+          id: 'ticket',
+          tier: 2,
+          name: 'Vé Vàng Chuyến Tàu 9+',
+          reqCups: 55,
+          img: 'images/owl/treasure_ticket.webp',
+          lore: 'Tấm vé đồng dập nổi thắt ruy-băng đỏ — chứng nhận bản lĩnh tự học sẵn sàng chinh phục điểm 9+ vào 10.',
+          effectHint: '✨ Báu vật tối thượng: vinh danh hành trình kỷ luật xuyên suốt mùa thi.'
         }
+      ];
+
+      const V381_PEN_QUOTES = [
+        'Mở bài gợi ý: "Văn học không đứng ngoài cuộc đời, mà lặng lẽ soi sáng những góc khuất nhân văn nhất trong tâm hồn con người."',
+        'Mở bài gợi ý: "Có những tác phẩm khép lại trên trang giấy, nhưng dư âm về lòng nhân ái và nghị lực sống vẫn ngân vang mãi."',
+        'Mở bài gợi ý: "Giữa nhịp sống vội vã hôm nay, câu hỏi về cách con người ứng xử với chính mình và cộng đồng lại càng trở nên sâu sắc."'
       ];
 
       const V381_WHISPERS = [
@@ -18953,6 +19087,9 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       let endTimestamp = 0;
       let tickHandle = null;
       let activePane = 'timer';
+      let dimTimer = null;
+      let ambientMode = false;
+      let lightboxTreasureId = '';
 
       function getTodayKey() {
         if (typeof getTodayDateKey === 'function') return getTodayDateKey();
@@ -18970,7 +19107,11 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             dailyStarsDate: '',
             dailyStarsEarned: 0,
             equippedTreasure: '',
-            history: []
+            history: [],
+            pillMode: 'ghost',
+            scenePref: 'auto',
+            sessionGoal: '',
+            unlockedDates: {}
           };
         }
         const cs = appState.v381CoStudy;
@@ -18978,6 +19119,10 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         if (typeof cs.totalMinutes !== 'number') cs.totalMinutes = 0;
         if (typeof cs.sessionsCompleted !== 'number') cs.sessionsCompleted = 0;
         if (!Array.isArray(cs.history)) cs.history = [];
+        if (!['ghost', 'topbar', 'hidden'].includes(cs.pillMode)) cs.pillMode = 'ghost';
+        if (!['auto', 'morning', 'sunset', 'rain', 'night'].includes(cs.scenePref)) cs.scenePref = 'auto';
+        if (typeof cs.sessionGoal !== 'string') cs.sessionGoal = '';
+        if (!cs.unlockedDates || typeof cs.unlockedDates !== 'object') cs.unlockedDates = {};
         return cs;
       }
 
@@ -18992,17 +19137,81 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         return V381_TREASURES.filter((t) => cups >= t.reqCups);
       }
 
+      function resolveSceneUrl(pref) {
+        if (pref && pref !== 'auto' && V381_SCENES[pref]) return V381_SCENES[pref];
+        const hr = new Date().getHours();
+        if (hr >= 6 && hr < 15) return V381_SCENES.morning;
+        if (hr >= 15 && hr < 19) return V381_SCENES.sunset;
+        return V381_SCENES.night;
+      }
+
+      function applyCabinVisuals() {
+        const cs = ensureCoStudyState();
+        if (!cs) return;
+        const bgEl = document.getElementById('v381-scene-bg');
+        if (bgEl) {
+          const target = resolveSceneUrl(cs.scenePref);
+          if (!bgEl.getAttribute('src') || !bgEl.getAttribute('src').endsWith(target)) {
+            bgEl.src = target;
+          }
+        }
+        document.querySelectorAll('[data-v381-scene]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-v381-scene') === cs.scenePref);
+        });
+        document.querySelectorAll('[data-v381-pillmode]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-v381-pillmode') === cs.pillMode);
+        });
+        document.querySelectorAll('[data-v381-goal]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-v381-goal') === cs.sessionGoal);
+        });
+
+        const eq = V381_TREASURES.find((t) => t.id === cs.equippedTreasure && cs.teaCups >= t.reqCups);
+        const stageEl = document.getElementById('v381-cabin-stage');
+        if (stageEl) stageEl.classList.toggle('is-lantern-glow', !!(eq && eq.id === 'lantern'));
+
+        const deskBtn = document.getElementById('v381-desk-treasure');
+        const deskImg = document.getElementById('v381-desk-treasure-img');
+        if (deskBtn && deskImg) {
+          if (eq) {
+            deskImg.src = eq.img;
+            deskImg.alt = eq.name;
+            deskBtn.title = 'Đang đặt trên bàn: ' + eq.name + ' (chạm để xem)';
+            deskBtn.classList.remove('hidden');
+          } else {
+            deskBtn.classList.add('hidden');
+          }
+        }
+      }
+
+      function schedulePillAutoDim() {
+        const pillEl = document.getElementById('v381-floating-pill');
+        if (!pillEl) return;
+        if (dimTimer) clearTimeout(dimTimer);
+        pillEl.classList.remove('is-dimmed');
+        dimTimer = setTimeout(() => {
+          if (status !== 'idle') pillEl.classList.add('is-dimmed');
+        }, 4000);
+      }
+
+      function dimPillImmediately() {
+        const pillEl = document.getElementById('v381-floating-pill');
+        if (!pillEl || status === 'idle') return;
+        if (dimTimer) { clearTimeout(dimTimer); dimTimer = null; }
+        pillEl.classList.add('is-dimmed');
+      }
+
       function updateHeroAndTabBadges() {
         const cs = ensureCoStudyState();
         if (!cs) return;
+        const totalT = V381_TREASURES.length;
         const unlockedCount = getUnlockedTreasures(cs.teaCups).length;
         const heroBadge = document.getElementById('v381-hero-tea-badge');
         if (heroBadge) {
-          heroBadge.textContent = cs.teaCups + ' tách trà · ' + unlockedCount + '/4 bảo vật';
+          heroBadge.textContent = cs.teaCups + ' tách trà · ' + unlockedCount + '/' + totalT + ' bảo vật';
         }
         const tabTreasBtn = document.getElementById('v381-tab-treasures-btn');
         if (tabTreasBtn) {
-          tabTreasBtn.textContent = 'Tủ Bảo vật (' + unlockedCount + '/4)';
+          tabTreasBtn.textContent = 'Tủ Bảo vật (' + unlockedCount + '/' + totalT + ')';
         }
         const teaNum = document.getElementById('v381-tea-total-num');
         if (teaNum) teaNum.textContent = cs.teaCups + ' tách trà';
@@ -19019,15 +19228,23 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             eqPill.classList.add('hidden');
           }
         }
+        applyCabinVisuals();
       }
 
       function updateTimerUI() {
+        const cs = ensureCoStudyState();
+        const pillMode = cs ? cs.pillMode : 'ghost';
         const clockEl = document.getElementById('v381-timer-clock');
         const pillClock = document.getElementById('v381-pill-clock');
         const pillLabel = document.getElementById('v381-pill-label');
         const pillEl = document.getElementById('v381-floating-pill');
+        const topBar = document.getElementById('v381-top-progress-bar');
+        const topFill = document.getElementById('v381-top-progress-fill');
         const fillEl = document.getElementById('v381-rail-fill');
         const trainEl = document.getElementById('v381-rail-train');
+        const ringEl = document.getElementById('v381-ring-progress');
+        const pillRingEl = document.getElementById('v381-pill-ring-fg');
+        const stageEl = document.getElementById('v381-cabin-stage');
         const statusEl = document.getElementById('v381-status-label');
         const portraitEl = document.getElementById('v381-owl-portrait');
         const presetWrap = document.getElementById('v381-preset-wrap');
@@ -19044,10 +19261,15 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         const pct = totalSec > 0 ? Math.min(100, Math.max(0, ((totalSec - remainingSec) / totalSec) * 100)) : 0;
         if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
         if (trainEl) trainEl.style.left = pct.toFixed(1) + '%';
+        if (topFill) topFill.style.width = pct.toFixed(1) + '%';
+        if (ringEl) ringEl.style.strokeDashoffset = (238.76 * (1 - pct / 100)).toFixed(2);
+        if (pillRingEl) pillRingEl.style.strokeDashoffset = (62.83 * (1 - pct / 100)).toFixed(2);
+        if (stageEl) stageEl.classList.toggle('v381-is-running', status === 'running');
 
         const preset = V381_PRESETS[selectedMin] || V381_PRESETS[25];
         if (hintEl) {
-          hintEl.textContent = 'Hoàn thành trọn phiên: +' + preset.cups + ' tách trà ấm & +' + preset.stars + '⭐ Học thật';
+          const goalNote = cs && cs.sessionGoal ? ' · Mục tiêu: ' + cs.sessionGoal : '';
+          hintEl.textContent = 'Hoàn thành trọn phiên: +' + preset.cups + ' tách trà ấm & +' + preset.stars + '⭐ Học thật' + goalNote;
         }
 
         document.querySelectorAll('[data-v381-min]').forEach((btn) => {
@@ -19058,25 +19280,37 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
         if (presetWrap) presetWrap.classList.toggle('opacity-60', status !== 'idle');
 
+        const modalHidden = document.getElementById('v381-costudy-modal')?.classList.contains('hidden');
+        const showBgIndicator = status !== 'idle' && !!modalHidden;
+
+        if (pillEl) {
+          pillEl.classList.toggle('hidden', !(showBgIndicator && pillMode === 'ghost'));
+        }
+        if (topBar) {
+          topBar.classList.toggle('hidden', !(showBgIndicator && pillMode === 'topbar'));
+        }
+
         if (status === 'idle') {
           if (statusEl) statusEl.textContent = 'Sẵn sàng khởi hành';
-          if (portraitEl) portraitEl.src = 'images/owl/owl_study.webp';
+          if (portraitEl) {
+            const hr = new Date().getHours();
+            portraitEl.src = hr >= 22 || hr < 5 ? 'images/owl/owl_sleepy.webp' : 'images/owl/owl_study.webp';
+          }
           if (startBtn) { startBtn.textContent = 'Bắt đầu học cùng Cú'; startBtn.classList.remove('hidden'); }
           if (pauseBtn) pauseBtn.classList.add('hidden');
           if (minBtn) minBtn.classList.add('hidden');
           if (stopBtn) stopBtn.classList.add('hidden');
-          if (pillEl) pillEl.classList.add('hidden');
         } else if (status === 'running') {
           const stageName = pct < 34 ? 'Đang rời Ga Khởi Hành' : (pct < 85 ? 'Đang qua Ga Tập Trung' : 'Sắp tới Ga Về Đích');
           if (statusEl) statusEl.textContent = stageName;
-          if (portraitEl) portraitEl.src = 'images/owl/owl_study.webp';
+          if (portraitEl) {
+            portraitEl.src = (pct >= 50 || remainingSec <= 300) ? 'images/owl/owl_encourage.webp' : 'images/owl/owl_study.webp';
+          }
           if (startBtn) startBtn.classList.add('hidden');
           if (pauseBtn) { pauseBtn.textContent = 'Tạm nghỉ'; pauseBtn.classList.remove('hidden'); }
           if (minBtn) minBtn.classList.remove('hidden');
           if (stopBtn) stopBtn.classList.remove('hidden');
           if (pillLabel) pillLabel.textContent = 'Cú đang học cùng';
-          const modalHidden = document.getElementById('v381-costudy-modal')?.classList.contains('hidden');
-          if (pillEl) pillEl.classList.toggle('hidden', !modalHidden);
         } else if (status === 'paused') {
           if (statusEl) statusEl.textContent = 'Tàu đang tạm nghỉ tại ga';
           if (portraitEl) portraitEl.src = 'images/owl/owl_sleepy.webp';
@@ -19085,8 +19319,6 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           if (minBtn) minBtn.classList.remove('hidden');
           if (stopBtn) stopBtn.classList.remove('hidden');
           if (pillLabel) pillLabel.textContent = 'Đang tạm nghỉ';
-          const modalHidden = document.getElementById('v381-costudy-modal')?.classList.contains('hidden');
-          if (pillEl) pillEl.classList.toggle('hidden', !modalHidden);
         }
       }
 
@@ -19125,10 +19357,13 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               awardStars('costudy:' + Date.now(), awardedStars, 'Học cùng Cú ' + preset.minutes + ' phút');
             }
           }
-          cs.history.unshift({ date: today, minutes: preset.minutes, cups: preset.cups, ts: Date.now() });
+          cs.history.unshift({ date: today, minutes: preset.minutes, cups: preset.cups, goal: cs.sessionGoal || '', ts: Date.now() });
           if (cs.history.length > 14) cs.history = cs.history.slice(0, 14);
 
           newlyUnlocked = V381_TREASURES.filter((t) => prevCups < t.reqCups && cs.teaCups >= t.reqCups);
+          newlyUnlocked.forEach((t) => {
+            if (!cs.unlockedDates[t.id]) cs.unlockedDates[t.id] = today;
+          });
           if (newlyUnlocked.length > 0 && !cs.equippedTreasure) {
             cs.equippedTreasure = newlyUnlocked[0].id;
           }
@@ -19145,6 +19380,9 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           msg += awardedStars > 0 ? ' và +' + awardedStars + '⭐ Học thật.' : ' (đã đủ định mức sao Học cùng Cú hôm nay).';
           if (newlyUnlocked.length > 0) {
             msg += ' Mở khóa bảo vật mới: ' + newlyUnlocked.map((t) => t.name).join(', ') + '!';
+          }
+          if (cs && cs.equippedTreasure === 'pen') {
+            msg += ' ' + V381_PEN_QUOTES[Math.floor(Math.random() * V381_PEN_QUOTES.length)];
           }
           detail.textContent = msg;
           banner.classList.remove('hidden');
@@ -19215,41 +19453,87 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         updateTimerUI();
       }
 
+      function openTreasureLightbox(treasureId) {
+        const cs = ensureCoStudyState();
+        const t = V381_TREASURES.find((x) => x.id === treasureId);
+        const lb = document.getElementById('v381-treasure-lightbox');
+        if (!cs || !t || !lb || cs.teaCups < t.reqCups) return;
+        lightboxTreasureId = t.id;
+        const img = document.getElementById('v381-lb-img');
+        const name = document.getElementById('v381-lb-name');
+        const req = document.getElementById('v381-lb-req');
+        const lore = document.getElementById('v381-lb-lore');
+        const eff = document.getElementById('v381-lb-effect');
+        const stamp = document.getElementById('v381-lb-stamp');
+        const eqBtn = document.getElementById('v381-lb-equip-btn');
+        if (img) { img.src = t.img; img.alt = t.name; }
+        if (name) name.textContent = t.name;
+        if (req) req.textContent = 'Mốc ' + t.reqCups + ' ☕';
+        if (lore) lore.textContent = t.lore;
+        if (eff) eff.textContent = t.effectHint || '';
+        const dStr = cs.unlockedDates && cs.unlockedDates[t.id] ? 'Mở ngày ' + cs.unlockedDates[t.id] : 'Đã sưu tầm';
+        if (stamp) stamp.textContent = '🔖 ' + dStr;
+        const isEq = cs.equippedTreasure === t.id;
+        if (eqBtn) eqBtn.textContent = isEq ? 'Gỡ khỏi bàn học Cú' : 'Đặt lên bàn học Cú';
+        lb.classList.remove('hidden');
+      }
+
+      function closeTreasureLightbox() {
+        document.getElementById('v381-treasure-lightbox')?.classList.add('hidden');
+      }
+
+      function renderTreasureCardHtml(t, cs) {
+        const unlocked = cs.teaCups >= t.reqCups;
+        const equipped = unlocked && cs.equippedTreasure === t.id;
+        const pct = Math.min(100, Math.round((cs.teaCups / t.reqCups) * 100));
+        return (
+          '<div class="v381-treasure-card ' + (unlocked ? 'is-unlocked-frame' : 'is-locked') + (equipped ? ' is-equipped' : '') + '">' +
+            '<div class="v381-treasure-img-wrap" ' + (unlocked ? 'data-v381-zoom="' + t.id + '"' : '') + '>' +
+              '<img src="' + t.img + '" alt="' + t.name + '" class="v381-treasure-img" loading="lazy" />' +
+              (unlocked
+                ? '<span class="v381-treasure-zoom-hint">🔍 Xem thẻ</span>'
+                : '<div class="v381-treasure-lock-pill">Cần ' + t.reqCups + ' tách trà (' + cs.teaCups + '/' + t.reqCups + ')</div>') +
+            '</div>' +
+            '<div class="p-3 flex flex-col gap-1.5 flex-1">' +
+              '<div class="font-serif font-bold text-xs sm:text-sm text-ink leading-snug">' + t.name + '</div>' +
+              '<p class="text-[11px] text-muted leading-relaxed flex-1">' + t.lore + '</p>' +
+              (unlocked
+                ? '<button type="button" data-v381-equip="' + t.id + '" class="mt-1 w-full py-1.5 px-2 rounded-lg text-[11px] font-bold ' +
+                  (equipped
+                    ? 'bg-amber-600 text-white'
+                    : 'border border-amber-500/60 bg-amber-50 text-amber-950 hover:opacity-90') + '">' +
+                  (equipped ? 'Đang đặt trên bàn Cú' : 'Đặt lên bàn học Cú') +
+                  '</button>'
+                : '<div class="mt-1 space-y-1">' +
+                    '<div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">' +
+                      '<div class="h-full bg-amber-500 rounded-full" style="width:' + pct + '%"></div>' +
+                    '</div>' +
+                    '<div class="text-[10px] text-muted text-right">Thiếu ' + Math.max(0, t.reqCups - cs.teaCups) + ' tách trà ấm</div>' +
+                  '</div>') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
       function renderTreasuresGrid() {
         const grid = document.getElementById('v381-treasure-grid');
         const cs = ensureCoStudyState();
         if (!grid || !cs) return;
 
-        grid.innerHTML = V381_TREASURES.map((t) => {
-          const unlocked = cs.teaCups >= t.reqCups;
-          const equipped = unlocked && cs.equippedTreasure === t.id;
-          const pct = Math.min(100, Math.round((cs.teaCups / t.reqCups) * 100));
-          return (
-            '<div class="v381-treasure-card ' + (unlocked ? '' : 'is-locked') + (equipped ? ' is-equipped' : '') + '">' +
-              '<div class="v381-treasure-img-wrap">' +
-                '<img src="' + t.img + '" alt="' + t.name + '" class="v381-treasure-img" loading="lazy" />' +
-                (!unlocked ? '<div class="v381-treasure-lock-pill">Cần ' + t.reqCups + ' tách trà (' + cs.teaCups + '/' + t.reqCups + ')</div>' : '') +
-              '</div>' +
-              '<div class="p-3 flex flex-col gap-1.5 flex-1">' +
-                '<div class="font-serif font-bold text-xs sm:text-sm text-ink leading-snug">' + t.name + '</div>' +
-                '<p class="text-[11px] text-muted leading-relaxed flex-1">' + t.lore + '</p>' +
-                (unlocked
-                  ? '<button type="button" data-v381-equip="' + t.id + '" class="mt-1 w-full py-1.5 px-2 rounded-lg text-[11px] font-bold ' +
-                    (equipped
-                      ? 'bg-amber-600 text-white'
-                      : 'border border-amber-500/60 bg-amber-50 text-amber-950 hover:opacity-90') + '">' +
-                    (equipped ? 'Đang đặt trên bàn Cú' : 'Đặt lên bàn học Cú') +
-                    '</button>'
-                  : '<div class="mt-1 space-y-1">' +
-                      '<div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">' +
-                        '<div class="h-full bg-amber-500 rounded-full" style="width:' + pct + '%"></div>' +
-                      '</div>' +
-                      '<div class="text-[10px] text-muted text-right">Thiếu ' + Math.max(0, t.reqCups - cs.teaCups) + ' tách trà ấm</div>' +
-                    '</div>') +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
+        const tier1 = V381_TREASURES.filter((t) => t.tier === 1);
+        const tier2 = V381_TREASURES.filter((t) => t.tier === 2);
+        const t1Open = tier1.filter((t) => cs.teaCups >= t.reqCups).length;
+        const t2Open = tier2.filter((t) => cs.teaCups >= t.reqCups).length;
+
+        grid.innerHTML =
+          '<div class="v381-shelf-section">' +
+            '<div class="v381-shelf-header"><span>🪵 Tầng 1 · Hành trang Khởi hành (3–15 ☕)</span><span>' + t1Open + '/4</span></div>' +
+            '<div class="v381-treasure-grid">' + tier1.map((t) => renderTreasureCardHtml(t, cs)).join('') + '</div>' +
+          '</div>' +
+          '<div class="v381-shelf-section">' +
+            '<div class="v381-shelf-header"><span>✨ Tầng 2 · Bảo vật Nước rút 9+ (22–55 ☕)</span><span>' + t2Open + '/4</span></div>' +
+            '<div class="v381-treasure-grid">' + tier2.map((t) => renderTreasureCardHtml(t, cs)).join('') + '</div>' +
+          '</div>';
 
         grid.querySelectorAll('[data-v381-equip]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -19260,6 +19544,12 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             if (typeof saveState === 'function') saveState();
             updateHeroAndTabBadges();
             renderTreasuresGrid();
+          });
+        });
+
+        grid.querySelectorAll('[data-v381-zoom]').forEach((wrap) => {
+          wrap.addEventListener('click', () => {
+            openTreasureLightbox(wrap.getAttribute('data-v381-zoom'));
           });
         });
       }
@@ -19284,7 +19574,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               '<div class="text-[11px] text-muted">Tổng phút học</div>' +
             '</div>' +
             '<div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70">' +
-              '<div class="text-sm font-bold text-ink">' + unlocked.length + '/4</div>' +
+              '<div class="text-sm font-bold text-ink">' + unlocked.length + '/' + V381_TREASURES.length + '</div>' +
               '<div class="text-[11px] text-muted">Bảo vật mở</div>' +
             '</div>' +
           '</div>';
@@ -19325,6 +19615,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         if (!modal) return;
         modal.classList.add('hidden');
         updateTimerUI();
+        if (status !== 'idle') schedulePillAutoDim();
       }
 
       document.addEventListener('DOMContentLoaded', () => {
@@ -19338,9 +19629,89 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         document.getElementById('v381-costudy-close-btn')?.addEventListener('click', closeV381Modal);
         document.getElementById('v381-minimize-btn')?.addEventListener('click', closeV381Modal);
         document.getElementById('v381-floating-pill')?.addEventListener('click', () => openV381Modal('timer'));
+        document.getElementById('v381-top-progress-bar')?.addEventListener('click', () => openV381Modal('timer'));
         document.getElementById('v381-costudy-modal')?.addEventListener('click', (e) => {
           if (e.target && e.target.id === 'v381-costudy-modal') closeV381Modal();
         });
+
+        // Ambient Focus toggle
+        document.getElementById('v381-ambient-btn')?.addEventListener('click', () => {
+          ambientMode = !ambientMode;
+          const modal = document.getElementById('v381-costudy-modal');
+          const btn = document.getElementById('v381-ambient-btn');
+          if (modal) modal.classList.toggle('is-ambient-focus', ambientMode);
+          if (btn) btn.textContent = ambientMode ? '✨ Đầy đủ' : '🌙 Yên tĩnh';
+          if (ambientMode) switchV381Pane('timer');
+        });
+
+        // Scene switcher
+        document.querySelectorAll('[data-v381-scene]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cs = ensureCoStudyState();
+            if (!cs) return;
+            cs.scenePref = btn.getAttribute('data-v381-scene') || 'auto';
+            if (typeof saveState === 'function') saveState();
+            applyCabinVisuals();
+          });
+        });
+
+        // Pill display mode switcher (ghost / topbar / hidden)
+        document.querySelectorAll('[data-v381-pillmode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cs = ensureCoStudyState();
+            if (!cs) return;
+            cs.pillMode = btn.getAttribute('data-v381-pillmode') || 'ghost';
+            if (typeof saveState === 'function') saveState();
+            applyCabinVisuals();
+            updateTimerUI();
+          });
+        });
+
+        // Session goal chips
+        document.querySelectorAll('[data-v381-goal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cs = ensureCoStudyState();
+            if (!cs) return;
+            const g = btn.getAttribute('data-v381-goal') || '';
+            cs.sessionGoal = cs.sessionGoal === g ? '' : g;
+            if (typeof saveState === 'function') saveState();
+            applyCabinVisuals();
+            updateTimerUI();
+          });
+        });
+
+        // Desk treasure medallion click -> open exhibition card
+        document.getElementById('v381-desk-treasure')?.addEventListener('click', () => {
+          const cs = ensureCoStudyState();
+          if (cs && cs.equippedTreasure) openTreasureLightbox(cs.equippedTreasure);
+        });
+
+        // Treasure Lightbox controls
+        document.getElementById('v381-lb-close')?.addEventListener('click', closeTreasureLightbox);
+        document.getElementById('v381-treasure-lightbox')?.addEventListener('click', (e) => {
+          if (e.target && e.target.id === 'v381-treasure-lightbox') closeTreasureLightbox();
+        });
+        document.getElementById('v381-lb-equip-btn')?.addEventListener('click', () => {
+          const cs = ensureCoStudyState();
+          if (!cs || !lightboxTreasureId) return;
+          cs.equippedTreasure = cs.equippedTreasure === lightboxTreasureId ? '' : lightboxTreasureId;
+          if (typeof saveState === 'function') saveState();
+          updateHeroAndTabBadges();
+          renderTreasuresGrid();
+          openTreasureLightbox(lightboxTreasureId);
+        });
+
+        // Auto-Dim Ghost Mode when typing or scrolling so floating pill never distracts
+        const dimOnEditing = (e) => {
+          const tag = e.target && e.target.tagName;
+          if (tag === 'TEXTAREA' || tag === 'INPUT' || (e.target && e.target.isContentEditable)) {
+            dimPillImmediately();
+          }
+        };
+        document.addEventListener('focusin', dimOnEditing);
+        document.addEventListener('input', dimOnEditing);
+        window.addEventListener('scroll', dimPillImmediately, { passive: true });
+        document.getElementById('v381-floating-pill')?.addEventListener('pointerenter', schedulePillAutoDim);
 
         document.getElementById('v381-tab-timer-btn')?.addEventListener('click', () => switchV381Pane('timer'));
         document.getElementById('v381-tab-treasures-btn')?.addEventListener('click', () => switchV381Pane('treasures'));
@@ -19366,7 +19737,6 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           document.getElementById('v381-stop-confirm-row')?.classList.add('hidden');
         });
 
-        // Hook parent button so Parent Modal always refreshes Co-Study stats
         const parentModalEl = document.getElementById('modal-parent-view');
         if (parentModalEl && typeof MutationObserver === 'function') {
           new MutationObserver(() => {

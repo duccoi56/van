@@ -5511,4 +5511,284 @@ body.theme-night .v351-diary-cover {
       }
     }
 
-  
+/* =========================================================================
+   TRẠM VĂN v39.17 — NÂNG CẤP TOÀN DIỆN HỌC CÙNG CÚ MỰC (GÓI A + GÓI B)
+   - Nút nổi Micro-Capsule tự động làm mờ (Ghost Mode) + Thanh mảnh 2px
+   - Khung Cửa sổ Toa tàu 4 cảnh quan + Vòng tiến độ SVG + Tủ kính 8 Bảo vật
+   ========================================================================= */
+.v381-floating-pill {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 4.65rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 32px;
+  padding: 0.2rem 0.6rem 0.2rem 0.25rem;
+  border-radius: 9999px;
+  background: rgba(23, 27, 44, 0.74);
+  color: #f8fafc;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.28);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.88;
+  transition: opacity 0.35s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+@media (min-width: 640px) {
+  .v381-floating-pill {
+    right: 1.15rem;
+    bottom: 1.15rem;
+  }
+}
+.v381-floating-pill.is-dimmed {
+  opacity: 0.35;
+  box-shadow: none;
+}
+.v381-floating-pill:hover,
+.v381-floating-pill:focus-visible {
+  opacity: 0.96;
+  transform: translateY(-1px);
+  background: rgba(23, 27, 44, 0.9);
+}
+.v381-floating-pill #v381-pill-label {
+  display: none;
+}
+.v381-pill-ring-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v381-pill-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 24px;
+  height: 24px;
+  transform: rotate(-90deg);
+}
+.v381-pill-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  object-fit: cover;
+  display: block;
+}
+body.v391-exam-locked .v381-floating-pill,
+body.v391-exam-locked #v381-top-progress-bar {
+  display: none !important;
+}
+
+/* Chế độ thanh tiến độ mảnh 2.5px trên đỉnh màn hình */
+#v381-top-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 46;
+  background: rgba(148, 163, 184, 0.2);
+  cursor: pointer;
+}
+#v381-top-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
+  transition: width 0.5s linear;
+}
+
+/* Khung Cửa sổ Toa tàu 4 cảnh quan trong Modal Cùng học */
+.v381-cabin-stage {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgba(180, 134, 58, 0.35);
+  background: #171c2d;
+  color: #f8fafc;
+  padding: 1rem;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.v381-cabin-stage.is-lantern-glow {
+  border-color: rgba(251, 191, 36, 0.72);
+  box-shadow: 0 0 28px -6px rgba(245, 158, 11, 0.42), inset 0 0 24px -8px rgba(251, 191, 36, 0.28);
+}
+.v381-scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.44;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.v381-scene-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 20, 36, 0.52) 0%, rgba(15, 20, 36, 0.82) 100%);
+  pointer-events: none;
+}
+.v381-cabin-inner {
+  position: relative;
+  z-index: 2;
+}
+.v381-scene-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.v381-scene-chip {
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.55);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.v381-scene-chip.is-active {
+  background: rgba(251, 191, 36, 0.24);
+  color: #fef3c7;
+  border-color: rgba(251, 191, 36, 0.65);
+}
+
+/* Chân dung Cú Mực + Vòng tiến độ Pomodoro SVG + Nhịp thở nhẹ */
+.v381-portrait-ring-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v381-portrait-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 84px;
+  height: 84px;
+  transform: rotate(-90deg);
+}
+#v381-owl-portrait.v381-owl-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+@keyframes v381Breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.028); }
+}
+.v381-is-running #v381-owl-portrait.v381-owl-circle {
+  animation: v381Breathe 4.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v381-is-running #v381-owl-portrait.v381-owl-circle {
+    animation: none !important;
+  }
+}
+
+/* Huy hiệu bảo vật đặt trực tiếp cạnh Cú Mực */
+#v381-desk-treasure {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 2px solid #f59e0b;
+  background: #fdfbf7;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+#v381-desk-treasure:hover {
+  transform: scale(1.1);
+}
+#v381-desk-treasure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Chip chọn mục tiêu phiên học & chế độ nút nổi */
+.v381-goal-chip,
+.v381-pillmode-btn {
+  padding: 0.26rem 0.62rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid var(--tv-border);
+  background: var(--tv-surface);
+  color: var(--tv-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.v381-goal-chip.is-active,
+.v381-pillmode-btn.is-active {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(217, 119, 6, 0.55);
+  color: var(--tv-ink);
+}
+
+/* Chế độ Toàn màn hình yên tĩnh (Ambient Focus) trong Modal */
+#v381-costudy-modal.is-ambient-focus #v381-tabs-row,
+#v381-costudy-modal.is-ambient-focus #v381-goal-wrap,
+#v381-costudy-modal.is-ambient-focus #v381-preset-wrap,
+#v381-costudy-modal.is-ambient-focus #v381-pillmode-wrap,
+#v381-costudy-modal.is-ambient-focus .v381-scene-bar {
+  display: none;
+}
+
+/* Tủ kính Triển lãm 8 Bảo vật (2 tầng kệ) */
+.v381-shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.65rem;
+  background: var(--tv-surface-2);
+  border: 1px solid var(--tv-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--tv-ink);
+  margin-bottom: 0.6rem;
+}
+.v381-treasure-card.is-unlocked-frame {
+  border-color: rgba(180, 134, 58, 0.42);
+  box-shadow: 0 4px 16px -6px rgba(180, 134, 58, 0.25);
+}
+.v381-treasure-card.is-equipped {
+  border-color: #d97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.35), 0 6px 18px -6px rgba(217, 119, 6, 0.32);
+}
+.v381-treasure-zoom-hint {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  padding: 0.15rem 0.42rem;
+  border-radius: 9999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.68);
+  color: #fef3c7;
+  backdrop-filter: blur(4px);
+}

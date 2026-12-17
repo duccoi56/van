@@ -1,4 +1,18 @@
 ====================================================================
+BẢN CẬP NHẬT v39.17 (NÂNG CẤP TOÀN DIỆN HỌC CÙNG CÚ MỰC — GÓI A + GÓI B)
+====================================================================
+1. Nút nổi Micro-Capsule tự làm mờ nhẹ (Ghost Mode):
+   - Thu gọn chiều cao còn 32px kèm vòng tiến độ SVG quanh avatar Cú và đồng hồ mảnh.
+   - Tự động làm mờ (opacity 0.35) sau 4 giây không chạm hoặc ngay khi đang gõ bài/cuộn đọc, tự ẩn hoàn toàn khi vào Phòng thi 120 phút.
+   - Thêm 3 tùy chọn hiển thị khi thu gọn: Mờ nhẹ · Thanh tiến độ 2.5px trên đỉnh · Ẩn hoàn toàn.
+2. Phòng học Toa tàu sống động trong Modal:
+   - Tích hợp 4 cảnh cửa sổ màu nước (Sáng · Chiều · Mưa · Đêm + Tự động theo giờ), vòng tiến độ Pomodoro SVG ôm quanh Cú Mực có nhịp thở nhẹ, chọn mục tiêu phiên học và chế độ Yên tĩnh 1 chạm.
+   - Đặt bảo vật trực tiếp lên bàn Cú (huy hiệu cạnh chân dung + ánh sáng hổ phách khi bật Đèn bão + câu mở bài 9+ khi dùng Bút ngòi vàng).
+3. Tủ Kính Triển Lãm 8 Bảo vật Màu nước (2 tầng kệ):
+   - Mở rộng từ 4 lên 8 bảo vật (thêm Tách trà Hoa cúc, La bàn Ánh sao, Hộp nhạc Nhà ga, Vé Vàng Chuyến Tàu 9+ với 4 tranh màu nước WebP vẽ mới đồng bộ).
+   - Chạm vào bảo vật đã mở để xem Thẻ Triển lãm phóng to kèm dấu mộc ngày mở khóa.
+
+====================================================================
 BẢN CẬP NHẬT v39.15 (ĐỢT 5 — DỌN NỢ CSS & TINH GỌN UI DI ĐỘNG)
 ====================================================================
 1. Tách toàn bộ CSS tùy biến (~170 KB) sang tệp rời assets/app.css và dọn sạch 97,1% lệnh !important (từ 815 xuống còn 24 lệnh thiết yếu cho ẩn/khóa màn hình & giảm chuyển động):
