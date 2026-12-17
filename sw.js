@@ -1,9 +1,9 @@
 // =========================================================================
-// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v39.25)
+// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v39.26)
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v39.25'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
+const CACHE_VERSION = 'v39.26'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
   './',
@@ -42,7 +42,31 @@ const CORE_ASSETS = [
   './images/owl/cabin_observatory.webp',
   './images/owl/owl_sprite_snow.webp',
   './images/owl/owl_sprite_milktea.webp',
-  './images/owl/owl_sprite_galaxy.webp'
+  './images/owl/owl_sprite_galaxy.webp',
+  './images/owl/prop_boba.webp',
+  './images/owl/prop_books.webp',
+  './images/owl/prop_cat.webp',
+  './images/owl/prop_cookies.webp',
+  './images/owl/prop_fairylights.webp',
+  './images/owl/prop_fox.webp',
+  './images/owl/prop_goalframe.webp',
+  './images/owl/prop_lantern.webp',
+  './images/owl/prop_moonlamp.webp',
+  './images/owl/prop_radio.webp',
+  './images/owl/prop_snowglobe.webp',
+  './images/owl/prop_starjar.webp',
+  './images/owl/prop_sunflower.webp',
+  './images/owl/prop_telescope.webp',
+  './images/owl/prop_typewriter.webp',
+  './images/owl/prop_windchime.webp',
+  './images/owl/wear_beret.webp',
+  './images/owl/wear_bowtie.webp',
+  './images/owl/wear_cloak.webp',
+  './images/owl/wear_crown.webp',
+  './images/owl/wear_glasses.webp',
+  './images/owl/wear_headphones.webp',
+  './images/owl/wear_scarf.webp',
+  './images/owl/wear_starglasses.webp'
 ];
 const EXTERNAL_UI_HOSTS = [
   'fonts.googleapis.com',

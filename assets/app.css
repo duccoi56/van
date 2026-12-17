@@ -7356,6 +7356,343 @@ body.theme-lofi .v3921-water-done-btn {
   pointer-events: none;
 }
 
+
+/* === v39.26 CHẶNG 1: TRANG PHỤC MÀU NƯỚC GHIBLI TÁCH NỀN KHỚP DÁNG CÚ MỰC === */
+.v3926-wear {
+  position: absolute;
+  pointer-events: none;
+  object-fit: contain;
+  display: block;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.34));
+}
+.v3926-wear-cloak       { z-index: 3; left: 50%; top: 73%; width: 76%; }
+.v3926-wear-scarf       { z-index: 4; left: 50%; top: 63%; width: 58%; }
+.v3926-wear-bowtie      { z-index: 5; left: 49%; top: 55%; width: 32%; }
+.v3926-wear-headphones  { z-index: 5; left: 49%; top: 21%; width: 73%; }
+.v3926-wear-glasses     { z-index: 6; left: 49%; top: 28%; width: 44%; }
+.v3926-wear-starglasses { z-index: 6; left: 49%; top: 28%; width: 45%; }
+.v3926-wear-beret       { z-index: 7; left: 49%; top: 8%;  width: 50%; transform: translate(-50%, -50%) rotate(-4deg); }
+.v3926-wear-crown       { z-index: 7; left: 50%; top: 8%;  width: 56%; }
+
+
+/* === v39.26 CHẶNG 2: ĐỒ TRANG TRÍ & THÚ CƯNG MÀU NƯỚC GHIBLI THẬT TRÊN SÂN KHẤU === */
+.v3926-real-prop {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v3926-prop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(15, 10, 6, 0.48));
+}
+
+/* Vùng 1: Khung trần cửa sổ */
+.v3926-zone-fairylights {
+  position: absolute;
+  top: 12%;
+  left: 22%;
+  width: 56%;
+  height: 18%;
+  z-index: 2;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+.v3926-zone-fairylights.is-lit .v3926-prop-img {
+  filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.85)) brightness(1.06);
+  animation: v3925BulbTwinkle 3.2s ease-in-out infinite;
+}
+.v3926-zone-fairylights.is-dim {
+  opacity: 0.42;
+}
+.v3926-zone-fairylights.is-dim .v3926-prop-img {
+  filter: grayscale(0.45) brightness(0.75);
+}
+
+.v3926-zone-windchime {
+  position: absolute;
+  top: 15%;
+  left: 23%;
+  width: 34px;
+  height: 34px;
+  z-index: 3;
+  transform-origin: top center;
+  animation: v3925WindSway 3.6s ease-in-out infinite;
+}
+.v3926-zone-lantern {
+  position: absolute;
+  top: 16%;
+  right: 20%;
+  width: 34px;
+  height: 34px;
+  z-index: 3;
+  transform-origin: top center;
+  animation: v3925WindSway 4.3s ease-in-out infinite reverse;
+}
+.v3926-zone-lantern .v3926-prop-img {
+  filter: drop-shadow(0 0 10px rgba(248, 113, 113, 0.72));
+}
+
+/* Vùng 2: Vách trái trên */
+.v3926-zone-goalframe {
+  position: absolute;
+  top: 18%;
+  left: 3.5%;
+  width: 36px;
+  height: 36px;
+  z-index: 2;
+}
+.v3926-zone-moonlamp {
+  position: absolute;
+  top: 21%;
+  left: 14%;
+  width: 32px;
+  height: 32px;
+  z-index: 2;
+  transition: opacity 0.28s ease, filter 0.28s ease;
+}
+.v3926-zone-moonlamp.is-lit .v3926-prop-img {
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.85)) brightness(1.06);
+}
+.v3926-zone-moonlamp.is-dim {
+  opacity: 0.48;
+}
+
+/* Vùng 3: Trụ phải cửa sổ */
+.v3926-zone-telescope {
+  position: absolute;
+  right: 4%;
+  top: 23%;
+  width: 44px;
+  height: 44px;
+  z-index: 2;
+}
+
+/* Vùng 4: Mặt bàn gỗ giữa (bày vật thể thật sát bậu cửa sổ) */
+.v3926-desk-shelf {
+  position: absolute;
+  left: 33%;
+  right: 26%;
+  bottom: 24%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+.v3926-desk-obj {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+.v3926-desk-obj .v3926-prop-img {
+  filter: drop-shadow(0 4px 4px rgba(15, 10, 6, 0.56));
+}
+
+/* Vùng 5: Góc thú cưng (Mèo cam & Cáo nhỏ) */
+.v3926-pet-nook {
+  position: absolute;
+  right: 24%;
+  bottom: 39%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 3;
+}
+.v3926-pet-obj {
+  width: 46px;
+  height: 46px;
+  animation: v3925PetBreathe 3.4s ease-in-out infinite;
+}
+.v3926-pet-obj .v3926-prop-img {
+  filter: drop-shadow(0 4px 5px rgba(15, 10, 6, 0.58));
+}
+
+@media (min-width: 640px) {
+  .v3926-zone-windchime,
+  .v3926-zone-lantern { width: 42px; height: 42px; }
+  .v3926-zone-goalframe { width: 44px; height: 44px; }
+  .v3926-zone-moonlamp { width: 38px; height: 38px; }
+  .v3926-zone-telescope { width: 54px; height: 54px; }
+  .v3926-desk-obj { width: 46px; height: 46px; }
+  .v3926-pet-obj { width: 56px; height: 56px; }
+}
+
+
+/* === v39.26 CHẶNG 3: GIAO DIỆN THẺ TRƯNG BÀY MÀU NƯỚC TỦ ĐỒ & BỘ COMBO === */
+.v3926-acc-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 0.9rem;
+  border: 1.5px solid rgba(203, 213, 225, 0.85);
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.v3926-acc-card.is-equipped {
+  border-color: #10b981;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.14);
+}
+.v3926-acc-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.65rem;
+  background: radial-gradient(circle at 50% 45%, #fffdf7 0%, #f3ead8 100%);
+  border: 1px solid rgba(214, 198, 170, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  overflow: hidden;
+}
+.v3926-acc-thumb img {
+  max-width: 86%;
+  max-height: 86%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 5px rgba(72, 52, 32, 0.24));
+}
+.v3926-acc-thumb.is-wide img {
+  max-width: 96%;
+}
+.v3926-acc-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #fef3c7;
+  background: rgba(28, 25, 23, 0.78);
+  backdrop-filter: blur(4px);
+}
+.v3926-acc-badge.is-active {
+  background: #059669;
+  color: #ffffff;
+}
+.v3926-acc-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 34px;
+}
+.v3926-acc-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink, #1e293b);
+  line-height: 1.25;
+}
+.v3926-acc-desc {
+  font-size: 10px;
+  color: var(--muted, #64748b);
+  line-height: 1.25;
+}
+.v3926-acc-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+/* 3 Bộ Combo Showcase */
+.v3926-combo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 0.9rem;
+  border: 1.5px solid rgba(203, 213, 225, 0.85);
+  background: #ffffff;
+}
+.v3926-combo-card.is-done {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+}
+.v3926-combo-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.v3926-combo-mini {
+  aspect-ratio: 1 / 1;
+  border-radius: 0.55rem;
+  background: radial-gradient(circle, #fffdf7 0%, #f1e6d2 100%);
+  border: 1px solid rgba(214, 198, 170, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.v3926-combo-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.v3926-combo-mini.is-locked img {
+  opacity: 0.55;
+  filter: grayscale(0.35);
+}
+.v3926-combo-btn.is-equip {
+  padding: 4px 9px;
+  border-radius: 0.55rem;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Dark Theme Harmony (Night & Lo-Fi) */
+body.theme-night .v3926-acc-card,
+body.theme-lofi .v3926-acc-card,
+body.theme-night .v3926-combo-card,
+body.theme-lofi .v3926-combo-card {
+  background: rgba(30, 41, 59, 0.86);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+body.theme-night .v3926-acc-card.is-equipped,
+body.theme-lofi .v3926-acc-card.is-equipped {
+  border-color: rgba(52, 211, 153, 0.72);
+  background: rgba(16, 185, 129, 0.12);
+}
+body.theme-night .v3926-combo-card.is-done,
+body.theme-lofi .v3926-combo-card.is-done {
+  border-color: rgba(251, 191, 36, 0.72);
+  background: rgba(180, 83, 9, 0.18);
+}
+body.theme-night .v3926-acc-thumb,
+body.theme-lofi .v3926-acc-thumb,
+body.theme-night .v3926-combo-mini,
+body.theme-lofi .v3926-combo-mini {
+  background: radial-gradient(circle at 50% 45%, rgba(51, 65, 85, 0.9) 0%, rgba(15, 23, 42, 0.96) 100%);
+  border-color: rgba(251, 191, 36, 0.24);
+}
+body.theme-night .v3926-acc-name,
+body.theme-lofi .v3926-acc-name {
+  color: #f8fafc;
+}
+body.theme-night .v3926-acc-desc,
+body.theme-lofi .v3926-acc-desc {
+  color: #cbd5e1;
+}
+
 /* v39.18 Hotfix: Bảo đảm lớp tiện ích .hidden luôn thắng display:flex/inline-flex của mọi thành phần trong app.css */
 .hidden,
 [hidden] {
