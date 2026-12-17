@@ -1,54 +1,57 @@
 // =========================================================================
-// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v25.1)
+// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v39.16)
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
-// (ví dụ: 'v12' -> 'v13') là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
+// là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v37.3';
+const CACHE_VERSION = 'v39.16'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
-
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './assets/tailwind.min.css',
+  './assets/app.css',
+  './data/reading-data.js',
+  './data/exams-data.js',
+  './data/handbook-data.js',
+  './data/owl-data.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './images/owl/scene_morning.jpg',
-  './images/owl/scene_sunset.jpg',
-  './images/owl/scene_rain.jpg',
-  './images/owl/scene_night.jpg',
-  './images/owl/owl_study.jpg',
-  './images/owl/owl_celebrate.jpg',
-  './images/owl/owl_sleepy.jpg',
-  './images/owl/owl_encourage.jpg',
-  './images/owl/diary_ch1.jpg',
-  './images/owl/diary_ch2.jpg',
-  './images/owl/diary_ch3.jpg',
-  './images/owl/diary_ch4.jpg',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './icons/icon.svg'
 ];
-
 const EXTERNAL_UI_HOSTS = [
-  'cdn.tailwindcss.com',
   'fonts.googleapis.com',
   'fonts.gstatic.com'
 ];
 
-// Cài đặt & lưu bộ nhớ đệm cốt lõi (kèm thử pre-cache Tailwind CSS cho chế độ offline)
+// Helper ghi cache an toàn: nuốt lỗi QuotaExceededError để tránh unhandledRejection
+function safeCachePut(event, req, res) {
+  const copy = res.clone();
+  const putPromise = caches.open(CACHE_NAME)
+    .then((cache) => cache.put(req, copy))
+    .catch(() => {});
+  if (event && typeof event.waitUntil === 'function') {
+    event.waitUntil(putPromise);
+  }
+}
+
+// Kiểm tra tệp lõi phiên bản (HTML, CSS, data/*.js) cần đồng bộ phiên bản theo Network-First
+function isVersionedAppAsset(pathname) {
+  return (
+    pathname.endsWith('/index.html') ||
+    pathname.endsWith('/assets/app.css') ||
+    pathname.endsWith('/assets/tailwind.min.css') ||
+    pathname.includes('/data/')
+  );
+}
+
+// Cài đặt & lưu bộ nhớ đệm cốt lõi (sẵn sàng 100% ngoại tuyến)
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(async (cache) => {
-        await cache.addAll(CORE_ASSETS);
-        try {
-          const twReq = new Request('https://cdn.tailwindcss.com/3.4.17', { mode: 'no-cors' });
-          const twRes = await fetch(twReq);
-          if (twRes) await cache.put('https://cdn.tailwindcss.com/3.4.17', twRes);
-        } catch (e) {
-          // Bỏ qua nếu thiết bị cài đặt khi đang ngoại tuyến
-        }
-      })
+      .then((cache) => cache.addAll(CORE_ASSETS))
       .then(() => self.skipWaiting())
   );
 });
@@ -73,16 +76,24 @@ self.addEventListener('message', (event) => {
   }
 });
 
-// Chiến lược tải thông minh:
-// - Bỏ qua API AI (Gemini/Vertex) & Firebase Firestore để luôn dùng dữ liệu sống
-// - Network-First cho trang HTML (luôn ưu tiên bản mới nhất khi có mạng, mất mạng dùng cache)
-// - Stale-While-Revalidate cho tài nguyên nội bộ & CDN giao diện (Tailwind, Google Fonts)
+// Chiến lược tải an toàn:
+// - Chỉ xử lý GET với giao thức http/https (chặn chrome-extension://, data:, blob:)
+// - Bỏ qua API AI (Gemini/Vertex), Firebase Firestore & luồng nhạc nền (.m4a/.mp3)
+// - Network-First đồng bộ cho HTML + assets/app.css + assets/tailwind.min.css + data/*.js (tránh lệch phiên bản HTML/CSS/JS)
+// - Stale-While-Revalidate có fallback Response 503 hợp lệ cho ảnh & Google Fonts (tránh TypeError khi offline)
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  if (req.headers.has('range') || new URL(req.url).pathname.endsWith('.mp3')) return;
 
-  const url = new URL(req.url);
+  let url;
+  try {
+    url = new URL(req.url);
+  } catch (e) {
+    return;
+  }
+  // Chặn mọi scheme ngoài http/https để không lỗi cache.put
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (req.headers.has('range') || /\.(mp3|m4a|opus|ogg)$/i.test(url.pathname)) return;
   if (
     url.hostname.includes('generativelanguage.googleapis.com') ||
     url.hostname.includes('aiplatform.googleapis.com') ||
@@ -94,35 +105,42 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const isSameOrigin = url.origin === self.location.origin;
   const isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
-  if (isHtml) {
+
+  // Network-First cho HTML và bộ tệp lõi cùng phiên bản để không bị lệch HTML mới vs CSS/JS cũ
+  if (isHtml || (isSameOrigin && isVersionedAppAsset(url.pathname))) {
     event.respondWith(
       fetch(req)
         .then((res) => {
           if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            safeCachePut(event, req, res);
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(req).then((cached) => {
+            if (cached) return cached;
+            if (isHtml) return caches.match('./index.html');
+            return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
+          })
+        )
     );
     return;
   }
 
   const isExternalUi = EXTERNAL_UI_HOSTS.some((h) => url.hostname === h || url.hostname.endsWith('.' + h));
-  if (url.origin === self.location.origin || isExternalUi) {
+  if (isSameOrigin || isExternalUi) {
     event.respondWith(
       caches.match(req).then((cached) => {
         const networkFetch = fetch(req)
           .then((res) => {
             if (res && (res.status === 200 || res.type === 'opaque')) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+              safeCachePut(event, req, res);
             }
             return res;
           })
-          .catch(() => cached);
+          .catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
         return cached || networkFetch;
       })
     );

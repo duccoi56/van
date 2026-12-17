@@ -1,3 +1,31 @@
+====================================================================
+BẢN CẬP NHẬT v39.15 (ĐỢT 5 — DỌN NỢ CSS & TINH GỌN UI DI ĐỘNG)
+====================================================================
+1. Tách toàn bộ CSS tùy biến (~170 KB) sang tệp rời assets/app.css và dọn sạch 97,1% lệnh !important (từ 815 xuống còn 24 lệnh thiết yếu cho ẩn/khóa màn hình & giảm chuyển động):
+   - Chuẩn hóa bộ biến token Sáng/Tối thống nhất (:root + 6 giao diện theme-night, theme-cream, theme-lofi, theme-matcha, theme-sunplay, theme-sunset).
+   - Khôi phục hiệu ứng nền chuyển sắc (linear-gradient) nguyên bản của #v21-station-hero trên giao diện Trạm Tàu Đêm (theme-lofi) và Ga Nắng Sáng (theme-sunplay).
+   - Tệp index.html tiếp tục giảm còn ~1,33 MB (giảm 51,6% so với v39.13).
+2. Tinh gọn giao diện di động ở tab Bạn Cú:
+   - Gom 4 khối phụ dài (Chủ đề Nội thất Toa Tàu, 4 Bộ màu lông Cú Mực, Ghim Mục tiêu tuần, Album 28 Bưu thiếp Văn học) vào ngăn kéo đóng/mở 1 chạm (details.tv-mobile-drawer) giữ nguyên 100% ID phần tử cũ và tương thích đủ 7 giao diện.
+3. Cập nhật Service Worker (sw.js -> CACHE_VERSION = 'v39.15') pre-cache thêm ./assets/app.css để chạy ngoại tuyến hoàn toàn.
+
+====================================================================
+BẢN CẬP NHẬT v39.14 (ĐỢT 4 — TỐI ƯU HIỆU NĂNG, KIẾN TRÚC PWA & NÉN AUDIO)
+====================================================================
+1. Thay thế hoàn toàn Tailwind CDN bằng CSS biên dịch tĩnh (assets/tailwind.min.css ~49 KB):
+   - Gỡ bỏ <script src="https://cdn.tailwindcss.com/3.4.17"> và cấu hình chạy trên trình duyệt.
+   - Giao diện tải tức thì, không còn quét DOM lúc mở app và hiển thị chuẩn 100% ngay cả khi mất mạng lần đầu.
+2. Tách 22 bộ dữ liệu học liệu lớn (~1,15 MB) ra 4 tệp rời trong thư mục data/:
+   - data/reading-data.js (Đọc hiểu, Kiến thức gốc, Nâng cao 9+)
+   - data/exams-data.js (26 đề thi thử, Dàn ý, Bài mẫu, Khung Xưởng viết)
+   - data/handbook-data.js (Cẩm nang, Dẫn chứng, Từ vựng, Phòng khám văn)
+   - data/owl-data.js (Mini-game, Bưu thiếp, Bác sĩ câu văn)
+   - Giúp tệp index.html nhẹ đi ~42% (từ 2,75 MB xuống ~1,57 MB), trình duyệt tải song song và lưu bộ nhớ đệm mã máy (bytecode cache) mượt hơn trên điện thoại.
+3. Nén toàn bộ 6 bản nhạc nền học bài từ MP3 (16,24 MB) sang AAC M4A 44 kbps (5,66 MB, bật faststart):
+   - Giảm 64,3% dung lượng âm thanh, kéo tổng dung lượng cả gói PWA từ ~19,3 MB xuống ~8,8 MB mà vẫn giữ âm thanh êm, tương thích chuẩn trên iOS Safari và Android Chrome.
+4. Cập nhật Service Worker (sw.js -> CACHE_VERSION = 'v39.14'):
+   - Pre-cache sẵn assets/tailwind.min.css và toàn bộ 4 tệp data/*.js để chạy ngoại tuyến ổn định, bỏ qua luồng streaming .m4a/.mp3 tránh lỗi cache Range request.
+
 TRẠM VĂN 8+ — HƯỚNG DẪN ĐƯA LÊN WEB & CẬP NHẬT CACHE TỰ ĐỘNG
 =============================================================
 
@@ -179,3 +207,76 @@ CẬP NHẬT v25.1 (SỬA TRIỆT ĐỂ STUDY WITH ME, THOÁT ZEN MOBILE, WRAPPE
 - Đưa toàn bộ 4 thành phần nổi (#v237-swm-modal, #v212-zen-pill, #v23-wrapped-modal, #v23-envelope-modal) ra đúng cây DOM thật của trang.
 - Nút "🎧 Study With Me", nút "Thoát Zen" trên mobile (có khoảng đệm safe-area iPhone + viền nổi Dark Mode), Thẻ tổng kết Wrapped và Phong bì lời khen đều hoạt động tức thì.
 - Nâng CACHE_VERSION sw.js lên v25.1.
+
+--------------------------------------------------
+CẬP NHẬT v39.7 (BẢO MẬT, KHÓA PIN PHỤ HUYNH & TỐI ƯU TỐC ĐỘ TẢI PWA)
+--------------------------------------------------
+- Dọn sạch 196 thẻ <meta> trùng lặp trong <head>, đồng bộ màu theme-color #171926 giữa index.html và manifest.json, đồng bộ mô tả 16 Đề thi thử 120p.
+- Bổ sung Khóa PIN 4 chữ số (lưu dạng băm SHA-256) bảo vệ khu vực Phụ huynh (#teacher-modal), hỗ trợ đổi PIN, chống dò mã (khóa 30s sau 5 lần sai) và đặt lại PIN không mất dữ liệu học tập.
+- Gỡ hoàn toàn mã đồng bộ mặc định 'hocsinh-van9', yêu cầu mã tối thiểu 12 ký tự kèm nút 'Tạo mã ngẫu nhiên' an toàn; tự động ánh xạ sang model chuẩn 'gemini-2.5-flash' khi người dùng nhập API Key cá nhân (giữ nguyên tương thích 100% với Cloudflare Worker Proxy).
+- Chuyển toàn bộ 20 ảnh Cú Mực sang định dạng WebP (giảm ~70% dung lượng), nén icon-512.png và gỡ pre-cache 20 ảnh khỏi CORE_ASSETS trong sw.js (tự động cache theo nhu cầu khi xem).
+- Nâng CACHE_VERSION sw.js lên v39.7 để mọi thiết bị tự động cập nhật sạch cache cũ.
+
+--------------------------------------------------
+CẬP NHẬT v39.8 (NÂNG CẤP ĐỌC HIỂU ĐỢT 1 + ĐÍNH NỔI XƯỞNG VIẾT)
+--------------------------------------------------
+- Xưởng viết: Đính nổi thanh 4 mục (Gỡ bí · Từ đắt · Dẫn chứng · Khung & Tủ) khi cuộn và ẩn triệt để dòng 3 mục thừa trên mobile.
+- Trắc nghiệm Đọc hiểu: Bổ sung nút '🔀 Trộn câu & đáp án' (Fisher-Yates) và tab '🩹 Vá câu sai (N)' tự động gom câu sai và chỉ xóa khi trả lời đúng.
+- Bộ soi tự viết offline (inspectReadingAnswerHint): Nâng cấp soi trực tiếp nguyên văn trích dẫn đối chiếu với ngữ liệu, kiểm tra thuật ngữ barem, phát hiện câu nói chung chung và hiển thị thẻ tích xanh/vàng tức thời.
+- Đề dài 4.0đ: Bổ sung nút '📋 Chèn "..." vào ô đang viết' trong ngăn kéo Xem lại ngữ liệu để bôi đen trích dẫn 1 chạm trên điện thoại.
+- Nâng CACHE_VERSION sw.js lên v39.8.
+
+--------------------------------------------------
+CẬP NHẬT v39.9 (NÂNG CẤP ĐỌC HIỂU ĐỢT 2 — KHO NỘI DUNG & TRẮC NGHIỆM CHỐNG ĐOÁN MÒ)
+--------------------------------------------------
+- Mở rộng Đề dài Đọc hiểu 4.0đ từ 16 -> 20 đề tròn, lấp đầy 4 thể loại trọng tâm GDPT 2018:
+  + Đề 17: Thơ Lục bát (Khói bếp chiều cuối năm — vần lưng, nhịp 3/3, tương phản).
+  + Đề 18: Thơ Thất ngôn bát cú Đường luật (Qua Đèo Ngang — Bà Huyện Thanh Quan, đảo ngữ, phép đối, "ta với ta").
+  + Đề 19: Tản văn hiện đại (Mùa cốm đi qua ngõ cũ — thành phần tình thái, phép nối, cái "tôi" trữ tình).
+  + Đề 20: Văn bản Thông tin đa phương thức kèm Biểu đồ cột kép SVG (Thói quen đọc sách giấy vs nội dung số — phản biện 2 chiều).
+- Mở rộng Trắc nghiệm Đọc hiểu từ 14 -> 42 câu chia 3 bộ (Test A: 14 · Test B: 14 · Test C: Soi bẫy 9+ & Chấm bài hộ giám khảo: 14), thiết kế phương án nhiễu chất lượng cao chống mẹo "chọn câu dài nhất".
+- Mở rộng kho Bắt bệnh bài Đọc hiểu 5đ -> 9đ (READING_FIX_CASES) từ 4 -> 12 ca lỗi kinh điển.
+- Nâng CACHE_VERSION sw.js lên v39.9.
+
+--------------------------------------------------
+CẬP NHẬT v39.10 (VÁ LỖI QA & ĐỒNG BỘ CHẤT LƯỢNG 42/42 CÂU TRẮC NGHIỆM)
+--------------------------------------------------
+- Viết lại toàn bộ phương án nhiễu cho 14 câu trắc nghiệm cũ (d1–d14 trong Test A), cân bằng độ dài tự nhiên (ngắn nhất: 5/14, vừa: 5/14, dài nhất: 4/14), xóa triệt để lỗi "câu dài nhất là đúng" (giảm từ 13/14 = 92,9% xuống 4/14 = 28.6%; toàn bộ 42 câu còn 8/42 = 19.0%).
+- Bọc bảo vệ tailwind.config bằng điều kiện kiểm tra typeof tailwind !== 'undefined' để tránh ReferenceError khi mở ngoại tuyến trước lúc cache CDN.
+- Thay thuộc tính src="" rỗng trên khung phóng to ảnh (#v383-lb-img) bằng ảnh GIF trong suốt 1x1 nhúng sẵn, loại bỏ hoàn toàn cảnh báo ảnh lỗi khi tải trang.
+- Nâng CACHE_VERSION sw.js lên v39.10.
+
+--------------------------------------------------
+CẬP NHẬT v39.11 (ĐỢT 1 NÂNG CẤP TOÀN DIỆN — XÁO TRỘN & VÁ LỘ ĐÁP ÁN 271 CÂU TRẮC NGHIỆM)
+--------------------------------------------------
+- Kích hoạt bộ xáo trộn Fisher-Yates toàn cục (window.v3911ShuffleOrder) cho cả 7 bộ trắc nghiệm còn lại (BASICS_QUIZ, CLINIC_QUIZ, V282_DOCTOR_ITEMS, V225_UPGRADE_ITEMS, V27_MINI_QUIZ, V22_BLITZ_QUESTIONS, DIAG_QUESTIONS) — giữ nguyên ID câu hỏi và chỉ số gốc để tương thích 100% tiến độ cũ trong localStorage.
+- Viết lại phương án nhiễu & cân bằng độ dài cho toàn bộ 271 câu, xóa triệt để lỗi "chọn A / chọn câu dài nhất là đúng" (toàn hệ thống 313 câu giảm từ 224/313 = 71.6% xuống 95/313 = 30.4%).
+- Nâng CACHE_VERSION sw.js lên v39.11.
+
+
+=== CẬP NHẬT v39.12 (Đợt 2: Cân bằng Kinh tế Sao/Xu · Hợp nhất Bưu thiếp · Nhiệm vụ ngày Vá lỗi) ===
+1. Tách 2 đơn vị kinh tế độc lập (Di trú an toàn dữ liệu appState cũ):
+   - ⭐ Sao Hạng (Tích lũy 1 chiều 0 -> 500⭐): Dùng để lên Hạng, mở Cây học tập, Hộp quà mốc 50⭐ và đổi Quà thực tế cùng Bố Mẹ — KHÔNG còn bị trừ khi mua đồ trang trí Cú Mực.
+   - 🪙 Xu Toa Tàu (Tự động thưởng song song: 1⭐ Học thật = 2🪙, 1⭐ Mini-game = 1🪙): Dùng mua 24 Phụ kiện Cú, 4 Skin, 6 Toa tàu, 3 Giao diện giấy vở và Khiên giữ chuỗi (40🪙).
+   - Bổ sung mốc Sao Hạng danh dự (120⭐, 180⭐, 220⭐, 300⭐, 350⭐, 380⭐) cho nhóm vật phẩm cao cấp để duy trì động lực suốt chặng nước rút 200 -> 500⭐.
+   - Di trú tự động (migrateV3912Economy): Học sinh đang dùng bản cũ được giữ nguyên 100% vật phẩm đã mở, hoàn lại phần Sao từng chi mua đồ về Quỹ Quà gia đình và cấp sẵn Xu Toa Tàu tương ứng.
+2. Gộp 2 bộ Bưu thiếp & Gọn hóa hệ thưởng 2 trục:
+   - Hợp nhất 4 Bưu thiếp Màu nước Đặc biệt (Sự kiện Cuối tuần) + 24 Bưu thiếp Văn học thành 1 Album 28 Bưu thiếp duy nhất có bộ lọc riêng (Tất cả 28 / Màu nước 4 / Văn học 24 / Đã mở / Chưa mở).
+   - Bổ sung thanh tóm tắt Hệ thưởng 2 Trục (Trục 1: Tiến bộ & Bộ sưu tập · Trục 2: Tủ đồ Xu & Quà Bố Mẹ) ở tab Kho quà.
+   - Sửa nhãn hiển thị cũ ("3 chủ đề" -> "6 chủ đề" Toa tàu; "Tất cả (12)" -> "Tất cả (28)" Bưu thiếp).
+3. Nâng cấp Nhiệm vụ ngày (DAILY_MICRO_MISSIONS) gắn với Kho lỗi thực tế:
+   - Tự động ưu tiên giao nhiệm vụ "Vá 1–3 câu sai trong Sổ Lỗi Thông Minh" (+8⭐ · +16🪙) mỗi khi học sinh còn lỗi tồn đọng ở cả Sổ lỗi thường lẫn Sổ Lỗi Thông Minh.
+   - Khi Sổ Lỗi sạch, giao 7 nhiệm vụ thực hành thật (Đọc hiểu / Test gốc / Tự viết / Xưởng viết / Phòng khám văn) kèm thanh tiến độ và kiểm chứng hoàn thành tự động — loại bỏ hoàn toàn cơ chế bấm "Đã xong" nhận sao miễn phí.
+- Nâng CACHE_VERSION = 'v39.12' trong sw.js để mọi máy tự động cập nhật mượt mà.
+
+
+=== CẬP NHẬT v39.13 (Đợt 3: Chuẩn hóa Kho Đề & Từ vựng · Nâng 12 Bài mẫu 500-580 chữ · Barem tự chấm Offline) ===
+1. Nâng độ sâu 12 bài mẫu Nghị luận 4,0đ (mock1 -> mock12) trong V310_MOCK_EXAMS:
+   - Nâng đồng đều toàn bộ 12 bài dưới 400 chữ lên chuẩn dung lượng 500–580 chữ (toàn bộ 16/16 đề V310 nay đạt chuẩn dung lượng & lập luận 8,5–9+ thi vào 10 GDPT 2018).
+   - Viết lại tự nhiên, mượt mà, giàu hình ảnh và cảm xúc thật; tránh lối mở bài/chuyển ý khuôn mẫu lặp lại giữa các đề; bám sát nguyên văn ngữ liệu ở Đề 2 ("Gió lạnh đầu mùa") và Đề 9 ("Tôi và chúng ta").
+2. Chuẩn hóa & Liên kết kho học liệu:
+   - Liên kết trực tiếp Bộ 10 Đề Luyện Chuyên Sâu phân mức (7.0–9.0+) vào Sảnh Phòng thi ngay dưới Bộ 16 Đề Chuẩn GDPT 2018 (tổng 26 đề thi thử rõ lộ trình chính/mở rộng).
+   - Hợp nhất 16 cặp từ đắt độc nhất từ V27_VOCAB vào WORD_UPGRADES (nâng Từ điển lên đời câu chữ ở Xưởng viết từ 36 lên 52 cặp từ đắt, không trùng lặp).
+3. Bổ sung Bảng tự chấm chuẩn Barem Ngoại tuyến (0,25đ – 0,5đ) ở Bước 3 Xưởng viết:
+   - Tự động hiển thị bộ tiêu chí đúng theo dạng bài đang viết (Bài NLXH 4đ / NLVH Thơ 4đ / NLVH Truyện 4đ / Đoạn 200 chữ 2đ), lưu trạng thái theo từng đề và tự cộng điểm sát barem 100% không cần API key AI.
+- Nâng CACHE_VERSION = 'v39.13' trong sw.js để mọi máy tự cập nhật mượt mà.
