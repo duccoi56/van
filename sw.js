@@ -1,148 +1,86 @@
-// =========================================================================
-// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v39.21)
-// Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
-// là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
-// =========================================================================
-const CACHE_VERSION = 'v39.21'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
-const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
-const CORE_ASSETS = [
+/**
+ * KBN-M1 Unified Offline iOS PWA Service Worker (v11)
+ * - Fixed CRITICAL CDN version mismatch so Chart.js (4.4.1) & Three.js (0.146.0) work 100% offline.
+ * - Network-First with cache: 'no-store' for HTML/JS to prevent stale UI on GitHub Pages / iOS PWA.
+ */
+const CACHE_NAME = 'kbn-m1-unified-pwa-v11';
+
+const LOCAL_ASSETS = [
   './',
   './index.html',
+  './3d.html',
+  './data-truth.js',
+  './tools-engine.js',
+  './data-fmea.js',
+  './fmea-engine.js',
+  './data-inno.js',
+  './inno-engine.js',
+  './ux-enhancer.js',
   './manifest.json',
-  './assets/tailwind.min.css',
-  './assets/app.css',
-  './data/reading-data.js',
-  './data/exams-data.js',
-  './data/handbook-data.js',
-  './data/owl-data.js',
+  './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png',
   './icons/icon.svg'
 ];
-const EXTERNAL_UI_HOSTS = [
-  'fonts.googleapis.com',
-  'fonts.gstatic.com'
+
+// Exact CDN versions loaded by index.html (Chart.js 4.4.1) and 3d.html (Three.js 0.146.0)
+const CDN_ASSETS = [
+  'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js',
+  'https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/controls/OrbitControls.js'
 ];
 
-// Helper ghi cache an toàn: nuốt lỗi QuotaExceededError để tránh unhandledRejection
-function safeCachePut(event, req, res) {
-  const copy = res.clone();
-  const putPromise = caches.open(CACHE_NAME)
-    .then((cache) => cache.put(req, copy))
-    .catch(() => {});
-  if (event && typeof event.waitUntil === 'function') {
-    event.waitUntil(putPromise);
-  }
-}
-
-// Kiểm tra tệp lõi phiên bản (HTML, CSS, data/*.js) cần đồng bộ phiên bản theo Network-First
-function isVersionedAppAsset(pathname) {
-  return (
-    pathname.endsWith('/index.html') ||
-    pathname.endsWith('/assets/app.css') ||
-    pathname.endsWith('/assets/tailwind.min.css') ||
-    pathname.includes('/data/')
-  );
-}
-
-// Cài đặt & lưu bộ nhớ đệm cốt lõi (sẵn sàng 100% ngoại tuyến)
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(LOCAL_ASSETS);
+      await Promise.allSettled(CDN_ASSETS.map((url) => cache.add(url)));
+    }).then(() => self.skipWaiting())
   );
 });
 
-// Kích hoạt: Tự động dọn sạch toàn bộ cache phiên bản cũ
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key.startsWith('tram-van-8plus-') && key !== CACHE_NAME)
-          .map((oldKey) => caches.delete(oldKey))
-      )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
-// Nhận lệnh cập nhật tức thì từ trang web
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-});
-
-// Chiến lược tải an toàn:
-// - Chỉ xử lý GET với giao thức http/https (chặn chrome-extension://, data:, blob:)
-// - Bỏ qua API AI (Gemini/Vertex), Firebase Firestore & luồng nhạc nền (.m4a/.mp3)
-// - Network-First đồng bộ cho HTML + assets/app.css + assets/tailwind.min.css + data/*.js (tránh lệch phiên bản HTML/CSS/JS)
-// - Stale-While-Revalidate có fallback Response 503 hợp lệ cho ảnh & Google Fonts (tránh TypeError khi offline)
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  let url;
-  try {
-    url = new URL(req.url);
-  } catch (e) {
-    return;
-  }
-  // Chặn mọi scheme ngoài http/https để không lỗi cache.put
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-  if (req.headers.has('range') || /\.(mp3|m4a|opus|ogg)$/i.test(url.pathname)) return;
-  if (
-    url.hostname.includes('generativelanguage.googleapis.com') ||
-    url.hostname.includes('aiplatform.googleapis.com') ||
-    url.hostname.includes('workers.dev') ||
-    url.hostname.includes('firebase') ||
-    url.hostname.includes('firestore') ||
-    url.hostname.includes('identitytoolkit')
-  ) {
-    return;
-  }
+  const url = req.url || '';
+  const isNavOrLocalCode =
+    req.mode === 'navigate' ||
+    (req.headers.get('accept') || '').includes('text/html') ||
+    (url.endsWith('.js') && !url.includes('cdn.jsdelivr.net')) ||
+    url.endsWith('/manifest.json');
 
-  const isSameOrigin = url.origin === self.location.origin;
-  const isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
-
-  // Network-First cho HTML và bộ tệp lõi cùng phiên bản để không bị lệch HTML mới vs CSS/JS cũ
-  if (isHtml || (isSameOrigin && isVersionedAppAsset(url.pathname))) {
+  if (isNavOrLocalCode) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            safeCachePut(event, req, res);
-          }
-          return res;
-        })
-        .catch(() =>
-          caches.match(req).then((cached) => {
-            if (cached) return cached;
-            if (isHtml) return caches.match('./index.html');
-            return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
-          })
-        )
+      fetch(req, { cache: 'no-store' }).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
     );
     return;
   }
 
-  const isExternalUi = EXTERNAL_UI_HOSTS.some((h) => url.hostname === h || url.hostname.endsWith('.' + h));
-  if (isSameOrigin || isExternalUi) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const networkFetch = fetch(req)
-          .then((res) => {
-            if (res && (res.status === 200 || res.type === 'opaque')) {
-              safeCachePut(event, req, res);
-            }
-            return res;
-          })
-          .catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
-        return cached || networkFetch;
-      })
-    );
-  }
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && (res.ok || res.type === 'opaque')) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match('./index.html'));
+    })
+  );
 });
