@@ -152,6 +152,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <div id="mission-kicker" class="text-xs font-bold text-royal">Nhiệm vụ 15 phút hôm nay</div>
               <span id="v385-exam-countdown-pill" class="v385-countdown-pill hidden"></span>
+<div id="v40-read-scale-bar" class="v40-read-scale-bar" role="group" aria-label="Cỡ chữ đọc bài"><span class="v40-scale-lbl">Cỡ chữ</span><button type="button" class="v40-scale-btn" data-scale="100" aria-pressed="true" title="Cỡ chữ tiêu chuẩn (100%)">A</button><button type="button" class="v40-scale-btn" data-scale="112" aria-pressed="false" title="Cỡ chữ lớn dịu mắt (112%)">A+</button><button type="button" class="v40-scale-btn" data-scale="124" aria-pressed="false" title="Cỡ chữ rất lớn (124%)">A++</button></div>
             </div>
             <h1 id="mission-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
               Chặng 1: Vá kiến thức gốc trong 10 phút
@@ -409,7 +410,7 @@
             <p class="text-sm text-muted">Học từng chuyên đề khép kín (Lý thuyết → Bài tập) rồi luyện trọn đề 25 phút.</p>
             <button type="button" id="diag-toggle-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-xs font-semibold text-royal hover:bg-blue-100 transition-colors">
               <span>Test chẩn đoán nhanh</span>
-              <span id="diag-badge" class="hidden px-1.5 py-0.5 rounded bg-white text-[11px] font-bold text-chalk"></span>
+              <span id="diag-badge" class="hidden px-1.5 py-0.5 rounded bg-white text-xs font-bold text-chalk"></span>
             </button>
           </div>
         </div>
@@ -561,7 +562,7 @@
             <div id="fp-cat-filters" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto"></div>
             <input type="text" id="v372-fp-search" class="v372-search-input" placeholder="Tìm nhanh 16 đề đọc hiểu (thơ, truyện, kịch, thông tin, truyền kỳ...)..." />
             <div id="fp-pills" class="flex flex-wrap gap-1.5 w-full"></div>
-            <div class="text-[11px] text-muted flex items-center justify-between px-0.5">
+            <div class="text-xs text-muted flex items-center justify-between px-0.5">
               <span>Vuốt ngang danh mục · Kéo xuống khung đề để xem đủ 16 đề</span>
             </div>
           </div>
@@ -576,7 +577,7 @@
             </div>
           </div>
         </div>
-        <div id="fp-pacing-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]"></div>
+        <div id="fp-pacing-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs"></div>
         <div id="fp-card" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 space-y-5"></div>
         <div id="fp-scoreboard" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5"></div>
       </div>
@@ -613,7 +614,7 @@
             </button>
             <button type="button" id="v341-focus-desk-btn" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-muted hover:text-ink transition-colors whitespace-nowrap" title="Thu gọn thanh phụ để tập trung tối đa vào bài viết">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              <span>Tập trung</span>
+              <span>Tập trung viết</span>
             </button>
             <div id="v390-timer-pill-wrap" class="v317-timer-pill hidden inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 whitespace-nowrap">
               <span id="timer-display" class="font-serif font-bold text-sm sm:text-base text-ink tabular-nums">30:00</span>
@@ -630,7 +631,7 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="v390-step-kicker">Bước 1 · Chọn đề &amp; Khung ý</span>
-            <span class="text-[11px] text-muted">25 đề chuẩn GDPT 2018</span>
+            <span class="text-xs text-muted">25 đề chuẩn GDPT 2018</span>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
@@ -656,7 +657,7 @@
           <div id="v341-outline-grid" class="rounded-xl border border-slate-200 bg-paper/70 overflow-hidden">
             <button type="button" id="v390-outline-toggle-btn" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-semibold text-ink hover:bg-slate-100/70 transition-colors">
               <span class="truncate">Dàn ý nhanh 3 phút &amp; Dàn ý mẫu chuẩn barem</span>
-              <span id="v390-outline-chevron" class="text-[11px] font-semibold text-royal shrink-0">Mở ▾</span>
+              <span id="v390-outline-chevron" class="text-xs font-semibold text-royal shrink-0">Mở ▾</span>
             </button>
             <div id="v390-outline-body" class="hidden px-3.5 pb-3.5 pt-1 space-y-3 border-t border-slate-200/70">
               <div class="v390-outline-tabs">
@@ -674,7 +675,7 @@
                     <input id="outline-proof" type="text" placeholder="Dẫn chứng thật / Chi tiết trích dẫn..." class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-chalk" />
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] text-muted">Gạch 3 ý cốt lõi chống lạc đề.</span>
+                    <span class="text-xs text-muted">Gạch 3 ý cốt lõi chống lạc đề.</span>
                     <button type="button" id="ai-check-outline-btn" class="px-3 py-1.5 rounded-lg bg-chalk text-white text-xs font-semibold hover:bg-teal-800 transition-colors">AI duyệt dàn ý</button>
                   </div>
                   <div id="outline-ai-result" class="hidden rounded-lg border border-teal-200 bg-white p-3 text-xs sm:text-sm text-ink leading-relaxed"></div>
@@ -687,7 +688,7 @@
                 <div class="space-y-3">
                   <div id="sample-outline-body" class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed"></div>
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/60">
-                    <span class="text-[11px] text-muted">Nắm mạch ý rồi viết bằng lời văn của mình.</span>
+                    <span class="text-xs text-muted">Nắm mạch ý rồi viết bằng lời văn của mình.</span>
                     <div class="flex flex-wrap gap-2">
                       <button type="button" id="apply-outline-to-draft-btn" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-royal text-xs font-semibold hover:bg-slate-50 transition-colors">Điền vào nháp</button>
                       <button type="button" id="copy-sample-outline-btn" class="px-2.5 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-blue-800 transition-colors">Sao chép</button>
@@ -740,8 +741,8 @@
                 <!-- 1. Gỡ bí 1 câu -->
                 <div id="v225-unstuck-box" class="hidden space-y-2 fx-fade-up">
                   <div class="flex items-center justify-between gap-2">
-                    <span id="v225-unstuck-tag" class="text-[11px] font-bold text-royal">Gợi ý câu chuyển ý</span>
-                    <button type="button" id="v225-unstuck-next" class="text-[11px] font-semibold text-royal underline">Đổi câu khác ↻</button>
+                    <span id="v225-unstuck-tag" class="text-xs font-bold text-royal">Gợi ý câu chuyển ý</span>
+                    <button type="button" id="v225-unstuck-next" class="text-xs font-semibold text-royal underline">Đổi câu khác ↻</button>
                   </div>
                   <p id="v225-unstuck-text" class="text-xs sm:text-sm text-ink leading-relaxed font-serif"></p>
                   <div class="flex flex-wrap items-center gap-2">
@@ -761,7 +762,7 @@
                     <div id="v312-frames-body" class="hidden space-y-3 fx-fade-up">
                       <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-xs font-semibold text-ink">12 Bộ khung Mở bài – Chuyển ý – Kết bài chuẩn 9+</span>
-                        <span class="text-[11px] text-muted">Chạm chủ đề để xem khung câu</span>
+                        <span class="text-xs text-muted">Chạm chủ đề để xem khung câu</span>
                       </div>
                       <div id="v312-frames-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
                       <div id="v312-frames-content" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
@@ -775,7 +776,7 @@
                     </div>
                     <div id="v225-vault-list" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
                     <div class="pt-1.5 border-t border-slate-100 space-y-1.5">
-                      <div class="text-[11px] font-bold text-muted">Gợi ý 4 câu đắt chuẩn 9+ (bấm lưu vào tủ riêng):</div>
+                      <div class="text-xs font-bold text-muted">Gợi ý 4 câu đắt chuẩn 9+ (bấm lưu vào tủ riêng):</div>
                       <div id="v225-starter-quotes" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
                     </div>
                   </div>
@@ -784,7 +785,7 @@
                 <!-- 3. Từ điển 52 cặp từ đắt (hợp nhất) -->
                 <div id="word-dict-panel" class="hidden space-y-3">
                   <div class="flex items-center justify-between gap-2">
-                    <div class="text-[11px] text-muted">Chạm vào cụm từ đắt giá để chèn thẳng vào ô đang viết.</div>
+                    <div class="text-xs text-muted">Chạm vào cụm từ đắt giá để chèn thẳng vào ô đang viết.</div>
                     <button type="button" id="close-word-dict-btn" class="hidden text-xs font-medium text-muted hover:text-ink shrink-0">Đóng</button>
                   </div>
                   <input type="text" id="v372-wd-search" class="v372-search-input" placeholder="Tìm nhanh từ yếu hoặc cụm 9+ (có hoặc không dấu)..." />
@@ -795,7 +796,7 @@
                 <!-- 4. Kho Dẫn chứng 70+ -->
                 <div id="v372-ev-dock-panel" class="hidden space-y-3">
                   <div class="flex items-center justify-between gap-2">
-                    <div class="text-[11px] text-muted">Hợp nhất toàn bộ dẫn chứng chuẩn 9+ kèm câu chốt ý nghĩa — chạm 1 lần để chèn.</div>
+                    <div class="text-xs text-muted">Hợp nhất toàn bộ dẫn chứng chuẩn 9+ kèm câu chốt ý nghĩa — chạm 1 lần để chèn.</div>
                     <button type="button" id="close-ev-dock-btn" class="hidden text-xs font-medium text-muted hover:text-ink shrink-0">Đóng</button>
                   </div>
                   <input type="text" id="v372-ev-dock-search" class="v372-search-input" placeholder="Tìm nhanh tên nhân vật, chủ đề (vd: nghi luc, AI, ban sac, trung thuc)..." />
@@ -841,7 +842,7 @@
             <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <div id="builder-word-progress-bar" class="h-full bg-royal transition-all duration-300" style="width: 0%"></div>
             </div>
-            <div id="builder-word-milestone" class="text-[11px] font-medium text-muted">Bắt đầu từng ô nhỏ — đủ độ dài chuẩn hệ thống sẽ báo xanh nhé!</div>
+            <div id="builder-word-milestone" class="text-xs font-medium text-muted">Bắt đầu từng ô nhỏ — đủ độ dài chuẩn hệ thống sẽ báo xanh nhé!</div>
           </div>
 
           <!-- Live Quality Scanner Badges -->
@@ -856,7 +857,7 @@
             <summary class="cursor-pointer list-none px-4 py-3 flex flex-wrap items-center justify-between gap-2 select-none hover:bg-slate-100/60 transition-colors">
               <div class="min-w-0">
                 <div class="text-xs sm:text-sm font-bold text-ink">📋 Bảng tự chấm chuẩn Barem (0,25đ – 0,5đ · Dùng ngoại tuyến)</div>
-                <p class="text-[11px] text-muted">Tự rà từng tiêu chí giám khảo chấm ngay cả khi không có API key AI — chạm để tích điểm.</p>
+                <p class="text-xs text-muted">Tự rà từng tiêu chí giám khảo chấm ngay cả khi không có API key AI — chạm để tích điểm.</p>
               </div>
               <span id="v3913-rubric-score-pill" class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-xs font-bold text-chalk shrink-0">Tự chấm: 0.00 / 4.00đ</span>
             </summary>
@@ -864,7 +865,7 @@
               <div id="v3913-rubric-list" class="space-y-1.5"></div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/60 text-xs">
                 <span id="v3913-rubric-advice" class="text-muted">Tích vào những tiêu chí bài viết của con đã đạt để ước lượng điểm sát thực tế.</span>
-                <button type="button" id="v3913-rubric-reset-btn" class="text-[11px] font-semibold text-muted hover:text-crimson underline shrink-0">Bỏ chọn hết</button>
+                <button type="button" id="v3913-rubric-reset-btn" class="text-xs font-semibold text-muted hover:text-crimson underline shrink-0">Bỏ chọn hết</button>
               </div>
             </div>
           </details>
@@ -954,8 +955,8 @@
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="min-w-0 space-y-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span id="v391-sel-tag" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-royal">Ma trận 4+6</span>
-                <span id="v391-sel-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-muted">Chưa thi</span>
+                <span id="v391-sel-tag" class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-royal">Ma trận 4+6</span>
+                <span id="v391-sel-status" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-muted">Chưa thi</span>
               </div>
               <h4 id="v391-sel-title" class="font-serif text-base sm:text-lg font-bold text-ink leading-snug">Đề thi thử số 1</h4>
               <p id="v391-sel-desc" class="text-xs text-muted">Phòng thi khóa toàn bộ trợ lý, tự động lưu nháp từng giây và chia 4 chặng thời gian.</p>
@@ -963,7 +964,7 @@
           </div>
 
           <div class="space-y-2">
-            <div class="text-[11px] font-bold text-muted uppercase tracking-wide">1. Chọn thời lượng</div>
+            <div class="text-xs font-bold text-muted uppercase tracking-wide">1. Chọn thời lượng</div>
             <div id="v391-lobby-timer-modes" class="v391-config-grid">
               <button type="button" data-lobby-mins="120" class="v391-opt-btn is-active">Trọn đề 120p</button>
               <button type="button" data-lobby-mins="30" class="v391-opt-btn">Đọc hiểu 30p</button>
@@ -972,12 +973,12 @@
           </div>
 
           <div class="space-y-2">
-            <div class="text-[11px] font-bold text-muted uppercase tracking-wide">2. Hình thức làm bài</div>
+            <div class="text-xs font-bold text-muted uppercase tracking-wide">2. Hình thức làm bài</div>
             <div id="v391-lobby-input-modes" class="v391-mode-grid">
               <button type="button" data-input-mode="type" class="v391-opt-btn is-active">Gõ trực tiếp trên máy</button>
               <button type="button" data-input-mode="paper" class="v391-opt-btn">Viết giấy + Chụp chấm AI</button>
             </div>
-            <p id="v391-input-mode-hint" class="text-[11px] text-muted">Phù hợp khi làm trên máy tính hoặc luyện nhanh từng phần.</p>
+            <p id="v391-input-mode-hint" class="text-xs text-muted">Phù hợp khi làm trên máy tính hoặc luyện nhanh từng phần.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -1006,34 +1007,34 @@
           <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 select-none">
             <div>
               <div class="text-xs sm:text-sm font-bold text-ink">📚 Kho mở rộng: 10 Đề Luyện Chuyên Sâu phân mức (7.0 – 9.0+)</div>
-              <p class="text-[11px] text-muted mt-0.5">Lộ trình khuyên dùng: làm chắc 16 đề chuẩn ở trên, sau đó luyện thêm 10 đề phân mức (Tổng 26 đề thi thử).</p>
+              <p class="text-xs text-muted mt-0.5">Lộ trình khuyên dùng: làm chắc 16 đề chuẩn ở trên, sau đó luyện thêm 10 đề phân mức (Tổng 26 đề thi thử).</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-royal shrink-0">Mở 10 đề ▾</span>
+            <span class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-xs font-semibold text-royal shrink-0">Mở 10 đề ▾</span>
           </summary>
           <div class="mt-3.5 pt-3 border-t border-slate-100 space-y-3">
             <div class="space-y-1.5">
-              <div class="text-[11px] font-bold text-muted uppercase tracking-wide">Nhóm 1 · Khởi động (7.0 – 7.5đ)</div>
+              <div class="text-xs font-bold text-muted uppercase tracking-wide">Nhóm 1 · Khởi động (7.0 – 7.5đ)</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button type="button" data-open-legacy-exam="exam1" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 1 · Thơ 7 chữ</div><div class="text-[10px] text-muted mt-0.5">Đọc hiểu + Bài NLXH</div></button>
-                <button type="button" data-open-legacy-exam="exam2" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 2 · Truyện ngắn</div><div class="text-[10px] text-muted mt-0.5">Đọc hiểu + Bài NLVH</div></button>
-                <button type="button" data-open-legacy-exam="exam3" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 3 · Văn bản thông tin</div><div class="text-[10px] text-muted mt-0.5">Bảng so sánh + Bài NLXH</div></button>
+                <button type="button" data-open-legacy-exam="exam1" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 1 · Thơ 7 chữ</div><div class="text-xs text-muted mt-0.5">Đọc hiểu + Bài NLXH</div></button>
+                <button type="button" data-open-legacy-exam="exam2" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 2 · Truyện ngắn</div><div class="text-xs text-muted mt-0.5">Đọc hiểu + Bài NLVH</div></button>
+                <button type="button" data-open-legacy-exam="exam3" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 3 · Văn bản thông tin</div><div class="text-xs text-muted mt-0.5">Bảng so sánh + Bài NLXH</div></button>
               </div>
             </div>
             <div class="space-y-1.5">
-              <div class="text-[11px] font-bold text-muted uppercase tracking-wide">Nhóm 2 · Chuẩn Sở (8.0 – 8.5đ)</div>
+              <div class="text-xs font-bold text-muted uppercase tracking-wide">Nhóm 2 · Chuẩn Sở (8.0 – 8.5đ)</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button type="button" data-open-legacy-exam="exam4" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 4 · Thơ tự do + Giải quyết vấn đề</div><div class="text-[10px] text-muted mt-0.5">Đoạn NLVH 2đ + Bài NLXH 4đ</div></button>
-                <button type="button" data-open-legacy-exam="exam5" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 5 · Truyện ngắn gia đình</div><div class="text-[10px] text-muted mt-0.5">Đoạn NLXH 2đ + Phân tích tâm lý 4đ</div></button>
-                <button type="button" data-open-legacy-exam="exam6" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 6 · Văn bản thông tin (Biểu đồ)</div><div class="text-[10px] text-muted mt-0.5">Giấc ngủ học đường + NLXH</div></button>
-                <button type="button" data-open-legacy-exam="exam7" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 7 · Thơ Lục bát + Bản sắc</div><div class="text-[10px] text-muted mt-0.5">Đoạn NLVH 2đ + Bài NLXH 4đ</div></button>
+                <button type="button" data-open-legacy-exam="exam4" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 4 · Thơ tự do + Giải quyết vấn đề</div><div class="text-xs text-muted mt-0.5">Đoạn NLVH 2đ + Bài NLXH 4đ</div></button>
+                <button type="button" data-open-legacy-exam="exam5" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 5 · Truyện ngắn gia đình</div><div class="text-xs text-muted mt-0.5">Đoạn NLXH 2đ + Phân tích tâm lý 4đ</div></button>
+                <button type="button" data-open-legacy-exam="exam6" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 6 · Văn bản thông tin (Biểu đồ)</div><div class="text-xs text-muted mt-0.5">Giấc ngủ học đường + NLXH</div></button>
+                <button type="button" data-open-legacy-exam="exam7" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-slate-200 bg-paper hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 7 · Thơ Lục bát + Bản sắc</div><div class="text-xs text-muted mt-0.5">Đoạn NLVH 2đ + Bài NLXH 4đ</div></button>
               </div>
             </div>
             <div class="space-y-1.5">
-              <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wide">Nhóm 3 · Phân loại chinh phục 9.0+</div>
+              <div class="text-xs font-bold text-amber-800 uppercase tracking-wide">Nhóm 3 · Phân loại chinh phục 9.0+</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button type="button" data-open-legacy-exam="exam8" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 8 · Truyện truyền kỳ</div><div class="text-[10px] text-muted mt-0.5">Chữ tín + Kỳ ảo &amp; Nhân đạo</div></button>
-                <button type="button" data-open-legacy-exam="exam9" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 9 · Trích đoạn Kịch</div><div class="text-[10px] text-muted mt-0.5">Phản biện + Xung đột kịch</div></button>
-                <button type="button" data-open-legacy-exam="exam10" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 10 · Tổng lực chuẩn Sở</div><div class="text-[10px] text-muted mt-0.5">So sánh hình ảnh + Công dân số</div></button>
+                <button type="button" data-open-legacy-exam="exam8" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 8 · Truyện truyền kỳ</div><div class="text-xs text-muted mt-0.5">Chữ tín + Kỳ ảo &amp; Nhân đạo</div></button>
+                <button type="button" data-open-legacy-exam="exam9" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 9 · Trích đoạn Kịch</div><div class="text-xs text-muted mt-0.5">Phản biện + Xung đột kịch</div></button>
+                <button type="button" data-open-legacy-exam="exam10" class="v3913-legacy-exam-btn text-left p-2.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:border-royal transition-colors"><div class="text-xs font-bold text-ink">Đề 10 · Tổng lực chuẩn Sở</div><div class="text-xs text-muted mt-0.5">So sánh hình ảnh + Công dân số</div></button>
               </div>
             </div>
           </div>
@@ -1048,10 +1049,10 @@
         <!-- Top Status Strip (v30.1 locked 1-line mobile-safe header) -->
         <div class="flex flex-nowrap items-center justify-between gap-1.5 min-w-0">
           <div class="flex flex-nowrap items-center gap-1.5 min-w-0">
-            <span id="v21-station-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-bold text-royal whitespace-nowrap shrink-0">🚆 Ga 1</span>
-            <span id="v21-mood-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[11px] font-semibold text-chalk whitespace-nowrap truncate">🦉 Sẵn sàng</span>
+            <span id="v21-station-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-royal whitespace-nowrap shrink-0">🚆 Ga 1</span>
+            <span id="v21-mood-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-xs font-semibold text-chalk whitespace-nowrap truncate">🦉 Sẵn sàng</span>
           </div>
-          <span id="v21-hero-stars" class="text-[11px] sm:text-xs font-bold text-amber-800 whitespace-nowrap shrink-0">⭐ 0 · 🔥 0</span>
+          <span id="v21-hero-stars" class="text-xs sm:text-xs font-bold text-amber-800 whitespace-nowrap shrink-0">⭐ 0 · 🔥 0</span>
         </div>
 
         <!-- Panoramic Train Cabin Stage (320x185 — full-width diorama!) -->
@@ -1069,7 +1070,7 @@
                 </div>
                 <div id="v384-bubble-text" class="v384-bubble-text">Chạm vào Cú Mực để nhận lời nhắn mới nhé!</div>
                 <div class="v384-bubble-actions">
-                  <span id="v384-bubble-counter" class="text-[10px] font-semibold text-muted">Câu 1/80</span>
+                  <span id="v384-bubble-counter" class="text-xs font-semibold text-muted">Câu 1/80</span>
                   <button type="button" id="v384-bubble-next" class="v384-bubble-next-btn">↻ Đổi lời</button>
                 </div>
                 <div class="v384-bubble-progress-track"><div id="v384-bubble-progress-bar" class="v384-bubble-progress-bar"></div></div>
@@ -1078,10 +1079,10 @@
           </div>
           <!-- v30.0 Floating Glass Dock: 1 hàng 4 cột đều nhau không rớt dòng trên iPhone -->
           <div id="v290-cabin-glass-dock" class="rounded-2xl p-1.5 grid grid-cols-4 gap-1.5">
-            <button type="button" id="v235-scene-pill" title="Chạm để chuyển chế độ phong cảnh (Tự động theo giờ · Trộn cảnh đồng bộ · Giữ 1 cảnh)" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-900 hover:opacity-90 truncate">🕒 Tự động</button>
-            <button type="button" id="v271-weather-pill" title="Chạm để đổi thời tiết ngoài cửa sổ (Trong lành · Mưa lofi · Tuyết đêm · Đom đóm)" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-[11px] font-semibold text-sky-900 hover:opacity-90 truncate">🌤️ Trong lành</button>
-            <button type="button" id="v280-motion-pill" title="Chạm để bật/tắt hiệu ứng tàu chạy ngoài cửa sổ" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-900 hover:opacity-90 truncate">🚂 Tàu chạy</button>
-            <button type="button" id="v283-chill-open-btn" title="Mở Góc Chill toàn màn hình không áp lực thời gian" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px] font-semibold text-indigo-900 hover:opacity-90 truncate">🌙 Chill</button>
+            <button type="button" id="v235-scene-pill" title="Chạm để chuyển chế độ phong cảnh (Tự động theo giờ · Trộn cảnh đồng bộ · Giữ 1 cảnh)" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 hover:opacity-90 truncate">🕒 Tự động</button>
+            <button type="button" id="v271-weather-pill" title="Chạm để đổi thời tiết ngoài cửa sổ (Trong lành · Mưa lofi · Tuyết đêm · Đom đóm)" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-900 hover:opacity-90 truncate">🌤️ Trong lành</button>
+            <button type="button" id="v280-motion-pill" title="Chạm để bật/tắt hiệu ứng tàu chạy ngoài cửa sổ" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900 hover:opacity-90 truncate">🚂 Tàu chạy</button>
+            <button type="button" id="v283-chill-open-btn" title="Mở Góc Chill toàn màn hình không áp lực thời gian" class="inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-900 hover:opacity-90 truncate">🌙 Chill</button>
           </div>
           <!-- v38.3 Bảng điều khiển Cú Mực 2.0 đồng bộ 2x2 (Sổ Tay Nhà Ga) -->
           <div class="v383-owl-hub-grid">
@@ -1102,7 +1103,7 @@
                   <span class="v383-hub-dot bg-blue-600" aria-hidden="true"></span>
                   <span class="truncate">Cuối tuần</span>
                 </span>
-                <span class="text-[10px] font-bold text-blue-700 dark:text-blue-300 shrink-0">T7–CN</span>
+                <span class="text-xs font-bold text-blue-700 dark:text-blue-300 shrink-0">T7–CN</span>
               </span>
               <span id="v382-hero-status-badge" class="v383-hub-tile-sub">0/4 bưu thiếp</span>
             </button>
@@ -1113,7 +1114,7 @@
                   <span class="v383-hub-dot bg-rose-600" aria-hidden="true"></span>
                   <span class="truncate">Bưu tá Cú</span>
                 </span>
-                <span id="v380-postbox-unread-badge" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold leading-none shrink-0">1</span>
+                <span id="v380-postbox-unread-badge" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold leading-none shrink-0">1</span>
               </span>
               <span class="v383-hub-tile-sub">12 thư tay · 12 tem</span>
             </button>
@@ -1124,7 +1125,7 @@
                   <span class="v383-hub-dot bg-emerald-500" aria-hidden="true"></span>
                   <span class="truncate">Tâm trạng</span>
                 </span>
-                <span class="text-[10px] font-semibold text-muted shrink-0">Đổi</span>
+                <span class="text-xs font-semibold text-muted shrink-0">Đổi</span>
               </span>
               <span id="v380-owl-mood-label" class="v383-hub-tile-sub">Check-in hôm nay</span>
             </button>
@@ -1132,7 +1133,7 @@
           <!-- v39.33: Dải chạm nhanh đồ vật & lối tắt tinh tế 1 hàng -->
           <div class="v3933-quick-row">
             <div class="flex items-center gap-1.5 min-w-0 overflow-x-auto v300-no-scrollbar">
-              <span class="text-[11px] font-medium text-muted shrink-0">✨ Chạm Cú &amp; đồ vật</span>
+              <span class="text-xs font-medium text-muted shrink-0">✨ Chạm Cú &amp; đồ vật</span>
               <div id="v236-cabin-quickbar" class="flex items-center gap-1 shrink-0"></div>
             </div>
             <div class="v3933-quick-shortcuts">
@@ -1146,7 +1147,7 @@
         <details id="v385-owl-tools-drawer">
           <summary class="flex items-center justify-between gap-2 select-none">
             <span class="text-xs font-bold text-ink">Hỏi Cú AI · Trạm Nhạc Studio · Cấp độ Cú</span>
-            <span class="text-[11px] font-semibold text-royal shrink-0">Mở rộng <span class="v385-drawer-chev">▾</span></span>
+            <span class="text-xs font-semibold text-royal shrink-0">Mở rộng <span class="v385-drawer-chev">▾</span></span>
           </summary>
           <div class="pt-3 space-y-3">
 <!-- Tầng 2 (v30.0): Thẻ Bong Bóng Thoại Cú Mực Độc Lập — Chữ To, Rõ, Dễ Đọc Trên Điện Thoại -->
@@ -1166,13 +1167,13 @@
           <!-- v32.2: Phản hồi thông minh của Cú Mực theo thành tích thực tế -->
           <div id="v322-owl-context-strip" class="hidden px-3 py-2 rounded-xl items-center justify-between gap-2">
             <div id="v322-owl-context-text" class="text-xs font-medium text-ink leading-snug min-w-0">🦉 Cú Mực đang theo dõi hành trình vào 10 của bạn...</div>
-            <button type="button" id="v322-owl-context-next" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/85 border border-amber-300/80 text-[11px] font-bold text-amber-900 hover:bg-white transition-colors whitespace-nowrap">💬 Đổi lời</button>
+            <button type="button" id="v322-owl-context-next" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/85 border border-amber-300/80 text-xs font-bold text-amber-900 hover:bg-white transition-colors whitespace-nowrap">💬 Đổi lời</button>
           </div>
           <!-- v32.0: Ngăn mở gọn Hỏi Cú Mực AI & 5 Mẹo nhanh 1 chạm -->
           <details id="v320-owl-ai-drawer">
             <summary class="flex items-center justify-between gap-2 select-none">
               <span class="text-xs font-bold text-ink">🤖 Hỏi Cú Mực AI · Mẹo 9+ · Từ đắt · Đố 10s</span>
-              <span class="v320-chev text-[11px] font-semibold text-royal shrink-0">Mở nhanh ▾</span>
+              <span class="v320-chev text-xs font-semibold text-royal shrink-0">Mở nhanh ▾</span>
             </summary>
             <div class="pt-2.5 mt-2 border-t border-slate-200/70 space-y-2.5">
               <div class="space-y-2">
@@ -1212,12 +1213,12 @@
               <div class="flex items-center gap-2 min-w-0">
                 <button type="button" id="v301-bgm-toggle" class="shrink-0 w-8 h-8 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center shadow-sm hover:opacity-95" aria-label="Phát hoặc tạm dừng nhạc học bài"><svg class="w-3.5 h-3.5 translate-x-[0.5px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="min-w-0">
-                  <div class="text-[11px] font-bold text-ink truncate" id="v301-bgm-title">🌧️ Mưa Đêm Toa Tàu · Studio Lofi Piano</div>
-                  <div class="text-[10px] text-muted truncate" id="v301-bgm-status">6 bài Studio + 1 bài Lo-fi Chill · Chạm để nghe</div>
+                  <div class="text-xs font-bold text-ink truncate" id="v301-bgm-title">🌧️ Mưa Đêm Toa Tàu · Studio Lofi Piano</div>
+                  <div class="text-xs text-muted truncate" id="v301-bgm-status">6 bài Studio + 1 bài Lo-fi Chill · Chạm để nghe</div>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="v301-bgm-loop" title="Đổi chế độ lặp: Vòng 7 bài / Lặp 1 bài" class="px-2 py-1 rounded-lg bg-white/80 border border-indigo-200 text-[10px] font-bold text-indigo-900 whitespace-nowrap">🔁 Vòng 7 bài</button>
+                <button type="button" id="v301-bgm-loop" title="Đổi chế độ lặp: Vòng 7 bài / Lặp 1 bài" class="px-2 py-1 rounded-lg bg-white/80 border border-indigo-200 text-xs font-bold text-indigo-900 whitespace-nowrap">🔁 Vòng 7 bài</button>
               </div>
             </div>
             <div class="flex items-center justify-between gap-1.5">
@@ -1231,7 +1232,7 @@
                 <button type="button" data-bgm-idx="6" title="Lo-fi Chill Tổng Hợp · Nhạc nền êm dịu" aria-label="Lo-fi Chill Tổng Hợp" class="v301-track-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></button>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <span class="text-[11px] leading-none" aria-hidden="true">🔊</span>
+                <span class="text-xs leading-none" aria-hidden="true">🔊</span>
                 <input type="range" id="v301-bgm-vol" min="10" max="100" value="60" aria-label="Âm lượng nhạc học bài" class="w-14 sm:w-20 accent-indigo-600 cursor-pointer" />
               </div>
             </div>
@@ -1242,30 +1243,30 @@
         <details class="rounded-xl border border-slate-200/80 bg-paper/70 px-3 py-2">
           <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-semibold text-ink select-none">
             <span>Chỉ số Cú Mực (Cấp độ · Năng lượng · Niềm vui)</span>
-            <span class="text-[11px] text-royal font-medium">Xem ▾</span>
+            <span class="text-xs text-royal font-medium">Xem ▾</span>
           </summary>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
         <!-- v25.0: Thanh tiến hóa 3 cấp Cú Mực (Fixed zero overlap on small mobile!) -->
         <div id="v235-tier-strip" class="px-3 py-2.5 rounded-xl bg-paper border border-slate-200/80 space-y-2">
           <div class="flex flex-nowrap items-center justify-between gap-2">
-            <span id="v235-tier-badge" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900 whitespace-nowrap">🌱 Cú Tập Sự · Cấp 1/3</span>
-            <span id="v235-tier-pct" class="shrink-0 text-[11px] font-bold text-ink tabular-nums whitespace-nowrap">0/80⭐</span>
+            <span id="v235-tier-badge" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 whitespace-nowrap">🌱 Cú Tập Sự · Cấp 1/3</span>
+            <span id="v235-tier-pct" class="shrink-0 text-xs font-bold text-ink tabular-nums whitespace-nowrap">0/80⭐</span>
           </div>
           <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
             <div id="v235-tier-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 10%"></div>
           </div>
-          <div id="v235-tier-hint" class="text-[11px] text-muted leading-snug">Tích thêm sao để mở áo choàng Học Giả!</div>
+          <div id="v235-tier-hint" class="text-xs text-muted leading-snug">Tích thêm sao để mở áo choàng Học Giả!</div>
         </div>
 
         <!-- v26.3 Chặng D: Chỉ số Năng lượng & Niềm vui (không trừ điểm, chỉ tăng khi học & tương tác) -->
         <div id="v263-mood-strip" class="px-3 py-2.5 rounded-xl bg-paper border border-slate-200/80 space-y-2">
           <div class="flex flex-nowrap items-center justify-between gap-1.5">
-            <span class="text-[11px] font-bold text-ink truncate">✨ Tâm trạng Cú Mực</span>
-            <span id="v263-excited-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[10px] font-bold text-amber-900 whitespace-nowrap shrink-0">✨ Hưng phấn 100%</span>
+            <span class="text-xs font-bold text-ink truncate">✨ Tâm trạng Cú Mực</span>
+            <span id="v263-excited-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 whitespace-nowrap shrink-0">✨ Hưng phấn 100%</span>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div class="space-y-1">
-              <div class="flex items-center justify-between text-[11px]">
+              <div class="flex items-center justify-between text-xs">
                 <span class="font-semibold text-ink">⚡ Năng lượng</span>
                 <span id="v263-energy-val" class="font-bold text-teal-700 tabular-nums">40%</span>
               </div>
@@ -1274,7 +1275,7 @@
               </div>
             </div>
             <div class="space-y-1">
-              <div class="flex items-center justify-between text-[11px]">
+              <div class="flex items-center justify-between text-xs">
                 <span class="font-semibold text-ink">💛 Niềm vui</span>
                 <span id="v263-joy-val" class="font-bold text-amber-700 tabular-nums">45%</span>
               </div>
@@ -1283,7 +1284,7 @@
               </div>
             </div>
           </div>
-          <div id="v263-mood-hint" class="text-[11px] text-muted leading-snug">Học thêm 1 bài nhỏ hoặc chạm Cú Mực / đồ trong toa để Cú Hưng phấn ✨</div>
+          <div id="v263-mood-hint" class="text-xs text-muted leading-snug">Học thêm 1 bài nhỏ hoặc chạm Cú Mực / đồ trong toa để Cú Hưng phấn ✨</div>
         </div>
         </div>
         </details>
@@ -1329,7 +1330,7 @@
         <div id="v24-daily-quests-box" class="p-3 rounded-xl bg-paper border border-slate-200 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs font-bold text-ink">🎁 Rương 3 Nhiệm vụ hôm nay <span id="v24-quest-count" class="text-royal">(0/3)</span></div>
-            <button type="button" id="v24-claim-chest-btn" disabled class="px-3 py-1 rounded-lg bg-slate-200 text-muted text-[11px] font-bold transition-all disabled:opacity-70">🔒 Đủ 3/3 mở +10⭐</button>
+            <button type="button" id="v24-claim-chest-btn" disabled class="px-3 py-1 rounded-lg bg-slate-200 text-muted text-xs font-bold transition-all disabled:opacity-70">🔒 Đủ 3/3 mở +10⭐</button>
           </div>
           <div id="v24-quest-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5"></div>
         </div>
@@ -1338,7 +1339,7 @@
         <div id="v314-weekly-quest" class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="space-y-1">
               <div class="text-xs font-bold text-amber-900">🏆 Nhiệm vụ Tuần (+15⭐ thưởng tuần)</div>
-              <div id="v314-wq-items" class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-ink"></div>
+              <div id="v314-wq-items" class="flex flex-wrap gap-1.5 text-xs font-semibold text-ink"></div>
             </div>
             <button type="button" id="v314-wq-claim-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600 disabled:opacity-50" disabled>Chưa đủ mục tiêu</button>
           </div>
@@ -1346,50 +1347,50 @@
         <!-- v24.0 Đợt 3B: Thanh truy cập nhanh Kho Ôn câu từng sai -->
         <div id="v24-review-bar" class="px-3 py-2 rounded-xl bg-paper border border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-ink font-medium" id="v24-review-summary">✅ Chưa có câu sai nào cần ôn — phản xạ đang rất chắc!</div>
-          <button type="button" id="v24-open-review-btn" class="px-3 py-1 rounded-lg bg-royal text-white text-[11px] font-bold hover:opacity-90 transition-opacity">🔁 Ôn câu từng sai</button>
+          <button type="button" id="v24-open-review-btn" class="px-3 py-1 rounded-lg bg-royal text-white text-xs font-bold hover:opacity-90 transition-opacity">🔁 Ôn câu từng sai</button>
         </div>
 
         <!-- v32.1: Gợi ý trò chơi hôm nay theo điểm yếu thực tế -->
         <div id="v321-smart-game-tip" class="px-3 py-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2">
           <div id="v321-smart-tip-text" class="text-xs font-medium text-ink min-w-0">🎯 Gợi ý hôm nay: Khởi động 1 vòng 60 giây để mở nhịp học thật nhẹ nhàng!</div>
-          <button type="button" id="v321-smart-tip-go" class="shrink-0 px-3 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold hover:bg-indigo-700 transition-colors">Chơi ngay</button>
+          <button type="button" id="v321-smart-tip-go" class="shrink-0 px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition-colors">Chơi ngay</button>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           <button type="button" id="v22-open-blitz-btn" class="v22-game-tile text-left p-3.5 rounded-xl bg-paper border border-slate-200 hover:border-royal/50 space-y-1">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-ink">⚡ Đấu trường 60s</span>
-              <span class="text-[11px] font-bold text-amber-800">+8⭐</span>
+              <span class="text-xs font-bold text-amber-800">+8⭐</span>
             </div>
             <p class="text-xs text-muted leading-snug">96 câu · 4 gói chuyên đề &amp; giải thích ngay khi sai.</p>
-            <div id="v22-blitz-best-lbl" class="text-[11px] font-semibold text-royal">Kỷ lục: Chưa chơi</div>
+            <div id="v22-blitz-best-lbl" class="text-xs font-semibold text-royal">Kỷ lục: Chưa chơi</div>
           </button>
 
           <button type="button" id="v22-open-puzzle-btn" class="v22-game-tile text-left p-3.5 rounded-xl bg-paper border border-slate-200 hover:border-chalk/50 space-y-1">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-ink">🧩 Xếp hình 200 chữ</span>
-              <span class="text-[11px] font-bold text-amber-800">+6⭐/đoạn</span>
+              <span class="text-xs font-bold text-amber-800">+6⭐/đoạn</span>
             </div>
             <p class="text-xs text-muted leading-snug">16 đoạn (NLXH &amp; NLVH) · Có chế độ 9+ lọc câu nhiễu.</p>
-            <div id="v22-puzzle-progress-lbl" class="text-[11px] font-semibold text-chalk">Đã ghép: 0/4 đoạn</div>
+            <div id="v22-puzzle-progress-lbl" class="text-xs font-semibold text-chalk">Đã ghép: 0/4 đoạn</div>
           </button>
 
           <button type="button" id="v22-open-upgrade-btn" class="v22-game-tile text-left p-3.5 rounded-xl bg-paper border border-slate-200 hover:border-royal/50 space-y-1">
             <div class="flex items-center justify-between gap-1">
               <span class="text-sm font-bold text-ink">✨ Nâng cấp 5→9đ</span>
-              <span class="text-[11px] font-bold text-amber-800">+6⭐</span>
+              <span class="text-xs font-bold text-amber-800">+6⭐</span>
             </div>
             <p class="text-xs text-muted leading-snug">30 tình huống · 5 kỹ năng viết + mẹo ăn điểm 9+.</p>
-            <div id="v22-upgrade-progress-lbl" class="text-[11px] font-semibold text-royal">Đã luyện: 0/8 câu</div>
+            <div id="v22-upgrade-progress-lbl" class="text-xs font-semibold text-royal">Đã luyện: 0/8 câu</div>
           </button>
 
           <button type="button" id="v22-open-shield-btn" class="v22-game-tile text-left p-3.5 rounded-xl bg-paper border border-slate-200 hover:border-amber-400 space-y-1">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-ink">🛡️ Khiên giữ chuỗi</span>
-              <span class="text-[11px] font-bold text-amber-800">20⭐</span>
+              <span class="text-xs font-bold text-amber-800">20⭐</span>
             </div>
             <p class="text-xs text-muted leading-snug">Tự động bảo vệ chuỗi ngày học nếu lỡ bận nghỉ 1 hôm.</p>
-            <div id="v22-shield-status-lbl" class="text-[11px] font-semibold text-royal">Đang có: 0 / 3 khiên</div>
+            <div id="v22-shield-status-lbl" class="text-xs font-semibold text-royal">Đang có: 0 / 3 khiên</div>
           </button>
         </div>
 
@@ -1399,21 +1400,21 @@
           <div class="space-y-0.5">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-xs font-bold text-ink">🩺 Bắt bệnh câu văn 30 giây (24 câu thực chiến)</span>
-              <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold">Mới · +6⭐/ngày</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">Mới · +6⭐/ngày</span>
             </div>
             <p class="text-xs text-muted">Tìm đúng lỗi hay mất điểm oan (văn nói, thiếu chủ–vị, kể xuôi, thiếu vế BPTT) &amp; lấy câu 9+ chuẩn.</p>
           </div>
-          <div id="v282-doctor-progress-lbl" class="text-[11px] font-bold text-royal shrink-0">Đã chữa: 0/24 câu →</div>
+          <div id="v282-doctor-progress-lbl" class="text-xs font-bold text-royal shrink-0">Đã chữa: 0/24 câu →</div>
         </button>
           <button type="button" id="v321-open-order-btn" class="v22-game-tile w-full text-left p-3.5 rounded-2xl bg-paper border border-slate-200 hover:border-indigo-500 transition-all flex flex-col justify-between gap-1.5">
             <div class="space-y-0.5">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="text-sm font-bold text-ink">🧩 Xếp Mạch Lập Luận 60s</span>
-                <span class="text-[11px] font-bold text-amber-800 shrink-0">+6⭐/ngày</span>
+                <span class="text-xs font-bold text-amber-800 shrink-0">+6⭐/ngày</span>
               </div>
               <p class="text-xs text-muted leading-snug">20 đề NLXH &amp; NLVH · Chạm đúng thứ tự 4 bước lập luận.</p>
             </div>
-            <div id="v321-order-tile-lbl" class="text-[11px] font-semibold text-indigo-700">Đã xếp: 0/20 đề</div>
+            <div id="v321-order-tile-lbl" class="text-xs font-semibold text-indigo-700">Đã xếp: 0/20 đề</div>
           </button>
         </div>
 
@@ -1422,7 +1423,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-royal">⚡ ĐẤU TRƯỜNG 60 GIÂY</span>
-              <span id="v22-blitz-combo" class="hidden px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800">🔥 Combo x2</span>
+              <span id="v22-blitz-combo" class="hidden px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">🔥 Combo x2</span>
             </div>
             <div class="flex items-center gap-3 text-xs font-bold">
               <span id="v22-blitz-score" class="text-chalk">Điểm: 0</span>
@@ -1499,7 +1500,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-xs font-bold text-ink">🩺 Phòng khám Câu văn 9+ (Chữa đúng 3 câu/ngày nhận +6⭐)</div>
-              <p class="text-[11px] text-muted">Đọc câu văn học sinh hay viết sai rồi chọn đúng "bệnh" để nhận bản sửa 9+.</p>
+              <p class="text-xs text-muted">Đọc câu văn học sinh hay viết sai rồi chọn đúng "bệnh" để nhận bản sửa 9+.</p>
             </div>
             <button type="button" id="v282-doctor-close" class="px-2.5 py-1 rounded-lg bg-notebook text-xs font-semibold text-muted hover:text-ink">Đóng</button>
           </div>
@@ -1566,7 +1567,7 @@
             <span class="flex items-center gap-2 min-w-0">
               <span aria-hidden="true">📮</span>
               <span class="truncate">Album 28 Bưu thiếp Văn học</span>
-              <span class="text-[11px] font-medium opacity-75 hidden sm:inline">· 24 tranh SVG + 4 màu nước</span>
+              <span class="text-xs font-medium opacity-75 hidden sm:inline">· 24 tranh SVG + 4 màu nước</span>
             </span>
             <span class="tv-drawer-chevron" aria-hidden="true">▼</span>
           </summary>
@@ -1602,12 +1603,18 @@
       <!-- SUB-TAB 2: PHÒNG TOA TÀU & TỦ PHỤ KIỆN -->
       <div id="v26-owl-pane-room" class="v26-owl-pane hidden space-y-4 fx-fade-up">
         <!-- v26.1 Chặng B: 3 Chủ đề Nội thất Toa Tàu -->
-        <details id="v3915-drawer-cabin-theme" class="tv-mobile-drawer">
+        <details id="v40-owl-decor-hub" class="v40-decor-hub rounded-2xl border border-slate-200 bg-white/90 overflow-hidden">
+  <summary class="v40-decor-hub-summary flex items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none font-semibold text-sm text-ink">
+    <span class="flex items-center gap-2"><span>🎨</span><span>Trang trí &amp; Tùy chỉnh toa tàu (5 mục)</span></span>
+    <span class="text-xs font-medium text-muted v40-decor-hub-hint">Mở rộng ▾</span>
+  </summary>
+  <div class="v40-decor-hub-body p-3 pt-1 space-y-2.5 border-t border-slate-100">
+<details id="v3915-drawer-cabin-theme" class="tv-mobile-drawer">
           <summary class="tv-mobile-drawer-summary">
             <span class="flex items-center gap-2 min-w-0">
               <span aria-hidden="true">🚃</span>
               <span class="truncate">Chủ đề Nội thất Toa Tàu</span>
-              <span class="text-[11px] font-medium opacity-75 hidden sm:inline">· 6 phong cách không gian</span>
+              <span class="text-xs font-medium opacity-75 hidden sm:inline">· 6 phong cách không gian</span>
             </span>
             <span class="tv-drawer-chevron" aria-hidden="true">▼</span>
           </summary>
@@ -1618,7 +1625,7 @@
               <div class="text-sm font-bold text-ink">🎨 Nội thất Toa Tàu Cú Mực (6 chủ đề)</div>
               <p class="text-xs text-muted">Đổi toàn bộ không gian toa tàu, hiệu ứng cửa sổ &amp; ánh sáng bàn học (áp dụng cả Study With Me).</p>
             </div>
-            <span id="v261-cabin-theme-badge" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-ink shrink-0">Đang dùng: Toa Gỗ Cổ Điển</span>
+            <span id="v261-cabin-theme-badge" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-xs font-semibold text-ink shrink-0">Đang dùng: Toa Gỗ Cổ Điển</span>
           </div>
           <div id="v261-cabin-themes-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
         </div>
@@ -1631,7 +1638,7 @@
             <span class="flex items-center gap-2 min-w-0">
               <span aria-hidden="true">🦉</span>
               <span class="truncate">Bộ màu lông Cú Mực</span>
-              <span class="text-[11px] font-medium opacity-75 hidden sm:inline">· 4 bộ màu mở theo Xu</span>
+              <span class="text-xs font-medium opacity-75 hidden sm:inline">· 4 bộ màu mở theo Xu</span>
             </span>
             <span class="tv-drawer-chevron" aria-hidden="true">▼</span>
           </summary>
@@ -1642,7 +1649,7 @@
               <div class="text-sm font-bold text-ink">🦉 Bộ màu lông Cú Mực (4 phiên bản)</div>
               <p class="text-xs text-muted">Đổi diện mạo Cú Mực đồng bộ trên màn hình chính, Study With Me &amp; Thẻ Check-in.</p>
             </div>
-            <span id="v280-owl-skin-badge" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-ink shrink-0">Đang dùng: 🦉 Cổ Điển</span>
+            <span id="v280-owl-skin-badge" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-xs font-semibold text-ink shrink-0">Đang dùng: 🦉 Cổ Điển</span>
           </div>
           <div id="v280-owl-skins-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
         </div>
@@ -1657,7 +1664,7 @@
               <p class="text-[11.5px] text-muted">Dùng <strong>Xu Toa Tàu (🪙)</strong> mở 18 phong cảnh, 6 đĩa nhạc Studio &amp; 16 đồ trang trí — <em>không giảm Sao Hạng (⭐)</em>.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span id="v26-room-owned-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-ink">Đã mở: 3/40</span>
+              <span id="v26-room-owned-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-xs font-semibold text-ink">Đã mở: 3/40</span>
               <span id="v21-wardrobe-avail" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">Đang có: 0🪙</span>
             </div>
           </div>
@@ -1725,12 +1732,15 @@
         
 
         <!-- v27.3 Đợt 4: Ghim Mục tiêu tuần & Nhật ký hành trình cùng Cú -->
-        <details id="v3915-drawer-weekly-goal" class="tv-mobile-drawer">
+        
+  </div>
+</details>
+<details id="v3915-drawer-weekly-goal" class="tv-mobile-drawer">
           <summary class="tv-mobile-drawer-summary">
             <span class="flex items-center gap-2 min-w-0">
               <span aria-hidden="true">📌</span>
               <span class="truncate">Ghim Mục tiêu tuần & Nhật ký</span>
-              <span class="text-[11px] font-medium opacity-75 hidden sm:inline">· Theo dõi lời hứa học tập</span>
+              <span class="text-xs font-medium opacity-75 hidden sm:inline">· Theo dõi lời hứa học tập</span>
             </span>
             <span class="tv-drawer-chevron" aria-hidden="true">▼</span>
           </summary>
@@ -1741,12 +1751,12 @@
               <div class="text-sm font-bold text-ink">💌 Ghim Mục tiêu tuần lên Toa Tàu</div>
               <p class="text-xs text-muted">Tự đặt 1 mục tiêu nhỏ cho tuần này — Cú Mực sẽ ghi nhớ trên Khung ảnh 9+ và ăn mừng cùng bạn khi hoàn thành.</p>
             </div>
-            <span id="v273-goal-count-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-ink shrink-0">Đã hoàn thành: 0</span>
+            <span id="v273-goal-count-pill" class="px-2.5 py-1 rounded-full bg-paper border border-slate-200 text-xs font-semibold text-ink shrink-0">Đã hoàn thành: 0</span>
           </div>
 
           <div id="v273-goal-pinned-box" class="hidden p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="min-w-0 space-y-0.5">
-              <div class="text-[11px] font-bold text-amber-900">📌 Mục tiêu tuần đang ghim:</div>
+              <div class="text-xs font-bold text-amber-900">📌 Mục tiêu tuần đang ghim:</div>
               <div id="v273-goal-pinned-text" class="text-xs sm:text-sm font-semibold text-ink leading-snug"></div>
             </div>
             <button type="button" id="v273-goal-done-btn" class="shrink-0 px-3 py-1.5 rounded-lg bg-chalk text-white text-xs font-bold hover:opacity-95 transition-opacity">✅ Đã hoàn thành!</button>
@@ -1794,7 +1804,7 @@
               <div class="w-40 sm:w-52 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                 <div id="mot-rank-bar" class="h-full bg-royal transition-all duration-500" style="width: 5%"></div>
               </div>
-              <span id="mot-rank-next" class="text-[11px] text-muted">Còn 50⭐ lên Vững nền</span>
+              <span id="mot-rank-next" class="text-xs text-muted">Còn 50⭐ lên Vững nền</span>
             </div>
           </div>
 
@@ -1807,7 +1817,7 @@
             </button>
             <button type="button" id="mot-badges-toggle-btn" class="v3933-mot-btn relative">
               <span>🏅</span><span>Huy hiệu</span>
-              <span id="mot-box-dot" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-bold">1</span>
+              <span id="mot-box-dot" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-xs font-bold">1</span>
             </button>
             <button type="button" id="mot-themes-toggle-btn" class="v3933-mot-btn">
               <span>🎨</span><span>Giao diện</span>
@@ -1822,7 +1832,7 @@
         </div>
 
         <!-- v39.12 Unified 2-Axis Reward Summary Strip -->
-        <div id="v3912-reward-axis-bar" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px]">
+        <div id="v3912-reward-axis-bar" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs">
           <div class="p-2.5 rounded-xl bg-paper border border-slate-200/80 flex flex-wrap items-center justify-between gap-1.5">
             <span class="font-bold text-royal">📈 Trục 1 · Tiến bộ &amp; Bộ sưu tập</span>
             <span id="v3912-axis-progress" class="text-muted font-medium">🛂 0/8 dấu · 📮 0/28 thiếp · 🏺 0/8 bảo vật</span>
@@ -1849,7 +1859,7 @@
             <span id="mot-rewards-avail" class="text-xs font-semibold text-amber-900">Đang có: 0⭐</span>
           </div>
           <div id="mot-rewards-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-          <div id="mot-rewards-history" class="text-[11px] text-muted"></div>
+          <div id="mot-rewards-history" class="text-xs text-muted"></div>
         </div>
 
         <!-- PA1: Collapsible Theme Shop (Đổi sao mở giao diện) -->
@@ -1886,10 +1896,10 @@
         <div id="mot-countdown-strip" class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2 text-xs sm:text-sm">
             <span class="font-semibold text-ink" id="mot-countdown-text">📅 Còn ... ngày đến kỳ thi vào 10</span>
-            <button type="button" id="mot-edit-examdate-btn" class="text-[11px] text-royal underline hover:opacity-80" title="Đổi ngày thi dự kiến">Đổi ngày</button><input type="date" id="mot-inline-examdate" class="hidden rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
+            <button type="button" id="mot-edit-examdate-btn" class="text-xs text-royal underline hover:opacity-80" title="Đổi ngày thi dự kiến">Đổi ngày</button><input type="date" id="mot-inline-examdate" class="hidden rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-[11px] font-semibold text-muted whitespace-nowrap" id="mot-readiness-label">Chặng đường 8–9đ: 0%</span>
+            <span class="text-xs font-semibold text-muted whitespace-nowrap" id="mot-readiness-label">Chặng đường 8–9đ: 0%</span>
             <div class="w-28 sm:w-36 h-2 bg-slate-100 rounded-full overflow-hidden">
               <div id="mot-readiness-bar" class="h-full bg-chalk transition-all duration-500" style="width: 4%"></div>
             </div>
@@ -1906,9 +1916,9 @@
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="text-xs font-bold text-chalk truncate" id="mot-plant-stage">🌱 Giai đoạn 1/6: Hạt mầm Sân ga</span>
-                <span id="mot-plant-water-dot" class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Nhà kính →</span>
+                <span id="mot-plant-water-dot" class="shrink-0 text-xs font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Nhà kính →</span>
               </div>
-              <p class="text-[11px] text-muted leading-snug line-clamp-2" id="mot-plant-msg">Học đều mỗi ngày để cây nở hoa Cổ thụ Vào 10 nhé!</p>
+              <p class="text-xs text-muted leading-snug line-clamp-2" id="mot-plant-msg">Học đều mỗi ngày để cây nở hoa Cổ thụ Vào 10 nhé!</p>
               <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
                 <div id="mot-plant-bar" class="h-full bg-chalk transition-all duration-500" style="width: 10%"></div>
               </div>
@@ -1920,11 +1930,11 @@
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span id="mot-micro-title" class="text-xs font-bold text-royal">⚡ Nhiệm vụ trọng tâm hôm nay</span>
-                <span id="mot-micro-badge" class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-900">+8⭐ · +16🪙</span>
+                <span id="mot-micro-badge" class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">+8⭐ · +16🪙</span>
               </div>
               <p id="mot-micro-text" class="text-xs text-ink leading-snug"></p>
               <div class="space-y-1 pt-0.5">
-                <div class="flex items-center justify-between text-[10px] font-semibold text-muted">
+                <div class="flex items-center justify-between text-xs font-semibold text-muted">
                   <span id="mot-micro-progress">Tiến độ: 0/3</span>
                   <span id="mot-micro-hint">Tự động nhận thưởng khi đủ mốc</span>
                 </div>
@@ -2101,14 +2111,14 @@
     <div id="v340-fp-sheet-card" class="w-full sm:max-w-xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 border-b border-slate-200/70 flex items-center justify-between gap-3 shrink-0">
         <div class="min-w-0">
-          <div class="text-[11px] font-semibold text-muted">Ngữ liệu đang làm</div>
+          <div class="text-xs font-semibold text-muted">Ngữ liệu đang làm</div>
           <h4 id="v340-fp-sheet-title" class="font-serif font-bold text-sm sm:text-base text-ink truncate">Ngữ liệu Đọc hiểu</h4>
         </div>
         <button type="button" id="v340-fp-sheet-close" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-50 shrink-0">Đóng</button>
       </div>
       <div id="v340-fp-sheet-body" class="p-4 sm:p-5 overflow-y-auto font-serif text-sm sm:text-base text-ink leading-relaxed space-y-3 select-text"></div>
       <div class="px-4 py-2.5 border-t border-slate-200/70 bg-paper/90 flex items-center justify-between gap-2 shrink-0">
-        <span class="text-[11px] text-muted leading-tight">Bôi đen cụm từ cần trích rồi bấm chèn</span>
+        <span class="text-xs text-muted leading-tight">Bôi đen cụm từ cần trích rồi bấm chèn</span>
         <button type="button" id="v398-insert-quote-btn" class="px-3 py-1.5 rounded-xl bg-royal text-white text-xs font-semibold hover:bg-blue-800 whitespace-nowrap">📋 Chèn "..." vào ô đang viết</button>
       </div>
     </div>
@@ -2122,7 +2132,7 @@
           <span id="v324-game-modal-icon" class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center text-lg shrink-0">🎮</span>
           <div class="min-w-0">
             <h3 id="v324-game-modal-title" class="font-serif font-bold text-base sm:text-lg leading-tight truncate">Sân chơi Bạn Cú</h3>
-            <p id="v324-game-modal-sub" class="text-[11px] sm:text-xs text-white/85 truncate">Tập trung 1–2 phút · Gom sao thưởng ngay</p>
+            <p id="v324-game-modal-sub" class="text-xs sm:text-xs text-white/85 truncate">Tập trung 1–2 phút · Gom sao thưởng ngay</p>
           </div>
         </div>
         <button type="button" id="v324-game-modal-close" aria-label="Đóng trò chơi" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold text-sm flex items-center justify-center shrink-0 transition-colors">✕</button>
@@ -2140,8 +2150,8 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" id="v391-exam-mode-pill" class="text-[11px] font-semibold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full hover:opacity-85 cursor-pointer" title="Bấm để chuyển nhanh giữa Gõ máy và Viết giấy chụp ảnh">Phòng thi · Gõ máy ⇄</button>
-              <span id="v310-modal-save-badge" class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Tự lưu nháp</span>
+              <button type="button" id="v391-exam-mode-pill" class="text-xs font-semibold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full hover:opacity-85 cursor-pointer" title="Bấm để chuyển nhanh giữa Gõ máy và Viết giấy chụp ảnh">Phòng thi · Gõ máy ⇄</button>
+              <span id="v310-modal-save-badge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Tự lưu nháp</span>
             </div>
             <h3 id="v310-modal-title" class="font-serif text-sm sm:text-base font-bold text-ink truncate mt-0.5">Đề thi thử số 1</h3>
           </div>
@@ -2245,7 +2255,7 @@
         <div class="v387-sprint-section space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="font-serif font-bold text-sm text-ink">1. Top 3 lỗi cần tránh mất điểm oan</div>
-            <span id="v387-mistakes-source" class="text-[11px] font-semibold text-royal">Từ Sổ Lỗi của con</span>
+            <span id="v387-mistakes-source" class="text-xs font-semibold text-royal">Từ Sổ Lỗi của con</span>
           </div>
           <div id="v387-top-mistakes-list" class="space-y-2"></div>
         </div>
@@ -2254,7 +2264,7 @@
         <div class="v387-sprint-section space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="font-serif font-bold text-sm text-ink">2. 5 câu đắt ruột cho Mở bài &amp; Kết bài</div>
-            <span class="text-[11px] text-muted">Chạm Chép để dùng nhanh</span>
+            <span class="text-xs text-muted">Chạm Chép để dùng nhanh</span>
           </div>
           <div id="v387-top-quotes-list" class="space-y-2"></div>
         </div>
@@ -2289,7 +2299,7 @@
       <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200/70 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div id="v386-pd-title" class="font-serif font-bold text-sm sm:text-base text-ink truncate">Ngữ liệu Đọc hiểu</div>
-          <div id="v386-pd-meta" class="text-[11px] text-muted truncate">Đối chiếu nhanh câu chữ mà không mất vị trí đang viết</div>
+          <div id="v386-pd-meta" class="text-xs text-muted truncate">Đối chiếu nhanh câu chữ mà không mất vị trí đang viết</div>
         </div>
         <button type="button" id="v386-pd-close" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-ink hover:border-royal shrink-0">Đóng</button>
       </div>
@@ -2346,11 +2356,11 @@
           <div class="p-3 rounded-xl border border-amber-300/60 bg-amber-50/70 dark:bg-amber-950/25 flex items-center justify-between gap-3">
             <div>
               <div class="text-xs font-bold text-ink">Hộ chiếu Cuối tuần &amp; 4 Bưu thiếp Nhà ga</div>
-              <div class="text-[11px] text-muted">Mỗi cuối tuần (T7–CN) hoàn thành trọn 3 chặng để đóng 1 Con dấu Vàng và mở khóa Bưu thiếp mới.</div>
+              <div class="text-xs text-muted">Mỗi cuối tuần (T7–CN) hoàn thành trọn 3 chặng để đóng 1 Con dấu Vàng và mở khóa Bưu thiếp mới.</div>
             </div>
             <div class="text-right shrink-0">
               <div id="v382-stamps-total" class="font-serif font-bold text-base text-amber-800 dark:text-amber-300">0 dấu vàng</div>
-              <div id="v382-postcards-total" class="text-[11px] text-muted">0/4 bưu thiếp</div>
+              <div id="v382-postcards-total" class="text-xs text-muted">0/4 bưu thiếp</div>
             </div>
           </div>
           <div id="v382-postcard-grid" class="v382-postcard-grid"></div>
@@ -2371,7 +2381,7 @@
           <div id="v381-modal-subtitle" class="text-xs text-muted truncate">Tập trung cùng toa tàu · Tích trà ấm mở 8 bảo vật màu nước</div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="v381-ambient-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-[11px] font-semibold text-muted hover:text-ink" title="Ẩn nút phụ để tập trung tối đa">🌙 Yên tĩnh</button>
+          <button type="button" id="v381-ambient-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-muted hover:text-ink" title="Ẩn nút phụ để tập trung tối đa">🌙 Yên tĩnh</button>
           <button type="button" id="v381-costudy-close-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-muted hover:text-ink">Đóng</button>
         </div>
       </div>
@@ -2396,7 +2406,7 @@
                   <button type="button" data-v381-scene="rain" class="v381-scene-chip">🌧️ Mưa</button>
                   <button type="button" data-v381-scene="night" class="v381-scene-chip">🌙 Đêm</button>
                 </div>
-                <span id="v381-equipped-pill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-100 truncate max-w-[140px]"></span>
+                <span id="v381-equipped-pill" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-100 truncate max-w-[140px]"></span>
               </div>
 
               <div class="flex items-center gap-3.5">
@@ -2411,7 +2421,7 @@
                   </button>
                 </div>
                 <div class="min-w-0 flex-1 space-y-1">
-                  <div id="v381-status-label" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Sẵn sàng khởi hành</div>
+                  <div id="v381-status-label" class="text-xs font-bold uppercase tracking-wider text-amber-300">Sẵn sàng khởi hành</div>
                   <p id="v381-whisper-text" class="font-serif text-xs sm:text-sm text-slate-100 leading-relaxed">Chọn thời lượng bên dưới, Cú Mực sẽ ngồi lật sách yên lặng bên cạnh để con tập trung làm bài.</p>
                 </div>
               </div>
@@ -2419,7 +2429,7 @@
           </div>
 
           <div id="v381-goal-wrap" class="space-y-1.5">
-            <div class="text-[11px] font-semibold text-muted">Mục tiêu phiên này (tùy chọn)</div>
+            <div class="text-xs font-semibold text-muted">Mục tiêu phiên này (tùy chọn)</div>
             <div class="flex flex-wrap gap-1.5" role="group" aria-label="Chọn mục tiêu phiên học">
               <button type="button" data-v381-goal="Đọc hiểu 1 đề" class="v381-goal-chip">📖 Đọc hiểu 1 đề</button>
               <button type="button" data-v381-goal="Viết đoạn 200 chữ" class="v381-goal-chip">✍️ Viết đoạn 200 chữ</button>
@@ -2429,19 +2439,19 @@
           </div>
 
           <div id="v381-preset-wrap" class="space-y-1.5">
-            <div class="text-[11px] font-semibold text-muted">Chọn chặng tàu tập trung</div>
+            <div class="text-xs font-semibold text-muted">Chọn chặng tàu tập trung</div>
             <div class="v381-preset-grid">
               <button type="button" data-v381-min="15" class="v381-preset-btn">
                 <div class="text-sm font-bold">15 phút</div>
-                <div class="text-[11px] opacity-80">Khởi động · +1 trà</div>
+                <div class="text-xs opacity-80">Khởi động · +1 trà</div>
               </button>
               <button type="button" data-v381-min="25" class="v381-preset-btn is-active">
                 <div class="text-sm font-bold">25 phút</div>
-                <div class="text-[11px] opacity-80">Tiêu chuẩn · +1 trà</div>
+                <div class="text-xs opacity-80">Tiêu chuẩn · +1 trà</div>
               </button>
               <button type="button" data-v381-min="45" class="v381-preset-btn">
                 <div class="text-sm font-bold">45 phút</div>
-                <div class="text-[11px] opacity-80">Đường dài · +2 trà</div>
+                <div class="text-xs opacity-80">Đường dài · +2 trà</div>
               </button>
             </div>
           </div>
@@ -2476,7 +2486,7 @@
           </div>
 
           <div id="v381-pillmode-wrap" class="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold text-muted">Hiển thị khi thu gọn:</span>
+            <span class="text-xs font-semibold text-muted">Hiển thị khi thu gọn:</span>
             <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Chế độ nút nổi khi thu gọn">
               <button type="button" data-v381-pillmode="ghost" class="v381-pillmode-btn is-active">Mờ nhẹ</button>
               <button type="button" data-v381-pillmode="topbar" class="v381-pillmode-btn">Thanh trên đỉnh</button>
@@ -2498,11 +2508,11 @@
           <div class="p-3 rounded-xl border border-amber-300/60 bg-amber-50/70 dark:bg-amber-950/25 flex items-center justify-between gap-3">
             <div>
               <div class="text-xs font-bold text-ink">Tủ Kính Triển Lãm Bảo Vật</div>
-              <div class="text-[11px] text-muted">8 bảo vật màu nước độc quyền — chỉ mở bằng tách trà ấm khi học thật cùng Cú. Chạm ảnh đã mở để xem thẻ triển lãm.</div>
+              <div class="text-xs text-muted">8 bảo vật màu nước độc quyền — chỉ mở bằng tách trà ấm khi học thật cùng Cú. Chạm ảnh đã mở để xem thẻ triển lãm.</div>
             </div>
             <div class="text-right shrink-0">
               <div id="v381-tea-total-num" class="font-serif font-bold text-lg text-amber-800 dark:text-amber-300">0 tách</div>
-              <div id="v381-minutes-total-num" class="text-[11px] text-muted">0 phút tập trung</div>
+              <div id="v381-minutes-total-num" class="text-xs text-muted">0 phút tập trung</div>
             </div>
           </div>
           <div id="v381-treasure-grid" class="space-y-4"></div>
@@ -2517,15 +2527,15 @@
       <div class="relative aspect-square bg-[#F8F5EE]">
         <img id="v381-lb-img" src="" alt="" class="w-full h-full object-cover" />
         <button type="button" id="v381-lb-close" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-xs font-bold">✕</button>
-        <div id="v381-lb-stamp" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-100 text-[10px] font-bold backdrop-blur-sm"></div>
+        <div id="v381-lb-stamp" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-100 text-xs font-bold backdrop-blur-sm"></div>
       </div>
       <div class="p-4 space-y-2.5">
         <div class="flex items-start justify-between gap-2">
           <div id="v381-lb-name" class="font-serif font-bold text-base text-ink"></div>
-          <span id="v381-lb-req" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0"></span>
+          <span id="v381-lb-req" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0"></span>
         </div>
         <p id="v381-lb-lore" class="text-xs text-muted leading-relaxed"></p>
-        <div id="v381-lb-effect" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200/80 text-amber-950"></div>
+        <div id="v381-lb-effect" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200/80 text-amber-950"></div>
         <button type="button" id="v381-lb-equip-btn" class="w-full py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:opacity-95">Đặt lên bàn học Cú</button>
       </div>
     </div>
@@ -2558,7 +2568,7 @@
           <span class="v380-wax-seal">CM</span>
           <div class="min-w-0">
             <h3 id="v380-postbox-title" class="font-serif text-base sm:text-lg font-bold text-ink truncate">Bưu cục Cú Mực</h3>
-            <div id="v380-postbox-subtitle" class="text-[11px] text-muted truncate">1/12 lá thư tay · 1/12 Con tem Văn học</div>
+            <div id="v380-postbox-subtitle" class="text-xs text-muted truncate">1/12 lá thư tay · 1/12 Con tem Văn học</div>
           </div>
         </div>
         <button type="button" id="v380-postbox-close-btn" class="w-9 h-9 rounded-xl border border-slate-200 bg-notebook text-ink font-bold hover:opacity-85 shrink-0" aria-label="Đóng hộp thư">✕</button>
@@ -2576,7 +2586,7 @@
       <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-emerald-200/60 flex items-center justify-between gap-3 shrink-0">
         <div class="min-w-0">
           <h3 id="v3921-gh-title" class="font-serif text-base sm:text-lg font-bold text-ink truncate">🌿 Nhà kính Cây Tri Thức</h3>
-          <div id="v3921-gh-subtitle" class="text-[11px] text-muted truncate">6 giai đoạn màu nước · Nuôi cây bằng 4 kỹ năng Ngữ văn</div>
+          <div id="v3921-gh-subtitle" class="text-xs text-muted truncate">6 giai đoạn màu nước · Nuôi cây bằng 4 kỹ năng Ngữ văn</div>
         </div>
         <button type="button" id="v3921-gh-close-btn" class="w-9 h-9 rounded-xl border border-slate-200 bg-notebook text-ink font-bold hover:opacity-85 shrink-0" aria-label="Đóng Nhà kính">✕</button>
       </div>
@@ -2658,7 +2668,7 @@
     <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-white fx-fade-up">
       <div class="v23-wrapped-card p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between">
-          <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[11px] font-bold text-amber-300">✨ TRẠM VĂN WRAPPED</span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-300">✨ TRẠM VĂN WRAPPED</span>
           <button type="button" id="v23-wrapped-close" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center">✕</button>
         </div>
         <div class="space-y-1">
@@ -2693,13 +2703,13 @@
       <div id="v262-pm-art" class="w-full aspect-[180/96] bg-slate-900 relative overflow-hidden"></div>
       <div class="p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
-          <span id="v262-pm-stamp" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">📮 Bưu thiếp #01</span>
-          <span id="v262-pm-cat" class="px-2.5 py-0.5 rounded-full bg-paper border border-slate-200 text-[11px] font-semibold text-muted">NLVH · Nhân đạo</span>
+          <span id="v262-pm-stamp" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">📮 Bưu thiếp #01</span>
+          <span id="v262-pm-cat" class="px-2.5 py-0.5 rounded-full bg-paper border border-slate-200 text-xs font-semibold text-muted">NLVH · Nhân đạo</span>
         </div>
         <blockquote id="v262-pm-quote" class="font-serif text-base sm:text-lg font-semibold text-ink leading-relaxed border-l-3 border-amber-400 pl-3.5"></blockquote>
         <div id="v262-pm-author" class="text-xs font-bold text-royal text-right"></div>
         <div id="v262-pm-tip-box" class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 space-y-1">
-          <div class="text-[11px] font-bold text-amber-900">🎯 Cách đưa vào bài thi 9+</div>
+          <div class="text-xs font-bold text-amber-900">🎯 Cách đưa vào bài thi 9+</div>
           <p id="v262-pm-tip" class="text-xs text-ink leading-relaxed"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -2718,9 +2728,9 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-sm font-bold text-ink">📸 Thẻ Check-in Toa Tàu Trạm Văn</div>
-            <div id="v273-ci-date" class="text-[11px] text-muted">Hành trình chinh phục Văn 9 → 10</div>
+            <div id="v273-ci-date" class="text-xs text-muted">Hành trình chinh phục Văn 9 → 10</div>
           </div>
-          <span id="v273-ci-tier" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">🌱 Cú Tập Sự</span>
+          <span id="v273-ci-tier" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">🌱 Cú Tập Sự</span>
         </div>
 
         <div id="v273-ci-preview" class="w-full aspect-[320/185] rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-[#14182D]"></div>
@@ -2799,8 +2809,8 @@
         <p id="v283-chill-quote" class="text-sm sm:text-base font-medium text-amber-100/95 leading-relaxed italic">“Khi ta ở, chỉ là nơi đất ở / Khi ta đi, đất đã hóa tâm hồn!”</p>
         <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-300/85">
           <span id="v283-chill-author">— Chế Lan Viên (Tiếng hát con tàu)</span>
-          <button type="button" id="v283-chill-next-quote" class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 text-[11px] font-semibold text-amber-200 transition-colors">↻ Đổi câu</button>
-          <button type="button" id="v383-chill-save-quote" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/35 text-[11px] font-semibold text-amber-100 transition-colors">★ Lưu câu này</button>
+          <button type="button" id="v283-chill-next-quote" class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-semibold text-amber-200 transition-colors">↻ Đổi câu</button>
+          <button type="button" id="v383-chill-save-quote" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/35 text-xs font-semibold text-amber-100 transition-colors">★ Lưu câu này</button>
         </div>
         <div id="v383-chill-cat-bar" class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
           <button type="button" data-v383-cat="all" class="v383-chill-cat-btn is-active">Tất cả (64)</button>
@@ -2813,7 +2823,7 @@
     </div>
 
     <!-- Subtle restore hint when HUD is hidden -->
-    <div id="v283-chill-restore-hint" class="fixed bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/50 text-[11px] font-medium text-slate-200 backdrop-blur-sm">Chạm màn hình để hiện lại thanh điều khiển</div>
+    <div id="v283-chill-restore-hint" class="fixed bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/50 text-xs font-medium text-slate-200 backdrop-blur-sm">Chạm màn hình để hiện lại thanh điều khiển</div>
 
     <!-- Bottom Ambient Controls -->
     <div class="v283-chill-hud flex flex-wrap items-center justify-center gap-2 px-4 sm:px-6" style="padding-top: 8px; padding-bottom: max(16px, env(safe-area-inset-bottom));">
@@ -2831,7 +2841,7 @@
           💌
         </div>
         <div class="space-y-1">
-          <span id="v23-env-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[11px] font-bold text-chalk">🏆 Mốc thành tích mới</span>
+          <span id="v23-env-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-xs font-bold text-chalk">🏆 Mốc thành tích mới</span>
           <h3 id="v23-env-title" class="font-serif text-xl font-bold text-ink">Bạn có 1 phong bì lời khen!</h3>
           <p class="text-xs text-muted">Bấm mở để xem lời nhắn động viên &amp; sticker bí mật dành riêng cho bạn.</p>
         </div>
@@ -2842,7 +2852,7 @@
       <div id="v23-env-opened" class="hidden space-y-4">
         <div id="v23-env-sticker" class="text-5xl">🌟</div>
         <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5 text-left">
-          <div class="text-[11px] font-bold text-amber-800">Lời nhắn động viên dành cho bạn:</div>
+          <div class="text-xs font-bold text-amber-800">Lời nhắn động viên dành cho bạn:</div>
           <p id="v23-env-message" class="font-serif text-sm sm:text-base text-ink leading-relaxed"></p>
         </div>
         <button type="button" id="v23-env-close-btn" class="btn-tactile w-full py-2.5 rounded-xl bg-chalk text-white text-sm font-bold">
@@ -2867,7 +2877,7 @@
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
       Viết bài
     </button>
-    <button type="button" data-tab="handbook" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium text-muted">
+    <button type="button" data-tab="handbook" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-lg text-xs font-medium text-muted">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
       Sổ tay
     </button>
@@ -3007,7 +3017,7 @@
           <div>
             <label for="parent-onboard-sync-input" class="block text-xs font-semibold text-ink mb-1">Mã đồng bộ Firebase của con</label>
             <input id="parent-onboard-sync-input" type="text" autocomplete="off" placeholder="Ví dụ: hotencuacon" class="w-full rounded-xl border border-slate-300 bg-paper px-3.5 py-2.5 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
-            <div id="parent-onboard-sync-preview" class="text-[11px] text-muted mt-1">Tối thiểu 6 ký tự (tự bỏ dấu &amp; viết thường).</div>
+            <div id="parent-onboard-sync-preview" class="text-xs text-muted mt-1">Tối thiểu 6 ký tự (tự bỏ dấu &amp; viết thường).</div>
           </div>
         </div>
 
@@ -3259,10 +3269,10 @@
     <div class="v3933-note-shell rounded-2xl max-w-md w-full shadow-xl p-5 sm:p-6 space-y-4 text-center fx-fade-up">
       <div class="v3933-note-meta">
         <span id="v3933-note-tag" class="v3933-note-tag">💌 Bình tâm</span>
-        <span id="v3933-note-counter" class="text-[11px] font-semibold text-muted tabular-nums">Lời nhắn 1/40</span>
+        <span id="v3933-note-counter" class="text-xs font-semibold text-muted tabular-nums">Lời nhắn 1/40</span>
       </div>
       <div class="space-y-1">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-crimson">Lời nhắn dành riêng cho con</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-crimson">Lời nhắn dành riêng cho con</div>
         <h3 class="font-serif text-lg font-bold text-ink">Từ Bố Mẹ đồng hành vào lớp 10</h3>
       </div>
       <div id="parent-note-modal-text" class="ruled-paper rounded-xl p-4 pl-5 font-serif italic text-[15.5px] leading-relaxed text-ink text-left"></div>
@@ -4229,7 +4239,7 @@
 
         nextStrip.innerHTML = `
           <div class="space-y-0.5 min-w-0">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-chalk">Gợi ý bước kế tiếp (15 phút)</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-chalk">Gợi ý bước kế tiếp (15 phút)</div>
             <p class="text-xs sm:text-sm text-ink leading-snug">${nextLabel}</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -4608,7 +4618,7 @@
         detailEl.innerHTML = `
           <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
-              <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 mb-1.5">Đang cập nhật nội dung</span>
+              <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 mb-1.5">Đang cập nhật nội dung</span>
               <h3 class="font-serif text-xl font-bold text-ink">${cur.title}</h3>
             </div>
             <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-royal shrink-0">${cur.target}</span>
@@ -4699,7 +4709,7 @@
                       <div class="flex items-center gap-2 min-w-0">
                         <span class="w-6 h-6 rounded-full ${b.tier === 'core' ? 'bg-royal text-white' : 'bg-amber-600 text-white'} text-xs font-bold flex items-center justify-center shrink-0">${b.num}</span>
                         <span class="font-serif font-bold text-sm sm:text-base text-ink truncate">${b.name}</span>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${b.tier === 'core' ? 'bg-blue-50 text-royal' : 'bg-amber-50 text-amber-800'}">${b.tier === 'core' ? 'Cốt lõi' : 'Phân loại 8.5+'}</span>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 ${b.tier === 'core' ? 'bg-blue-50 text-royal' : 'bg-amber-50 text-amber-800'}">${b.tier === 'core' ? 'Cốt lõi' : 'Phân loại 8.5+'}</span>
                       </div>
                       <span class="text-xs text-muted group-open:rotate-180 transition-transform shrink-0">▾</span>
                     </summary>
@@ -5612,21 +5622,21 @@ Trình bày ngắn gọn, rõ ràng:
         const isSample = !!(appState.sampleFilledKeys && appState.sampleFilledKeys[getDraftKey()]);
         if (words === 0) {
           wpMsg.textContent = `Mục tiêu: ${minTarget}–${tpl.targetWords[1]} chữ. Cứ viết từng ô nhỏ, hệ thống sẽ cổ vũ theo từng mốc!`;
-          wpMsg.className = 'text-[11px] font-medium text-muted';
+          wpMsg.className = 'text-xs font-medium text-muted';
         } else if (isSample) {
           wpMsg.textContent = 'Đang hiển thị bài mẫu tham khảo (hãy tự viết bằng lời của con để nhận +15⭐ nhé!).';
-          wpMsg.className = 'text-[11px] font-medium text-amber-800';
+          wpMsg.className = 'text-xs font-medium text-amber-800';
         } else if (words < Math.round(minTarget * 0.45)) {
           wpMsg.textContent = `Khởi động tốt (${words}/${minTarget} chữ) — tiếp tục triển khai ý tiếp theo nhé!`;
-          wpMsg.className = 'text-[11px] font-medium text-royal';
+          wpMsg.className = 'text-xs font-medium text-royal';
         } else if (words < minTarget) {
           wpMsg.textContent = `🔥 Đã đi quá nửa chặng đường (${words}/${minTarget} chữ) — còn khoảng ${minTarget - words} chữ nữa là đạt chuẩn!`;
-          wpMsg.className = 'text-[11px] font-semibold text-amber-800';
+          wpMsg.className = 'text-xs font-semibold text-amber-800';
         } else {
           wpMsg.textContent = isPara
             ? `✨ Xuất sắc! Đã đạt chuẩn đoạn văn ~200 chữ (${words} chữ) — nhớ kiểm tra liền mạch 1 đoạn nhé!`
             : `🏆 Tuyệt vời! Đã đạt chuẩn độ dài bài văn 4.0đ (${words} chữ) — sẵn sàng bấm Chấm điểm AI!`;
-          wpMsg.className = 'text-[11px] font-semibold text-chalk';
+          wpMsg.className = 'text-xs font-semibold text-chalk';
           const mKey = 'write_target:' + getDraftKey();
           if (!appState.wordMilestonesHit) appState.wordMilestonesHit = {};
           if (!appState.wordMilestonesHit[mKey]) {
@@ -5736,7 +5746,7 @@ Trình bày ngắn gọn, rõ ràng:
           <label class="flex items-start gap-2.5 p-2 rounded-lg border cursor-pointer transition-colors ${on ? 'bg-teal-50/70 border-teal-200' : 'bg-white border-slate-200 hover:border-royal/50'}">
             <input type="checkbox" data-rubric-id="${it.id}" ${on ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-chalk focus:ring-chalk" />
             <span class="flex-1 text-xs text-ink leading-snug">${it.label}</span>
-            <span class="shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${on ? 'bg-chalk text-white' : 'bg-slate-100 text-muted'}">+${it.pts.toFixed(2).replace('.', ',')}đ</span>
+            <span class="shrink-0 px-1.5 py-0.5 rounded-md text-xs font-bold ${on ? 'bg-chalk text-white' : 'bg-slate-100 text-muted'}">+${it.pts.toFixed(2).replace('.', ',')}đ</span>
           </label>
         `;
       }).join('');
@@ -6214,7 +6224,7 @@ Trình bày ngắn gọn, rõ ràng:
         chips.push(`<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-muted font-medium">${wc} chữ</span>`);
       }
 
-      const chipRow = `<div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px]">${chips.join('')}</div>`;
+      const chipRow = `<div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-xs">${chips.join('')}</div>`;
       if (!warns.length) return chipRow;
       return chipRow + `<div class="text-xs text-amber-900 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1">Gợi ý giữ trọn điểm: ${warns.join(' ')}</div>`;
     }
@@ -6564,7 +6574,7 @@ Trình bày ngắn gọn, rõ ràng:
         pBar.innerHTML = phases.map(ph => `
           <div class="px-2.5 py-1.5 rounded-xl border text-center transition-colors ${running && ph.active ? 'bg-blue-50 border-royal text-royal font-bold' : 'bg-white border-slate-200 text-muted'}">
             <div>${ph.label}</div>
-            <div class="text-[10px] opacity-80">${ph.range}</div>
+            <div class="text-xs opacity-80">${ph.range}</div>
           </div>
         `).join('');
       }
@@ -6578,7 +6588,7 @@ Trình bày ngắn gọn, rõ ràng:
           if (html.includes(escaped)) {
             html = html.replace(
               escaped,
-              `<mark class="bg-amber-100 text-ink px-1 rounded font-medium">${escaped}<sup class="ml-0.5 text-[10px] font-bold text-royal">[${h.q}]</sup></mark>`
+              `<mark class="bg-amber-100 text-ink px-1 rounded font-medium">${escaped}<sup class="ml-0.5 text-xs font-bold text-royal">[${h.q}]</sup></mark>`
             );
           }
         });
@@ -7461,7 +7471,7 @@ Trình bày ngắn gọn, rõ ràng:
                 <div class="space-y-0.5">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="text-sm font-bold text-ink">${w.title}</span>
-                    <span class="text-[11px] font-semibold text-royal">${w.target}</span>
+                    <span class="text-xs font-semibold text-royal">${w.target}</span>
                   </div>
                   <p class="text-xs text-muted leading-relaxed">${w.desc}</p>
                 </div>
@@ -7472,9 +7482,9 @@ Trình bày ngắn gọn, rõ ràng:
                 <div class="flex-1 h-1.5 bg-white rounded-full overflow-hidden border border-slate-200/70">
                   <div class="h-full ${pct >= 100 ? 'bg-chalk' : 'bg-royal'} transition-all" style="width:${pct}%"></div>
                 </div>
-                <span class="text-[11px] font-bold ${pct >= 100 ? 'text-chalk' : 'text-royal'} tabular-nums">${pct}%</span>
+                <span class="text-xs font-bold ${pct >= 100 ? 'text-chalk' : 'text-royal'} tabular-nums">${pct}%</span>
               </div>
-              <button type="button" data-wgo="${w.id}" class="week-go-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-royal hover:bg-blue-50 shrink-0">Mở ngay →</button>
+              <button type="button" data-wgo="${w.id}" class="week-go-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-royal hover:bg-blue-50 shrink-0">Mở ngay →</button>
             </div>
           </div>
         `;
@@ -7557,8 +7567,8 @@ Trình bày ngắn gọn, rõ ràng:
                 </div>
               </label>
               <div class="flex items-center justify-between gap-2 pl-6">
-                ${isAuto ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-chalk">✓ Tự ghi nhận đạt</span>' : '<span class="text-[10px] text-muted">Chưa hoàn tất</span>'}
-                <button type="button" data-d7go="${item.id}" class="d7-go-btn px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-royal hover:bg-blue-50">Học ngay →</button>
+                ${isAuto ? '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-chalk">✓ Tự ghi nhận đạt</span>' : '<span class="text-xs text-muted">Chưa hoàn tất</span>'}
+                <button type="button" data-d7go="${item.id}" class="d7-go-btn px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-royal hover:bg-blue-50">Học ngay →</button>
               </div>
             </div>
           `;
@@ -7630,7 +7640,7 @@ Trình bày ngắn gọn, rõ ràng:
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-sm font-bold text-ink">Kết quả chẩn đoán: ${totalCorrect} / ${DIAG_QUESTIONS.length} câu đúng</div>
               <div class="flex flex-wrap gap-1.5">
-                ${skillsArr.map(s => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${s.correct === s.total ? 'bg-teal-100 text-chalk' : 'bg-rose-100 text-crimson'}">${s.label}: ${s.correct}/${s.total}</span>`).join('')}
+                ${skillsArr.map(s => `<span class="text-xs font-semibold px-2 py-0.5 rounded-full ${s.correct === s.total ? 'bg-teal-100 text-chalk' : 'bg-rose-100 text-crimson'}">${s.label}: ${s.correct}/${s.total}</span>`).join('')}
               </div>
             </div>
             <p class="text-xs sm:text-sm text-ink leading-relaxed">
@@ -8112,8 +8122,8 @@ Trình bày ngắn gọn, rõ ràng:
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="font-semibold text-chalk text-xs">💬 Gợi ý câu động viên cụ thể tuần này cho bố mẹ:</div>
           <div class="flex items-center gap-1.5">
-            <button type="button" id="v315-next-praise-btn" class="px-2.5 py-1 rounded-lg border border-teal-300/80 bg-white/80 text-[11px] font-semibold text-teal-900 hover:bg-white transition-colors">🔄 Đổi câu</button>
-            <button type="button" id="v315-copy-praise-btn" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white text-[11px] font-semibold hover:bg-teal-800 transition-colors">📋 Copy gửi Zalo</button>
+            <button type="button" id="v315-next-praise-btn" class="px-2.5 py-1 rounded-lg border border-teal-300/80 bg-white/80 text-xs font-semibold text-teal-900 hover:bg-white transition-colors">🔄 Đổi câu</button>
+            <button type="button" id="v315-copy-praise-btn" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 transition-colors">📋 Copy gửi Zalo</button>
           </div>
         </div>
         <p id="v315-praise-text" class="font-serif italic text-sm leading-relaxed">${escapeHtml(current)}</p>
@@ -8213,7 +8223,7 @@ Trình bày ngắn gọn, rõ ràng:
         skillsEl.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="font-serif font-bold text-sm text-ink">📊 Bản đồ 4 kỹ năng thi vào 10</div>
-            <span class="text-[11px] text-muted">Cập nhật tự động theo bài làm</span>
+            <span class="text-xs text-muted">Cập nhật tự động theo bài làm</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${m.skills.map(sk => `
@@ -8225,7 +8235,7 @@ Trình bày ngắn gọn, rõ ràng:
                 <div class="v315-skill-track">
                   <div class="v315-skill-fill" style="width:${sk.pct}%;background:${sk.color};"></div>
                 </div>
-                <div class="text-[11px] text-muted">${sk.detail}</div>
+                <div class="text-xs text-muted">${sk.detail}</div>
               </div>
             `).join('')}
           </div>
@@ -9067,8 +9077,8 @@ Trình bày ngắn gọn, rõ ràng:
               <span class="font-serif font-bold text-xs text-ink truncate">${escapeHtml(e.person)}</span>
               <span class="v361-wd-tag shrink-0">${escapeHtml(e.theme)}</span>
             </div>
-            <div class="text-[11px] text-muted line-clamp-2 leading-snug">${escapeHtml(e.detail)}</div>
-            <div class="text-[11px] font-semibold text-chalk line-clamp-1">${escapeHtml(e.usage)}</div>
+            <div class="text-xs text-muted line-clamp-2 leading-snug">${escapeHtml(e.detail)}</div>
+            <div class="text-xs font-semibold text-chalk line-clamp-1">${escapeHtml(e.usage)}</div>
           </button>
         `).join('');
         gridEl.querySelectorAll('[data-evins]').forEach(btn => btn.addEventListener('click', () => {
@@ -10351,10 +10361,10 @@ Trình bày ngắn gọn, rõ ràng:
           const isToday = offset === 0;
           cells.push(`
             <div class="flex flex-col items-center gap-0.5">
-              <div class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold border transition-all ${done ? 'bg-chalk text-white border-chalk' : (isToday ? 'bg-blue-50 text-royal border-royal/50' : 'bg-paper text-muted border-slate-200')}">
+              <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition-all ${done ? 'bg-chalk text-white border-chalk' : (isToday ? 'bg-blue-50 text-royal border-royal/50' : 'bg-paper text-muted border-slate-200')}">
                 ${done ? '✓' : dayNames[d.getDay()]}
               </div>
-              <span class="text-[10px] ${isToday ? 'font-bold text-royal' : 'text-muted'}">${isToday ? 'Nay' : dayNames[d.getDay()]}</span>
+              <span class="text-xs ${isToday ? 'font-bold text-royal' : 'text-muted'}">${isToday ? 'Nay' : dayNames[d.getDay()]}</span>
             </div>
           `);
         }
@@ -10471,7 +10481,7 @@ Trình bày ngắn gọn, rõ ràng:
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-xs font-bold uppercase tracking-wider text-royal">Sổ sao minh bạch &amp; Huy hiệu Cột mốc</div>
-            <div class="text-[11px] text-muted mt-0.5">Sao hạng: <strong>${sb.total}⭐</strong> · Quà gia đình: <strong>${avail}⭐</strong> · Xu Tủ đồ: <strong>${availCoins}🪙</strong> · Trần mini-game: <strong>${gameToday}/${V370_MAX_DAILY_GAME_STARS}⭐</strong></div>
+            <div class="text-xs text-muted mt-0.5">Sao hạng: <strong>${sb.total}⭐</strong> · Quà gia đình: <strong>${avail}⭐</strong> · Xu Tủ đồ: <strong>${availCoins}🪙</strong> · Trần mini-game: <strong>${gameToday}/${V370_MAX_DAILY_GAME_STARS}⭐</strong></div>
           </div>
           <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${sb.studyPct >= 60 ? 'bg-emerald-50 text-chalk' : 'bg-amber-50 text-amber-800'}">Học thật ${sb.studyPct}%</span>
         </div>
@@ -10480,7 +10490,7 @@ Trình bày ngắn gọn, rõ ràng:
             <div class="h-full bg-chalk" style="width:${sb.studyPct}%"></div>
             <div class="h-full bg-amber-400" style="width:${sb.gamePct}%"></div>
           </div>
-          <div class="flex items-center justify-between text-[11px] text-muted">
+          <div class="flex items-center justify-between text-xs text-muted">
             <span>Sao Học thật: <strong class="text-chalk">${sb.study}⭐ (${sb.studyPct}%)</strong></span>
             <span>Sao Mini-game: <strong class="text-amber-700">${sb.game}⭐ (${sb.gamePct}%)</strong></span>
           </div>
@@ -10489,7 +10499,7 @@ Trình bày ngắn gọn, rõ ràng:
           ${badges.map(b => `
             <div class="v370-badge-chip ${b.done ? 'earned' : ''}">
               <span>${b.done ? '✓ ' : ''}${b.label}</span>
-              <span class="font-mono text-[10px]">${b.prog}</span>
+              <span class="font-mono text-xs">${b.prog}</span>
             </div>
           `).join('')}
         </div>
@@ -10498,18 +10508,18 @@ Trình bày ngắn gọn, rõ ràng:
           const keys = Object.keys(hist).sort().slice(-7);
           if (!keys.length) return '';
           const mNames = { ready: 'Sẵn sàng', tired: 'Hơi mệt', blocked: 'Ngại viết', anxious: 'Đang lo thi' };
-          return `<div class="text-[11px] text-muted bg-paper border border-slate-200/80 rounded-xl px-3 py-2"><strong>Nhịp tâm trạng ${keys.length} ngày gần đây:</strong> ${keys.map(k => `${k.slice(5)}: <strong>${mNames[hist[k]] || hist[k]}</strong>`).join(' · ')}</div>`;
+          return `<div class="text-xs text-muted bg-paper border border-slate-200/80 rounded-xl px-3 py-2"><strong>Nhịp tâm trạng ${keys.length} ngày gần đây:</strong> ${keys.map(k => `${k.slice(5)}: <strong>${mNames[hist[k]] || hist[k]}</strong>`).join(' · ')}</div>`;
         })()}
         <details class="rounded-xl border border-slate-200/80 p-2.5">
           <summary class="cursor-pointer text-xs font-semibold text-ink select-none flex items-center justify-between">
             <span>Xem lịch sử ${recentLogs.length} lần cộng sao gần nhất</span>
-            <span class="text-[11px] text-royal">Mở ▾</span>
+            <span class="text-xs text-royal">Mở ▾</span>
           </summary>
           <div class="mt-2.5 space-y-1.5 max-h-[210px] overflow-y-auto pr-0.5">
             ${recentLogs.length ? recentLogs.map(item => `
               <div class="v370-log-row">
                 <div class="min-w-0 truncate">
-                  <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold mr-1.5 ${item.cat === 'study' ? 'bg-emerald-50 text-chalk' : 'bg-amber-50 text-amber-800'}">${item.cat === 'study' ? 'Học thật' : 'Mini-game'}</span>
+                  <span class="inline-block px-1.5 py-0.5 rounded text-xs font-semibold mr-1.5 ${item.cat === 'study' ? 'bg-emerald-50 text-chalk' : 'bg-amber-50 text-amber-800'}">${item.cat === 'study' ? 'Học thật' : 'Mini-game'}</span>
                   <span>${escapeHtml(item.label)}</span>
                 </div>
                 <div class="shrink-0 font-bold text-royal">+${item.amount}⭐${item.date ? ` <span class="font-normal text-muted">${item.date.slice(5)}</span>` : ''}</div>
@@ -10760,11 +10770,11 @@ Trình bày ngắn gọn, rõ ràng:
                     ${(it.weakEx && it.goodEx) ? `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
                       <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-1">
-                        <div class="font-bold text-crimson text-[11px] uppercase tracking-wide">✗ Kiểu viết 5đ (còn thiếu ý)</div>
+                        <div class="font-bold text-crimson text-xs uppercase tracking-wide">✗ Kiểu viết 5đ (còn thiếu ý)</div>
                         <p class="text-ink/90 leading-relaxed italic">"${it.weakEx}"</p>
                       </div>
                       <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/80 space-y-1">
-                        <div class="font-bold text-chalk text-[11px] uppercase tracking-wide">✓ Mẫu chuẩn 8.5–9đ (đủ barem)</div>
+                        <div class="font-bold text-chalk text-xs uppercase tracking-wide">✓ Mẫu chuẩn 8.5–9đ (đủ barem)</div>
                         <p class="text-ink leading-relaxed">"${it.goodEx}"</p>
                       </div>
                     </div>` : ''}
@@ -10807,11 +10817,11 @@ Trình bày ngắn gọn, rõ ràng:
                       <div class="text-xs sm:text-sm font-bold text-ink">${it.title}</div>
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
                         <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-1">
-                          <div class="font-bold text-crimson text-[11px] uppercase">✗ 5đ — Diễn xuôi / Kể lại</div>
+                          <div class="font-bold text-crimson text-xs uppercase">✗ 5đ — Diễn xuôi / Kể lại</div>
                           <p class="text-ink/90 leading-relaxed italic">"${it.weak}"</p>
                         </div>
                         <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/80 space-y-1">
-                          <div class="font-bold text-chalk text-[11px] uppercase">✓ 8.5đ — Bình từ / Soi chi tiết</div>
+                          <div class="font-bold text-chalk text-xs uppercase">✓ 8.5đ — Bình từ / Soi chi tiết</div>
                           <p class="text-ink leading-relaxed">"${it.good}"</p>
                         </div>
                       </div>
@@ -10838,7 +10848,7 @@ Trình bày ngắn gọn, rõ ràng:
                       <div class="text-xs sm:text-sm font-bold text-royal">${it.title}</div>
                       <div class="space-y-2 text-xs sm:text-sm leading-relaxed text-ink font-serif">
                         ${it.parts.map(p => `
-                          <p><span class="inline-block font-sans text-[11px] font-bold px-2 py-0.5 rounded-md mr-1.5 ${badgeMap[p.color] || badgeMap.slate}">${p.tag}</span>${p.text}</p>
+                          <p><span class="inline-block font-sans text-xs font-bold px-2 py-0.5 rounded-md mr-1.5 ${badgeMap[p.color] || badgeMap.slate}">${p.tag}</span>${p.text}</p>
                         `).join('')}
                       </div>
                     </div>
@@ -10856,7 +10866,7 @@ Trình bày ngắn gọn, rõ ràng:
                     <div class="p-3.5 rounded-xl bg-paper border border-slate-200/80 space-y-2">
                       <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-bold text-royal">${it.label}</span>
-                        <button type="button" data-copy-snippet="${escapeHtml(it.text)}" class="guide-copy-snippet-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-ink hover:bg-slate-100">Sao chép</button>
+                        <button type="button" data-copy-snippet="${escapeHtml(it.text)}" class="guide-copy-snippet-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-100">Sao chép</button>
                       </div>
                       <p class="font-serif italic text-xs sm:text-sm text-ink leading-relaxed">${it.text}</p>
                     </div>
@@ -11019,7 +11029,36 @@ Trình bày ngắn gọn, rõ ràng:
           if (!w) { window.print(); return; }
           const content = document.getElementById('guide-content-area')?.innerHTML || '';
           const sec = GUIDE_DATA[appState.guideView || 'core'];
-          w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>${sec.title}</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>body{font-family:'Be Vietnam Pro',system-ui,sans-serif;max-width:760px;margin:28px auto;padding:0 18px;color:#1C1917;line-height:1.7}h1,h2,h3,.font-serif{font-family:'Lora',Georgia,serif;line-height:1.78}h2,h3{margin-top:20px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #d6d3cd;padding:7px 9px;text-align:left;font-size:13px}button,#guide-quick-quiz{display:none}</style></head><body><h2>Trạm Văn — ${sec.title}</h2>${content}<script>window.print();<\/script></body></html>`);
+          w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>${sec.title}</title><style>body{font-family:'Be Vietnam Pro',system-ui,sans-serif;max-width:760px;margin:28px auto;padding:0 18px;color:#1C1917;line-height:1.7}h1,h2,h3,.font-serif{font-family:'Lora',Georgia,serif;line-height:1.78}h2,h3{margin-top:20px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #d6d3cd;padding:7px 9px;text-align:left;font-size:13px}button,#guide-quick-quiz{display:none}</style></head><body><h2>Trạm Văn — ${sec.title}</h2>${content}<script>window.print();<\/script>
+<script id="v40-phase4-font-scale">
+(function () {
+  function initV40ReadScale() {
+    var scaleBtns = document.querySelectorAll('#v40-read-scale-bar .v40-scale-btn');
+    if (!scaleBtns.length) return;
+    function applyScale(pct) {
+      var n = parseInt(pct, 10) || 100;
+      document.documentElement.style.setProperty('--v40-read-scale', String(n / 100));
+      scaleBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-scale') === String(n) ? 'true' : 'false');
+      });
+      try { localStorage.setItem('tramvan_v40_read_scale', String(n)); } catch (e) {}
+    }
+    var saved = '100';
+    try { saved = localStorage.getItem('tramvan_v40_read_scale') || '100'; } catch (e) {}
+    applyScale(saved);
+    scaleBtns.forEach(function (b) {
+      b.addEventListener('click', function () { applyScale(b.getAttribute('data-scale')); });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV40ReadScale);
+  } else {
+    initV40ReadScale();
+  }
+})();
+</script>
+
+</body></html>`);
           w.document.close();
         });
       }
@@ -11251,8 +11290,8 @@ Trình bày ngắn gọn, rõ ràng:
                 <span class="w-3 h-3 rounded-full" style="background:${th.text}"></span>
               </div>
               <div class="text-xs font-bold text-ink leading-tight">${th.name}</div>
-              <div class="text-[10px] text-muted leading-tight">${th.desc}</div>
-              <div class="text-[11px] font-bold ${active ? 'text-chalk' : (unlocked ? 'text-royal' : 'text-amber-800')}">
+              <div class="text-xs text-muted leading-tight">${th.desc}</div>
+              <div class="text-xs font-bold ${active ? 'text-chalk' : (unlocked ? 'text-royal' : 'text-amber-800')}">
                 ${active ? '✓ Đang dùng' : (unlocked ? 'Áp dụng' : `🔒 Mở (${th.cost}🪙)`)}
               </div>
             </button>`;
@@ -11324,10 +11363,10 @@ Trình bày ngắn gọn, rõ ràng:
       if (waterDot) {
         if (studiedToday && !wateredToday) {
           waterDot.textContent = '💧 Tưới (+3🪙)';
-          waterDot.className = 'shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-300';
+          waterDot.className = 'shrink-0 text-xs font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-300';
         } else {
           waterDot.textContent = 'Nhà kính →';
-          waterDot.className = 'shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          waterDot.className = 'shrink-0 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
         }
       }
       const barEl = document.getElementById('mot-plant-bar');
@@ -11405,11 +11444,11 @@ Trình bày ngắn gọn, rõ ràng:
               <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-transparent text-white">
                 <div class="flex items-center justify-between gap-2">
                   <div class="font-serif font-bold text-sm sm:text-base">${stage.name}</div>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isStageUnlocked ? 'bg-emerald-500/30 border border-emerald-300/60 text-emerald-100' : 'bg-slate-800/80 border border-slate-500/60 text-slate-200'}">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-bold ${isStageUnlocked ? 'bg-emerald-500/30 border border-emerald-300/60 text-emerald-100' : 'bg-slate-800/80 border border-slate-500/60 text-slate-200'}">
                     ${isStageUnlocked ? (shownIdx === unlockedIdx ? 'Hiện tại' : 'Đã mở') : ('Cần ' + stage.min + '⭐')}
                   </span>
                 </div>
-                <div class="text-[11px] text-amber-100/90 mt-0.5">${isStageUnlocked ? stage.msg : ('Tích thêm ' + Math.max(0, stage.min - curStars) + '⭐ nữa để mở khóa giai đoạn màu nước này!')}</div>
+                <div class="text-xs text-amber-100/90 mt-0.5">${isStageUnlocked ? stage.msg : ('Tích thêm ' + Math.max(0, stage.min - curStars) + '⭐ nữa để mở khóa giai đoạn màu nước này!')}</div>
               </div>
             </div>
 
@@ -11429,7 +11468,7 @@ Trình bày ngắn gọn, rõ ràng:
             <div class="v3921-water-card flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div class="space-y-0.5 min-w-0">
                 <div class="text-xs font-bold text-ink">💧 Tưới sương sớm mỗi ngày · Đã tưới ${waterCount} ngày</div>
-                <div class="text-[11px] text-muted leading-snug">
+                <div class="text-xs text-muted leading-snug">
                   ${isWatered
                     ? quoteToday
                     : (hasStudied
@@ -11446,12 +11485,12 @@ Trình bày ngắn gọn, rõ ràng:
             <div class="p-3.5 rounded-xl border border-slate-200/80 bg-paper space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="text-xs font-bold text-ink">4 Dưỡng chất nuôi Cây Tri Thức</div>
-                <div class="text-[11px] font-semibold text-muted">${unlockedIdx < 5 ? ('Còn ' + needMore + '⭐ lên mốc tiếp') : 'Đã đạt đỉnh 6/6 🏆'}</div>
+                <div class="text-xs font-semibold text-muted">${unlockedIdx < 5 ? ('Còn ' + needMore + '⭐ lên mốc tiếp') : 'Đã đạt đỉnh 6/6 🏆'}</div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 ${nutrients.map(n => `
                   <div class="space-y-1">
-                    <div class="flex items-center justify-between text-[11px]">
+                    <div class="flex items-center justify-between text-xs">
                       <span class="font-semibold text-ink">${n.icon} ${n.label}</span>
                       <span class="font-bold text-chalk">${n.pct}%</span>
                     </div>
@@ -11461,7 +11500,7 @@ Trình bày ngắn gọn, rõ ràng:
                   </div>
                 `).join('')}
               </div>
-              <div class="pt-2 border-t border-slate-200/60 text-[11px] text-muted leading-relaxed">
+              <div class="pt-2 border-t border-slate-200/60 text-xs text-muted leading-relaxed">
                 🦉 <strong class="text-ink">Lời khuyên của Cú Mực:</strong> Nhánh <strong>${weakest.label}</strong> đang thấp nhất (${weakest.pct}%). Hôm nay con thử ${weakest.tip} để cây lớn thật đều nhé!
               </div>
             </div>
@@ -11536,8 +11575,8 @@ Trình bày ngắn gọn, rõ ràng:
       if (mBadge) {
         mBadge.textContent = microDone ? '✓ Đã xong' : `+${mission.reward}⭐ · +${mission.reward * 2}🪙`;
         mBadge.className = microDone
-          ? 'px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[10px] font-bold text-chalk'
-          : 'px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-900';
+          ? 'px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-xs font-bold text-chalk'
+          : 'px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900';
       }
       const mGoBtn = document.getElementById('mot-micro-go-btn');
       if (mGoBtn) mGoBtn.textContent = mission.cta || 'Làm ngay';
@@ -11591,8 +11630,8 @@ Trình bày ngắn gọn, rõ ràng:
           return `
             <div class="p-2.5 rounded-xl border ${ok ? 'bg-teal-50/70 border-teal-200' : 'bg-paper border-slate-200 opacity-60'} text-center space-y-0.5">
               <div class="text-xl ${ok ? '' : 'grayscale'}">${b.icon}</div>
-              <div class="text-[11px] font-bold text-ink leading-tight">${b.name}</div>
-              <div class="text-[10px] text-muted leading-tight">${b.desc}</div>
+              <div class="text-xs font-bold text-ink leading-tight">${b.name}</div>
+              <div class="text-xs text-muted leading-tight">${b.desc}</div>
             </div>`;
         }).join('');
       }
@@ -11628,7 +11667,7 @@ Trình bày ngắn gọn, rõ ràng:
         if (won.length) {
           privHist.classList.remove('hidden');
           privHist.innerHTML = `<div class="font-bold text-royal mb-1">Phiếu đặc quyền con đã mở được (${won.length}):</div>` +
-            won.slice(-4).reverse().map(w => `<div class="text-ink">• ${escapeHtml(w.text)} <span class="text-muted text-[10px]">(${w.date})</span></div>`).join('');
+            won.slice(-4).reverse().map(w => `<div class="text-ink">• ${escapeHtml(w.text)} <span class="text-muted text-xs">(${w.date})</span></div>`).join('');
         } else {
           privHist.classList.add('hidden');
         }
@@ -11670,8 +11709,8 @@ Trình bày ngắn gọn, rõ ràng:
         if (sBtn) sBtn.textContent = timerId ? '⏸ Tạm dừng' : '▶ Bắt đầu';
         if (phLbl) phLbl.textContent = mode === 'focus' ? `Phiên tập trung ${Math.round(focusDurationSec / 60)} phút (+3⭐)` : 'Giờ nghỉ ngơi 5 phút (thư giãn mắt)';
         if (mFocus && mBreak) {
-          mFocus.className = mode === 'focus' ? 'px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-royal text-white' : 'px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-muted';
-          mBreak.className = mode === 'break' ? 'px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-chalk text-white' : 'px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-muted';
+          mFocus.className = mode === 'focus' ? 'px-2 py-0.5 rounded-lg text-xs font-semibold bg-royal text-white' : 'px-2 py-0.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-muted';
+          mBreak.className = mode === 'break' ? 'px-2 py-0.5 rounded-lg text-xs font-semibold bg-chalk text-white' : 'px-2 py-0.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-muted';
         }
         if (typeof syncV237SwmUI === 'function') syncV237SwmUI();
       }
@@ -12896,7 +12935,7 @@ Trình bày ngắn gọn, rõ ràng:
             return `<span class="v3926-combo-mini ${hasIt ? 'is-owned' : 'is-locked'}" title="${it ? it.name : id}"><img src="${getAccImg(id)}" alt="" loading="lazy" /></span>`;
           }).join('');
           const actionHtml = done
-            ? `<span class="px-2 py-1 rounded-full text-[10px] font-bold shrink-0 bg-amber-500 text-white">✓ Đủ bộ</span>`
+            ? `<span class="px-2 py-1 rounded-full text-xs font-bold shrink-0 bg-amber-500 text-white">✓ Đủ bộ</span>`
             : (allOwned
                 ? `<button type="button" data-equip-combo="${cs.id}" class="v3926-combo-btn is-equip">✨ Bật cả bộ</button>`
                 : `<button type="button" data-preview-combo="${cs.id}" class="v3925-try-btn">👁️ Thử bộ</button>`);
@@ -12905,7 +12944,7 @@ Trình bày ngắn gọn, rõ ràng:
               <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-[11.5px] font-bold text-ink truncate">${cs.icon} ${cs.name}</div>
-                  <div class="text-[10px] text-muted truncate">${done ? '✨ ' + cs.title : 'Đang bật: ' + eqCnt + '/4 · Đã mở: ' + ownedCnt + '/4'}</div>
+                  <div class="text-xs text-muted truncate">${done ? '✨ ' + cs.title : 'Đang bật: ' + eqCnt + '/4 · Đã mở: ' + ownedCnt + '/4'}</div>
                 </div>
                 ${actionHtml}
               </div>
@@ -12974,10 +13013,10 @@ Trình bày ngắn gọn, rõ ràng:
       const ambient = OWL_ACCESSORIES.filter(x => x.group === 'ambient');
       const sections = [];
       if (wf === 'all' || wf === 'cabin') {
-        sections.push(`<div class="space-y-1.5"><div class="text-[11px] font-bold text-muted uppercase tracking-wider">🪑 Đồ bàn học &amp; Toa tàu (${cabin.length} món)</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${cabin.map(renderCard).join('')}</div></div>`);
+        sections.push(`<div class="space-y-1.5"><div class="text-xs font-bold text-muted uppercase tracking-wider">🪑 Đồ bàn học &amp; Toa tàu (${cabin.length} món)</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${cabin.map(renderCard).join('')}</div></div>`);
       }
       if (wf === 'all' || wf === 'ambient') {
-        sections.push(`<div class="space-y-1.5"><div class="text-[11px] font-bold text-muted uppercase tracking-wider">🦊 Thú cưng &amp; Ngoại cảnh cửa sổ (${ambient.length} món)</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${ambient.map(renderCard).join('')}</div></div>`);
+        sections.push(`<div class="space-y-1.5"><div class="text-xs font-bold text-muted uppercase tracking-wider">🦊 Thú cưng &amp; Ngoại cảnh cửa sổ (${ambient.length} món)</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${ambient.map(renderCard).join('')}</div></div>`);
       }
       grid.innerHTML = sections.join('');
 
@@ -13671,8 +13710,8 @@ Trình bày ngắn gọn, rõ ràng:
           extraEl.classList.remove('hidden');
           extraEl.innerHTML = `
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="v27-speech-save-btn" class="px-3 py-1.5 rounded-lg bg-royal text-white text-[11px] font-bold hover:opacity-95 transition-opacity">${saved ? '✓ Đã lưu vào Tủ câu đắt' : '❤️ Lưu vào Tủ câu đắt'}</button>
-              <span class="text-[11px] text-muted">Kho từ đắt ${window._v27Deck.vocab + 1}/${V27_VOCAB.length}</span>
+              <button type="button" id="v27-speech-save-btn" class="px-3 py-1.5 rounded-lg bg-royal text-white text-xs font-bold hover:opacity-95 transition-opacity">${saved ? '✓ Đã lưu vào Tủ câu đắt' : '❤️ Lưu vào Tủ câu đắt'}</button>
+              <span class="text-xs text-muted">Kho từ đắt ${window._v27Deck.vocab + 1}/${V27_VOCAB.length}</span>
             </div>
           `;
           const sBtn = document.getElementById('v27-speech-save-btn');
@@ -13706,8 +13745,8 @@ Trình bày ngắn gọn, rõ ràng:
           extraEl.classList.remove('hidden');
           extraEl.innerHTML = `
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="v281-ev-save-one" class="px-3 py-1.5 rounded-lg bg-royal text-white text-[11px] font-bold hover:opacity-95">${saved ? '✓ Đã lưu Tủ câu đắt' : '❤️ Lưu vào Tủ câu đắt'}</button>
-              <button type="button" id="v281-ev-open-all" class="px-3 py-1.5 rounded-lg bg-notebook border border-slate-200 text-[11px] font-semibold text-ink hover:bg-slate-200/80">🔍 Xem đủ 24 dẫn chứng</button>
+              <button type="button" id="v281-ev-save-one" class="px-3 py-1.5 rounded-lg bg-royal text-white text-xs font-bold hover:opacity-95">${saved ? '✓ Đã lưu Tủ câu đắt' : '❤️ Lưu vào Tủ câu đắt'}</button>
+              <button type="button" id="v281-ev-open-all" class="px-3 py-1.5 rounded-lg bg-notebook border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-200/80">🔍 Xem đủ 24 dẫn chứng</button>
             </div>
           `;
           document.getElementById('v281-ev-save-one')?.addEventListener('click', (e) => {
@@ -13949,12 +13988,12 @@ Trình bày ngắn gọn, rõ ràng:
                 </div>
                 <div>
                   <div class="text-xs font-bold text-ink leading-tight">${t.icon} ${t.name}</div>
-                  <p class="text-[11px] text-muted leading-snug mt-0.5">${t.desc}</p>
+                  <p class="text-xs text-muted leading-snug mt-0.5">${t.desc}</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
                 ${!active ? `<button type="button" data-preview-cabin="${t.id}" data-preview-label="${t.name}" class="v3925-try-btn shrink-0" title="Xem thử 5 giây trên toa tàu">👁️ Thử</button>` : ''}
-                <button type="button" data-cabin-theme="${t.id}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all ${btnCls}">${btnLabel}</button>
+                <button type="button" data-cabin-theme="${t.id}" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all ${btnCls}">${btnLabel}</button>
               </div>
             </div>
           `;
@@ -14107,17 +14146,17 @@ Trình bày ngắn gọn, rõ ràng:
           <button type="button" data-pc-id="${c.id}" data-pc-unlocked="${c.unlocked ? '1' : '0'}" class="v262-pc-card ${c.unlocked ? 'v292-pc-unlocked' : 'is-locked'} ${c.isWatercolor ? 'border-amber-300' : 'border-slate-200'} text-left rounded-2xl border bg-paper flex flex-col overflow-hidden">
             <div class="v262-pc-art w-full aspect-[180/96] relative overflow-hidden">
               ${c.isWatercolor ? `<img src="${c.img}" alt="${c.work}" class="w-full h-full object-cover block" loading="lazy" />` : c.svg()}
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${c.isWatercolor ? 'bg-amber-600/90' : 'bg-black/45'} text-white backdrop-blur-sm">${c.isWatercolor ? '🎨 Đặc biệt' : '#' + c.num} · ${c.cat}</span>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-xs font-bold ${c.isWatercolor ? 'bg-amber-600/90' : 'bg-black/45'} text-white backdrop-blur-sm">${c.isWatercolor ? '🎨 Đặc biệt' : '#' + c.num} · ${c.cat}</span>
               ${c.unlocked
-                ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/90 text-white">✓ Mở</span><svg viewBox="0 0 44 44" class="absolute bottom-1.5 right-1.5 w-9 h-9 opacity-65 pointer-events-none" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#FEF3C7" stroke-width="1.3" stroke-dasharray="2.5 2"/><circle cx="22" cy="22" r="13" fill="none" stroke="#FEF3C7" stroke-width="0.9"/><text x="22" y="21" text-anchor="middle" font-size="6.2" font-weight="700" fill="#FEF3C7">TRẠM VĂN</text><text x="22" y="28" text-anchor="middle" font-size="5.5" font-weight="700" fill="#FDE68A">9+ ★</text></svg>'
-                : '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-900/75 text-amber-200">🔒 Khóa</span>'}
+                ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/90 text-white">✓ Mở</span><svg viewBox="0 0 44 44" class="absolute bottom-1.5 right-1.5 w-9 h-9 opacity-65 pointer-events-none" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#FEF3C7" stroke-width="1.3" stroke-dasharray="2.5 2"/><circle cx="22" cy="22" r="13" fill="none" stroke="#FEF3C7" stroke-width="0.9"/><text x="22" y="21" text-anchor="middle" font-size="6.2" font-weight="700" fill="#FEF3C7">TRẠM VĂN</text><text x="22" y="28" text-anchor="middle" font-size="5.5" font-weight="700" fill="#FDE68A">9+ ★</text></svg>'
+                : '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-full text-xs font-bold bg-slate-900/75 text-amber-200">🔒 Khóa</span>'}
             </div>
             <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
               <div>
                 <div class="text-xs font-bold text-ink line-clamp-1">${c.isWatercolor ? c.work : (c.author + ' · ' + c.work)}</div>
-                <p class="text-[11px] text-muted leading-snug mt-0.5 line-clamp-2">${c.unlocked ? `“${c.quote}”` : `Mốc mở khóa: ${c.reqText}`}</p>
+                <p class="text-xs text-muted leading-snug mt-0.5 line-clamp-2">${c.unlocked ? `“${c.quote}”` : `Mốc mở khóa: ${c.reqText}`}</p>
               </div>
-              <div class="pt-1.5 text-[10px] font-bold ${c.unlocked ? 'text-royal' : 'text-muted'}">${c.unlocked ? 'Chạm để đọc & lưu vào Tủ câu đắt →' : '🎯 ' + c.reqText}</div>
+              <div class="pt-1.5 text-xs font-bold ${c.unlocked ? 'text-royal' : 'text-muted'}">${c.unlocked ? 'Chạm để đọc & lưu vào Tủ câu đắt →' : '🎯 ' + c.reqText}</div>
             </div>
           </button>
         `).join('');
@@ -14301,12 +14340,12 @@ Trình bày ngắn gọn, rõ ràng:
         const todayCnt = (appState.fixTodayDate === dk && Array.isArray(appState.fixTodayIds)) ? appState.fixTodayIds.length : 0;
 
         stage.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">${item.catLbl} · Câu ${(window._v282DocIdx % pool.length) + 1}/${pool.length}</span>
             <span class="text-muted font-semibold">Hôm nay: ${Math.min(3, todayCnt)}/3 câu (+6⭐) ${solved ? '· ✓ Đã chữa' : ''}</span>
           </div>
           <div class="p-3 rounded-xl bg-white border border-rose-200/80 space-y-1">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Câu văn đang "bị bệnh":</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-700">Câu văn đang "bị bệnh":</div>
             <p class="font-serif text-sm font-semibold text-ink leading-relaxed">“${item.bad}”</p>
           </div>
           <div class="space-y-1.5">
@@ -14454,8 +14493,8 @@ Trình bày ngắn gọn, rõ ràng:
           return `
             <button type="button" data-stamp-req="${st.req}" data-stamp-earned="${earned ? '1' : '0'}" data-stamp-name="${st.name}" class="v282-stamp-tile ${earned ? 'is-earned border-amber-300 bg-amber-50/40' : 'is-locked border-slate-200 bg-paper'} border rounded-2xl p-2.5 text-center space-y-1">
               ${stampSvg}
-              <div class="text-[11px] font-bold text-ink leading-tight">${st.name}</div>
-              <div class="text-[10px] font-semibold ${earned ? 'text-chalk' : 'text-muted'}">${earned ? '✓ Đã đóng mộc' : '🔒 ' + st.req}</div>
+              <div class="text-xs font-bold text-ink leading-tight">${st.name}</div>
+              <div class="text-xs font-semibold ${earned ? 'text-chalk' : 'text-muted'}">${earned ? '✓ Đã đóng mộc' : '🔒 ' + st.req}</div>
             </button>
           `;
         }).join('');
@@ -14494,13 +14533,13 @@ Trình bày ngắn gọn, rõ ràng:
             <div class="v281-ev-card p-3 rounded-2xl bg-paper border border-slate-200 flex flex-col justify-between gap-2">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-1.5">
-                  <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">${ev.catLbl}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">${ev.catLbl}</span>
                 </div>
                 <div class="text-xs font-bold text-ink">${ev.who}</div>
-                <p class="text-[11px] text-muted leading-relaxed">${ev.fact}</p>
-                <p class="text-[11px] text-ink font-medium leading-snug">🎯 ${ev.angle}</p>
+                <p class="text-xs text-muted leading-relaxed">${ev.fact}</p>
+                <p class="text-xs text-ink font-medium leading-snug">🎯 ${ev.angle}</p>
               </div>
-              <button type="button" data-ev-save="${ev.id}" class="w-full py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all ${saved ? 'bg-chalk text-white' : 'bg-royal text-white hover:opacity-95'}">${saved ? '✓ Đã lưu Tủ câu đắt' : '❤️ Lưu vào Tủ câu đắt'}</button>
+              <button type="button" data-ev-save="${ev.id}" class="w-full py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all ${saved ? 'bg-chalk text-white' : 'bg-royal text-white hover:opacity-95'}">${saved ? '✓ Đã lưu Tủ câu đắt' : '❤️ Lưu vào Tủ câu đắt'}</button>
             </div>
           `;
         }).join('');
@@ -14599,8 +14638,8 @@ Câu hỏi: ${q}`;
             extraEl.classList.remove('hidden');
             extraEl.innerHTML = `
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="v281-ai-save-btn" class="px-3 py-1.5 rounded-lg bg-royal text-white text-[11px] font-bold hover:opacity-95">❤️ Lưu vào Tủ câu đắt</button>
-                <button type="button" id="v281-ai-copy-btn" class="px-3 py-1.5 rounded-lg bg-notebook border border-slate-200 text-[11px] font-semibold text-ink">📋 Chép</button>
+                <button type="button" id="v281-ai-save-btn" class="px-3 py-1.5 rounded-lg bg-royal text-white text-xs font-bold hover:opacity-95">❤️ Lưu vào Tủ câu đắt</button>
+                <button type="button" id="v281-ai-copy-btn" class="px-3 py-1.5 rounded-lg bg-notebook border border-slate-200 text-xs font-semibold text-ink">📋 Chép</button>
               </div>
             `;
             document.getElementById('v281-ai-save-btn')?.addEventListener('click', (e) => {
@@ -14715,13 +14754,13 @@ Câu hỏi: ${q}`;
                   <span class="v3925-thumb-cost">${sk.cost === 0 ? 'Miễn phí' : sk.cost + '🪙'}</span>
                 </div>
                 <div>
-                  <div class="text-[11px] font-bold text-ink leading-tight">${sk.icon} ${sk.name}</div>
-                  <p class="text-[10px] text-muted leading-snug mt-0.5">${sk.desc}</p>
+                  <div class="text-xs font-bold text-ink leading-tight">${sk.icon} ${sk.name}</div>
+                  <p class="text-xs text-muted leading-snug mt-0.5">${sk.desc}</p>
                 </div>
               </div>
               <div class="flex items-center gap-1">
                 ${!active ? `<button type="button" data-preview-skin="${sk.id}" data-preview-label="${sk.name}" class="v3925-try-btn shrink-0" title="Xem thử 5 giây">👁️ Thử</button>` : ''}
-                <button type="button" data-owl-skin="${sk.id}" class="flex-1 py-1.5 px-2 rounded-lg text-[10px] font-bold transition-all ${btnCls}">${btnLabel}</button>
+                <button type="button" data-owl-skin="${sk.id}" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all ${btnCls}">${btnLabel}</button>
               </div>
             </div>
           `;
@@ -14836,8 +14875,8 @@ Câu hỏi: ${q}`;
         if (histEl) {
           if (appState.owlGoalHistory.length > 0) {
             histEl.classList.remove('hidden');
-            histEl.innerHTML = `<div class="text-[11px] font-bold text-muted">🏆 Nhật ký mục tiêu đã hoàn thành:</div>` +
-              appState.owlGoalHistory.slice(0, 4).map(g => `<div class="text-[11px] text-ink flex items-center justify-between gap-2"><span>✅ ${g.text}</span><span class="text-[10px] text-muted shrink-0">${g.date || ''}</span></div>`).join('');
+            histEl.innerHTML = `<div class="text-xs font-bold text-muted">🏆 Nhật ký mục tiêu đã hoàn thành:</div>` +
+              appState.owlGoalHistory.slice(0, 4).map(g => `<div class="text-xs text-ink flex items-center justify-between gap-2"><span>✅ ${g.text}</span><span class="text-xs text-muted shrink-0">${g.date || ''}</span></div>`).join('');
           } else {
             histEl.classList.add('hidden');
           }
@@ -14908,7 +14947,7 @@ Câu hỏi: ${q}`;
             { lbl: 'Chuỗi ngày', val: streak + '🔥' },
             { lbl: 'Phụ kiện', val: `${ownedAcc}/${totalAcc}` },
             { lbl: 'Bưu thiếp', val: `${unlockedPc}/${pcStat.total}` }
-          ].map(s => `<div class="p-2 rounded-xl bg-paper border border-slate-200"><div class="text-xs font-bold text-ink">${s.val}</div><div class="text-[10px] text-muted">${s.lbl}</div></div>`).join('');
+          ].map(s => `<div class="p-2 rounded-xl bg-paper border border-slate-200"><div class="text-xs font-bold text-ink">${s.val}</div><div class="text-xs text-muted">${s.lbl}</div></div>`).join('');
         }
 
         const goalStrip = document.getElementById('v273-ci-goal-strip');
@@ -15274,7 +15313,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         wrap.innerHTML = V232_BLITZ_PACKS.map(pk => {
           const cnt = getPackQuestions(pk.id).length;
           const active = pk.id === selectedPack;
-          return `<button type="button" data-blitz-pack="${pk.id}" class="v232-pack-pill px-2.5 py-1 rounded-full text-[11px] font-bold border ${active ? 'is-active bg-royal text-white border-royal' : 'bg-white text-ink border-slate-200 hover:border-royal/60'}">
+          return `<button type="button" data-blitz-pack="${pk.id}" class="v232-pack-pill px-2.5 py-1 rounded-full text-xs font-bold border ${active ? 'is-active bg-royal text-white border-royal' : 'bg-white text-ink border-slate-200 hover:border-royal/60'}">
             ${pk.label} <span class="opacity-80">(${cnt})</span>
           </button>`;
         }).join('');
@@ -15336,7 +15375,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const pkMeta = getPackMeta(item.pack);
         locked = false;
         stage.innerHTML = `
-          <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-muted">
+          <div class="flex items-center justify-between gap-2 text-xs font-bold text-muted">
             <span class="px-2 py-0.5 rounded-full bg-notebook text-royal">${pkMeta.label}</span>
             <span>Câu ${answeredCnt + 1}</span>
           </div>
@@ -15430,7 +15469,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         if (stage) {
           stage.innerHTML = `
             <div class="text-center space-y-2 py-2">
-              <div class="text-[11px] font-bold text-royal">${pkMeta.label}</div>
+              <div class="text-xs font-bold text-royal">${pkMeta.label}</div>
               <div class="text-2xl font-serif font-bold text-ink">${isRecord ? '🏆 KỶ LỤC MỚI: ' : 'Kết quả: '}${score} điểm</div>
               <p class="text-xs sm:text-sm text-muted">Đúng <strong>${correctCnt}/${answeredCnt}</strong> câu (${acc}%) trong 60 giây. ${starMsg}</p>
               <button type="button" id="v22-blitz-replay" class="btn-tactile mt-1 px-5 py-2 rounded-xl bg-royal text-white text-xs sm:text-sm font-bold">↺ Chơi lại gói này</button>
@@ -15524,7 +15563,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
           ];
           filtersEl.innerHTML = cats.map(c => {
             const act = catFilter === c.id;
-            return `<button type="button" data-pz-cat="${c.id}" class="v233-pz-pill px-2.5 py-1 rounded-full text-[11px] font-bold border ${act ? 'is-active bg-chalk text-white border-chalk' : 'bg-white text-ink border-slate-200 hover:border-chalk/60'}">${c.label}</button>`;
+            return `<button type="button" data-pz-cat="${c.id}" class="v233-pz-pill px-2.5 py-1 rounded-full text-xs font-bold border ${act ? 'is-active bg-chalk text-white border-chalk' : 'bg-white text-ink border-slate-200 hover:border-chalk/60'}">${c.label}</button>`;
           }).join('');
           filtersEl.querySelectorAll('[data-pz-cat]').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -15541,8 +15580,8 @@ ${tier.icon} Danh hiệu: ${tier.name}
 
         if (modesEl) {
           modesEl.innerHTML = `
-            <button type="button" data-pz-mode="basic" class="v233-pz-pill px-2.5 py-1 rounded-full text-[11px] font-bold border ${playMode === 'basic' ? 'is-active bg-chalk text-white border-chalk' : 'bg-white text-ink border-slate-200'}">🌱 Cơ bản (5 mảnh)</button>
-            <button type="button" data-pz-mode="pro" class="v233-pz-pill v233-pz-mode-pro px-2.5 py-1 rounded-full text-[11px] font-bold border ${playMode === 'pro' ? 'is-active bg-amber-500 text-white border-amber-500' : 'bg-white text-ink border-slate-200'}">🔥 Thử thách 9+ (6 mảnh)</button>`;
+            <button type="button" data-pz-mode="basic" class="v233-pz-pill px-2.5 py-1 rounded-full text-xs font-bold border ${playMode === 'basic' ? 'is-active bg-chalk text-white border-chalk' : 'bg-white text-ink border-slate-200'}">🌱 Cơ bản (5 mảnh)</button>
+            <button type="button" data-pz-mode="pro" class="v233-pz-pill v233-pz-mode-pro px-2.5 py-1 rounded-full text-xs font-bold border ${playMode === 'pro' ? 'is-active bg-amber-500 text-white border-amber-500' : 'bg-white text-ink border-slate-200'}">🔥 Thử thách 9+ (6 mảnh)</button>`;
           modesEl.querySelectorAll('[data-pz-mode]').forEach(btn => {
             btn.addEventListener('click', () => {
               const nextMode = btn.dataset.pzMode;
@@ -15579,13 +15618,13 @@ ${tier.icon} Danh hiệu: ${tier.name}
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-sm font-bold text-ink">${escapeHtml(pz.title)}</div>
-              <div class="text-[11px] text-muted">${escapeHtml(pz.type)} · ${playMode === 'pro' ? 'Chọn đúng 5 mảnh chuẩn theo thứ tự 1 → 5 (bỏ qua 1 câu nhiễu!)' : 'Chạm từng mảnh bên dưới theo đúng trật tự 1 → 5'}</div>
+              <div class="text-xs text-muted">${escapeHtml(pz.type)} · ${playMode === 'pro' ? 'Chọn đúng 5 mảnh chuẩn theo thứ tự 1 → 5 (bỏ qua 1 câu nhiễu!)' : 'Chạm từng mảnh bên dưới theo đúng trật tự 1 → 5'}</div>
             </div>
             <button type="button" id="v22-pz-reset" class="text-xs font-semibold text-royal underline">Xếp lại</button>
           </div>
 
           <div class="space-y-1.5">
-            <div class="text-[11px] font-bold text-muted">Đoạn văn bạn đang ghép (${placed.length}/${needed} câu):</div>
+            <div class="text-xs font-bold text-muted">Đoạn văn bạn đang ghép (${placed.length}/${needed} câu):</div>
             <div class="space-y-1.5 min-h-[56px] p-2.5 rounded-xl bg-white border border-slate-200">
               ${placed.length === 0
                 ? '<div class="text-xs text-muted italic py-2 text-center">Chạm vào câu Mở đoạn ở bên dưới để bắt đầu ghép...</div>'
@@ -15598,11 +15637,11 @@ ${tier.icon} Danh hiệu: ${tier.name}
                     let fbLine = '';
                     if (allPlaced) {
                       if (isTrap) {
-                        fbLine = `<span class="block text-[10px] font-bold mt-1 text-crimson">⚠️ Đây là câu nhiễu: ${escapeHtml(pz.distractor.reason)} (chạm để gỡ bỏ)</span>`;
+                        fbLine = `<span class="block text-xs font-bold mt-1 text-crimson">⚠️ Đây là câu nhiễu: ${escapeHtml(pz.distractor.reason)} (chạm để gỡ bỏ)</span>`;
                       } else if (ok) {
-                        fbLine = `<span class="block text-[10px] font-bold mt-1 text-chalk">✓ ${escapeHtml(pz.parts[partIdx].role)}</span>`;
+                        fbLine = `<span class="block text-xs font-bold mt-1 text-chalk">✓ ${escapeHtml(pz.parts[partIdx].role)}</span>`;
                       } else {
-                        fbLine = `<span class="block text-[10px] font-bold mt-1 text-crimson">✕ Chưa đúng vị trí (chạm để gỡ ra)</span>`;
+                        fbLine = `<span class="block text-xs font-bold mt-1 text-crimson">✕ Chưa đúng vị trí (chạm để gỡ ra)</span>`;
                       }
                     }
                     return `<button type="button" data-remove-slot="${slotIdx}" class="w-full text-left p-2.5 rounded-lg border ${cls} text-xs sm:text-sm text-ink leading-relaxed transition-colors">
@@ -15628,7 +15667,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
             </div>
           ` : `
             <div class="space-y-1.5">
-              <div class="text-[11px] font-bold text-muted">${allPlaced && hasDistractor ? '⚠️ Bạn đã chọn nhầm câu nhiễu vào đoạn! Hãy chạm câu báo đỏ ở trên để gỡ ra rồi chọn mảnh còn lại:' : 'Các mảnh câu rời (chạm để đưa lên):'}</div>
+              <div class="text-xs font-bold text-muted">${allPlaced && hasDistractor ? '⚠️ Bạn đã chọn nhầm câu nhiễu vào đoạn! Hãy chạm câu báo đỏ ở trên để gỡ ra rồi chọn mảnh còn lại:' : 'Các mảnh câu rời (chạm để đưa lên):'}</div>
               <div class="space-y-1.5">
                 ${order.map(partIdx => {
                   const used = placed.includes(partIdx) || allPlaced;
@@ -15830,12 +15869,12 @@ ${tier.icon} Danh hiệu: ${tier.name}
           listEl.innerHTML = appState.savedQuotes.map((q, idx) => `
             <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-2">
               <div class="min-w-0 flex-1 space-y-0.5">
-                <span class="text-[10px] font-bold text-royal">${q.tag || 'Câu đắt của tôi'}</span>
+                <span class="text-xs font-bold text-royal">${q.tag || 'Câu đắt của tôi'}</span>
                 <p class="text-xs sm:text-sm text-ink leading-relaxed font-serif">${escapeHtml(q.text)}</p>
               </div>
               <div class="flex flex-col gap-1 shrink-0">
-                <button type="button" data-vq-ins="${idx}" class="px-2 py-1 rounded-lg bg-teal-50 border border-teal-200 text-[11px] font-bold text-chalk hover:bg-teal-100">+ Chèn</button>
-                <button type="button" data-vq-del="${idx}" class="px-2 py-0.5 rounded-lg text-[10px] text-muted hover:text-crimson">Xóa</button>
+                <button type="button" data-vq-ins="${idx}" class="px-2 py-1 rounded-lg bg-teal-50 border border-teal-200 text-xs font-bold text-chalk hover:bg-teal-100">+ Chèn</button>
+                <button type="button" data-vq-del="${idx}" class="px-2 py-0.5 rounded-lg text-xs text-muted hover:text-crimson">Xóa</button>
               </div>
             </div>`).join('');
           listEl.querySelectorAll('[data-vq-ins]').forEach(btn => {
@@ -15861,8 +15900,8 @@ ${tier.icon} Danh hiệu: ${tier.name}
           return `
             <div class="p-2 rounded-lg bg-white border border-slate-200 flex items-start justify-between gap-2">
               <div class="min-w-0 flex-1">
-                <div class="text-[10px] font-bold text-chalk">${sq.tag}</div>
-                <div class="text-[11px] text-ink leading-snug">${sq.text}</div>
+                <div class="text-xs font-bold text-chalk">${sq.tag}</div>
+                <div class="text-xs text-ink leading-snug">${sq.text}</div>
               </div>
               <button type="button" data-sq-id="${sq.id}" class="shrink-0 px-2 py-1 rounded-lg text-xs font-bold ${saved ? 'bg-rose-50 text-crimson' : 'bg-notebook text-muted hover:text-crimson'}" title="Lưu vào Tủ câu đắt">
                 ${saved ? '❤️' : '🤍'}
@@ -15933,7 +15972,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
           const list = sk.id === 'all' ? V225_UPGRADE_ITEMS : V225_UPGRADE_ITEMS.filter(x => x.skill === sk.id);
           const done = list.filter(x => solved[x.id]).length;
           const active = sk.id === skillFilter;
-          return `<button type="button" data-up-skill="${sk.id}" class="v234-up-pill px-2.5 py-1 rounded-full text-[11px] font-bold border ${active ? 'is-active bg-royal text-white border-royal' : 'bg-white text-ink border-slate-200 hover:border-royal/60'}">
+          return `<button type="button" data-up-skill="${sk.id}" class="v234-up-pill px-2.5 py-1 rounded-full text-xs font-bold border ${active ? 'is-active bg-royal text-white border-royal' : 'bg-white text-ink border-slate-200 hover:border-royal/60'}">
             ${sk.label} <span class="opacity-80">(${done}/${list.length})</span>
           </button>`;
         }).join('');
@@ -15963,8 +16002,8 @@ ${tier.icon} Danh hiệu: ${tier.name}
         stage.innerHTML = `
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-block px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800">${escapeHtml(item.tag)}</span>
-              ${isSolved ? '<span class="text-[11px] font-bold text-chalk">✓ Đã chinh phục</span>' : ''}
+              <span class="inline-block px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">${escapeHtml(item.tag)}</span>
+              ${isSolved ? '<span class="text-xs font-bold text-chalk">✓ Đã chinh phục</span>' : ''}
             </div>
             <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200 text-xs sm:text-sm text-ink">
               <span class="font-bold text-crimson">Câu mức 5đ (hơi khô):</span> "${escapeHtml(item.weak)}"
@@ -15998,7 +16037,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
               clearWrong(item.id);
               if (fb) {
                 fb.className = 'p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs sm:text-sm text-teal-950 leading-relaxed';
-                fb.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><strong>🎉 Chính xác (${chosen.score})!</strong><button type="button" id="v225-save-won-quote" class="px-2 py-0.5 rounded-lg bg-white border border-teal-200 text-[11px] font-bold text-crimson">❤️ Lưu câu 9đ này</button></div><p class="mt-1"><strong>🎯 Mẹo ăn điểm:</strong> ${escapeHtml(chosen.note)}</p>`;
+                fb.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><strong>🎉 Chính xác (${chosen.score})!</strong><button type="button" id="v225-save-won-quote" class="px-2 py-0.5 rounded-lg bg-white border border-teal-200 text-xs font-bold text-crimson">❤️ Lưu câu 9đ này</button></div><p class="mt-1"><strong>🎯 Mẹo ăn điểm:</strong> ${escapeHtml(chosen.note)}</p>`;
                 document.getElementById('v225-save-won-quote')?.addEventListener('click', () => {
                   if (!Array.isArray(appState.savedQuotes)) appState.savedQuotes = [];
                   if (!appState.savedQuotes.some(x => x.text === chosen.text)) {
@@ -16160,7 +16199,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
       const fillPct = done >= 4 ? 100 : Math.round((activeIdx / 3) * 100);
 
       wrap.innerHTML = `
-        <div class="flex items-center justify-between text-[11px] font-semibold text-muted mb-2">
+        <div class="flex items-center justify-between text-xs font-semibold text-muted mb-2">
           <span>🚆 Bản đồ Chuyến Tàu Vào 10</span>
           <span class="text-chalk font-bold">${done}/4 ga đã sáng đèn</span>
         </div>
@@ -16183,8 +16222,8 @@ ${tier.icon} Danh hiệu: ${tier.name}
                     ${isCur ? '<span class="v228-train-bob inline-block">🚆</span>' : (isDone ? '✓' : (idx + 1))}
                   </div>
                   <div class="text-center leading-tight">
-                    <div class="text-[11px] font-bold ${isCur ? 'text-royal' : (isDone ? 'text-chalk' : 'text-ink')}">${st.name}</div>
-                    <div class="text-[10px] text-muted leading-tight">${st.sub}</div>
+                    <div class="text-xs font-bold ${isCur ? 'text-royal' : (isDone ? 'text-chalk' : 'text-ink')}">${st.name}</div>
+                    <div class="text-xs text-muted leading-tight">${st.sub}</div>
                   </div>
                 </button>`;
             }).join('')}
@@ -16248,7 +16287,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
           <div class="p-3 rounded-2xl bg-white/10 border border-white/10 space-y-0.5">
             <div class="text-lg">${c.icon}</div>
             <div class="font-serif text-lg font-bold text-white leading-tight">${c.val}</div>
-            <div class="text-[11px] text-slate-300">${c.lbl}</div>
+            <div class="text-xs text-slate-300">${c.lbl}</div>
           </div>`).join('');
       }
 
@@ -16539,7 +16578,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         if (entry.kind === 'blitz') {
           const it = entry.item;
           stage.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <span class="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-crimson">⚡ Đấu trường 60s · Câu ${v24ReviewIdx + 1}/${queue.length}</span>
               <span class="text-chalk">Tiến độ xóa sổ: ${streakNow}/2 lần đúng liên tiếp</span>
             </div>
@@ -16557,7 +16596,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         } else {
           const it = entry.item;
           stage.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">✨ Nâng cấp 5→9đ · Câu ${v24ReviewIdx + 1}/${queue.length}</span>
               <span class="text-chalk">Tiến độ xóa sổ: ${streakNow}/2 lần đúng liên tiếp</span>
             </div>
@@ -16640,7 +16679,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const pillsEl = document.getElementById('v24-quest-pills');
         if (pillsEl) {
           pillsEl.innerHTML = items.map(it => `
-            <button type="button" data-q-go="${it.targetBtn}" class="v24-q-chip ${it.done ? 'is-done bg-teal-50 border-teal-200 text-chalk' : 'bg-white border-slate-200 text-ink hover:border-royal/60'} text-left px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center gap-1.5 transition-colors">
+            <button type="button" data-q-go="${it.targetBtn}" class="v24-q-chip ${it.done ? 'is-done bg-teal-50 border-teal-200 text-chalk' : 'bg-white border-slate-200 text-ink hover:border-royal/60'} text-left px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-colors">
               <span>${it.done ? '✅' : '○'}</span>
               <span class="truncate">${it.label}</span>
             </button>`).join('');
@@ -16657,15 +16696,15 @@ ${tier.icon} Danh hiệu: ${tier.name}
           claimBtn.classList.remove('mystery-glow');
           if (q.claimed) {
             claimBtn.disabled = true;
-            claimBtn.className = 'px-3 py-1 rounded-lg bg-teal-50 border border-teal-200 text-chalk text-[11px] font-bold';
+            claimBtn.className = 'px-3 py-1 rounded-lg bg-teal-50 border border-teal-200 text-chalk text-xs font-bold';
             claimBtn.textContent = '✓ Đã mở Rương (+10⭐)';
           } else if (doneCnt >= 3) {
             claimBtn.disabled = false;
-            claimBtn.className = 'btn-tactile mystery-glow px-3 py-1 rounded-lg bg-amber-500 text-white text-[11px] font-bold';
+            claimBtn.className = 'btn-tactile mystery-glow px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold';
             claimBtn.textContent = '🎁 Mở Rương nhận +10⭐';
           } else {
             claimBtn.disabled = true;
-            claimBtn.className = 'px-3 py-1 rounded-lg bg-slate-200 text-muted text-[11px] font-bold opacity-80';
+            claimBtn.className = 'px-3 py-1 rounded-lg bg-slate-200 text-muted text-xs font-bold opacity-80';
             claimBtn.textContent = `🔒 Còn ${3 - doneCnt} nhiệm vụ (+10⭐)`;
           }
         }
@@ -17740,12 +17779,12 @@ ${tier.icon} Danh hiệu: ${tier.name}
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h4 class="font-serif text-base font-bold text-ink">PHẦN I. ĐỌC HIỂU (4,0 điểm)</h4>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800">${escapeHtml(exam.tag)}</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800">${escapeHtml(exam.tag)}</span>
             </div>
             <div class="v310-passage rounded-xl p-3.5 space-y-1.5">
               <div class="text-xs font-bold text-amber-900">${escapeHtml(exam.passageTitle)}</div>
               <div class="text-xs sm:text-sm text-ink whitespace-pre-line leading-relaxed font-serif">${escapeHtml(exam.passageText)}</div>
-              <div class="text-[11px] italic text-muted text-right">${escapeHtml(exam.passageSource)}</div>
+              <div class="text-xs italic text-muted text-right">${escapeHtml(exam.passageSource)}</div>
             </div>
             <div class="space-y-2.5">${rqHtml}</div>
           </div>
@@ -17756,7 +17795,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
             <div class="v310-card rounded-xl p-3.5 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs sm:text-sm font-bold text-ink">${escapeHtml(exam.write1Prompt)}</div>
-                <span id="v310-w1-count" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${w1Count} / ~200 chữ</span>
+                <span id="v310-w1-count" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${w1Count} / ~200 chữ</span>
               </div>
               <details class="text-xs text-muted ${_v310ShowRubric ? '' : 'hidden'}">
                 <summary class="cursor-pointer font-semibold text-indigo-700">📌 Xem gợi ý dàn ý 3 bước</summary>
@@ -17769,7 +17808,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
             <div class="v310-card rounded-xl p-3.5 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs sm:text-sm font-bold text-ink">${escapeHtml(exam.write2Prompt)}</div>
-                <span id="v310-w2-count" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${w2Count} / ~500 chữ</span>
+                <span id="v310-w2-count" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${w2Count} / ~500 chữ</span>
               </div>
               <details class="text-xs text-muted ${_v310ShowRubric ? '' : 'hidden'}">
                 <summary class="cursor-pointer font-semibold text-indigo-700">📌 Xem gợi ý dàn ý chi tiết</summary>
@@ -17784,7 +17823,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
             <div class="v310-card rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
               <div>
                 <div class="text-xs font-bold text-ink">📊 Ghi điểm bài thi thử này (thang 10)</div>
-                <div class="text-[11px] text-muted">Lưu điểm tự chấm hoặc điểm AI gợi ý để theo dõi tiến bộ qua 16 đề.</div>
+                <div class="text-xs text-muted">Lưu điểm tự chấm hoặc điểm AI gợi ý để theo dõi tiến bộ qua 16 đề.</div>
               </div>
               <div class="flex items-center gap-1.5">
                 <input type="number" id="v311-self-score-input" min="0" max="10" step="0.25" value="${escapeHtml(st.selfScore != null ? String(st.selfScore) : '')}" placeholder="vd: 8.5" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-paper text-ink text-xs font-bold text-center" />
@@ -18139,7 +18178,7 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
               <div class="text-xs font-bold text-amber-800">${p.badge}</div>
               <p class="text-xs sm:text-[13px] text-ink leading-relaxed">${escapeHtml(p.text)}</p>
             </div>
-            <button type="button" data-v312-copy="${p.key}" class="self-start px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-bold hover:opacity-90">📋 Chép mẫu này</button>
+            <button type="button" data-v312-copy="${p.key}" class="self-start px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold hover:opacity-90">📋 Chép mẫu này</button>
           </div>
         `).join('');
 
@@ -18251,14 +18290,14 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
 
         const item = _v313Queue[_v313Pos];
         const saved = appState.smartMistakes && appState.smartMistakes[item.id];
-        const streakBadge = saved ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">Tiến độ chữa: ${saved.streak || 0}/2 lần đúng</span>` : '';
+        const streakBadge = saved ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Tiến độ chữa: ${saved.streak || 0}/2 lần đúng</span>` : '';
 
         stage.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold text-indigo-700">${_v313Mode === 'mistakes' ? '🩹 Chữa lỗi cũ' : '🎯 Ôn nhanh 95 câu'} · Câu ${_v313Pos + 1}/${_v313Queue.length}</span>
             <div class="flex items-center gap-1.5">
               ${streakBadge}
-              <span class="text-[11px] text-muted">${escapeHtml(item.source || '')}</span>
+              <span class="text-xs text-muted">${escapeHtml(item.source || '')}</span>
             </div>
           </div>
           <p class="font-serif text-sm sm:text-base font-bold text-ink leading-relaxed">${escapeHtml(item.q)}</p>
@@ -18501,21 +18540,21 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="v322-ep-title text-xs sm:text-sm font-bold text-indigo-800">${escapeHtml(ep.title)}</div>
-              <span class="text-[11px] font-semibold text-muted">${unlockHint}</span>
+              <span class="text-xs font-semibold text-muted">${unlockHint}</span>
             </div>
             <p class="text-xs sm:text-sm text-ink leading-relaxed">${escapeHtml(ep.story)}</p>
             <div class="v322-ep-quote text-xs italic font-semibold text-amber-800 bg-amber-50/80 border-l-2 border-amber-400 pl-2.5 py-2 rounded-r-lg space-y-2">
               <div>${escapeHtml(ep.quote)}</div>
               <div class="flex flex-wrap items-center gap-1.5 not-italic pt-0.5">
-                <button type="button" id="v322-save-quote-btn" class="px-2.5 py-1 rounded-lg ${alreadySaved ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white hover:bg-amber-700'} text-[11px] font-bold transition-colors">
+                <button type="button" id="v322-save-quote-btn" class="px-2.5 py-1 rounded-lg ${alreadySaved ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white hover:bg-amber-700'} text-xs font-bold transition-colors">
                   ${alreadySaved ? '✓ Đã lưu Tủ câu đắt' : '⭐ Lưu vào Tủ câu đắt'}
                 </button>
-                <button type="button" id="v322-copy-quote-btn" class="px-2.5 py-1 rounded-lg border border-amber-300 bg-white/90 text-amber-900 text-[11px] font-semibold hover:bg-white transition-colors">📋 Chép câu hay</button>
+                <button type="button" id="v322-copy-quote-btn" class="px-2.5 py-1 rounded-lg border border-amber-300 bg-white/90 text-amber-900 text-xs font-semibold hover:bg-white transition-colors">📋 Chép câu hay</button>
               </div>
             </div>
             <div class="flex items-center justify-between gap-2 pt-1">
               <button type="button" id="v322-ep-prev" ${canPrev ? '' : 'disabled'} class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-50 disabled:opacity-40">← Tập trước</button>
-              <span class="text-[11px] font-semibold text-muted">Tập ${ep.ep} / ${V314_TRAIN_DIARY.length}</span>
+              <span class="text-xs font-semibold text-muted">Tập ${ep.ep} / ${V314_TRAIN_DIARY.length}</span>
               <button type="button" id="v322-ep-next" ${canNext ? '' : 'disabled'} class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-50 disabled:opacity-40">Tập sau →</button>
             </div>
           `;
@@ -18628,8 +18667,8 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
             ${_v314OrderShuffled.map((item, sIdx) => {
               const pickOrder = _v314OrderPicked.indexOf(sIdx);
               const badge = pickOrder >= 0
-                ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold mr-2">${pickOrder + 1}</span>`
-                : `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold mr-2">?</span>`;
+                ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-bold mr-2">${pickOrder + 1}</span>`
+                : `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-200 text-slate-600 text-xs font-bold mr-2">?</span>`;
               return `<button type="button" data-v314-sidx="${sIdx}" class="v314-order-chip ${pickOrder >= 0 ? 'is-picked' : ''}">${badge}${escapeHtml(item.text)}</button>`;
             }).join('')}
           </div>
@@ -20756,7 +20795,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                 <div class="min-w-0 space-y-1">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="tv-mood-badge">${meta.icon} ${picked.label}</span>
-                    <button type="button" id="v380-mood-change-btn" class="text-[11px] font-semibold text-muted hover:text-royal underline">Đổi tâm trạng</button>
+                    <button type="button" id="v380-mood-change-btn" class="text-xs font-semibold text-muted hover:text-royal underline">Đổi tâm trạng</button>
                   </div>
                   <p class="text-xs sm:text-sm text-ink leading-relaxed">${msg}</p>
                 </div>
@@ -20773,9 +20812,9 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-sm sm:text-base font-serif font-bold text-ink leading-snug">Hôm nay trước khi lên tàu, con thấy thế nào?</div>
-              <div class="text-[11px] text-muted mt-0.5">Chạm một thẻ để Cú Mực gợi ý nhịp học vừa sức nhất</div>
+              <div class="text-xs text-muted mt-0.5">Chạm một thẻ để Cú Mực gợi ý nhịp học vừa sức nhất</div>
             </div>
-            ${picked ? '<button type="button" id="v380-mood-cancel-btn" class="text-[11px] font-semibold text-muted hover:text-ink shrink-0">Thu gọn</button>' : '<span class="tv-mood-badge shrink-0">✨ 1 chạm</span>'}
+            ${picked ? '<button type="button" id="v380-mood-cancel-btn" class="text-xs font-semibold text-muted hover:text-ink shrink-0">Thu gọn</button>' : '<span class="tv-mood-badge shrink-0">✨ 1 chạm</span>'}
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             ${V380_MOODS.map(m => {
@@ -20929,7 +20968,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
               <div class="p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-amber-200/60">
-                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-muted">
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-muted">
                     <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">⭐ ${totalStarsNow} sao</span>
                     <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">🔥 ${active.ctx.streak} ngày</span>
                     <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">📝 ${active.ctx.mockDone} đề</span>
@@ -20947,7 +20986,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                 <div class="v380-gift-card space-y-2">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200">🎁 Quà Chữ Nghĩa 9+: ${meta.giftTitle}</span>
-                    <button type="button" id="v380-copy-gift-btn" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-800 border border-emerald-300 text-[11px] font-bold text-emerald-800 dark:text-emerald-200">✨ Chép mẫu</button>
+                    <button type="button" id="v380-copy-gift-btn" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-800 border border-emerald-300 text-xs font-bold text-emerald-800 dark:text-emerald-200">✨ Chép mẫu</button>
                   </div>
                   <p class="font-serif italic text-xs sm:text-sm text-ink leading-relaxed">${meta.giftText}</p>
                 </div>
@@ -20962,7 +21001,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
                 <!-- Hồi âm 1 dòng cho Cú Mực (Nhật ký trưởng thành) -->
                 <div class="p-3 rounded-xl bg-amber-50/55 dark:bg-slate-800/60 border border-amber-200/70 space-y-2">
-                  <label for="v380-reply-input" class="block text-[11px] font-bold text-ink">✍️ Nhắn lại 1 dòng cho Cú Mực (lưu vào nhật ký lá thư này):</label>
+                  <label for="v380-reply-input" class="block text-xs font-bold text-ink">✍️ Nhắn lại 1 dòng cho Cú Mực (lưu vào nhật ký lá thư này):</label>
                   <div class="flex gap-2">
                     <input id="v380-reply-input" type="text" maxlength="160" value="${myReply.replace(/"/g, '&quot;')}" placeholder="Ví dụ: Tối nay con quyết tâm viết trọn 1 đoạn NLXH..." class="flex-1 min-w-0 rounded-xl border border-amber-300/80 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-amber-500" />
                     <button type="button" id="v380-reply-save-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-royal text-white text-xs font-bold">Gửi Cú</button>
@@ -21586,9 +21625,9 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             '</div>' +
             '<div class="p-3 flex flex-col gap-1.5 flex-1">' +
               '<div class="font-serif font-bold text-xs sm:text-sm text-ink leading-snug">' + t.name + '</div>' +
-              '<p class="text-[11px] text-muted leading-relaxed flex-1">' + t.lore + '</p>' +
+              '<p class="text-xs text-muted leading-relaxed flex-1">' + t.lore + '</p>' +
               (unlocked
-                ? '<button type="button" data-v381-equip="' + t.id + '" class="mt-1 w-full py-1.5 px-2 rounded-lg text-[11px] font-bold ' +
+                ? '<button type="button" data-v381-equip="' + t.id + '" class="mt-1 w-full py-1.5 px-2 rounded-lg text-xs font-bold ' +
                   (equipped
                     ? 'bg-amber-600 text-white'
                     : 'border border-amber-500/60 bg-amber-50 text-amber-950 hover:opacity-90') + '">' +
@@ -21598,7 +21637,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                     '<div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">' +
                       '<div class="h-full bg-amber-500 rounded-full" style="width:' + pct + '%"></div>' +
                     '</div>' +
-                    '<div class="text-[10px] text-muted text-right">Thiếu ' + Math.max(0, t.reqCups - cs.teaCups) + ' tách trà ấm</div>' +
+                    '<div class="text-xs text-muted text-right">Thiếu ' + Math.max(0, t.reqCups - cs.teaCups) + ' tách trà ấm</div>' +
                   '</div>') +
             '</div>' +
           '</div>'
@@ -21658,15 +21697,15 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           '<div class="grid grid-cols-3 gap-2 text-center">' +
             '<div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70">' +
               '<div class="text-sm font-bold text-ink">' + cs.sessionsCompleted + '</div>' +
-              '<div class="text-[11px] text-muted">Phiên hoàn tất</div>' +
+              '<div class="text-xs text-muted">Phiên hoàn tất</div>' +
             '</div>' +
             '<div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70">' +
               '<div class="text-sm font-bold text-ink">' + cs.totalMinutes + 'p</div>' +
-              '<div class="text-[11px] text-muted">Tổng phút học</div>' +
+              '<div class="text-xs text-muted">Tổng phút học</div>' +
             '</div>' +
             '<div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70">' +
               '<div class="text-sm font-bold text-ink">' + unlocked.length + '/' + V381_TREASURES.length + '</div>' +
-              '<div class="text-[11px] text-muted">Bảo vật mở</div>' +
+              '<div class="text-xs text-muted">Bảo vật mở</div>' +
             '</div>' +
           '</div>';
       }
@@ -22138,7 +22177,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               '<div class="font-bold">Còn ' + days + ' ngày tới Sự kiện Cuối tuần (Thứ Bảy – Chủ Nhật)</div>' +
               '<div>Phần thưởng <strong>+25⭐ Học thật</strong> &amp; Bưu thiếp chỉ mở vào T7–CN. Hôm nay con có thể thử trước 3 chặng ở chế độ Luyện thử.</div>' +
             '</div>' +
-            '<span class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-600/15 font-bold text-[11px]">Chế độ Luyện thử</span>';
+            '<span class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-600/15 font-bold text-xs">Chế độ Luyện thử</span>';
         }
       }
 
@@ -22242,7 +22281,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                     return '<button type="button" data-v382-s1q="' + qIdx + '" data-v382-s1o="' + oIdx + '" class="' + cls + '">' + opt + '</button>';
                   }).join('') +
                 '</div>' +
-                (hasAnswered ? '<div class="text-[11px] text-muted pt-1 leading-relaxed"><strong>Giải thích:</strong> ' + item.exp + '</div>' : '') +
+                (hasAnswered ? '<div class="text-xs text-muted pt-1 leading-relaxed"><strong>Giải thích:</strong> ' + item.exp + '</div>' : '') +
               '</div>'
             );
           }).join('') +
@@ -22435,13 +22474,13 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               '<div class="p-3 flex flex-col gap-1.5 flex-1">' +
                 '<div class="flex items-center justify-between gap-2">' +
                   '<div class="font-serif font-bold text-sm text-ink">' + pc.title + '</div>' +
-                  '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (unlocked ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-200 text-slate-600') + '">' + (unlocked ? 'Đã mở' : 'Chưa mở') + '</span>' +
+                  '<span class="text-xs font-bold px-2 py-0.5 rounded-full ' + (unlocked ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-200 text-slate-600') + '">' + (unlocked ? 'Đã mở' : 'Chưa mở') + '</span>' +
                 '</div>' +
-                '<p class="text-[11px] text-muted leading-relaxed">' + pc.stationNote + '</p>' +
+                '<p class="text-xs text-muted leading-relaxed">' + pc.stationNote + '</p>' +
                 (unlocked
                   ? '<blockquote class="font-serif italic text-xs text-ink border-l-2 border-amber-500 pl-2.5 py-0.5 my-1">“' + pc.quote + '”</blockquote>' +
-                    '<button type="button" data-v382-save-pc="' + pc.id + '" class="mt-auto w-full py-1.5 px-2.5 rounded-lg border border-amber-500/60 bg-amber-50 text-amber-950 text-[11px] font-bold hover:opacity-90">Lưu câu đắt vào Tủ câu đắt</button>'
-                  : '<div class="mt-auto text-[11px] text-muted italic pt-1">Hoàn thành thử thách 10 phút vào T7–CN để nhận lời nhắn mặt sau bưu thiếp.</div>') +
+                    '<button type="button" data-v382-save-pc="' + pc.id + '" class="mt-auto w-full py-1.5 px-2.5 rounded-lg border border-amber-500/60 bg-amber-50 text-amber-950 text-xs font-bold hover:opacity-90">Lưu câu đắt vào Tủ câu đắt</button>'
+                  : '<div class="mt-auto text-xs text-muted italic pt-1">Hoàn thành thử thách 10 phút vào T7–CN để nhận lời nhắn mặt sau bưu thiếp.</div>') +
               '</div>' +
             '</div>'
           );
@@ -23134,7 +23173,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               return (
                 '<div class="p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/25 border border-rose-200/70 space-y-1">' +
                   '<div class="text-xs font-bold text-ink">' + (idx + 1) + '. ' + escHtml(title) + '</div>' +
-                  '<div class="text-[11px] text-muted leading-relaxed"><strong>Cách né:</strong> ' + escHtml(fix) + '</div>' +
+                  '<div class="text-xs text-muted leading-relaxed"><strong>Cách né:</strong> ' + escHtml(fix) + '</div>' +
                 '</div>'
               );
             }).join('');
@@ -23143,7 +23182,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             mBox.innerHTML = V387_FALLBACK_MISTAKES.map((m, idx) =>
               '<div class="p-3 rounded-xl bg-amber-50/55 dark:bg-amber-950/20 border border-amber-200/70 space-y-1">' +
                 '<div class="text-xs font-bold text-ink">' + (idx + 1) + '. ' + m.title + '</div>' +
-                '<div class="text-[11px] text-muted leading-relaxed"><strong>Cách né:</strong> ' + m.fix + '</div>' +
+                '<div class="text-xs text-muted leading-relaxed"><strong>Cách né:</strong> ' + m.fix + '</div>' +
               '</div>'
             ).join('');
           }
@@ -23162,7 +23201,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           qBox.innerHTML = merged.map((text, idx) =>
             '<div class="p-2.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/70 flex items-start justify-between gap-2.5">' +
               '<div class="font-serif text-xs text-ink leading-relaxed">' + escHtml(text) + '</div>' +
-              '<button type="button" data-v387-copy="' + idx + '" class="shrink-0 px-2.5 py-1 rounded-lg border border-slate-300 bg-paper text-[11px] font-bold text-royal hover:border-royal">Chép</button>' +
+              '<button type="button" data-v387-copy="' + idx + '" class="shrink-0 px-2.5 py-1 rounded-lg border border-slate-300 bg-paper text-xs font-bold text-royal hover:border-royal">Chép</button>' +
             '</div>'
           ).join('');
 
@@ -23643,21 +23682,21 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             ? ` · ${parseFloat(rec.selfScore).toFixed(1)}đ` : '';
           if (statusEl) {
             statusEl.textContent = `Đã nộp${sc}`;
-            statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
+            statusEl.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
           }
           if (openBtn) openBtn.textContent = 'Xem lại / Thi lại đề này →';
           if (restartBtn) restartBtn.classList.add('hidden');
         } else if (hasDraft) {
           if (statusEl) {
             statusEl.textContent = `Đang làm dở · còn ${formatMMSS(td.secondsLeft)}`;
-            statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800';
+            statusEl.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800';
           }
           if (openBtn) openBtn.textContent = `Tiếp tục bài dở (${formatMMSS(td.secondsLeft)}) →`;
           if (restartBtn) restartBtn.classList.remove('hidden');
         } else {
           if (statusEl) {
             statusEl.textContent = 'Chưa thi';
-            statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-muted';
+            statusEl.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-muted';
           }
           if (openBtn) openBtn.textContent = 'Bắt đầu vào phòng thi →';
           if (restartBtn) restartBtn.classList.add('hidden');
@@ -23958,15 +23997,15 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           </div>
           <div class="v392-score-grid">
             <div class="v392-score-box">
-              <div class="text-[11px] font-semibold text-muted">Đọc hiểu (/4đ)</div>
+              <div class="text-xs font-semibold text-muted">Đọc hiểu (/4đ)</div>
               <input id="v392-score-read" type="number" min="0" max="4" step="0.25" value="${esc(rScore)}" placeholder="vd: 3.5" class="mt-1 w-full text-center font-serif font-bold text-base bg-transparent text-ink focus:outline-none" />
             </div>
             <div class="v392-score-box">
-              <div class="text-[11px] font-semibold text-muted">Viết (/6đ)</div>
+              <div class="text-xs font-semibold text-muted">Viết (/6đ)</div>
               <input id="v392-score-write" type="number" min="0" max="6" step="0.25" value="${esc(wScore)}" placeholder="vd: 4.75" class="mt-1 w-full text-center font-serif font-bold text-base bg-transparent text-ink focus:outline-none" />
             </div>
             <div class="v392-score-box">
-              <div class="text-[11px] font-semibold text-muted">Tổng (/10đ)</div>
+              <div class="text-xs font-semibold text-muted">Tổng (/10đ)</div>
               <div id="v392-score-total" class="mt-1 font-serif font-bold text-lg text-royal">${esc(tScore)}</div>
             </div>
           </div>
@@ -23978,7 +24017,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             <input id="v392-custom-mistake" type="text" placeholder="Hoặc tự ghi 1 lỗi riêng cần nhớ (vd: quên nêu tên tác giả ở mở bài)..." class="w-full rounded-lg border border-slate-200 bg-paper px-3 py-2 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span id="v392-save-mistake-status" class="text-[11px] text-muted">Lỗi đã lưu sẽ tự hiện trong mục Ôn gấp 5 phút ở Tab Sổ tay.</span>
+            <span id="v392-save-mistake-status" class="text-xs text-muted">Lỗi đã lưu sẽ tự hiện trong mục Ôn gấp 5 phút ở Tab Sổ tay.</span>
             <button type="button" id="v392-save-mistake-btn" class="px-3.5 py-2 rounded-xl bg-chalk text-white text-xs font-bold hover:opacity-95 transition-opacity">
               Lưu lỗi vào Sổ Lỗi Sai
             </button>
@@ -25258,7 +25297,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                 ${ok
                   ? `<div class="v3933-badge-foot">✓ ${fmtBadgeDate(appState.badgeUnlockedAt[b.id])}</div>`
                   : `<div class="v3933-badge-bar"><div class="v3933-badge-bar-fill" style="width:${pct}%"></div></div>
-                     <div class="text-[10px] text-muted tabular-nums">${pr.cur}/${pr.target} ${esc(pr.unit)}</div>`
+                     <div class="text-xs text-muted tabular-nums">${pr.cur}/${pr.target} ${esc(pr.unit)}</div>`
                 }
               </div>`;
           }).join('');
@@ -25267,7 +25306,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             <div class="space-y-2">
               <div class="v3933-badge-group-hdr">
                 <span>${g.icon} ${esc(g.title)}</span>
-                <span class="text-[11px] font-sans font-semibold text-muted tabular-nums">${gDone}/${items.length}</span>
+                <span class="text-xs font-sans font-semibold text-muted tabular-nums">${gDone}/${items.length}</span>
               </div>
               <div class="v3933-badge-grid">${cards}</div>
             </div>`;

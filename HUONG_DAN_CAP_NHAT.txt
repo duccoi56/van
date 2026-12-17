@@ -1,3 +1,12 @@
+=== CẬP NHẬT TRẠM VĂN v40.0 (GIAI ĐOẠN 4: NÂNG CHUẨN ĐỌC, TƯƠNG PHẢN & GIAO DIỆN TẬP TRUNG) ===
+- Nâng sàn cỡ chữ toàn app từ 10px–11px (309 vị trí) lên tối thiểu 12px (text-xs) giúp đọc dấu tiếng Việt rõ nét.
+- Bổ sung thanh chỉnh cỡ chữ đọc bài nhanh A / A+ / A++ trên tiêu đề (tự lưu localStorage).
+- Chuẩn hóa khung đọc ngữ liệu dài & đề thi theo độ rộng tối ưu max-width: 65ch và giãn dòng 1.78.
+- Tăng cường độ tương phản WCAG AA (>= 4.5:1) cho chữ phụ trên 7 giao diện Sáng/Tối và thêm viền focus bàn phím.
+- Gom 5 ngăn kéo trang trí/tùy chỉnh toa tàu ở Tab Bạn Cú vào 1 hộp đóng/mở gọn (#v40-owl-decor-hub).
+- Làm nổi nút 'Tập trung viết' và chế độ làm dịu thanh phụ khi gõ bài ở Tab Viết.
+- Xóa trùng thẻ tải Google Fonts và nâng sw.js lên CACHE_VERSION = 'v40.0' để tự làm mới cache PWA.
+
 === CẬP NHẬT TRẠM VĂN v39.24 (TOA TÀU 2.5D CHUYỂN ĐỘNG THẬT + BẠN CÚ SỐNG ĐỘNG) ===
 - Nâng cấp Phương án C cho sân khấu Tab Bạn Cú & Góc Chill:
   + Phong cảnh màu nước Ghibli ngoài ô cửa sổ trôi ngang vô tận (60fps), dừng/chạy thật theo nút Chạy/Dừng.

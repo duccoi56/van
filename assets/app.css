@@ -8788,3 +8788,144 @@ body.theme-lofi .v3933-praise-cat.is-active {
   color: var(--tv-accent, #1e3a5f);
   font-variant-numeric: tabular-nums;
 }
+
+
+/* ==================== v40.0 PHASE 4: READABILITY, CONTRAST & FOCUS UI ==================== */
+:root {
+  --v40-read-scale: 1;
+}
+
+/* Strengthen WCAG AA contrast (>= 4.5:1) for muted text across themes */
+body.theme-cream {
+  --tv-muted: #5C493C;
+}
+body.theme-sunset {
+  --tv-muted: #61403A;
+}
+body.theme-night {
+  --tv-muted: #B8C2D8;
+}
+body.theme-lofi {
+  --tv-muted: #BAC2D6;
+}
+body.theme-matcha {
+  --tv-muted: #3F574A;
+}
+
+/* Enforce readable 12px floor for tiny micro-labels */
+.text-xs {
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+/* Optimal 65ch measure & relaxed line-height for long Literature reading passages */
+#reading-fullpassage-view .font-serif,
+#v310-modal-body .font-serif,
+#v391-prompt-sheet-body,
+#builder-prompt-box,
+.v341-prompt-sheet,
+.v310-rubric {
+  font-size: calc(1.02rem * var(--v40-read-scale));
+  line-height: 1.78;
+  max-width: 65ch;
+}
+
+#tab-writing textarea,
+#tab-reading textarea,
+#v310-modal-body textarea {
+  font-size: calc(0.98rem * var(--v40-read-scale));
+  line-height: 1.75;
+}
+
+/* Font-scale control pill in header */
+.v40-read-scale-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--tv-border, #E6E2D8);
+  background: var(--tv-surface, #FFFFFF);
+}
+.v40-scale-lbl {
+  font-size: 12px;
+  color: var(--tv-muted, #57534E);
+  padding: 0 5px;
+  display: none;
+}
+@media (min-width: 768px) {
+  .v40-scale-lbl { display: inline; }
+}
+.v40-scale-btn {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tv-muted, #57534E);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.v40-scale-btn:hover {
+  background: var(--tv-surface-2, #F2EFE9);
+  color: var(--tv-ink, #1C1917);
+}
+.v40-scale-btn[aria-pressed="true"] {
+  background: var(--tv-accent, #1E3A5F);
+  color: #FFFFFF;
+}
+body.theme-night .v40-scale-btn[aria-pressed="true"],
+body.theme-lofi .v40-scale-btn[aria-pressed="true"] {
+  color: #151824;
+}
+
+/* Collapsible Owl Decor Hub (Desktop + Mobile unified) */
+.v40-decor-hub {
+  background: var(--tv-drawer-bg, #FDFBF7);
+  border-color: var(--tv-border, #E6E2D8);
+}
+.v40-decor-hub-summary {
+  list-style: none;
+}
+.v40-decor-hub-summary::-webkit-details-marker {
+  display: none;
+}
+.v40-decor-hub[open] .v40-decor-hub-hint {
+  opacity: 0.7;
+}
+.v40-decor-hub-body .tv-mobile-drawer {
+  margin-top: 0;
+}
+
+/* Cleaner Focus Writing button & Distraction-Free Desk */
+#v341-focus-desk-btn {
+  border-color: var(--tv-accent, #1E3A5F);
+  color: var(--tv-accent, #1E3A5F);
+  font-weight: 700;
+}
+body.v341-focus-desk #tab-writing {
+  max-width: 48rem;
+}
+body.v341-focus-desk #v390-writing-mode-switch,
+body.v341-focus-desk #writing-ambient-btn,
+body.v341-focus-desk #v390-timer-popover-btn {
+  opacity: 0.55;
+}
+body.v341-focus-desk #v390-writing-mode-switch:hover,
+body.v341-focus-desk #writing-ambient-btn:hover,
+body.v341-focus-desk #v390-timer-popover-btn:hover {
+  opacity: 1;
+}
+
+/* Keyboard accessibility focus rings */
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--tv-accent, #1E3A5F);
+  outline-offset: 2px;
+}
