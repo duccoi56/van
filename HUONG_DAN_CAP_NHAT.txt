@@ -1,3 +1,19 @@
+BẢN CẬP NHẬT TRẠM VĂN v39.21 (Gói A: Bưu cục Cú Mực 2.0 + Cây Tăng Trưởng 6 Giai Đoạn Màu Nước):
+- Bưu cục Cú Mực 2.0:
+  + 12 con tem bưu chính răng cưa có mã bưu cục, biểu tượng riêng, ổ khóa cho thư chưa mở và chấm đỏ cho thư mới.
+  + Giấy thư kẻ dòng cổ điển có tranh minh họa màu nước đầu thư, dấu bưu điện tròn in ngày mở thư, dải chỉ số học thật, dấu sáp CM và nút chuyển Thư trước / Thư sau.
+  + Đính kèm 12 "Gói Quà Chữ Nghĩa 9+" (mẫu câu, công thức đọc hiểu, dẫn chứng NLXH mới) có nút Chép mẫu + khung Hồi âm 1 dòng lưu vào nhật ký từng lá thư.
+- Cây Tăng Trưởng 6 Giai Đoạn Màu Nước & Nhà kính Cây Tri Thức:
+  + 6 tranh màu nước độc quyền (Hạt mầm Sân ga → Chồi non Rạng đông → Cây non Đón gió → Cây Ra Nụ Vàng → Cây Nở Hoa 8+ → Cổ thụ Vào 10 đến 500⭐).
+  + Chạm vào thẻ cây mở Nhà kính toàn cảnh với dải xem 6 giai đoạn, 4 thanh Dưỡng chất theo 4 kỹ năng Văn (Rễ gốc · Thân Đọc hiểu · Cành Viết bài · Ánh nắng Thi thử) và tương tác "Tưới sương sớm" mỗi ngày (+3🪙 Xu Toa Tàu).
+
+BẢN CẬP NHẬT TRẠM VĂN v39.20 (Nâng cấp Góc Phụ huynh · Wizard 2 bước Firebase -> PIN · Reset tiến độ khi quên PIN):
+- Luồng thiết lập lần đầu 2 bước cho Phụ huynh:
+  + Bước 1/2: Kết nối đồng bộ Firebase trước (nhập mã dễ nhớ như hotencuacon, tự bỏ dấu tiếng Việt, tối thiểu 6 ký tự; tự tải tiến độ nếu mã đã có trên mây hoặc cho phép bỏ qua dùng trên máy).
+  + Bước 2/2: Thiết lập mã PIN 4 chữ số và xác nhận.
+- Cơ chế Quên mã PIN chống gian lận: giữ thao tác gõ XOA-PIN nhưng cảnh báo đỏ rõ ràng và reset toàn bộ tiến độ học tập trên máy về 0 + ngắt liên kết mã Cloud trên máy (giữ nguyên bản dự phòng trên Firebase cho phụ huynh).
+- Nâng cấp giao diện Góc Phụ huynh đồng bộ phong cách Sân Ga Nhật Ký Ấm Áp (Sáng/Tối), khung cuộn chuẩn iOS dvh, chip trạng thái Cloud ngay đầu hộp thoại và gom gọn các khối chi tiết phụ.
+
 BẢN CẬP NHẬT TRẠM VĂN v39.19 (Sân Ga Nhật Ký Ấm Áp + Sửa lỗi Tủ Bảo vật & Chế độ thu gọn):
 - Nâng cấp giao diện Tab Hôm nay theo Phương án 1 ("Sân Ga Nhật Ký Ấm Áp"):
   + Thẻ chào Cú Mực có ảnh cảnh quan màu nước theo buổi trong ngày (Sáng / Chiều / Tối), lời chào ấm áp và các chip chỉ số gọn gàng không bị cắt chữ trên iPhone.

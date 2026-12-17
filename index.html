@@ -1869,19 +1869,22 @@
 
         <!-- PA2 (Plant) + PA5 (5-Minute Micro-Mission) Companion Grid -->
         <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <!-- PA2: Study Plant SVG Card -->
-          <div id="mot-plant-card" class="p-3.5 rounded-xl bg-paper border border-slate-200/80 flex items-center gap-3.5">
-            <div id="mot-plant-svg" class="shrink-0 w-20 h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center"></div>
+          <!-- v39.21 Cây Tăng Trưởng 6 Giai Đoạn Màu Nước (Chạm mở Nhà kính) -->
+          <button type="button" id="mot-plant-card" class="w-full text-left p-3.5 rounded-xl bg-paper border border-emerald-200/80 hover:border-emerald-400 transition-colors flex items-center gap-3.5 cursor-pointer">
+            <div id="mot-plant-svg" class="v3921-plant-thumb-wrap">
+              <img id="mot-plant-img" src="images/owl/tree_stage1.webp" alt="Cây Tăng Trưởng" />
+            </div>
             <div class="min-w-0 flex-1 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-xs font-bold text-chalk" id="mot-plant-stage">🌱 Giai đoạn 1: Hạt mầm</span>
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-xs font-bold text-chalk truncate" id="mot-plant-stage">🌱 Giai đoạn 1/6: Hạt mầm Sân ga</span>
+                <span id="mot-plant-water-dot" class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Nhà kính →</span>
               </div>
-              <p class="text-[11px] text-muted leading-snug" id="mot-plant-msg">Học đều mỗi ngày để cây nở hoa Đỗ Cấp 3 nhé!</p>
+              <p class="text-[11px] text-muted leading-snug line-clamp-2" id="mot-plant-msg">Học đều mỗi ngày để cây nở hoa Cổ thụ Vào 10 nhé!</p>
               <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
                 <div id="mot-plant-bar" class="h-full bg-chalk transition-all duration-500" style="width: 10%"></div>
               </div>
             </div>
-          </div>
+          </button>
 
           <!-- PA5 / v39.12: Adaptive Daily Practice & Mistake-Fix Mission -->
           <div id="mot-micro-card" class="p-3.5 rounded-xl bg-paper border border-slate-200/80 flex flex-col justify-between gap-2.5">
@@ -2518,22 +2521,37 @@
     <span id="v381-topbar-chip">⏱ 25:00</span>
   </div>
 
-  <div id="v380-postbox-modal" class="hidden fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="v380-postbox-title">
-    <div class="w-full sm:max-w-2xl max-h-[88vh] bg-white border border-slate-200 rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200/80 flex items-center justify-between gap-3 shrink-0">
+  <!-- v39.21 Hộp thư Bưu tá Cú Mực 2.0 (12 Con tem răng cưa · Giấy thư màu nước · Quà Chữ Nghĩa 9+ · Hồi âm) -->
+  <div id="v380-postbox-modal" class="hidden fixed inset-0 z-[95] bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="v380-postbox-title">
+    <div class="v380-postbox-shell w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl">
+      <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-amber-200/60 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="v380-wax-seal">CM</span>
           <div class="min-w-0">
-            <h3 id="v380-postbox-title" class="font-serif text-base sm:text-lg font-bold text-ink truncate">Hộp thư Bưu tá Cú Mực</h3>
+            <h3 id="v380-postbox-title" class="font-serif text-base sm:text-lg font-bold text-ink truncate">Bưu cục Cú Mực</h3>
             <div id="v380-postbox-subtitle" class="text-[11px] text-muted truncate">1/12 lá thư tay · 1/12 Con tem Văn học</div>
           </div>
         </div>
         <button type="button" id="v380-postbox-close-btn" class="w-9 h-9 rounded-xl border border-slate-200 bg-notebook text-ink font-bold hover:opacity-85 shrink-0" aria-label="Đóng hộp thư">✕</button>
       </div>
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
-        <div id="v380-postbox-stamps" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5"></div>
+      <div id="v380-postbox-body" class="v380-postbox-body p-4 sm:p-5 space-y-4">
+        <div id="v380-postbox-stamps" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5"></div>
         <div id="v380-postbox-reader" class="space-y-3"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- v39.21 Modal Nhà kính Cây Tri Thức (6 Giai đoạn Màu nước · 4 Dưỡng chất · Tưới sương sớm) -->
+  <div id="v3921-greenhouse-modal" class="hidden fixed inset-0 z-[94] bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="v3921-gh-title">
+    <div class="v3921-greenhouse-shell w-full sm:max-w-xl rounded-t-3xl sm:rounded-2xl">
+      <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-emerald-200/60 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 id="v3921-gh-title" class="font-serif text-base sm:text-lg font-bold text-ink truncate">🌿 Nhà kính Cây Tri Thức</h3>
+          <div id="v3921-gh-subtitle" class="text-[11px] text-muted truncate">6 giai đoạn màu nước · Nuôi cây bằng 4 kỹ năng Ngữ văn</div>
+        </div>
+        <button type="button" id="v3921-gh-close-btn" class="w-9 h-9 rounded-xl border border-slate-200 bg-notebook text-ink font-bold hover:opacity-85 shrink-0" aria-label="Đóng Nhà kính">✕</button>
+      </div>
+      <div id="v3921-gh-body" class="v3921-greenhouse-body p-4 sm:p-5 space-y-4"></div>
     </div>
   </div>
 
@@ -2931,20 +2949,41 @@
     </div>
   </div>
 
-  <!-- v39.7 Parent PIN Gate Modal -->
-  <div id="parent-pin-modal" class="hidden fixed inset-0 z-[60] bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="parent-pin-title">
-    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
+  <!-- v39.20 Parent Onboarding (Firebase -> PIN) & PIN Gate Modal -->
+  <div id="parent-pin-modal" class="hidden fixed inset-0 z-[60] bg-ink/55 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="parent-pin-title">
+    <div class="tv-pin-card max-w-md w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 pt-1">
+        <div class="min-w-0">
           <h3 id="parent-pin-title" class="font-serif font-bold text-lg text-ink">🔒 Khóa Phụ huynh</h3>
           <p id="parent-pin-desc" class="text-xs text-muted mt-0.5 leading-relaxed">Nhập mã PIN 4 chữ số để mở khu vực Phụ huynh.</p>
         </div>
-        <button type="button" id="parent-pin-close-btn" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-slate-100" aria-label="Đóng hộp thoại PIN">
+        <button type="button" id="parent-pin-close-btn" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-slate-100 shrink-0" aria-label="Đóng hộp thoại PIN">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
+
+      <!-- 2-Step Onboarding Progress Bar (shown only on first setup) -->
+      <div id="parent-onboard-steps" class="hidden tv-step-bar">
+        <div id="parent-step-1-pill" class="tv-step-pill is-active"><span>1</span><span>Đồng bộ Firebase</span></div>
+        <div id="parent-step-2-pill" class="tv-step-pill"><span>2</span><span>Tạo mã PIN</span></div>
+      </div>
+
       <div id="parent-pin-fields" class="space-y-3">
-        <div>
+        <!-- Step 1: First-time Firebase Sync Setup -->
+        <div id="parent-onboard-sync-wrap" class="hidden space-y-3">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 space-y-1.5">
+            <div class="text-xs font-bold text-ink">☁️ Lưu tiến độ của con an toàn trên mây</div>
+            <p class="text-[11.5px] text-muted leading-relaxed">Đặt một mã dễ nhớ cho riêng con (ví dụ: <code class="font-bold text-ink">hotencuacon</code> hoặc <code class="font-bold text-ink">minhan2012</code>). Nếu mã đã từng dùng trên máy khác, ứng dụng sẽ tự tải lại toàn bộ bài học của con.</p>
+          </div>
+          <div>
+            <label for="parent-onboard-sync-input" class="block text-xs font-semibold text-ink mb-1">Mã đồng bộ Firebase của con</label>
+            <input id="parent-onboard-sync-input" type="text" autocomplete="off" placeholder="Ví dụ: hotencuacon" class="w-full rounded-xl border border-slate-300 bg-paper px-3.5 py-2.5 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
+            <div id="parent-onboard-sync-preview" class="text-[11px] text-muted mt-1">Tối thiểu 6 ký tự (tự bỏ dấu &amp; viết thường).</div>
+          </div>
+        </div>
+
+        <!-- PIN Inputs (Unlock / Setup Step 2 / Change) -->
+        <div id="parent-pin-input-wrap">
           <label for="parent-pin-input" id="parent-pin-label" class="block text-xs font-semibold text-ink mb-1">Mã PIN (4 chữ số)</label>
           <input id="parent-pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold rounded-xl border border-slate-300 bg-paper px-4 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
         </div>
@@ -2952,39 +2991,49 @@
           <label for="parent-pin-confirm" class="block text-xs font-semibold text-ink mb-1">Nhập lại mã PIN để xác nhận</label>
           <input id="parent-pin-confirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold rounded-xl border border-slate-300 bg-paper px-4 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
         </div>
-        <div id="parent-pin-reset-wrap" class="hidden space-y-2 p-3 rounded-xl bg-amber-50 border border-amber-200">
-          <p class="text-xs text-amber-900 leading-relaxed">Để đặt lại PIN mà <strong>không mất dữ liệu học tập</strong>, hãy gõ chính xác chữ <code>XOA-PIN</code> rồi bấm Xác nhận:</p>
-          <input id="parent-pin-reset-input" type="text" autocomplete="off" placeholder="Gõ XOA-PIN" class="w-full rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-amber-500" />
+
+        <!-- Forgot PIN Reset Danger Box (XOA-PIN -> Reset local progress to 0, keep Firebase backup) -->
+        <div id="parent-pin-reset-wrap" class="hidden tv-pin-danger-box space-y-2.5">
+          <div class="text-xs font-bold">⚠️ Đặt lại PIN sẽ reset toàn bộ tiến độ trên máy về từ đầu</div>
+          <p class="text-[11.5px] leading-relaxed">Mọi <strong>Sao, Xu, Chuỗi ngày, Chuyên đề, Bài viết, Đề thi thử và Tủ Bảo vật</strong> trên máy này sẽ về 0 (bản sao lưu cũ trên Firebase nếu có vẫn được giữ nguyên cho phụ huynh). Gõ chính xác chữ <code class="font-bold px-1 py-0.5 rounded bg-white/70 text-rose-900">XOA-PIN</code> để xác nhận:</p>
+          <input id="parent-pin-reset-input" type="text" autocomplete="off" placeholder="Gõ XOA-PIN" class="w-full rounded-lg border border-rose-300 bg-white px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500" />
         </div>
+
         <p id="parent-pin-error" class="hidden text-xs font-semibold text-crimson"></p>
       </div>
-      <div class="flex items-center justify-between gap-2 pt-1">
-        <button type="button" id="parent-pin-forgot-btn" class="text-xs font-medium text-muted hover:text-royal underline">Quên mã PIN?</button>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-2">
+          <button type="button" id="parent-pin-forgot-btn" class="text-xs font-medium text-muted hover:text-royal underline">Quên mã PIN?</button>
+          <button type="button" id="parent-onboard-skip-btn" class="hidden text-xs font-semibold text-muted hover:text-ink underline">Bỏ qua, dùng trên máy này</button>
+          <button type="button" id="parent-onboard-back-btn" class="hidden text-xs font-semibold text-muted hover:text-ink underline">← Quay lại Bước 1</button>
+        </div>
         <div class="flex items-center gap-2 ml-auto">
           <button type="button" id="parent-pin-cancel-btn" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-ink hover:bg-slate-50">Hủy</button>
-          <button type="button" id="parent-pin-submit-btn" class="px-4 py-2 rounded-xl bg-royal text-white text-xs font-semibold hover:bg-blue-800">Xác nhận</button>
+          <button type="button" id="parent-pin-submit-btn" class="px-4 py-2 rounded-xl tv-mission-cta text-white text-xs font-bold">Xác nhận</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Teacher / Parent Worksheet Generator Modal -->
-  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl border border-slate-200">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-        <div>
-          <h3 class="font-serif font-bold text-lg text-ink">Tạo phiếu tự luyện &amp; Giao bài</h3>
-          <p class="text-xs text-muted">Dành cho phụ huynh và giáo viên in phiếu giấy hoặc gửi tin nhắn Zalo</p>
+  <!-- v39.20 Góc Phụ huynh · Đồng hành cùng con (Polished UI + iOS dvh scroll) -->
+  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="tv-parent-shell max-w-2xl w-full">
+      <div class="shrink-0 flex items-start justify-between gap-2 px-5 sm:px-6 pt-5 pb-3.5 border-b border-slate-200/70">
+        <div class="min-w-0">
+          <h3 class="font-serif font-bold text-lg text-ink truncate">Góc Phụ huynh</h3>
+          <p class="text-xs text-muted mt-0.5 truncate">Tiến độ · Firebase · Giao bài</p>
+          <button type="button" id="parent-header-cloud-pill" class="tv-parent-cloud-pill whitespace-nowrap max-w-full truncate" title="Chạm để mở cài đặt đồng bộ Firebase">☁️ Chưa bật đồng bộ</button>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" id="change-parent-pin-btn" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-paper text-xs font-semibold text-ink hover:bg-slate-100 whitespace-nowrap" title="Đổi mã PIN Phụ huynh">🔒 Đổi PIN</button>
-          <button type="button" id="close-teacher-modal-btn" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-slate-100" aria-label="Đóng">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="change-parent-pin-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-paper text-xs font-semibold text-ink hover:bg-slate-100 whitespace-nowrap" title="Đổi mã PIN Phụ huynh">🔒 Đổi PIN</button>
+          <button type="button" id="close-teacher-modal-btn" class="p-1.5 rounded-xl text-muted hover:text-ink hover:bg-slate-100" aria-label="Đóng">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
       </div>
 
-      <div class="p-6 overflow-y-auto space-y-5">
+      <div class="tv-parent-body p-4 sm:p-6 space-y-5">
         <!-- Modal 3-Tab Switcher -->
         <div class="grid grid-cols-3 gap-1 bg-notebook p-1 rounded-xl w-full">
           <button type="button" data-modal-view="parent" class="modal-view-btn text-center px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm whitespace-nowrap">Tiến độ</button>
@@ -2999,9 +3048,17 @@
           <div id="v315-parent-4skills" class="v315-panel space-y-3"></div>
           <div id="parent-weak-box" class="p-4 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-2 text-sm text-ink"></div>
           <div id="parent-praise-box" class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2 text-sm text-teal-950"></div>
-          <div id="v370-parent-star-ledger" class="v315-panel space-y-3"></div>
-          <div id="v381-parent-costudy-box" class="v315-panel space-y-2"></div>
-          <div id="v382-parent-weekend-box" class="v315-panel space-y-2"></div>
+          <details class="tv-parent-drawer">
+            <summary><span>⭐ Sổ cái Sao Học thật &amp; Mini-game</span><span class="text-xs font-medium text-royal">Xem chi tiết ▾</span></summary>
+            <div id="v370-parent-star-ledger" class="pt-3 space-y-3"></div>
+          </details>
+          <details class="tv-parent-drawer">
+            <summary><span>🦉 Thống kê Học cùng Cú &amp; Nhiệm vụ cuối tuần</span><span class="text-xs font-medium text-royal">Xem chi tiết ▾</span></summary>
+            <div class="pt-3 space-y-3">
+              <div id="v381-parent-costudy-box" class="space-y-2"></div>
+              <div id="v382-parent-weekend-box" class="pt-2 border-t border-slate-200/60 space-y-2"></div>
+            </div>
+          </details>
 
           <!-- v20 Parent Motivation Settings: Quà đổi sao & Lời nhắn bí mật -->
           <details class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-3">
@@ -3057,7 +3114,7 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="sync-code-input" type="text" placeholder="Tối thiểu 12 ký tự (bấm Tạo mã ngẫu nhiên)" class="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
+              <input id="sync-code-input" type="text" placeholder="Ví dụ: hotencuacon (tối thiểu 6 ký tự)" class="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
               <button type="button" id="fb-gen-code-btn" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-semibold hover:bg-amber-100 whitespace-nowrap">🎲 Tạo mã ngẫu nhiên</button>
               <button type="button" id="fb-push-btn" class="px-4 py-2 rounded-xl bg-royal text-white text-xs sm:text-sm font-semibold hover:bg-blue-800 whitespace-nowrap">Đẩy lên Firebase</button>
               <button type="button" id="fb-pull-btn" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-ink text-xs sm:text-sm font-semibold hover:bg-slate-50 whitespace-nowrap">Tải về máy</button>
@@ -3798,6 +3855,8 @@
       ]
     };
 
+    const INITIAL_APP_STATE_SNAPSHOT = JSON.parse(JSON.stringify(appState));
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -3864,10 +3923,19 @@
       }
     }
 
-    const BANNED_SYNC_CODES = new Set(['hocsinh-van9', '123456789012', '000000000000', 'test12345678', 'tramvan12345']);
+    const BANNED_SYNC_CODES = new Set(['hocsinh-van9', '123456', '000000', '12345678', '123456789012', '000000000000', 'test123', 'test12345678', 'tramvan', 'tramvan12345']);
+    function normalizeSyncCode(raw) {
+      return String(raw || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, '');
+    }
     function isValidSyncCode(code) {
-      const clean = String(code || '').trim().toLowerCase();
-      if (clean.length < 12) return false;
+      const clean = normalizeSyncCode(code);
+      if (clean.length < 6) return false;
       if (!/^[a-z0-9_-]+$/.test(clean)) return false;
       if (BANNED_SYNC_CODES.has(clean)) return false;
       return true;
@@ -8265,12 +8333,72 @@ Trình bày ngắn gọn, rõ ràng:
           badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-crimson';
         }
       }
+      const headerPill = document.getElementById('parent-header-cloud-pill');
+      if (headerPill) {
+        if (isValidSyncCode(appState.syncCode)) {
+          headerPill.textContent = '☁️ Đang đồng bộ: ' + appState.syncCode;
+          headerPill.classList.add('is-synced');
+        } else {
+          headerPill.textContent = '☁️ Chưa bật đồng bộ Firebase';
+          headerPill.classList.remove('is-synced');
+        }
+      }
     }
 
+    // v39.20 Reset toàn bộ tiến độ học tập trên máy khi Quên mã PIN (giữ bản dự phòng trên Firebase)
+    window.resetStudentProgressForPinReset = function () {
+      const keepLarge = !!appState.largeText;
+      const keepLayout = appState.layoutMode || '';
+      const keepSound = appState.soundEnabled !== false;
+      const keepProxy = appState.aiProxyUrl || '';
+      const keepModel = appState.aiModel || 'gemini-4-hydrogen';
+      const keepKey = appState.aiApiKey || '';
+
+      const fresh = JSON.parse(JSON.stringify(INITIAL_APP_STATE_SNAPSHOT));
+      fresh.largeText = keepLarge;
+      fresh.layoutMode = keepLayout;
+      fresh.soundEnabled = keepSound;
+      fresh.aiProxyUrl = keepProxy;
+      fresh.aiModel = keepModel;
+      fresh.aiApiKey = keepKey;
+      fresh.syncCode = '';
+      fresh.autoSync = false;
+      fresh.lastSync = '';
+      fresh.v3912EconomyMigrated = true;
+
+      appState = fresh;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      saveState(true); // skipCloud = true -> giữ nguyên bản dự phòng trên Firebase!
+
+      try {
+        if (typeof renderChecklist === 'function') renderChecklist();
+        if (typeof renderWeeksPlan === 'function') renderWeeksPlan();
+        if (typeof renderFlashcard === 'function') renderFlashcard();
+        if (typeof renderBasicsQuizStep === 'function') renderBasicsQuizStep();
+        if (typeof renderReadingDrillStep === 'function') renderReadingDrillStep();
+        if (typeof renderSelfWriteStep === 'function') renderSelfWriteStep();
+        if (typeof renderWritingWizard === 'function') renderWritingWizard();
+        if (typeof renderClinicQuizStep === 'function') renderClinicQuizStep();
+        if (typeof renderMockExam === 'function') renderMockExam();
+        if (typeof renderParentSummary === 'function') renderParentSummary();
+        if (typeof updateMistakeBadge === 'function') updateMistakeBadge();
+        if (typeof refreshSyncUI === 'function') refreshSyncUI();
+        if (typeof renderMotivationHub === 'function') renderMotivationHub();
+        if (typeof renderV21Companion === 'function') renderV21Companion(false);
+        if (typeof renderOwlWardrobe === 'function') renderOwlWardrobe();
+        if (typeof renderV22ArcadeSummary === 'function') renderV22ArcadeSummary();
+        if (typeof renderV24QuestsAndReview === 'function') renderV24QuestsAndReview();
+        if (typeof renderV225QuoteVault === 'function') renderV225QuoteVault();
+        if (typeof renderV310BannerPills === 'function') renderV310BannerPills();
+        if (typeof updateV313SmartStats === 'function') updateV313SmartStats();
+        if (typeof updateMissionBanner === 'function') updateMissionBanner();
+      } catch (e) {}
+    };
+
     async function pushStateToFirebase(silent) {
-      const code = (document.getElementById('sync-code-input')?.value || appState.syncCode || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const code = normalizeSyncCode(document.getElementById('sync-code-input')?.value || appState.syncCode || '');
       if (!isValidSyncCode(code)) {
-        if (!silent) showToast('Mã đồng bộ phải dài tối thiểu 12 ký tự và không dùng mã mặc định. Hãy bấm "Tạo mã ngẫu nhiên"!');
+        if (!silent) showToast('Mã đồng bộ cần tối thiểu 6 ký tự (ví dụ: hotencuacon) và không dùng mã mặc định.');
         return;
       }
       appState.syncCode = code;
@@ -8299,8 +8427,8 @@ Trình bày ngắn gọn, rõ ràng:
     }
 
     async function pullStateFromFirebase() {
-      const code = (document.getElementById('sync-code-input')?.value || appState.syncCode || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-      if (!isValidSyncCode(code)) { showToast('Mã đồng bộ phải dài tối thiểu 12 ký tự và không dùng mã mặc định.'); return; }
+      const code = normalizeSyncCode(document.getElementById('sync-code-input')?.value || appState.syncCode || '');
+      if (!isValidSyncCode(code)) { showToast('Mã đồng bộ cần tối thiểu 6 ký tự (ví dụ: hotencuacon) và không dùng mã mặc định.'); return; }
       if (!window.FirebaseSync || !window.FirebaseSync.isReady) {
         showToast('Firebase chưa sẵn sàng, vui lòng thử lại');
         return;
@@ -9901,7 +10029,7 @@ Trình bày ngắn gọn, rõ ràng:
     // v39.12 Dual Currency: Xu Toa Tàu (1⭐ Học thật = 2🪙, 1⭐ Mini-game = 1🪙)
     function getTotalEarnedCoins() {
       const sb = getStarBreakdown();
-      return (sb.study * 2) + sb.game;
+      return ((sb.study * 2) + sb.game) + (Number(appState.coinsBonus) || 0);
     }
 
     function getAvailableCoins() {
@@ -11054,30 +11182,231 @@ Trình bày ngắn gọn, rõ ràng:
         });
       }
 
-      // 2. Render Study Plant (PA2)
-      const plantStages = [
-        { min: 0, max: 25, name: '🌱 Giai đoạn 1: Hạt mầm', msg: 'Bắt đầu hành trình 8–9đ! Tích 25⭐ để cây nảy lá non.' },
-        { min: 25, max: 60, name: '🌿 Giai đoạn 2: Nảy lá non', msg: 'Cây đang lớn rất khỏe! Tích 60⭐ để cây ra nụ.' },
-        { min: 60, max: 120, name: '🌼 Giai đoạn 3: Ra nụ xanh', msg: 'Sắp nở hoa rồi! Tích 120⭐ để cây bung hoa rực rỡ.' },
-        { min: 120, max: 200, name: '🌺 Giai đoạn 4: Nở hoa rực rỡ', msg: 'Phong độ 8+ rất vững! Tích 200⭐ lên mốc Đỗ Cấp 3.' },
-        { min: 200, max: 200, name: '🏆 Giai đoạn 5: Đỗ Cấp 3!', msg: 'Cây đã nở hoa rực rỡ — con sẵn sàng chinh phục 8–9đ!' }
+      // 2. Render Study Plant 2.0 (v39.21: 6 Watercolor Stages + Nhà kính + 4 Dưỡng chất + Tưới sương sớm)
+      const V3921_PLANT_STAGES = [
+        { idx: 0, min: 0,   max: 25,  short: 'Hạt mầm',   name: '🌱 Giai đoạn 1/6: Hạt mầm Sân ga',   img: 'images/owl/tree_stage1.webp', msg: 'Tích 25⭐ để hạt mầm nảy chồi rạng đông!' },
+        { idx: 1, min: 25,  max: 60,  short: 'Chồi non',  name: '🌿 Giai đoạn 2/6: Chồi non Rạng đông', img: 'images/owl/tree_stage2.webp', msg: 'Chồi xanh đang lớn khỏe! Tích 60⭐ để cây vươn cành.' },
+        { idx: 2, min: 60,  max: 120, short: 'Cây non',   name: '🌳 Giai đoạn 3/6: Cây non Đón gió',   img: 'images/owl/tree_stage3.webp', msg: 'Cú Mực đã đậu trên cành! Tích 120⭐ để cây kết nụ vàng.' },
+        { idx: 3, min: 120, max: 200, short: 'Ra nụ',     name: '🌼 Giai đoạn 4/6: Cây Ra Nụ Vàng',   img: 'images/owl/tree_stage4.webp', msg: 'Nụ hoa vàng đã căng tròn! Tích 200⭐ để bung hoa 8+.' },
+        { idx: 4, min: 200, max: 350, short: 'Nở hoa 8+', name: '🏮 Giai đoạn 5/6: Cây Nở Hoa 8+',     img: 'images/owl/tree_stage5.webp', msg: 'Đèn lồng hoa đã sáng rực! Tích 350⭐ đạt Cổ thụ Vào 10.' },
+        { idx: 5, min: 350, max: 500, short: 'Cổ thụ',    name: '🏆 Giai đoạn 6/6: Cổ thụ Vào 10!',   img: 'images/owl/tree_stage6.webp', msg: 'Cổ thụ rực sáng giữa trời sao — con sẵn sàng chinh phục 9+!' }
       ];
+      window.V3921_PLANT_STAGES = V3921_PLANT_STAGES;
+
       let pIdx = 0;
-      for (let i = 0; i < plantStages.length; i++) {
-        if (totalStars >= plantStages[i].min) pIdx = i;
+      for (let i = 0; i < V3921_PLANT_STAGES.length; i++) {
+        if (totalStars >= V3921_PLANT_STAGES[i].min) pIdx = i;
       }
-      const pInfo = plantStages[pIdx];
+      const pInfo = V3921_PLANT_STAGES[pIdx];
       const thirsty = getDaysSinceLastStudy() >= 3 && (appState.studyDates || []).length > 0;
-      const svgEl = document.getElementById('mot-plant-svg');
-      if (svgEl) svgEl.innerHTML = getPlantSvg(pIdx, thirsty);
+      const todayWaterKey = getTodayDateKey();
+      if (!appState.plantWateredDates || typeof appState.plantWateredDates !== 'object') appState.plantWateredDates = {};
+      const wateredToday = Boolean(appState.plantWateredDates[todayWaterKey]);
+      const studiedToday = Array.isArray(appState.studyDates) && appState.studyDates.includes(todayWaterKey);
+
+      const wrapEl = document.getElementById('mot-plant-svg');
+      if (wrapEl) {
+        wrapEl.classList.toggle('is-thirsty', thirsty);
+        wrapEl.innerHTML = `<img id="mot-plant-img" src="${pInfo.img}" alt="${pInfo.name}" />`;
+      }
       const stEl = document.getElementById('mot-plant-stage');
       if (stEl) stEl.textContent = pInfo.name;
       const msgEl = document.getElementById('mot-plant-msg');
-      if (msgEl) msgEl.textContent = thirsty ? '💧 Cây hơi khát rồi (nghỉ 3 ngày), làm nhiệm vụ 5 phút để tưới cây nhé!' : pInfo.msg;
+      if (msgEl) msgEl.textContent = thirsty ? '💧 Cây hơi khát (nghỉ 3 ngày) — chạm mở Nhà kính tưới cây nhé!' : pInfo.msg;
+      const waterDot = document.getElementById('mot-plant-water-dot');
+      if (waterDot) {
+        if (studiedToday && !wateredToday) {
+          waterDot.textContent = '💧 Tưới (+3🪙)';
+          waterDot.className = 'shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-300';
+        } else {
+          waterDot.textContent = 'Nhà kính →';
+          waterDot.className = 'shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        }
+      }
       const barEl = document.getElementById('mot-plant-bar');
       if (barEl) {
-        const pct = pIdx === 4 ? 100 : Math.min(100, Math.max(8, Math.round(((totalStars - pInfo.min) / (pInfo.max - pInfo.min)) * 100)));
+        const pct = pIdx === 5 ? 100 : Math.min(100, Math.max(8, Math.round(((totalStars - pInfo.min) / Math.max(1, pInfo.max - pInfo.min)) * 100)));
         barEl.style.width = pct + '%';
+      }
+
+      if (!window.__v3921GreenhouseWired) {
+        window.__v3921GreenhouseWired = true;
+        let previewIdx = null;
+        const WATER_QUOTES = [
+          '“Giọt sương nhỏ mỗi sáng nuôi nên tán cổ thụ rợp bóng mùa thi.”',
+          '“Văn chương không lớn lên trong một đêm, mà lớn lên từ từng câu chữ con chăm chút hôm nay.”',
+          '“Một trang đọc kỹ, một đoạn viết chân thành — thế là cây tri thức đã thêm một vòng tuổi.”',
+          '“Bình tĩnh như mặt hồ sáng, bền bỉ như rễ cây bám đất — cánh cửa lớp 10 đang mở dần.”'
+        ];
+
+        function computeNutrients() {
+          const fcDone = Object.values(appState.fcMastered || {}).filter(Boolean).length;
+          const bqDone = Object.keys(appState.basicsQuizAnswers || {}).length;
+          const rootPct = Math.min(100, Math.round(((fcDone / 16) * 50) + ((Math.min(bqDone, 20) / 20) * 50)));
+
+          const modsDone = (typeof READING_MODULES !== 'undefined' && typeof getModuleStats === 'function')
+            ? READING_MODULES.filter(m => getModuleStats(m).mastered).length : 0;
+          const drDone = Object.keys(appState.drillAnswers || {}).length;
+          const trunkPct = Math.min(100, Math.round(((modsDone / 6) * 60) + ((Math.min(drDone, 20) / 20) * 40)));
+
+          const wrInputs = Object.values(appState.builderInputs || {}).filter(v => String(v || '').trim().length >= 30).length;
+          const cqDone = Object.keys(appState.clinicQuizAnswers || {}).length;
+          const branchPct = Math.min(100, Math.round(((Math.min(wrInputs, 6) / 6) * 60) + ((Math.min(cqDone, 10) / 10) * 40)));
+
+          const mockSub = appState.mockExams ? Object.values(appState.mockExams).filter(x => x && x.submitted).length : 0;
+          const teaCups = (appState.v381CoStudy && Number(appState.v381CoStudy.teaCups)) || 0;
+          const sunPct = Math.min(100, Math.round(((Math.min(mockSub, 5) / 5) * 65) + ((Math.min(teaCups, 6) / 6) * 35)));
+
+          return [
+            { id: 'root',   icon: '🌱', label: 'Rễ sâu · Kiến thức gốc', pct: rootPct,   tip: 'lật thêm 5 thẻ nhớ hoặc làm 3 câu Tiếng Việt' },
+            { id: 'trunk',  icon: '🌿', label: 'Thân vững · Đọc hiểu 4.0đ', pct: trunkPct,  tip: 'luyện thêm 1 Chuyên đề Đọc hiểu' },
+            { id: 'branch', icon: '🌸', label: 'Cành vươn · Viết bài 6.0đ', pct: branchPct, tip: 'viết 1 đoạn Mở/Thân bài trong Xưởng viết' },
+            { id: 'sun',    icon: '☀️', label: 'Ánh nắng · Thi thử & Tập trung', pct: sunPct, tip: 'hoàn thành 1 phiên Học cùng Cú hoặc 1 đề thi thử' }
+          ];
+        }
+
+        window.renderV3921Greenhouse = function (showBurst) {
+          const body = document.getElementById('v3921-gh-body');
+          if (!body) return;
+          const curStars = typeof getTotalEarnedStars === 'function' ? getTotalEarnedStars() : totalStars;
+          let unlockedIdx = 0;
+          for (let i = 0; i < V3921_PLANT_STAGES.length; i++) {
+            if (curStars >= V3921_PLANT_STAGES[i].min) unlockedIdx = i;
+          }
+          const shownIdx = (previewIdx !== null && previewIdx >= 0 && previewIdx < V3921_PLANT_STAGES.length) ? previewIdx : unlockedIdx;
+          const stage = V3921_PLANT_STAGES[shownIdx];
+          const isStageUnlocked = shownIdx <= unlockedIdx;
+          const curStage = V3921_PLANT_STAGES[unlockedIdx];
+          const nextReq = unlockedIdx < 5 ? V3921_PLANT_STAGES[unlockedIdx + 1].min : 500;
+          const needMore = Math.max(0, nextReq - curStars);
+
+          const tKey = getTodayDateKey();
+          if (!appState.plantWateredDates || typeof appState.plantWateredDates !== 'object') appState.plantWateredDates = {};
+          const isWatered = Boolean(appState.plantWateredDates[tKey]);
+          const hasStudied = Array.isArray(appState.studyDates) && appState.studyDates.includes(tKey);
+          const waterCount = Object.keys(appState.plantWateredDates).filter(k => appState.plantWateredDates[k]).length;
+
+          const nutrients = computeNutrients();
+          const weakest = nutrients.slice().sort((a, b) => a.pct - b.pct)[0];
+          const dayHash = tKey.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+          const quoteToday = WATER_QUOTES[dayHash % WATER_QUOTES.length];
+
+          body.innerHTML = `
+            <div class="v3921-greenhouse-stage">
+              <img src="${stage.img}" alt="${stage.name}" style="${isStageUnlocked ? '' : 'filter: grayscale(0.85) brightness(0.65);'}" />
+              <div id="v3921-water-burst" class="v3921-water-burst${showBurst ? ' is-active' : ''}"></div>
+              <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-transparent text-white">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-serif font-bold text-sm sm:text-base">${stage.name}</div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isStageUnlocked ? 'bg-emerald-500/30 border border-emerald-300/60 text-emerald-100' : 'bg-slate-800/80 border border-slate-500/60 text-slate-200'}">
+                    ${isStageUnlocked ? (shownIdx === unlockedIdx ? 'Hiện tại' : 'Đã mở') : ('Cần ' + stage.min + '⭐')}
+                  </span>
+                </div>
+                <div class="text-[11px] text-amber-100/90 mt-0.5">${isStageUnlocked ? stage.msg : ('Tích thêm ' + Math.max(0, stage.min - curStars) + '⭐ nữa để mở khóa giai đoạn màu nước này!')}</div>
+              </div>
+            </div>
+
+            <!-- 6-Stage Timeline Strip -->
+            <div class="grid grid-cols-6 gap-1.5">
+              ${V3921_PLANT_STAGES.map(st => {
+                const unl = st.idx <= unlockedIdx;
+                const act = st.idx === shownIdx;
+                return `<button type="button" data-gh-stage="${st.idx}" class="v3921-stage-chip ${unl ? 'is-unlocked' : 'is-locked'}${act ? ' is-active' : ''}">
+                  <img src="${st.img}" alt="${st.short}" />
+                  <span class="truncate w-full text-center">${st.min}⭐</span>
+                </button>`;
+              }).join('')}
+            </div>
+
+            <!-- Daily Watering Card -->
+            <div class="v3921-water-card flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="space-y-0.5 min-w-0">
+                <div class="text-xs font-bold text-ink">💧 Tưới sương sớm mỗi ngày · Đã tưới ${waterCount} ngày</div>
+                <div class="text-[11px] text-muted leading-snug">
+                  ${isWatered
+                    ? quoteToday
+                    : (hasStudied
+                        ? 'Con đã hoàn thành hoạt động học hôm nay — chạm tưới cây để nhận +3🪙 Xu Toa Tàu!'
+                        : 'Hoàn thành 1 câu Đọc hiểu, Viết bài hoặc 1 phiên Học cùng Cú hôm nay để lấy giọt sương tưới cây (+3🪙).')}
+                </div>
+              </div>
+              <button type="button" id="v3921-water-btn" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap ${isWatered ? 'v3921-water-done-btn' : 'tv-mission-cta text-white'}" ${isWatered ? 'disabled' : ''}>
+                ${isWatered ? '✓ Đã tưới hôm nay' : (hasStudied ? '💧 Tưới cây (+3🪙)' : '💧 Tưới sương sớm')}
+              </button>
+            </div>
+
+            <!-- 4 Nutrients (4 Literature Skills) -->
+            <div class="p-3.5 rounded-xl border border-slate-200/80 bg-paper space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-ink">4 Dưỡng chất nuôi Cây Tri Thức</div>
+                <div class="text-[11px] font-semibold text-muted">${unlockedIdx < 5 ? ('Còn ' + needMore + '⭐ lên mốc tiếp') : 'Đã đạt đỉnh 6/6 🏆'}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${nutrients.map(n => `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span class="font-semibold text-ink">${n.icon} ${n.label}</span>
+                      <span class="font-bold text-chalk">${n.pct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
+                      <div class="h-full rounded-full bg-emerald-500 transition-all duration-500" style="width:${Math.max(4, n.pct)}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="pt-2 border-t border-slate-200/60 text-[11px] text-muted leading-relaxed">
+                🦉 <strong class="text-ink">Lời khuyên của Cú Mực:</strong> Nhánh <strong>${weakest.label}</strong> đang thấp nhất (${weakest.pct}%). Hôm nay con thử ${weakest.tip} để cây lớn thật đều nhé!
+              </div>
+            </div>
+          `;
+
+          body.querySelectorAll('[data-gh-stage]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              previewIdx = Number(btn.getAttribute('data-gh-stage'));
+              window.renderV3921Greenhouse(false);
+            });
+          });
+
+          const waterBtn = document.getElementById('v3921-water-btn');
+          if (waterBtn && !isWatered) {
+            waterBtn.addEventListener('click', () => {
+              if (!hasStudied) {
+                showToast('Hãy hoàn thành ít nhất 1 hoạt động học hôm nay để lấy giọt sương tưới cây nhé!');
+                return;
+              }
+              appState.plantWateredDates[tKey] = true;
+              const coinKey = 'water:' + tKey;
+              if (!appState.starLedger) appState.starLedger = {};
+              if (!appState.starLedger[coinKey]) {
+                appState.starLedger[coinKey] = 0; // Tracked without inflating study stars
+                appState.coinsBonus = (Number(appState.coinsBonus) || 0) + 3;
+              }
+              saveState();
+              window.renderV3921Greenhouse(true);
+              renderMotivationHub();
+              showToast('💧 Đã tưới sương sớm cho Cây Tri Thức! (+3🪙 Xu Toa Tàu)');
+              setTimeout(() => {
+                document.getElementById('v3921-water-burst')?.classList.remove('is-active');
+              }, 900);
+            });
+          }
+        };
+
+        document.getElementById('mot-plant-card')?.addEventListener('click', () => {
+          previewIdx = null;
+          const m = document.getElementById('v3921-greenhouse-modal');
+          if (!m) return;
+          window.renderV3921Greenhouse(false);
+          m.classList.remove('hidden');
+        });
+        document.getElementById('v3921-gh-close-btn')?.addEventListener('click', () => {
+          document.getElementById('v3921-greenhouse-modal')?.classList.add('hidden');
+        });
+        document.getElementById('v3921-greenhouse-modal')?.addEventListener('click', (e) => {
+          if (e.target && e.target.id === 'v3921-greenhouse-modal') {
+            e.target.classList.add('hidden');
+          }
+        });
       }
 
       // 3. Render Adaptive Daily Practice / Mistake-Fix Mission (v39.12)
@@ -18909,6 +19238,21 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         }
       }
 
+      const V380_STAMP_META = {
+        lt01: { icon: '🚂', img: 'images/owl/diary_ch1.webp', giftTitle: 'Công thức Mở bài 3 câu 9+', giftText: '“Nếu thời gian là dòng sông lặng lẽ trôi, thì [vấn đề nghị luận] chính là ngọn hải đăng soi sáng cách mỗi người trưởng thành.”' },
+        lt02: { icon: '✨', img: 'images/owl/diary_ch1.webp', giftTitle: 'Mẫu phân tích Biện pháp tu từ ăn trọn 1,0đ', giftText: 'Biện pháp [tên] qua hình ảnh “[trích]” không chỉ tạo nhịp điệu giàu sức gợi, mà còn khắc sâu [cảm xúc/thông điệp], đánh thức sự đồng cảm nơi người đọc.' },
+        lt03: { icon: '🏮', img: 'images/owl/diary_ch1.webp', giftTitle: 'Câu chuyển đoạn mượt cho NLXH', giftText: 'Thế nhưng, giá trị của [vấn đề] chỉ thật sự tỏa sáng khi ta đặt nó vào phép thử của những lựa chọn đời thường.' },
+        lt04: { icon: '🃏', img: 'images/owl/diary_ch2.webp', giftTitle: '3 cặp từ nâng cấp câu văn 6đ → 9đ', giftText: '“rất buồn” → “lặng lẽ trĩu nặng tâm tư” · “rất quan trọng” → “là mạch nguồn cốt lõi” · “giúp ích” → “nâng đỡ và chắp cánh”.' },
+        lt05: { icon: '📖', img: 'images/owl/diary_ch2.webp', giftTitle: 'Mẹo trả lời câu Đọc hiểu 1,0đ không mất ý', giftText: 'Luôn chia 2 vế rõ ràng: (1) Nêu trực diện thái độ/quan điểm (“Em đồng tình vì...”), (2) Đưa 2 lí lẽ ngắn gắn với đời sống học sinh.' },
+        lt06: { icon: '🖋️', img: 'images/owl/diary_ch2.webp', giftTitle: 'Bí kíp tự soi lỗi 3 phút cuối giờ', giftText: 'Đọc lướt câu mở đoạn và câu kết đoạn trước: đảm bảo mỗi đoạn chỉ xoay quanh 1 luận điểm duy nhất và không lặp từ nối “và, thì, là”.' },
+        lt07: { icon: '📝', img: 'images/owl/diary_ch3.webp', giftTitle: 'Phân bổ 120 phút phòng thi chuẩn 8.5+', giftText: 'Đọc hiểu: 25 phút · Đoạn văn 200 chữ: 25 phút · Bài văn 4,0đ: 60 phút · Soát lỗi chính tả & gạch chân từ khóa: 10 phút.' },
+        lt08: { icon: '🌟', img: 'images/owl/diary_ch3.webp', giftTitle: 'Dẫn chứng mới về sự bền bỉ (NLXH)', giftText: 'Kình ngư Nguyễn Huy Hoàng hay các bạn học sinh vùng cao vượt đường núi đến trường đều minh chứng: kỷ luật thầm lặng mỗi ngày luôn thắng tài năng bỏ dở.' },
+        lt09: { icon: '🦅', img: 'images/owl/diary_ch3.webp', giftTitle: 'Tư duy phản đề ăn điểm phân hóa 9+', giftText: 'Tuy nhiên, [đức tính tốt] không đồng nghĩa với [thái cực sai lệch]; ta cần tỉnh táo phân biệt để hành động đúng mực và nhân văn.' },
+        lt10: { icon: '🌉', img: 'images/owl/diary_ch4.webp', giftTitle: 'Câu liên hệ bản thân tinh tế cuối bài NLXH', giftText: 'Là một học sinh lớp 9 trước ngưỡng cửa trưởng thành, em chọn bắt đầu từ những việc nhỏ nhất hôm nay để câu chữ không chỉ nằm trên trang giấy.' },
+        lt11: { icon: '🏅', img: 'images/owl/diary_ch4.webp', giftTitle: 'Mẫu Kết bài vang dư âm cho bài 4,0đ', giftText: 'Khép lại trang văn, dư âm về [chủ đề] vẫn ngân vang như lời nhắc nhở dịu dàng: sống sâu sắc hơn, tử tế hơn trong từng khoảnh khắc ta đi qua.' },
+        lt12: { icon: '🎓', img: 'images/owl/diary_ch4.webp', giftTitle: 'Lời dặn vàng trước sáng vào phòng thi', giftText: 'Hít sâu 3 nhịp, đọc kỹ yêu cầu gạch chân từ khóa của đề, viết chữ đều và giữ nhịp bình tĩnh — mọi kiến thức con tích lũy sẽ tự lên tiếng.' }
+      };
+
       function renderV380PostboxModal() {
         const list = getV380UnlockedLetters();
         const unlockedCount = list.filter(x => x.unlocked).length;
@@ -18916,10 +19260,17 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         if (subEl) subEl.textContent = `${unlockedCount}/${list.length} lá thư tay · ${unlockedCount}/${list.length} Con tem Văn học`;
 
         if (!appState.readLetters || typeof appState.readLetters !== 'object') appState.readLetters = {};
+        if (!appState.letterOpenedDates || typeof appState.letterOpenedDates !== 'object') appState.letterOpenedDates = {};
+        if (!appState.letterReplies || typeof appState.letterReplies !== 'object') appState.letterReplies = {};
+
         let active = list.find(x => x.id === _v380ActiveLetterId && x.unlocked) || list.find(x => x.unlocked) || list[0];
         _v380ActiveLetterId = active.id;
         if (active.unlocked && !appState.readLetters[active.id]) {
           appState.readLetters[active.id] = true;
+          if (!appState.letterOpenedDates[active.id]) {
+            const d = new Date();
+            appState.letterOpenedDates[active.id] = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+          }
           saveState();
           updateV380PostboxBadge();
         }
@@ -18928,52 +19279,126 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         if (stampsEl) {
           stampsEl.innerHTML = list.map(lt => {
             const isRead = Boolean(appState.readLetters[lt.id]);
+            const meta = V380_STAMP_META[lt.id] || { icon: '✉️' };
             const cls = [
-              'v380-stamp-btn',
+              'v380-stamp-v2',
               lt.unlocked ? 'is-unlocked' : '',
               lt.id === active.id ? 'is-active' : ''
             ].join(' ');
-            const dot = (lt.unlocked && !isRead) ? ' •' : '';
-            return `<button type="button" data-ltid="${lt.id}" class="${cls}">Thư ${lt.num}${dot}</button>`;
+            const unreadDot = (lt.unlocked && !isRead) ? '<span class="v380-stamp-unread-dot" aria-label="Thư mới"></span>' : '';
+            return `<button type="button" data-ltid="${lt.id}" class="${cls}" title="${lt.unlocked ? lt.stampName : ('Mở khi: ' + lt.reqLabel)}">
+              ${unreadDot}
+              <span class="text-sm leading-none">${lt.unlocked ? meta.icon : '🔒'}</span>
+              <span>Thư ${lt.num}</span>
+              <span class="v380-stamp-code">${lt.stampCode}</span>
+            </button>`;
           }).join('');
           stampsEl.querySelectorAll('[data-ltid]').forEach(btn => {
             btn.addEventListener('click', () => {
               const target = list.find(x => x.id === btn.getAttribute('data-ltid'));
               if (!target) return;
               if (!target.unlocked) {
-                if (typeof showToast === 'function') showToast(`Thư ${target.num} mở khóa khi: ${target.reqLabel}`);
+                if (typeof showToast === 'function') showToast(`🔒 Thư ${target.num} (${target.stampName}) mở khóa khi: ${target.reqLabel}`);
                 return;
               }
               _v380ActiveLetterId = target.id;
               renderV380PostboxModal();
+              const b = document.getElementById('v380-postbox-body');
+              if (b) b.scrollTop = 0;
             });
           });
         }
 
         const readerEl = document.getElementById('v380-postbox-reader');
         if (readerEl && active) {
+          const meta = V380_STAMP_META[active.id] || { icon: '✉️', img: 'images/owl/diary_ch1.webp', giftTitle: 'Quà Chữ Nghĩa 9+', giftText: active.quote };
           const savedList = Array.isArray(appState.savedQuotes) ? appState.savedQuotes : [];
           const isSaved = savedList.some(q => q && q.text === active.quote);
+          const openedDate = appState.letterOpenedDates[active.id] || 'Hôm nay';
+          const myReply = String(appState.letterReplies[active.id] || '');
+          const unlockedList = list.filter(x => x.unlocked);
+          const curUnlockedPos = unlockedList.findIndex(x => x.id === active.id);
+          const prevLt = curUnlockedPos > 0 ? unlockedList[curUnlockedPos - 1] : null;
+          const nextLt = (curUnlockedPos >= 0 && curUnlockedPos < unlockedList.length - 1) ? unlockedList[curUnlockedPos + 1] : null;
+          const totalStarsNow = typeof getTotalEarnedStars === 'function' ? getTotalEarnedStars() : 0;
+
           readerEl.innerHTML = `
-            <div class="v380-letter-paper space-y-3.5">
-              <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-amber-200/60">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">${active.stampName} · ${active.stampCode}</div>
-                  <h4 class="font-serif text-base sm:text-lg font-bold text-ink mt-0.5">${active.title}</h4>
-                </div>
-                <div class="px-2.5 py-1 rounded-lg border border-dashed border-amber-500/70 bg-amber-50/70 text-[10px] font-mono font-bold text-amber-900 shrink-0">
-                  TEM ${active.stampCode}
+            <div class="v380-letter-v2">
+              <div class="v380-letter-hero">
+                <img src="${meta.img}" alt="${active.stampName}" />
+                <div class="v380-letter-hero-fade"></div>
+                <div class="absolute inset-x-4 bottom-3 flex items-end justify-between gap-2 text-white">
+                  <div class="min-w-0">
+                    <div class="text-[10.5px] font-bold uppercase tracking-wider text-amber-200">${meta.icon} ${active.stampName} · ${active.stampCode}</div>
+                    <h4 class="font-serif text-base sm:text-lg font-bold leading-snug mt-0.5">${active.title}</h4>
+                  </div>
                 </div>
               </div>
-              <div class="v380-letter-body whitespace-pre-line">${active.body(active.ctx)}</div>
-              <div class="pt-3 border-t border-amber-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <div class="font-serif italic text-xs sm:text-sm text-ink/90">"${active.quote}"</div>
-                <button type="button" id="v380-save-letter-quote-btn" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold ${isSaved ? 'bg-emerald-50 text-chalk border border-emerald-200' : 'bg-royal text-white hover:bg-blue-800'}">
-                  ${isSaved ? '✓ Đã lưu Tủ câu đắt' : 'Lưu vào Tủ câu đắt'}
-                </button>
+
+              <div class="p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-amber-200/60">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-muted">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">⭐ ${totalStarsNow} sao</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">🔥 ${active.ctx.streak} ngày</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">📝 ${active.ctx.mockDone} đề</span>
+                  </div>
+                  <div class="v380-postmark">
+                    <span>GA VĂN</span>
+                    <span>${active.stampCode}</span>
+                    <span style="font-size:7.5px;opacity:0.85;">${openedDate}</span>
+                  </div>
+                </div>
+
+                <div class="v380-lined-body text-ink whitespace-pre-line">${active.body(active.ctx)}</div>
+
+                <!-- Quà Chữ Nghĩa 9+ đính kèm -->
+                <div class="v380-gift-card space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200">🎁 Quà Chữ Nghĩa 9+: ${meta.giftTitle}</span>
+                    <button type="button" id="v380-copy-gift-btn" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-800 border border-emerald-300 text-[11px] font-bold text-emerald-800 dark:text-emerald-200">✨ Chép mẫu</button>
+                  </div>
+                  <p class="font-serif italic text-xs sm:text-sm text-ink leading-relaxed">${meta.giftText}</p>
+                </div>
+
+                <!-- Trích dẫn cuối thư + Lưu Tủ câu đắt -->
+                <div class="pt-2.5 border-t border-amber-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="font-serif italic text-xs sm:text-sm text-ink/90">“${active.quote}”</div>
+                  <button type="button" id="v380-save-letter-quote-btn" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold ${isSaved ? 'bg-emerald-50 text-chalk border border-emerald-200' : 'tv-station-cta-pill'}">
+                    ${isSaved ? '✓ Đã lưu Tủ câu đắt' : '📌 Lưu Tủ câu đắt'}
+                  </button>
+                </div>
+
+                <!-- Hồi âm 1 dòng cho Cú Mực (Nhật ký trưởng thành) -->
+                <div class="p-3 rounded-xl bg-amber-50/55 dark:bg-slate-800/60 border border-amber-200/70 space-y-2">
+                  <label for="v380-reply-input" class="block text-[11px] font-bold text-ink">✍️ Nhắn lại 1 dòng cho Cú Mực (lưu vào nhật ký lá thư này):</label>
+                  <div class="flex gap-2">
+                    <input id="v380-reply-input" type="text" maxlength="160" value="${myReply.replace(/"/g, '&quot;')}" placeholder="Ví dụ: Tối nay con quyết tâm viết trọn 1 đoạn NLXH..." class="flex-1 min-w-0 rounded-xl border border-amber-300/80 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    <button type="button" id="v380-reply-save-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-royal text-white text-xs font-bold">Gửi Cú</button>
+                  </div>
+                </div>
+
+                <!-- Chữ ký + Điều hướng Thư trước / Thư sau -->
+                <div class="pt-2 border-t border-amber-200/50 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-xs italic font-serif text-muted">
+                    <span class="v380-wax-seal" style="width:26px;height:26px;font-size:10px;">CM</span>
+                    <span>Thân mến, Bưu tá Cú Mực 🦉</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="v380-prev-lt-btn" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-paper text-xs font-semibold text-ink disabled:opacity-40" ${prevLt ? '' : 'disabled'}>← Thư trước</button>
+                    <button type="button" id="v380-next-lt-btn" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-paper text-xs font-semibold text-ink disabled:opacity-40" ${nextLt ? '' : 'disabled'}>Thư sau →</button>
+                  </div>
+                </div>
               </div>
             </div>
           `;
+
+          document.getElementById('v380-copy-gift-btn')?.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(meta.giftText).catch(() => {});
+            }
+            if (typeof showToast === 'function') showToast('✨ Đã sao chép mẫu câu 9+ từ Bưu tá Cú Mực!');
+          });
+
           document.getElementById('v380-save-letter-quote-btn')?.addEventListener('click', () => {
             if (!Array.isArray(appState.savedQuotes)) appState.savedQuotes = [];
             if (!appState.savedQuotes.some(q => q && q.text === active.quote)) {
@@ -18988,6 +19413,26 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               renderV380PostboxModal();
             }
           });
+
+          document.getElementById('v380-reply-save-btn')?.addEventListener('click', () => {
+            const val = (document.getElementById('v380-reply-input')?.value || '').trim();
+            appState.letterReplies[active.id] = val;
+            saveState();
+            if (typeof showToast === 'function') showToast(val ? '🦉 Cú Mực đã ghim lời nhắn của con vào lá thư!' : 'Đã xóa lời nhắn của lá thư này.');
+          });
+
+          if (prevLt) {
+            document.getElementById('v380-prev-lt-btn')?.addEventListener('click', () => {
+              _v380ActiveLetterId = prevLt.id;
+              renderV380PostboxModal();
+            });
+          }
+          if (nextLt) {
+            document.getElementById('v380-next-lt-btn')?.addEventListener('click', () => {
+              _v380ActiveLetterId = nextLt.id;
+              renderV380PostboxModal();
+            });
+          }
         }
       }
 
@@ -22227,12 +22672,22 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       const titleEl = document.getElementById('parent-pin-title');
       const descEl = document.getElementById('parent-pin-desc');
       const labelEl = document.getElementById('parent-pin-label');
+      const stepsBar = document.getElementById('parent-onboard-steps');
+      const step1Pill = document.getElementById('parent-step-1-pill');
+      const step2Pill = document.getElementById('parent-step-2-pill');
+      const syncWrap = document.getElementById('parent-onboard-sync-wrap');
+      const syncInp = document.getElementById('parent-onboard-sync-input');
+      const syncPreview = document.getElementById('parent-onboard-sync-preview');
+      const pinWrap = document.getElementById('parent-pin-input-wrap');
       const inp = document.getElementById('parent-pin-input');
       const confWrap = document.getElementById('parent-pin-confirm-wrap');
       const confInp = document.getElementById('parent-pin-confirm');
       const resetWrap = document.getElementById('parent-pin-reset-wrap');
       const resetInp = document.getElementById('parent-pin-reset-input');
       const forgotBtn = document.getElementById('parent-pin-forgot-btn');
+      const skipBtn = document.getElementById('parent-onboard-skip-btn');
+      const backBtn = document.getElementById('parent-onboard-back-btn');
+      const submitBtn = document.getElementById('parent-pin-submit-btn');
 
       if (!inp) return;
       inp.value = '';
@@ -22240,41 +22695,71 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       if (resetInp) resetInp.value = '';
       showPinError('');
 
-      if (pinMode === 'setup') {
+      // Reset all optional UI parts first
+      if (stepsBar) stepsBar.classList.add('hidden');
+      if (syncWrap) syncWrap.classList.add('hidden');
+      if (pinWrap) pinWrap.classList.add('hidden');
+      if (confWrap) confWrap.classList.add('hidden');
+      if (resetWrap) resetWrap.classList.add('hidden');
+      if (forgotBtn) forgotBtn.classList.add('hidden');
+      if (skipBtn) skipBtn.classList.add('hidden');
+      if (backBtn) backBtn.classList.add('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.className = 'px-4 py-2 rounded-xl tv-mission-cta text-white text-xs font-bold';
+        submitBtn.textContent = 'Xác nhận';
+      }
+
+      if (pinMode === 'onboard-sync') {
+        titleEl.textContent = '☁️ Thiết lập Góc Phụ huynh';
+        descEl.textContent = 'Bước 1/2: Kết nối đồng bộ Firebase trước khi đặt mật khẩu khóa Phụ huynh.';
+        if (stepsBar) stepsBar.classList.remove('hidden');
+        if (step1Pill) { step1Pill.className = 'tv-step-pill is-active'; step1Pill.innerHTML = '<span>1</span><span>Đồng bộ Firebase</span>'; }
+        if (step2Pill) { step2Pill.className = 'tv-step-pill'; step2Pill.innerHTML = '<span>2</span><span>Tạo mã PIN</span>'; }
+        if (syncWrap) syncWrap.classList.remove('hidden');
+        if (skipBtn) skipBtn.classList.remove('hidden');
+        if (syncInp) {
+          syncInp.value = (typeof appState === 'object' && appState && appState.syncCode) ? appState.syncCode : '';
+          const norm = typeof normalizeSyncCode === 'function' ? normalizeSyncCode(syncInp.value) : syncInp.value.trim().toLowerCase();
+          if (syncPreview) syncPreview.textContent = norm ? ('Mã sẽ lưu: ' + norm) : 'Tối thiểu 6 ký tự (tự bỏ dấu & viết thường).';
+        }
+        if (submitBtn) submitBtn.textContent = 'Kết nối & Tiếp tục →';
+      } else if (pinMode === 'setup') {
         titleEl.textContent = '🔒 Tạo mã PIN Phụ huynh';
-        descEl.textContent = 'Lần đầu mở mục Phụ huynh: hãy đặt mã PIN 4 chữ số để bảo vệ phần thưởng, lời nhắn và cấu hình.';
+        descEl.textContent = 'Bước 2/2: Đặt mã PIN 4 chữ số để bảo vệ phần thưởng, lời nhắn và cấu hình của con.';
         labelEl.textContent = 'Nhập mã PIN mới (4 chữ số)';
-        inp.parentElement.classList.remove('hidden');
-        confWrap.classList.remove('hidden');
-        resetWrap.classList.add('hidden');
-        forgotBtn.classList.add('hidden');
+        if (stepsBar) stepsBar.classList.remove('hidden');
+        if (step1Pill) { step1Pill.className = 'tv-step-pill is-done'; step1Pill.innerHTML = '<span>✓</span><span>Đồng bộ Firebase</span>'; }
+        if (step2Pill) { step2Pill.className = 'tv-step-pill is-active'; step2Pill.innerHTML = '<span>2</span><span>Tạo mã PIN</span>'; }
+        if (pinWrap) pinWrap.classList.remove('hidden');
+        if (confWrap) confWrap.classList.remove('hidden');
+        if (backBtn) backBtn.classList.remove('hidden');
+        if (submitBtn) submitBtn.textContent = 'Hoàn tất & Mở góc Phụ huynh';
       } else if (pinMode === 'change') {
         titleEl.textContent = '🔑 Đổi mã PIN Phụ huynh';
         descEl.textContent = 'Nhập mã PIN 4 chữ số mới để thay thế mã PIN hiện tại.';
         labelEl.textContent = 'Mã PIN mới (4 chữ số)';
-        inp.parentElement.classList.remove('hidden');
-        confWrap.classList.remove('hidden');
-        resetWrap.classList.add('hidden');
-        forgotBtn.classList.add('hidden');
+        if (pinWrap) pinWrap.classList.remove('hidden');
+        if (confWrap) confWrap.classList.remove('hidden');
       } else if (pinMode === 'reset') {
-        titleEl.textContent = '♻️ Đặt lại mã PIN Phụ huynh';
-        descEl.textContent = 'Thao tác này chỉ xóa khóa PIN trên máy hiện tại, giữ nguyên toàn bộ tiến độ học tập.';
-        inp.parentElement.classList.add('hidden');
-        confWrap.classList.add('hidden');
-        resetWrap.classList.remove('hidden');
-        forgotBtn.classList.add('hidden');
+        titleEl.textContent = '⚠️ Đặt lại PIN & Reset tiến độ';
+        descEl.textContent = 'Xác nhận đặt lại mã PIN khi quên mật khẩu.';
+        if (resetWrap) resetWrap.classList.remove('hidden');
+        if (submitBtn) {
+          submitBtn.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold';
+          submitBtn.textContent = 'Xóa tiến độ & Đặt lại PIN';
+        }
       } else {
         titleEl.textContent = '🔒 Khóa Phụ huynh';
         descEl.textContent = 'Nhập mã PIN 4 chữ số để mở khu vực Phụ huynh.';
         labelEl.textContent = 'Mã PIN (4 chữ số)';
-        inp.parentElement.classList.remove('hidden');
-        confWrap.classList.add('hidden');
-        resetWrap.classList.add('hidden');
-        forgotBtn.classList.remove('hidden');
+        if (pinWrap) pinWrap.classList.remove('hidden');
+        if (forgotBtn) forgotBtn.classList.remove('hidden');
       }
 
       setTimeout(() => {
-        if (pinMode === 'reset' && resetInp) resetInp.focus();
+        if (pinMode === 'onboard-sync' && syncInp) syncInp.focus();
+        else if (pinMode === 'reset' && resetInp) resetInp.focus();
         else inp.focus();
       }, 40);
     }
@@ -22296,6 +22781,56 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         return;
       }
 
+      // Step 1/2: First-time Firebase Sync Setup
+      if (pinMode === 'onboard-sync') {
+        const raw = document.getElementById('parent-onboard-sync-input')?.value || '';
+        const code = typeof normalizeSyncCode === 'function' ? normalizeSyncCode(raw) : raw.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+        if (!code || (typeof isValidSyncCode === 'function' ? !isValidSyncCode(code) : code.length < 6)) {
+          showPinError('Mã đồng bộ cần tối thiểu 6 ký tự (ví dụ: hotencuacon) và không dùng mã mặc định.');
+          return;
+        }
+        const submitBtn = document.getElementById('parent-pin-submit-btn');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Đang kết nối...'; }
+
+        const syncInputMain = document.getElementById('sync-code-input');
+        if (syncInputMain) syncInputMain.value = code;
+        if (typeof appState === 'object' && appState) {
+          appState.syncCode = code;
+          appState.autoSync = true;
+        }
+
+        try {
+          if (window.FirebaseSync && window.FirebaseSync.isReady) {
+            const existing = await window.FirebaseSync.load(code);
+            if (existing) {
+              if (typeof pullStateFromFirebase === 'function') await pullStateFromFirebase();
+              appState.autoSync = true;
+              if (typeof saveState === 'function') saveState(true);
+              if (typeof refreshSyncUI === 'function') refreshSyncUI();
+              if (typeof showToast === 'function') showToast(`Đã tải tiến độ của mã "${code}" từ Firebase! Tiếp tục tạo mã PIN.`);
+            } else {
+              if (typeof pushStateToFirebase === 'function') await pushStateToFirebase(true);
+              if (typeof saveState === 'function') saveState(true);
+              if (typeof refreshSyncUI === 'function') refreshSyncUI();
+              if (typeof showToast === 'function') showToast(`Đã bật đồng bộ Firebase cho mã "${code}"! Tiếp tục tạo mã PIN.`);
+            }
+          } else {
+            if (typeof saveState === 'function') saveState(true);
+            if (typeof refreshSyncUI === 'function') refreshSyncUI();
+            if (typeof showToast === 'function') showToast(`Đã lưu mã "${code}" — sẽ tự đồng bộ khi có mạng.`);
+          }
+        } catch (err) {
+          if (typeof saveState === 'function') saveState(true);
+          if (typeof refreshSyncUI === 'function') refreshSyncUI();
+          if (typeof showToast === 'function') showToast(`Đã lưu mã "${code}" trên máy. Tiếp tục tạo mã PIN.`);
+        }
+
+        pinMode = 'setup';
+        updatePinModalView();
+        return;
+      }
+
+      // Forgot PIN -> Reset local progress to 0 (keep Firebase backup untouched)
       if (pinMode === 'reset') {
         const val = (document.getElementById('parent-pin-reset-input')?.value || '').trim().toUpperCase();
         if (val !== 'XOA-PIN') {
@@ -22305,9 +22840,12 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         setStoredPinHash('');
         failCount = 0;
         lockUntil = 0;
-        pinMode = 'setup';
+        if (typeof window.resetStudentProgressForPinReset === 'function') {
+          window.resetStudentProgressForPinReset();
+        }
+        pinMode = 'onboard-sync';
         updatePinModalView();
-        if (typeof showToast === 'function') showToast('Đã đặt lại khóa PIN. Mời thiết lập PIN mới.');
+        if (typeof showToast === 'function') showToast('Đã đặt lại PIN và đưa tiến độ trên máy về ban đầu.');
         return;
       }
 
@@ -22365,7 +22903,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
     window.openParentWithPin = function (onUnlocked) {
       const hasPin = Boolean(getStoredPinHash());
-      openPinModal(hasPin ? 'unlock' : 'setup', onUnlocked);
+      openPinModal(hasPin ? 'unlock' : 'onboard-sync', onUnlocked);
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -22373,7 +22911,12 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       const cancelBtn = document.getElementById('parent-pin-cancel-btn');
       const submitBtn = document.getElementById('parent-pin-submit-btn');
       const forgotBtn = document.getElementById('parent-pin-forgot-btn');
+      const skipBtn = document.getElementById('parent-onboard-skip-btn');
+      const backBtn = document.getElementById('parent-onboard-back-btn');
       const changeBtn = document.getElementById('change-parent-pin-btn');
+      const cloudPill = document.getElementById('parent-header-cloud-pill');
+      const syncOnboardInp = document.getElementById('parent-onboard-sync-input');
+      const syncPreview = document.getElementById('parent-onboard-sync-preview');
       const pinInp = document.getElementById('parent-pin-input');
       const confInp = document.getElementById('parent-pin-confirm');
       const resetInp = document.getElementById('parent-pin-reset-input');
@@ -22383,7 +22926,21 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       if (cancelBtn) cancelBtn.addEventListener('click', closePinModal);
       if (submitBtn) submitBtn.addEventListener('click', handlePinSubmit);
       if (forgotBtn) forgotBtn.addEventListener('click', () => { pinMode = 'reset'; updatePinModalView(); });
+      if (skipBtn) skipBtn.addEventListener('click', () => { pinMode = 'setup'; updatePinModalView(); });
+      if (backBtn) backBtn.addEventListener('click', () => { pinMode = 'onboard-sync'; updatePinModalView(); });
       if (changeBtn) changeBtn.addEventListener('click', () => openPinModal('change', null));
+      if (cloudPill) {
+        cloudPill.addEventListener('click', () => {
+          document.querySelector('[data-modal-view="sync"]')?.click();
+        });
+      }
+      if (syncOnboardInp) {
+        syncOnboardInp.addEventListener('input', () => {
+          const norm = typeof normalizeSyncCode === 'function' ? normalizeSyncCode(syncOnboardInp.value) : syncOnboardInp.value.trim().toLowerCase();
+          if (syncPreview) syncPreview.textContent = norm ? ('Mã sẽ lưu: ' + norm) : 'Tối thiểu 6 ký tự (tự bỏ dấu & viết thường).';
+        });
+        syncOnboardInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') handlePinSubmit(); });
+      }
 
       [pinInp, confInp].forEach(el => {
         if (!el) return;

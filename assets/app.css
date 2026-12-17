@@ -6029,6 +6029,487 @@ body.theme-lofi .tv-mood-reply-card {
   border-color: rgba(251, 191, 36, 0.32);
 }
 
+
+/* ==================== v39.20 GÓC PHỤ HUYNH & WIZARD 2 BƯỚC ==================== */
+.tv-parent-shell,
+.tv-pin-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf6 100%);
+  box-shadow: 0 18px 44px -16px rgba(15, 23, 42, 0.28);
+}
+.tv-parent-shell::before,
+.tv-pin-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb 0%, #d97706 55%, #f59e0b 100%);
+}
+.tv-parent-shell {
+  max-height: 90vh;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+}
+.tv-parent-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.tv-parent-cloud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  transition: opacity 0.15s ease;
+}
+.tv-parent-cloud-pill.is-synced {
+  color: #0f766e;
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+.tv-step-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tv-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.tv-step-pill.is-active {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+.tv-step-pill.is-done {
+  color: #0f766e;
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+.tv-pin-danger-box {
+  border-radius: 0.95rem;
+  padding: 12px;
+  background: #fff1f2;
+  border: 1px solid #fda4af;
+  color: #881337;
+}
+.tv-parent-drawer {
+  border-radius: 1rem;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 12px 14px;
+}
+.tv-parent-drawer > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink, #0f172a);
+  user-select: none;
+}
+.tv-parent-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Dark Theme Harmony for Parent Modal & PIN Wizard */
+body.theme-night .tv-parent-shell,
+body.theme-lofi .tv-parent-shell,
+body.theme-night .tv-pin-card,
+body.theme-lofi .tv-pin-card {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.98) 0%, rgba(20, 27, 45, 0.99) 100%);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+body.theme-night .tv-parent-cloud-pill,
+body.theme-lofi .tv-parent-cloud-pill {
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+body.theme-night .tv-parent-cloud-pill.is-synced,
+body.theme-lofi .tv-parent-cloud-pill.is-synced {
+  color: #5eead4;
+  background: rgba(15, 118, 110, 0.22);
+  border-color: rgba(94, 234, 212, 0.35);
+}
+body.theme-night .tv-step-pill,
+body.theme-lofi .tv-step-pill {
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+body.theme-night .tv-step-pill.is-active,
+body.theme-lofi .tv-step-pill.is-active {
+  color: #fde68a;
+  background: rgba(180, 83, 9, 0.28);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+body.theme-night .tv-step-pill.is-done,
+body.theme-lofi .tv-step-pill.is-done {
+  color: #5eead4;
+  background: rgba(15, 118, 110, 0.24);
+  border-color: rgba(94, 234, 212, 0.38);
+}
+body.theme-night .tv-pin-danger-box,
+body.theme-lofi .tv-pin-danger-box {
+  background: rgba(136, 19, 55, 0.28);
+  border-color: rgba(251, 113, 133, 0.45);
+  color: #fecdd3;
+}
+body.theme-night .tv-parent-drawer,
+body.theme-lofi .tv-parent-drawer {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+
+/* ==================== v39.21 BƯU TÁ CÚ MỰC 2.0 & CÂY TĂNG TRƯỞNG 6 GIAI ĐOẠN ==================== */
+.v380-postbox-shell,
+.v3921-greenhouse-shell {
+  position: relative;
+  overflow: hidden;
+  max-height: 90vh;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  background: linear-gradient(180deg, #fffdf9 0%, #fcf7ec 100%);
+  box-shadow: 0 20px 48px -16px rgba(15, 23, 42, 0.34);
+}
+.v380-postbox-shell::before,
+.v3921-greenhouse-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #10b981 100%);
+}
+.v380-postbox-body,
+.v3921-greenhouse-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* 12 Con tem Bưu chính răng cưa */
+.v380-stamp-v2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: 0.65rem;
+  border: 1.5px dashed rgba(148, 163, 184, 0.65);
+  background: rgba(248, 250, 252, 0.85);
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.v380-stamp-v2.is-unlocked {
+  border-color: rgba(217, 119, 6, 0.55);
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  color: #92400e;
+}
+.v380-stamp-v2.is-active {
+  border-style: solid;
+  border-color: #b45309;
+  background: linear-gradient(135deg, #c2410c 0%, #b45309 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 14px -4px rgba(180, 83, 9, 0.48);
+  transform: translateY(-1px);
+}
+.v380-stamp-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  opacity: 0.78;
+}
+.v380-stamp-unread-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #e11d48;
+  box-shadow: 0 0 0 2px #fffbeb;
+}
+
+/* Giấy thư minh họa màu nước & dấu bưu điện */
+.v380-letter-v2 {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  background: #fffdf7;
+  box-shadow: 0 8px 24px -12px rgba(146, 64, 14, 0.2);
+}
+.v380-letter-hero {
+  position: relative;
+  height: 122px;
+  overflow: hidden;
+  background: #1e2436;
+}
+.v380-letter-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+}
+.v380-letter-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.65) 100%);
+}
+.v380-postmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(180, 83, 9, 0.7);
+  color: #92400e;
+  background: rgba(254, 243, 199, 0.55);
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+}
+.v380-lined-body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.85;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 25px,
+    rgba(217, 119, 6, 0.12) 25px,
+    rgba(217, 119, 6, 0.12) 26px
+  );
+  padding: 2px 0;
+}
+.v380-gift-card {
+  border-radius: 0.95rem;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  padding: 12px 13px;
+}
+
+/* Cây Tăng Trưởng 2.0 & Nhà kính */
+.v3921-plant-thumb-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 6px 16px -6px rgba(15, 118, 110, 0.28);
+  flex-shrink: 0;
+  background: #f8fafc;
+}
+.v3921-plant-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+.v3921-plant-thumb-wrap.is-thirsty img {
+  filter: saturate(0.62) sepia(0.18);
+}
+.v3921-greenhouse-stage {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(217, 119, 6, 0.32);
+  background: #161d2e;
+  aspect-ratio: 1 / 1;
+  max-height: 290px;
+  margin: 0 auto;
+  width: 100%;
+}
+.v3921-greenhouse-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: v3921GentleBreathe 6.5s ease-in-out infinite;
+}
+@keyframes v3921GentleBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+.v3921-water-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.35) 0%, rgba(16, 185, 129, 0.18) 45%, transparent 75%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.v3921-water-burst.is-active {
+  opacity: 1;
+}
+.v3921-stage-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 4px;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+}
+.v3921-stage-chip.is-unlocked {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #0f766e;
+  background: #f0fdfa;
+}
+.v3921-stage-chip.is-active {
+  border-color: #d97706;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+  color: #92400e;
+  background: #fffbeb;
+}
+.v3921-stage-chip img {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+.v3921-stage-chip.is-locked img {
+  filter: grayscale(1) opacity(0.38);
+}
+
+/* Dark Theme Harmony (Night & Lo-Fi) */
+body.theme-night .v380-postbox-shell,
+body.theme-lofi .v380-postbox-shell,
+body.theme-night .v3921-greenhouse-shell,
+body.theme-lofi .v3921-greenhouse-shell {
+  background: linear-gradient(180deg, rgba(26, 34, 52, 0.99) 0%, rgba(18, 24, 39, 0.99) 100%);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+body.theme-night .v380-stamp-v2,
+body.theme-lofi .v380-stamp-v2 {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.32);
+  color: #94a3b8;
+}
+body.theme-night .v380-stamp-v2.is-unlocked,
+body.theme-lofi .v380-stamp-v2.is-unlocked {
+  background: rgba(180, 83, 9, 0.22);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+body.theme-night .v380-stamp-v2.is-active,
+body.theme-lofi .v380-stamp-v2.is-active {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+body.theme-night .v380-letter-v2,
+body.theme-lofi .v380-letter-v2 {
+  background: rgba(30, 41, 59, 0.88);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+body.theme-night .v380-postmark,
+body.theme-lofi .v380-postmark {
+  color: #fde68a;
+  background: rgba(180, 83, 9, 0.25);
+  border-color: rgba(251, 191, 36, 0.55);
+}
+body.theme-night .v380-gift-card,
+body.theme-lofi .v380-gift-card {
+  background: rgba(15, 118, 110, 0.2);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+body.theme-night .v3921-stage-chip,
+body.theme-lofi .v3921-stage-chip {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #94a3b8;
+}
+body.theme-night .v3921-stage-chip.is-unlocked,
+body.theme-lofi .v3921-stage-chip.is-unlocked {
+  background: rgba(15, 118, 110, 0.22);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #5eead4;
+}
+body.theme-night .v3921-stage-chip.is-active,
+body.theme-lofi .v3921-stage-chip.is-active {
+  background: rgba(180, 83, 9, 0.3);
+  border-color: #fbbf24;
+  color: #fde68a;
+}
+
+
+.v3921-water-card {
+  border-radius: 0.95rem;
+  padding: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+}
+body.theme-night .v3921-water-card,
+body.theme-lofi .v3921-water-card {
+  background: rgba(14, 116, 144, 0.22);
+  border-color: rgba(56, 189, 248, 0.38);
+}
+.v3921-water-done-btn {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+body.theme-night .v3921-water-done-btn,
+body.theme-lofi .v3921-water-done-btn {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
 /* v39.18 Hotfix: Bảo đảm lớp tiện ích .hidden luôn thắng display:flex/inline-flex của mọi thành phần trong app.css */
 .hidden,
 [hidden] {
