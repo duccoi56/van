@@ -1,7 +1,7 @@
 {
   "name": "Trạm Văn — Ôn thi Ngữ văn vào lớp 10",
   "short_name": "Trạm Văn",
-  "description": "Ứng dụng tự học Ngữ văn lớp 9 ôn thi vào lớp 10 chuẩn GDPT 2018: Lộ trình 6 Chuyên đề, 20 Đề dài Đọc hiểu 4đ, 25 đề Xưởng viết, 16 Đề thi thử 120p và Chấm AI.",
+  "description": "Ứng dụng tự học Ngữ văn lớp 9 ôn thi vào lớp 10 Hà Nội 2027 chuẩn GDPT 2018: 6 Chuyên đề Đọc hiểu, 20 Đề Đọc hiểu 4đ, 6 khuôn Xưởng viết, 16 Đề thi thử 120p, 58 Dẫn chứng 2025–2026 và Chấm AI.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

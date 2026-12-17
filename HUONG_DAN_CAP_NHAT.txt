@@ -1,3 +1,23 @@
+=== CẬP NHẬT TRẠM VĂN v40.5 (GỠ THANH CỠ CHỮ A/A+/A++ TRÊN HEADER) ===
+- Gỡ bỏ hoàn toàn thanh phóng to chữ A / A+ / A++ trên header (HTML, CSS và script liên quan) để thanh tiêu đề gọn thoáng hơn.
+- Nâng sw.js lên CACHE_VERSION = v40.5.
+
+=== CẬP NHẬT TRẠM VĂN v40.4 (GIAI ĐOẠN 2–3: CHUẨN CÂU TỪ, UX WRITING & ĐỒNG BỘ AI HÀ NỘI 2027) ===
+- Xóa toàn bộ 15 chuỗi kỹ thuật "gemini-4-hydrogen" trên giao diện học sinh, thay bằng "Trợ lý Cú Mực AI" (vẫn giữ nguyên cấu hình model kỹ thuật và định tuyến API trong Góc Phụ huynh).
+- Viết lại thông báo khi chưa kết nối AI theo ngôn ngữ thân thiện, hướng dẫn học sinh chuyển ngay sang Tự chấm theo barem.
+- Thống nhất ngôi xưng "con" xuyên suốt không gian học tập, chuẩn hóa đồng bộ chính tả "lí lẽ" theo SGK GDPT 2018 và làm dịu các nhãn mục tiêu điểm số ở 6 Chuyên đề Đọc hiểu.
+- Nâng cấp toàn bộ prompt chấm bài AI (Đọc hiểu, Xưởng viết, Phòng thi 16 đề, Chấm ảnh viết tay) theo chuẩn barem Sở GD&ĐT Hà Nội (GDPT 2018) với khung phản hồi 4 phần dễ sửa.
+- Đồng bộ manifest.json và nâng sw.js lên CACHE_VERSION = v40.4.
+
+=== CẬP NHẬT TRẠM VĂN v40.3 (GIAI ĐOẠN 1: CHUẨN HÓA HỌC THUẬT HÀ NỘI 2027) ===
+- Sửa dứt điểm 4 đề thi thử sai cấu trúc Phần II (Đề 3, 5, 10, 12): đổi từ 2 câu NLXH liên tiếp về đúng chuẩn Hà Nội (Câu 1 Đoạn NLXH 2,0đ + Câu 2 Bài NLVH 4,0đ kèm thơ ngoài SGK có tác giả thật: Vũ Quần Phương, Tố Hữu, Trần Đăng Khoa, đầy đủ dàn ý và bài mẫu).
+- Gắn nhãn phân loại minh bạch cả 16 đề: "Chuẩn HN 2027 · Ngoài SGK", "Ôn nền tảng (SGK)" và "Luyện kỹ năng ngoài SGK (Mô phỏng)".
+- Chuẩn hóa toàn bộ yêu cầu dung lượng bài văn 4,0đ về chuẩn phòng thi 120 phút Hà Nội (~400 chữ) và thêm thanh phân bổ thời gian 30p–25p–55p–10p trong Phòng thi.
+- Tách 2 khuôn dàn ý Bài NLXH 4,0đ trong Xưởng viết: "NLXH Vấn đề (4đ)" và "NLXH Tư tưởng (4đ)" kèm 3 đề mẫu, bài mẫu và barem tự chấm ngoại tuyến đầy đủ.
+- Loại bỏ tàn dư "Phương thức biểu đạt" (CT 2006) ở Chuyên đề 3 và 4 câu hỏi trắc nghiệm (BASICS_QUIZ & V27_MINI_QUIZ), cập nhật sang đặc trưng kiểu văn bản GDPT 2018.
+- Bổ sung 8 dẫn chứng thời sự 2025–2026 đã kiểm chứng (IOAI 2026, IMO 2026, IChO/IPhO 2026, IJSO 2026, 80 năm Quốc khánh 2/9/2025, 80 năm Toàn quốc kháng chiến 12/2026, 500.000 cây xanh Hà Nội 2027) và lọc bỏ 5 mục trùng lặp ở V281_EVIDENCE_24.
+- Nâng sw.js lên CACHE_VERSION = v40.3.
+
 === CẬP NHẬT TRẠM VĂN v40.2 (BẢN VÁ LỖI TOÀN DIỆN SAU KIỂM TRA) ===
 Lỗi chặn (app không chạy):
 - Sửa lỗi nghiêm trọng của v40.1: khối script cỡ chữ A/A+/A++ bị chèn nhầm vào bên trong chuỗi in Cẩm nang,

@@ -306,7 +306,7 @@ window.V27_MINI_QUIZ = [
                   "Khẳng định \"Em rất đồng tình vì ý kiến sâu sắc\""
             ],
             "ans": 0,
-            "exp": "Nêu quan điểm (0,25đ) + 2 lý lẽ sâu sắc (0,75đ) mới đạt trọn 1,0đ."
+            "exp": "Nêu quan điểm (0,25đ) + 2 lí lẽ sâu sắc (0,75đ) mới đạt trọn 1,0đ."
       },
       {
             "q": "Hai câu Thực (3–4) và Luận (5–6) bắt buộc phải đối nhau là đặc trưng của thể thơ nào?",

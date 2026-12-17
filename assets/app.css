@@ -8791,9 +8791,6 @@ body.theme-lofi .v3933-praise-cat.is-active {
 
 
 /* ==================== v40.0 PHASE 4: READABILITY, CONTRAST & FOCUS UI ==================== */
-:root {
-  --v40-read-scale: 1;
-}
 
 /* Strengthen WCAG AA contrast (>= 4.5:1) for muted text across themes */
 body.theme-cream {
@@ -8825,7 +8822,7 @@ body.theme-matcha {
 #builder-prompt-box,
 .v341-prompt-sheet,
 .v310-rubric {
-  font-size: calc(1.02rem * var(--v40-read-scale));
+  font-size: 1.02rem;
   line-height: 1.78;
   max-width: 65ch;
 }
@@ -8833,54 +8830,10 @@ body.theme-matcha {
 #tab-writing textarea,
 #tab-reading textarea,
 #v310-modal-body textarea {
-  font-size: calc(0.98rem * var(--v40-read-scale));
+  font-size: 0.98rem;
   line-height: 1.75;
 }
 
-/* Font-scale control pill in header */
-.v40-read-scale-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px 4px;
-  border-radius: 999px;
-  border: 1px solid var(--tv-border, #E6E2D8);
-  background: var(--tv-surface, #FFFFFF);
-}
-.v40-scale-lbl {
-  font-size: 12px;
-  color: var(--tv-muted, #57534E);
-  padding: 0 5px;
-  display: none;
-}
-@media (min-width: 768px) {
-  .v40-scale-lbl { display: inline; }
-}
-.v40-scale-btn {
-  min-width: 28px;
-  min-height: 28px;
-  padding: 0 6px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--tv-muted, #57534E);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-.v40-scale-btn:hover {
-  background: var(--tv-surface-2, #F2EFE9);
-  color: var(--tv-ink, #1C1917);
-}
-.v40-scale-btn[aria-pressed="true"] {
-  background: var(--tv-accent, #1E3A5F);
-  color: #FFFFFF;
-}
-body.theme-night .v40-scale-btn[aria-pressed="true"],
-body.theme-lofi .v40-scale-btn[aria-pressed="true"] {
-  color: #151824;
-}
 
 /* Collapsible Owl Decor Hub (Desktop + Mobile unified) */
 .v40-decor-hub {
@@ -8942,12 +8895,201 @@ body.layout-pc #desktop-nav { display: flex !important; }
 /* Thanh công cụ header: căn phải khi đủ chỗ, khi tràn thì cuộn được từ nút đầu tiên (không bị che) */
 #header-utility-bar { justify-content: flex-start !important; }
 #header-utility-bar::before { content: ''; margin-left: auto; }
-/* Điện thoại: thanh cỡ chữ chỉ hiện nút đang chọn, chạm để chuyển A → A+ → A++ */
-@media (max-width: 639px) {
-  #v40-read-scale-bar .v40-scale-btn[aria-pressed="false"] { display: none; }
-}
 #toggle-fontsize-btn[aria-pressed="true"] { background: var(--tv-surface-2, #EEF2FF); color: var(--tv-accent, #1E3A5F); }
 /* Lời thoại của Cú trên điện thoại: cho xuống tối đa 2 dòng thay vì cắt "…" */
 @media (max-width: 639px) {
   .v3924-caption-sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
+
+
+/* ==================== v40.6: HEADER 24 PHONG CẢNH (KIẾN TRÚC 2-BUFFER A/B · 30s) ==================== */
+header.v406-scenic-header {
+  overflow: hidden;
+  cursor: pointer;
+  border-bottom: 1.5px solid rgba(217, 119, 6, 0.24) !important;
+  transition: border-color 0.4s ease;
+}
+body.theme-night header.v406-scenic-header,
+body.theme-lofi header.v406-scenic-header {
+  border-bottom-color: rgba(251, 191, 36, 0.28) !important;
+}
+header.v406-scenic-header #app-header-inner {
+  position: relative;
+  z-index: 10;
+}
+header.v406-scenic-header button,
+header.v406-scenic-header nav,
+header.v406-scenic-header a {
+  cursor: pointer;
+}
+
+/* 2 lớp nền A/B luân phiên GPU */
+.v406-hdr-bg-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  pointer-events: none;
+  will-change: opacity;
+  z-index: 1;
+}
+.v406-hdr-bg-layer.is-active {
+  opacity: 1;
+}
+.v406-hdr-bg-layer img {
+  width: 112%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 48%;
+  transform: translate3d(0, -4%, 0) scale(1.03);
+  will-change: transform;
+  display: block;
+}
+.v406-hdr-bg-layer.is-active img {
+  animation: v406GentlePan 24s ease-in-out infinite alternate;
+}
+@keyframes v406GentlePan {
+  0%   { transform: translate3d(0%, -4%, 0) scale(1.03); }
+  100% { transform: translate3d(-6%, -1%, 0) scale(1.08); }
+}
+
+/* Lớp phủ chuyển sắc giữ chữ rõ nét 100% ở cả Nắng Sáng & Tàu Đêm */
+.v406-hdr-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: background 0.5s ease;
+  background: linear-gradient(90deg,
+    rgba(255, 253, 248, 0.72) 0%,
+    rgba(255, 251, 242, 0.36) 46%,
+    rgba(255, 250, 238, 0.24) 100%);
+}
+body.theme-night header.v406-scenic-header .v406-hdr-veil,
+body.theme-lofi header.v406-scenic-header .v406-hdr-veil {
+  background: linear-gradient(90deg,
+    rgba(12, 18, 34, 0.78) 0%,
+    rgba(14, 21, 38, 0.46) 50%,
+    rgba(15, 23, 42, 0.36) 100%);
+}
+body:not(.theme-night):not(.theme-lofi) header.v406-scenic-header.is-dark-scene .v406-hdr-veil {
+  background: linear-gradient(90deg,
+    rgba(15, 23, 42, 0.62) 0%,
+    rgba(15, 23, 42, 0.32) 50%,
+    rgba(15, 23, 42, 0.24) 100%);
+}
+
+/* Hạt sáng / lá rơi nhẹ nhàng (tối đa 8 hạt GPU) */
+.v406-hdr-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.v406-particle {
+  position: absolute;
+  border-radius: 9999px;
+  animation: v406FloatDrift 12s linear infinite;
+  will-change: transform, opacity;
+}
+.v406-particle.is-leaf {
+  border-radius: 70% 0 70% 0;
+}
+@keyframes v406FloatDrift {
+  0%   { transform: translate3d(0, -6px, 0) rotate(0deg); opacity: 0; }
+  18%  { opacity: 0.85; }
+  82%  { opacity: 0.72; }
+  100% { transform: translate3d(-100px, 34px, 0) rotate(180deg); opacity: 0; }
+}
+
+/* Chữ thương hiệu & nhãn tên cảnh */
+header.v406-scenic-header .v406-hdr-brand {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.88);
+}
+body.theme-night header.v406-scenic-header .v406-hdr-brand,
+body.theme-lofi header.v406-scenic-header .v406-hdr-brand,
+header.v406-scenic-header.is-dark-scene .v406-hdr-brand {
+  color: #ffffff !important;
+  text-shadow: 0 1px 10px rgba(15, 23, 42, 0.9);
+}
+
+.v406-hdr-scene-pill {
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2.5px 9px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #92400e;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 0.16s ease, background 0.3s ease, color 0.3s ease;
+}
+.v406-hdr-scene-pill:hover {
+  transform: translateY(-1px);
+}
+body.theme-night .v406-hdr-scene-pill,
+body.theme-lofi .v406-hdr-scene-pill,
+header.v406-scenic-header.is-dark-scene .v406-hdr-scene-pill {
+  background: rgba(15, 23, 42, 0.68);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+/* Kính mờ nhẹ cho thanh tab & nút tiện ích để nổi bật trên mọi bức tranh nền */
+header.v406-scenic-header #desktop-nav {
+  background: rgba(255, 255, 255, 0.76) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+body.theme-night header.v406-scenic-header #desktop-nav,
+body.theme-lofi header.v406-scenic-header #desktop-nav,
+header.v406-scenic-header.is-dark-scene #desktop-nav {
+  background: rgba(15, 23, 42, 0.68) !important;
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+header.v406-scenic-header.is-dark-scene #desktop-nav .nav-btn:not(.bg-white) {
+  color: #cbd5e1 !important;
+}
+header.v406-scenic-header.is-dark-scene #desktop-nav .nav-btn.bg-white {
+  background: rgba(251, 191, 36, 0.22) !important;
+  color: #fde68a !important;
+}
+header.v406-scenic-header #header-utility-bar > button {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+body.theme-night header.v406-scenic-header #header-utility-bar > button,
+body.theme-lofi header.v406-scenic-header #header-utility-bar > button,
+header.v406-scenic-header.is-dark-scene #header-utility-bar > button {
+  background: rgba(15, 23, 42, 0.70) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Tôn trọng chế độ Tập trung Zen & giảm chuyển động */
+body.zen-mode .v406-hdr-bg-layer.is-active img,
+body.v341-focus-desk .v406-hdr-bg-layer.is-active img,
+body.zen-mode .v406-particle,
+body.v341-focus-desk .v406-particle {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v406-hdr-bg-layer.is-active img,
+  .v406-particle {
+    animation: none !important;
+  }
+  .v406-hdr-bg-layer {
+    transition-duration: 0.25s !important;
+  }
 }

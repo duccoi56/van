@@ -3,7 +3,7 @@
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v40.2'; // v40.2: vá lỗi chặn script chính + các lỗi chức năng
+const CACHE_VERSION = 'v40.6'; // v40.2: vá lỗi chặn script chính + các lỗi chức năng
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
   './index.html',
@@ -37,6 +37,12 @@ const CORE_ASSETS = [
   './images/owl/tree_stage1.webp',
   './images/owl/cabin_frame.webp',
   './images/owl/owl_sprite.webp',
+  './images/owl/hdr_ho_guom.webp',
+  './images/owl/hdr_ho_tay.webp',
+  './images/owl/hdr_thu_vien.webp',
+  './images/owl/hdr_ho_sen.webp',
+  './images/owl/hdr_doi_thong.webp',
+  './images/owl/hdr_san_ga_dem.webp',
   './images/owl/pano_morning.webp',
   './images/owl/pano_sunset.webp',
   './images/owl/pano_night.webp',

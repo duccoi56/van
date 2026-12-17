@@ -41,10 +41,16 @@
 <body class="min-h-screen flex flex-col pb-20 md:pb-10">
 
   <!-- Minimalist Single-Line Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+  <header id="app-header" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 v406-scenic-header" title="Chạm vào nền Header để đổi phong cảnh">
+    <!-- v40.6: Kiến trúc 2-Buffer A/B GPU 24 phong cảnh (30s tự đổi + chạm nền đổi mượt) -->
+    <div id="v406-hdr-bg-a" class="v406-hdr-bg-layer is-active" aria-hidden="true"><img id="v406-hdr-img-a" src="images/owl/hdr_ho_guom.webp" alt="" decoding="async" /></div>
+    <div id="v406-hdr-bg-b" class="v406-hdr-bg-layer" aria-hidden="true"><img id="v406-hdr-img-b" src="" alt="" decoding="async" /></div>
+    <div class="v406-hdr-veil" aria-hidden="true"></div>
+    <div id="v406-hdr-particles" class="v406-hdr-particles" aria-hidden="true"></div>
     <div id="app-header-inner" class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-3 transition-all">
       <div class="flex items-center gap-2 shrink-0">
-        <span class="font-serif font-bold text-sm sm:text-lg text-ink tracking-tight">Trạm Văn</span>
+        <span class="font-serif font-bold text-sm sm:text-lg text-ink tracking-tight v406-hdr-brand">Trạm Văn</span>
+        <span id="v406-hdr-scene-pill" class="v406-hdr-scene-pill hidden lg:inline-flex" role="button" tabindex="0" title="Chạm để đổi sang phong cảnh tiếp theo">🏛️ Hồ Gươm</span>
       </div>
 
       <!-- 4 Core Student Tabs (Desktop) -->
@@ -91,7 +97,6 @@
           A+
         </button>
         <button type="button" id="v331-header-more-btn" title="Tùy chọn hiển thị (PC/Mobile, Tập trung, Cỡ chữ, Âm thanh)" aria-label="Tùy chọn hiển thị" class="w-8 h-8 rounded-xl border border-slate-200 bg-paper text-ink hover:bg-notebook transition-colors shrink-0"><svg class="v331-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></button>
-        <div id="v40-read-scale-bar" class="v40-read-scale-bar shrink-0" role="group" aria-label="Cỡ chữ đọc bài"><span class="v40-scale-lbl">Cỡ chữ</span><button type="button" class="v40-scale-btn" data-scale="100" aria-pressed="true" title="Cỡ chữ tiêu chuẩn (100%)">A</button><button type="button" class="v40-scale-btn" data-scale="112" aria-pressed="false" title="Cỡ chữ lớn dịu mắt (112%)">A+</button><button type="button" class="v40-scale-btn" data-scale="124" aria-pressed="false" title="Cỡ chữ rất lớn (124%)">A++</button></div>
         <button type="button" id="open-teacher-drawer-btn" class="whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-muted hover:text-ink hover:bg-slate-50 transition-colors">
           Phụ huynh
         </button>
@@ -637,7 +642,8 @@
           <div class="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
             <div class="w-full sm:w-auto space-y-1.5">
               <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-mode="nlxh-bai" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-ink text-white">Bài NLXH (4đ)</button>
+                <button type="button" data-mode="nlxh-bai" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-ink text-white">NLXH Vấn đề (4đ)</button>
+                <button type="button" data-mode="nlxh-tu-tuong" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLXH Tư tưởng (4đ)</button>
                 <button type="button" data-mode="nlvh-tho" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLVH Thơ (4đ)</button>
                 <button type="button" data-mode="nlvh-truyen" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLVH Truyện (4đ)</button>
               </div>
@@ -1153,7 +1159,7 @@
 <!-- Tầng 2 (v30.0): Thẻ Bong Bóng Thoại Cú Mực Độc Lập — Chữ To, Rõ, Dễ Đọc Trên Điện Thoại -->
         <div id="v25-owl-speech" class="p-4 sm:p-5 rounded-2xl space-y-2.5">
           <h2 id="v21-greeting-title" class="font-serif text-[17px] sm:text-lg font-bold text-ink leading-snug">
-            Chào bạn! Cú Mực đã giữ sẵn chỗ cạnh cửa sổ rồi nè
+            Chào con! Cú Mực đã giữ sẵn chỗ cạnh cửa sổ rồi nè
           </h2>
           <p id="v21-greeting-sub" class="text-[15px] sm:text-[15.5px] text-ink leading-[1.65]">
             Chỉ cần 5–15 phút giữ nhịp hôm nay là đủ tiến thêm một bước vững chắc tới mốc 8+.
@@ -2165,7 +2171,8 @@
 
         <!-- Legacy modal selector controls kept hidden in DOM during active exam to eliminate clutter -->
         <div class="hidden">
-          <div id="v311-modal-filters"></div>
+          <div id="v403-hn-time-strip" class="px-3.5 py-2 rounded-xl bg-amber-50/90 border border-amber-200 text-xs font-medium text-ink flex flex-wrap items-center gap-x-3 gap-y-1"><span class="font-bold text-amber-900">⏱️ Phân bổ chuẩn Hà Nội 2027 (120 phút):</span><span>Đọc hiểu 4đ (~30p)</span><span>·</span><span>Đoạn 200 chữ 2đ (~25p)</span><span>·</span><span>Bài 400 chữ 4đ (~55p)</span><span>·</span><span>Soát lỗi (~10p)</span></div>
+            <div id="v311-modal-filters"></div>
           <input type="text" id="v372-mock-search" />
           <div id="v310-modal-exam-pills"></div>
           <div id="v372-mock-timer-modes">
@@ -3608,7 +3615,7 @@
         title: '15. Trả lời câu hỏi Vận dụng Đọc hiểu quá ngắn (chỉ 1 dòng)',
         tag: 'Mất 0.5đ/1.0đ',
         weakHtml: '<span class="red-pen-strike">Em đồng tình vì lời khuyên đó rất đúng và có ích cho em.</span>',
-        why: 'Câu Vận dụng (1,0đ) đòi hỏi nêu quan điểm + ít nhất 2 lý lẽ thuyết phục.',
+        why: 'Câu Vận dụng (1,0đ) đòi hỏi nêu quan điểm + ít nhất 2 lí lẽ thuyết phục.',
         strongHtml: '<span class="ink-highlight">Em hoàn toàn đồng tình.</span> Thứ nhất, <span class="ink-highlight">biết lắng nghe giúp ta tránh đánh giá vội vàng</span> và hiểu đúng vấn đề. Thứ hai, <span class="ink-highlight">thái độ tôn trọng ấy nuôi dưỡng sự gắn kết bền vững</span> trong gia đình và lớp học.'
       },
       {
@@ -3790,6 +3797,17 @@
       'nlxh-bai': [
         'Đại văn hào Victor Hugo từng nói: "Người ta không thiếu sức mạnh, cái người ta thiếu là ý chí." Suy ngẫm từ lời nhận định ấy, vấn đề ... đặt ra cho thế hệ học sinh lớp 9 hôm nay nhiều bài học thiết thực.',
         'Giữa nhịp sống hiện đại đầy biến động, khi tốc độ đôi lúc lấn át chiều sâu, việc ... không chỉ là câu chuyện của riêng ai mà trở thành thước đo bản lĩnh trưởng thành của mỗi người trẻ.'
+      ],
+      'nlxh-tu-tuong': [
+        { id: 'r1', pts: 0.25, label: 'Đảm bảo bố cục 3 phần rõ ràng (Mở – Thân – Kết), chia đoạn mạch lạc.' },
+        { id: 'r2', pts: 0.25, label: 'Xác định đúng tư tưởng / giá trị sống cần bàn luận, không lạc đề.' },
+        { id: 'r3', pts: 0.50, label: 'Mở bài dẫn dắt tự nhiên, nêu trúng vấn đề nghị luận.' },
+        { id: 'r4', pts: 0.50, label: 'Giải thích ngắn gọn, chính xác bản chất khái niệm / giá trị sống.' },
+        { id: 'r5', pts: 0.75, label: 'Phân tích sâu biểu hiện và ý nghĩa trên ít nhất 2 phương diện (cá nhân & cộng đồng).' },
+        { id: 'r6', pts: 0.50, label: 'Nêu tối thiểu 1 dẫn chứng xác thực, tiêu biểu và phân tích gắn với luận điểm.' },
+        { id: 'r7', pts: 0.50, label: 'Mở rộng, phản đề hai chiều sắc bén (phê phán biểu hiện trái ngược / cực đoan).' },
+        { id: 'r8', pts: 0.50, label: 'Rút ra bài học nhận thức và hành động cụ thể, chân thành của học sinh lớp 9.' },
+        { id: 'r9', pts: 0.25, label: 'Diễn đạt giàu cảm xúc, đúng chính tả, ngữ pháp (khoảng 400 chữ chuẩn Hà Nội).' }
       ],
       'nlvh-tho': [
         'Nhà thơ Xuân Diệu từng khẳng định: "Thơ hay là hay cả hồn lẫn xác, hay cả bài." Đọc đoạn thơ trên, ta cảm nhận rõ sự hòa quyện tinh tế giữa vẻ đẹp nghệ thuật và chiều sâu cảm xúc về ...',
@@ -5041,7 +5059,7 @@
         try {
           const prevHist = normalizeModAiHist(appState.modAiHistory && appState.modAiHistory[wid]);
           const isSecond = Boolean(prevHist && prevHist.attempt1 && !prevHist.attempt2);
-          const prompt = `Bạn là giám khảo chấm thi Ngữ văn vào lớp 10 chuẩn GDPT 2018. Hãy chấm nghiêm túc câu trả lời Đọc hiểu sau theo thang điểm 1.00 điểm (mỗi ý 0.25đ, không cho điểm nếu viết chung chung kiểu "làm câu văn hay hơn").
+          const prompt = `Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 Sở GD&ĐT Hà Nội (GDPT 2018). Hãy chấm nghiêm túc câu trả lời Đọc hiểu sau theo thang điểm 1,00 điểm Trình bày ngắn gọn theo đúng 4 mục: (1) Điểm ước lượng chi tiết từng ý theo bậc 0,25đ; (2) 2 điểm sáng nên giữ; (3) 2 lỗi mất điểm cụ thể kèm câu sửa mẫu ngay tại chỗ; (4) 1 việc cần sửa lại trong 5 phút. (mỗi ý 0.25đ, không cho điểm nếu viết chung chung kiểu "làm câu văn hay hơn").
 - Ngữ liệu: ${wObj.excerpt}
 - Câu hỏi: ${wObj.prompt}
 - Barem chuẩn: ${wObj.rubric.map(r => `(${r.pts}đ) ${r.label}`).join('; ')}
@@ -5676,7 +5694,7 @@ Trình bày ngắn gọn, rõ ràng:
         { id: 'r6', pts: 0.50, label: 'Đưa tối thiểu 1 dẫn chứng thực tế cụ thể, tiêu biểu và phân tích gắn với luận điểm.' },
         { id: 'r7', pts: 0.50, label: 'Biết mở rộng, phản biện hoặc đặt ranh giới hai chiều thấu đáo.' },
         { id: 'r8', pts: 0.50, label: 'Rút ra bài học nhận thức & hành động thiết thực với tuổi học sinh lớp 9.' },
-        { id: 'r9', pts: 0.25, label: 'Diễn đạt tự nhiên, mạch lạc, đúng chính tả và ngữ pháp (~500–600 chữ).' }
+        { id: 'r9', pts: 0.25, label: 'Diễn đạt tự nhiên, mạch lạc, đúng chính tả và ngữ pháp (khoảng 400 chữ chuẩn Hà Nội).' }
       ],
       'nlvh-tho': [
         { id: 'r1', pts: 0.25, label: 'Đảm bảo bố cục 3 phần mạch lạc, phân tách luận điểm rõ ràng.' },
@@ -5696,7 +5714,7 @@ Trình bày ngắn gọn, rõ ràng:
         { id: 'r5', pts: 0.75, label: 'Bám sát chi tiết nghệ thuật đắt giá (ngôi kể, đối thoại, hành động, ngôn ngữ).' },
         { id: 'r6', pts: 0.50, label: 'Đánh giá ý nghĩa nhân văn, thông điệp cuộc sống và tài năng kể chuyện của tác giả.' },
         { id: 'r7', pts: 0.25, label: 'Kết bài trọn vẹn, để lại dư âm sâu sắc về nhân vật và tác phẩm.' },
-        { id: 'r8', pts: 0.50, label: 'Diễn đạt tự nhiên, mượt mà, đúng chính tả và ngữ pháp (~500–600 chữ).' }
+        { id: 'r8', pts: 0.50, label: 'Diễn đạt tự nhiên, mượt mà, đúng chính tả và ngữ pháp (khoảng 400 chữ chuẩn Hà Nội).' }
       ],
       'nlvh-doan': [
         { id: 'r1', pts: 0.25, label: 'Đúng hình thức 1 đoạn văn duy nhất (lùi đầu dòng 1 lần, tuyệt đối không xuống dòng).' },
@@ -6426,7 +6444,7 @@ Trình bày ngắn gọn, rõ ràng:
           </button>
         </div>
         <div id="sw-ai-result" class="${(appState.swAiHistory && appState.swAiHistory[item.id] && appState.swAiHistory[item.id].attempt1) ? '' : 'hidden'} rounded-xl border border-blue-200 bg-blue-50/40 p-4 text-sm text-ink leading-relaxed break-words overflow-hidden">
-          ${renderAiHistoryBlock(appState.swAiHistory && appState.swAiHistory[item.id], 1.0, 'Kết quả chấm từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')')}
+          ${renderAiHistoryBlock(appState.swAiHistory && appState.swAiHistory[item.id], 1.0, 'Kết quả chấm từ Trợ lý Cú Mực AI')}
         </div>
         ${revealed ? `
           <div class="space-y-4 pt-3 border-t border-slate-100">
@@ -6495,13 +6513,13 @@ Trình bày ngắn gọn, rõ ràng:
         }
         const resBox = document.getElementById('sw-ai-result');
         resBox.classList.remove('hidden');
-        const modelLabel = appState.aiModel || 'gemini-4-hydrogen';
+        const modelLabel = 'Trợ lý Cú Mực AI';
         const prevHist = appState.swAiHistory && appState.swAiHistory[item.id];
         const isAttempt2 = !!(prevHist && prevHist.attempt1 && !prevHist.attempt2);
         resBox.innerHTML = '<div class="text-royal font-medium">AI (model ' + escapeHtml(modelLabel) + ') đang chấm ' + (isAttempt2 ? 'Lần 2 (sau khi sửa bài)' : 'Lần 1') + ' cho con...</div>';
         const rubricStr = item.rubric.map(r => '- ' + r.label + ' (+' + r.pts + 'đ)' + (r.strict ? ' [Tiêu chí nghiêm: ' + r.strict + ']' : '')).join('\n');
         const prompt = [
-          'Bạn là giáo viên Ngữ văn lớp 9 giỏi, chấm bài nghiêm túc theo chuẩn thi vào 10 GDPT 2018.',
+          'Bạn là giám khảo chấm thi vào lớp 10 Sở GD&ĐT Hà Nội (GDPT 2018), chấm bài nghiêm túc và khích lệ. Trình bày ngắn gọn theo đúng 4 mục: (1) Điểm ước lượng chi tiết từng ý theo bậc 0,25đ; (2) 2 điểm sáng nên giữ; (3) 2 lỗi mất điểm cụ thể kèm câu sửa mẫu ngay tại chỗ; (4) 1 việc cần sửa lại trong 5 phút.',
           'Ngữ liệu: ' + item.excerpt,
           'Câu hỏi (tối đa 1.00 điểm): ' + item.question,
           'Barem chuẩn (BẮT BUỘC tuân thủ các tiêu chí nghiêm, KHÔNG chấm lỏng tay):\n' + rubricStr,
@@ -6800,7 +6818,7 @@ Trình bày ngắn gọn, rõ ràng:
         </div>
 
         <div id="fp-ai-result" class="${(appState.fpAiHistory && appState.fpAiHistory[p.id] && appState.fpAiHistory[p.id].attempt1) ? '' : 'hidden'} rounded-xl border border-blue-200 bg-blue-50/40 p-4 text-sm text-ink leading-relaxed break-words overflow-hidden">
-          ${renderAiHistoryBlock(appState.fpAiHistory && appState.fpAiHistory[p.id], 4.0, 'Kết quả chấm trọn đề 4.0đ từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')')}
+          ${renderAiHistoryBlock(appState.fpAiHistory && appState.fpAiHistory[p.id], 4.0, 'Kết quả chấm trọn đề 4,0đ từ Trợ lý Cú Mực AI')}
         </div>
 
         ${revealed ? `
@@ -6969,14 +6987,14 @@ Trình bày ngắn gọn, rõ ràng:
         }
         const resBox = document.getElementById('fp-ai-result');
         resBox.classList.remove('hidden');
-        const modelLabel = appState.aiModel || 'gemini-4-hydrogen';
+        const modelLabel = 'Trợ lý Cú Mực AI';
         const prevHist = appState.fpAiHistory && appState.fpAiHistory[p.id];
         const isAttempt2 = !!(prevHist && prevHist.attempt1 && !prevHist.attempt2);
         resBox.innerHTML = '<div class="text-royal font-medium">AI (model ' + escapeHtml(modelLabel) + ') đang chấm trọn bộ 4 câu (' + (isAttempt2 ? 'Lần 2 sau sửa' : 'Lần 1') + ') cho con...</div>';
         const answersText = p.questions.map(q => q.text + '\nTrả lời của học sinh: ' + ((curInputs[q.id] || '').trim() || '(Chưa trả lời)')).join('\n\n');
         const rubricText = p.rubric.map(r => '- ' + r.label + ' (+' + r.pts + 'đ)' + (r.strict ? ' [Nghiêm: ' + r.strict + ']' : '')).join('\n');
         const prompt = [
-          'Bạn là giáo viên Ngữ văn lớp 9 giỏi, chấm trọn phần Đọc hiểu (tối đa 4.00 điểm) nghiêm túc theo chuẩn thi vào 10 GDPT 2018.',
+          'Bạn là giám khảo chấm thi vào lớp 10 Sở GD&ĐT Hà Nội (GDPT 2018), chấm trọn phần Đọc hiểu (tối đa 4,00 điểm). Trình bày ngắn gọn theo đúng 4 mục: (1) Điểm ước lượng chi tiết từng ý theo bậc 0,25đ; (2) 2 điểm sáng nên giữ; (3) 2 lỗi mất điểm cụ thể kèm câu sửa mẫu ngay tại chỗ; (4) 1 việc cần sửa lại trong 5 phút.',
           'Ngữ liệu (' + p.title + '):\n' + (p.sapo ? p.sapo + '\n' : '') + p.body,
           'Barem chuẩn (BẮT BUỘC tuân thủ các điều kiện KHÔNG cho điểm nếu thiếu ý):\n' + rubricText,
           'Bài làm của học sinh:\n' + answersText,
@@ -7110,7 +7128,7 @@ Trình bày ngắn gọn, rõ ràng:
       const btnEl = document.getElementById('fp-gen-ai-btn');
       if (statusEl) {
         statusEl.classList.remove('hidden');
-        statusEl.textContent = 'AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ') đang biên soạn đề ' + genre + ' mới chuẩn GDPT 2018...';
+        statusEl.textContent = 'Trợ lý Cú Mực AI đang biên soạn đề ' + genre + ' mới chuẩn Hà Nội 2027...';
       }
       if (btnEl) btnEl.disabled = true;
 
@@ -8342,7 +8360,7 @@ Trình bày ngắn gọn, rõ ràng:
         if (!proxyUrl || proxyUrl.includes('THAY-TEN-CUA-BAN')) {
           return {
             ok: false,
-            error: 'Chưa gắn URL Cloudflare Worker. Hãy dán link workers.dev vào mục Phụ huynh → AI & Cloud (hoặc sửa hằng số DEFAULT_AI_PROXY_URL trong index.html).'
+            error: 'Chưa kết nối được Trợ lý Cú Mực AI. Con hãy dùng bảng Tự chấm theo barem ngay bên dưới hoặc nhờ bố mẹ kiểm tra kết nối trong mục Phụ huynh → AI & Cloud nhé!'
           };
         }
         try {
@@ -8879,7 +8897,7 @@ Trình bày ngắn gọn, rõ ràng:
           }
           const outBox = document.getElementById('adv9-ai-out-' + id);
           outBox.classList.remove('hidden');
-          outBox.innerHTML = '<span class="text-royal font-medium">AI (model ' + escapeHtml(appState.aiModel || 'gemini-4-hydrogen') + ') đang chấm bài phân hóa 9+...</span>';
+          outBox.innerHTML = '<span class="text-royal font-medium">Trợ lý Cú Mực AI đang đọc và chấm bài phân hóa...</span>';
           const rubricStr = d.rubric.map(r => '- (' + r.pts + 'đ) ' + r.label).join('\n');
           const prompt = [
             'Bạn là giám khảo chấm thi học sinh giỏi & tuyển sinh lớp 10 môn Ngữ văn GDPT 2018 (mức phân hóa 9.0–9.5đ).',
@@ -8891,7 +8909,7 @@ Trình bày ngắn gọn, rõ ràng:
           ].join('\n\n');
           const res = await callHydrogenAI(prompt);
           if (res.ok) {
-            outBox.innerHTML = formatAiFeedbackHtml('Nhận xét phân hóa 9+ từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', res.text);
+            outBox.innerHTML = formatAiFeedbackHtml('Nhận xét phân hóa từ Trợ lý Cú Mực AI', res.text);
           } else {
             outBox.innerHTML = `<span class="text-crimson font-medium">Chưa kết nối được AI (${escapeHtml(res.error)}). Con có thể mở barem 2.0đ & Mẫu 9+ ngay bên cạnh để tự đối chiếu nhé!</span>`;
           }
@@ -9166,7 +9184,7 @@ Trình bày ngắn gọn, rõ ràng:
         }
         const box = document.getElementById('essay-ai-result');
         box.classList.remove('hidden');
-        box.innerHTML = '<div class="text-royal font-medium">AI (model ' + escapeHtml(appState.aiModel || 'gemini-4-hydrogen') + ') đang đọc và chấm bài viết của con...</div>';
+        box.innerHTML = '<div class="text-royal font-medium">Trợ lý Cú Mực AI đang đọc và chấm bài viết của con theo barem Hà Nội...</div>';
         const isEssay4 = tpl.maxScore >= 4.0;
         const isNlvhMode = appState.builderMode === 'nlvh-bai' || appState.builderMode === 'nlvh-tho' || appState.builderMode === 'nlvh-truyen' || appState.builderMode === 'nlvh-doan';
         const baremCriteria = isEssay4
@@ -9176,7 +9194,7 @@ Trình bày ngắn gọn, rõ ràng:
           ? 'Quy tắc kiểm lỗi nghiêm (NLVH): Phát hiện và trừ điểm thẳng tay nếu học sinh diễn xuôi thơ, kể lại cốt truyện thay vì phân tích, thiếu trích dẫn từ ngữ trong ngoặc kép "...", tách rời nghệ thuật khỏi nội dung, hoặc viết câu thiếu chủ ngữ ("Qua... đã...").'
           : 'Quy tắc kiểm lỗi nghiêm (NLXH): Phát hiện và trừ điểm thẳng tay nếu lạc đề, lập luận chung chung, thiếu giải pháp cụ thể, dẫn chứng sáo mòn/vô danh kiểu "nhiều người / nhiều bạn trẻ" không có tên nhân vật hay sự kiện cụ thể, hoặc viết câu thiếu chủ ngữ.';
         const prompt = [
-          'Bạn là giám khảo chấm thi tuyển sinh lớp 10 môn Ngữ văn giàu kinh nghiệm theo chương trình GDPT 2018.',
+          'Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 Sở GD&ĐT Hà Nội (GDPT 2018), chấm bài viết theo chuẩn dung lượng khoảng 200 chữ (đoạn) / 400 chữ (bài). Trình bày ngắn gọn theo đúng 4 mục: (1) Điểm ước lượng chi tiết từng ý theo bậc 0,25đ; (2) 2 điểm sáng nên giữ; (3) 2 lỗi mất điểm cụ thể kèm câu sửa mẫu ngay tại chỗ; (4) 1 việc cần sửa lại trong 5 phút.',
           'Dạng bài: ' + tpl.label,
           topic.prompt,
           baremCriteria,
@@ -9186,7 +9204,7 @@ Trình bày ngắn gọn, rõ ràng:
         ].join('\n\n');
         const out = await callHydrogenAI(prompt);
         if (out.ok) {
-          box.innerHTML = formatAiFeedbackHtml('Nhận xét & Điểm từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', out.text);
+          box.innerHTML = formatAiFeedbackHtml('Nhận xét & Điểm từ Trợ lý Cú Mực AI', out.text);
           const _wScore = extractScoreFromAiText(out.text, tpl.maxScore);
           if (typeof _wScore === 'number') {
             if (typeof checkPersonalBest === 'function') checkPersonalBest('writing', _wScore, tpl.maxScore);
@@ -9284,11 +9302,11 @@ Trình bày ngắn gọn, rõ ràng:
           const tpl = getTpl(), topic = getTopic();
           const box = document.getElementById('essay-ai-result');
           box.classList.remove('hidden');
-          box.innerHTML = `<div class="text-royal font-medium">Đang đọc ${essayPhotoInput.files.length} ảnh bài viết tay và chấm theo barem Sở GD&ĐT (model ${escapeHtml(appState.aiModel || 'gemini-4-hydrogen')})...</div>`;
+          box.innerHTML = `<div class="text-royal font-medium">Trợ lý Cú Mực AI đang đọc ${essayPhotoInput.files.length} ảnh bài viết tay và chấm theo barem Sở GD&ĐT Hà Nội...</div>`;
           try {
             const imgParts = await readImageFilesToParts(essayPhotoInput.files, 4);
             const prompt = [
-              'Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 môn Ngữ văn chuẩn GDPT 2018.',
+              'Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 Sở GD&ĐT Hà Nội (GDPT 2018). Trình bày ngắn gọn theo đúng 4 mục: (1) Điểm ước lượng chi tiết từng ý theo bậc 0,25đ; (2) 2 điểm sáng nên giữ; (3) 2 lỗi mất điểm cụ thể kèm câu sửa mẫu ngay tại chỗ; (4) 1 việc cần sửa lại trong 5 phút.',
               'Học sinh đã viết bài trên giấy và chụp ảnh gửi lên. Hãy đọc kỹ chữ viết tay trong ảnh và chấm nghiêm túc theo barem chuẩn Sở GD&ĐT.',
               'Dạng bài: ' + tpl.label + ' (tối đa ' + tpl.maxScore.toFixed(2) + 'đ)',
               topic.prompt,
@@ -9296,7 +9314,7 @@ Trình bày ngắn gọn, rõ ràng:
             ].join('\n\n');
             const out = await callHydrogenAI(prompt, imgParts);
             if (out.ok) {
-              box.innerHTML = formatAiFeedbackHtml('Kết quả chấm bài viết tay từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', out.text);
+              box.innerHTML = formatAiFeedbackHtml('Kết quả chấm bài viết tay từ Trợ lý Cú Mực AI', out.text);
               const _wpScore = extractScoreFromAiText(out.text, tpl.maxScore);
               if (typeof _wpScore === 'number') {
                 if (typeof checkPersonalBest === 'function') checkPersonalBest('writing', _wpScore, tpl.maxScore);
@@ -9327,7 +9345,7 @@ Trình bày ngắn gọn, rõ ràng:
           const exam = MOCK_EXAMS[exId] || MOCK_EXAMS.exam1;
           const box = document.getElementById('mock-ai-result');
           box.classList.remove('hidden');
-          box.innerHTML = `<div class="text-royal font-medium">Đang đọc ${mockPhotoInput.files.length} ảnh tờ giấy thi 120 phút và chấm trọn thang 10.0đ (model ${escapeHtml(appState.aiModel || 'gemini-4-hydrogen')})...</div>`;
+          box.innerHTML = `<div class="text-royal font-medium">Trợ lý Cú Mực AI đang đọc ${mockPhotoInput.files.length} ảnh tờ giấy thi 120 phút và chấm theo barem Sở GD&ĐT Hà Nội...</div>`;
           try {
             const imgParts = await readImageFilesToParts(mockPhotoInput.files, 6);
             const mockRubricStr = (exam.rubric || []).map(r => '- (' + r.pts + 'đ) ' + r.label + (r.strict ? ' [Nghiêm: ' + r.strict + ']' : '')).join('\n');
@@ -9351,7 +9369,7 @@ Trình bày ngắn gọn, rõ ràng:
                 if (parsedScore >= 8 && typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
                 else if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
               }
-              box.innerHTML = formatAiFeedbackHtml('Kết quả chấm bài thi viết tay từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', out.text) +
+              box.innerHTML = formatAiFeedbackHtml('Kết quả chấm bài thi viết tay từ Trợ lý Cú Mực AI', out.text) +
                 (parsedScore !== null ? `<div class="pt-3 border-t border-blue-200/70 flex items-center justify-between"><span class="text-xs text-muted">Điểm AI nhận diện: <strong class="text-chalk">${parsedScore.toFixed(2)}/10đ</strong></span><button type="button" id="save-ai-mock-photo-score-btn" class="px-3.5 py-1.5 rounded-lg bg-chalk text-white text-xs font-semibold hover:bg-teal-800">Lưu điểm này vào lịch sử</button></div>` : '');
               const saveBtn = document.getElementById('save-ai-mock-photo-score-btn');
               if (saveBtn && parsedScore !== null) {
@@ -9387,7 +9405,7 @@ Trình bày ngắn gọn, rõ ràng:
         }
         const box = document.getElementById('mock-ai-result');
         box.classList.remove('hidden');
-        box.innerHTML = '<div class="text-royal font-medium">AI (model ' + escapeHtml(appState.aiModel || 'gemini-4-hydrogen') + ') đang chấm trọn bài thi 120 phút của con...</div>';
+        box.innerHTML = '<div class="text-royal font-medium">Trợ lý Cú Mực AI đang chấm trọn bài thi 120 phút của con theo barem Hà Nội...</div>';
         const mockRubricStr = (exam.rubric || []).map(r => '- (' + r.pts + 'đ) ' + r.label + (r.strict ? ' [Nghiêm: ' + r.strict + ']' : '')).join('\n');
         const prompt = [
           'Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 môn Ngữ văn chuẩn GDPT 2018 (thang 10.00 điểm). Chấm thật nghiêm túc theo barem Sở GD&ĐT, KHÔNG chấm nương tay.',
@@ -9414,7 +9432,7 @@ Trình bày ngắn gọn, rõ ràng:
             if (parsedScore >= 8 && typeof StudyFX !== 'undefined') { StudyFX.play('milestone'); StudyFX.confetti(); }
             else if (typeof StudyFX !== 'undefined') StudyFX.play('correct');
           }
-          box.innerHTML = formatAiFeedbackHtml('Kết quả chấm đề thi thử từ AI (' + (appState.aiModel || 'gemini-4-hydrogen') + ')', out.text) +
+          box.innerHTML = formatAiFeedbackHtml('Kết quả chấm đề thi thử từ Trợ lý Cú Mực AI', out.text) +
             (parsedScore !== null ? `<div class="pt-3 border-t border-blue-200/70 flex items-center justify-between"><span class="text-xs text-muted">Điểm AI nhận diện: <strong class="text-chalk">${parsedScore.toFixed(2)}/10đ</strong></span><button type="button" id="save-ai-mock-score-btn" class="px-3.5 py-1.5 rounded-lg bg-chalk text-white text-xs font-semibold hover:bg-teal-800">Lưu điểm này vào lịch sử</button></div>` : '');
           const saveBtn = document.getElementById('save-ai-mock-score-btn');
           if (saveBtn && parsedScore !== null) {
@@ -12024,7 +12042,7 @@ Trình bày ngắn gọn, rõ ràng:
       { title: 'Chiến thuật dẫn chứng 3 giây:', sub: 'Một dẫn chứng hay không cần dài: chỉ cần [Tên nhân vật/sự kiện thật] + [Hành động tiêu biểu] + [Chốt ý nghĩa gắn đề bài] trong 2–3 câu!' },
       { title: 'Mẹo bật điểm NLVH từ 6.5 lên 8.5+:', sub: 'Đừng chỉ kể "nhân vật buồn" — hãy chỉ ra TỪ NGỮ, HÌNH ẢNH, NHỊP THƠ hoặc CHI TIẾT NỘI TÂM nào đã tạo ra nỗi buồn ấy.' },
       { title: 'Cú Mực tiếp sức buổi tối 🌙', sub: 'Học xong một chặng nhỏ hãy hít thở sâu, uống ngụm nước ấm và cho mắt nghỉ 5 phút nhé. Đi đều mới đi xa được!' },
-      { title: 'Câu hỏi Vận dụng 1,0đ Đọc hiểu:', sub: 'Trả lời theo khung 3 câu: (1) Nêu rõ quan điểm/thông điệp → (2) Lý lẽ thứ nhất → (3) Lý lẽ thứ hai gắn với tuổi học sinh.' },
+      { title: 'Câu hỏi Vận dụng 1,0đ Đọc hiểu:', sub: 'Trả lời theo khung 3 câu: (1) Nêu rõ quan điểm/thông điệp → (2) Lí lẽ thứ nhất → (3) Lí lẽ thứ hai gắn với tuổi học sinh.' },
       { title: 'Đừng bỏ quên bước Phản đề NLXH!', sub: 'Chỉ cần thêm 3–4 câu "Tuy nhiên..." phê phán mặt trái hoặc mở rộng góc nhìn cân bằng là bài văn của con lập tức có chiều sâu 8.5–9+.' },
       { title: 'Mẹo chống bí khi phân tích thơ:', sub: 'Soi ngay 4 tín hiệu: Thể thơ – Từ láy/Động từ mạnh – Biện pháp tu từ – Giọng điệu cảm xúc. Cứ bám 4 chốt này là viết cực mượt!' },
       { title: 'Góc động viên nhỏ từ toa tàu 🚂', sub: 'Mỗi câu sai con ghi vào Sổ Lỗi Thông Minh hôm nay là một cái bẫy con chắc chắn né được trong phòng thi vào 10!' },
@@ -17948,8 +17966,8 @@ ${tier.icon} Danh hiệu: ${tier.name}
           resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        const prompt = `Bạn là giáo viên chấm thi Ngữ văn vào lớp 10 (chương trình GDPT 2018), giọng văn ấm áp, khích lệ học sinh lớp 9.
-Hãy chấm bài thi thử sau theo thang 10 điểm (Đọc hiểu 4đ + Đoạn 200 chữ 2đ + Bài văn 4đ):
+        const prompt = `Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 Sở GD&ĐT Hà Nội (GDPT 2018), giọng văn ấm áp, khích lệ học sinh lớp 9.
+Hãy chấm bài thi thử sau theo thang 10 điểm (Đọc hiểu 4đ + Đoạn 200 chữ 2đ + Bài văn 400 chữ 4đ). Trình bày ngắn gọn theo đúng 4 mục: (1) Điểm ước lượng chi tiết từng ý theo bậc 0,25đ; (2) 2 điểm sáng nên giữ; (3) 2 lỗi mất điểm cụ thể kèm câu sửa mẫu ngay tại chỗ; (4) 1 việc cần sửa lại trong 5 phút.
 ĐỀ BÀI: ${exam.title}
 PHẦN I - ĐỌC HIỂU:
 ${ansList}
@@ -19892,7 +19910,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       if (epUnlocked >= 2) {
         msgs.push(`📖 Chuyến tàu đã mở khóa ${epUnlocked}/16 tập Nhật ký — ghé mục Cốt truyện đọc & lưu câu 9+ nhé!`);
       }
-      msgs.push('🦉 Chào bạn! Hôm nay bật 1 bản nhạc Studio êm dịu và làm 1 nhiệm vụ nhỏ 5 phút cùng Cú Mực nha!');
+      msgs.push('🦉 Chào con! Hôm nay bật 1 bản nhạc Studio êm dịu và làm 1 nhiệm vụ nhỏ 5 phút cùng Cú Mực nha!');
       msgs.push('✨ Mẹo của Cú Mực: Mỗi tập Nhật ký ở mục Cốt truyện đều có 1 câu văn 9+ có thể lưu thẳng sang Tab Viết bài!');
       return msgs;
     }
@@ -22805,7 +22823,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         { cat: 'Cảm hứng Văn', mood: 'shy', text: 'Đừng học thuộc lòng bài văn mẫu như cái máy; hãy mượn cách lập luận và câu chuyển ý để biến thành giọng văn của riêng con.' },
         { cat: 'Cảm hứng Văn', mood: 'shy', text: 'Một câu chuyển đoạn mượt mà giống như nhịp cầu nối hai bờ ý tưởng, giúp cả bài văn liền mạch từ đầu tới cuối.' },
         { cat: 'Cảm hứng Văn', mood: 'shy', text: 'Khi viết về tình cảm gia đình hay quê hương, hãy nhớ lại một kỷ niệm thật của chính mình — chữ viết sẽ tự ấm lên.' },
-        { cat: 'Cảm hứng Văn', mood: 'ready', text: 'Sức mạnh của văn nghị luận nằm ở lý lẽ chặt chẽ kết hợp với một trái tim biết rung cảm trước cuộc đời.' },
+        { cat: 'Cảm hứng Văn', mood: 'ready', text: 'Sức mạnh của văn nghị luận nằm ở lí lẽ chặt chẽ kết hợp với một trái tim biết rung cảm trước cuộc đời.' },
         { cat: 'Cảm hứng Văn', mood: 'ready', text: 'Đôi khi chỉ cần thay đổi trật tự từ hoặc đặt một câu hỏi tu từ đúng chỗ là đoạn văn đã có điểm nhấn ngay.' },
         { cat: 'Cảm hứng Văn', mood: 'shy', text: 'Viết xong một đoạn, thử đọc thầm lại: chỗ nào mình phải dừng lấy hơi bất thường là chỗ cần ngắt lại câu cho gọn.' },
         { cat: 'Cảm hứng Văn', mood: 'tired', text: 'Văn chương dạy ta nhìn thế giới sâu hơn một lớp — thấy đằng sau vẻ bình dị là biết bao yêu thương thầm lặng.' },
@@ -24067,7 +24085,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             }
             const imgParts = await readImageFilesToParts(_paperFiles, 4);
             const prompt = [
-              'Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 môn Ngữ văn chuẩn GDPT 2018.',
+              'Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 Sở GD&ĐT Hà Nội (GDPT 2018). Trình bày ngắn gọn theo đúng 4 mục: (1) Điểm ước lượng chi tiết từng ý theo bậc 0,25đ; (2) 2 điểm sáng nên giữ; (3) 2 lỗi mất điểm cụ thể kèm câu sửa mẫu ngay tại chỗ; (4) 1 việc cần sửa lại trong 5 phút.',
               'Học sinh làm trọn đề thi thử trên giấy thi thật và chụp ảnh gửi lên. Hãy đọc kỹ chữ viết tay và chấm nghiêm túc thang 10 điểm (Đọc hiểu 4đ + Đoạn 200 chữ 2đ + Bài văn 4đ).',
               'ĐỀ THI: ' + exam.title,
               'NGỮ LIỆU: ' + exam.passageText,
@@ -25397,43 +25415,159 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
     })();
   </script>
 
-<script id="v40-phase4-font-scale">
-(function () {
-  function initV40ReadScale() {
-    var scaleBtns = document.querySelectorAll('#v40-read-scale-bar .v40-scale-btn');
-    if (!scaleBtns.length) return;
-    function applyScale(pct) {
-      var n = parseInt(pct, 10) || 100;
-      document.documentElement.style.setProperty('--v40-read-scale', String(n / 100));
-      scaleBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-scale') === String(n) ? 'true' : 'false');
-      });
-      try { localStorage.setItem('tramvan_v40_read_scale', String(n)); } catch (e) {}
-    }
-    var saved = '100';
-    try { saved = localStorage.getItem('tramvan_v40_read_scale') || '100'; } catch (e) {}
-    applyScale(saved);
-    var ORDER = ['100', '112', '124'];
-    var compactMq = window.matchMedia ? window.matchMedia('(max-width: 639px)') : null;
-    scaleBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var cur = b.getAttribute('data-scale');
-        // Màn hình hẹp: chỉ nút đang chọn được hiển thị → chạm để chuyển sang cỡ kế tiếp
-        if (compactMq && compactMq.matches && b.getAttribute('aria-pressed') === 'true') {
-          applyScale(ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]);
-        } else {
-          applyScale(cur);
-        }
-      });
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initV40ReadScale);
-  } else {
-    initV40ReadScale();
-  }
-})();
-</script>
+  <!-- ==================== v40.6: HEADER 24 PHONG CẢNH (2-BUFFER A/B · 30s · CHẠM ĐỔI CẢNH) ==================== -->
+  <script id="v406-scenic-header-script">
+    (function () {
+      const SCENES = [
+        { img: 'images/owl/hdr_ho_guom.webp',    label: 'Hồ Gươm',       icon: '🏛️', dark: false, pCol: '#fbbf24', leaf: true },
+        { img: 'images/owl/hdr_ho_tay.webp',     label: 'Thu Hồ Tây',    icon: '🍂', dark: false, pCol: '#f59e0b', leaf: true },
+        { img: 'images/owl/hdr_thu_vien.webp',   label: 'Thư Viện Gỗ',   icon: '📚', dark: false, pCol: '#fbbf24', leaf: false },
+        { img: 'images/owl/hdr_ho_sen.webp',     label: 'Hồ Sen Sớm',    icon: '🪷', dark: false, pCol: '#f472b6', leaf: true },
+        { img: 'images/owl/hdr_doi_thong.webp',  label: 'Đồi Thông Mây', icon: '🌲', dark: false, pCol: '#ffffff', leaf: false },
+        { img: 'images/owl/hdr_san_ga_dem.webp', label: 'Sân Ga Sao',    icon: '🌌', dark: true,  pCol: '#fef08a', leaf: false },
+        { img: 'images/owl/pano_morning.webp',   label: 'Bình Minh',     icon: '🌅', dark: false, pCol: '#fde68a', leaf: false },
+        { img: 'images/owl/pano_cloudsea.webp',  label: 'Biển Mây',      icon: '☁️', dark: false, pCol: '#ffffff', leaf: false },
+        { img: 'images/owl/pano_rainbow.webp',   label: 'Cầu Vồng',      icon: '🌈', dark: false, pCol: '#93c5fd', leaf: false },
+        { img: 'images/owl/pano_sakura.webp',    label: 'Vườn Anh Đào',  icon: '🌸', dark: false, pCol: '#f9a8d4', leaf: true },
+        { img: 'images/owl/pano_sunflower.webp', label: 'Hướng Dương',   icon: '🌻', dark: false, pCol: '#facc15', leaf: false },
+        { img: 'images/owl/pano_lavender.webp',  label: 'Oải Hương',     icon: '💜', dark: false, pCol: '#d8b4fe', leaf: true },
+        { img: 'images/owl/pano_teahill.webp',   label: 'Đồi Chè Xanh',  icon: '🍃', dark: false, pCol: '#86efac', leaf: true },
+        { img: 'images/owl/pano_bamboo.webp',    label: 'Rừng Trúc',     icon: '🎋', dark: false, pCol: '#86efac', leaf: true },
+        { img: 'images/owl/pano_lotus.webp',     label: 'Đầm Sen Hạ',    icon: '🌺', dark: false, pCol: '#f9a8d4', leaf: true },
+        { img: 'images/owl/pano_seaside.webp',   label: 'Bờ Biển Xanh',  icon: '🌊', dark: false, pCol: '#bae6fd', leaf: false },
+        { img: 'images/owl/pano_autumn.webp',    label: 'Rừng Phong Đỏ', icon: '🍁', dark: false, pCol: '#fb923c', leaf: true },
+        { img: 'images/owl/pano_sunset.webp',    label: 'Hoàng Hôn',     icon: '🌇', dark: false, pCol: '#fdba74', leaf: false },
+        { img: 'images/owl/pano_hoian.webp',     label: 'Phố Cổ Hội An', icon: '🏮', dark: true,  pCol: '#fcd34d', leaf: false },
+        { img: 'images/owl/pano_venice.webp',    label: 'Kênh Hoàng Hôn',icon: '⛵', dark: false, pCol: '#fde68a', leaf: false },
+        { img: 'images/owl/pano_lighthouse.webp',label: 'Hải Đăng Đêm',  icon: '🗼', dark: true,  pCol: '#fef08a', leaf: false },
+        { img: 'images/owl/pano_snow.webp',      label: 'Làng Tuyết Ấm', icon: '❄️', dark: true,  pCol: '#e0f2fe', leaf: false },
+        { img: 'images/owl/pano_night.webp',     label: 'Đêm Ánh Trăng', icon: '🌙', dark: true,  pCol: '#fef08a', leaf: false },
+        { img: 'images/owl/pano_galaxy.webp',    label: 'Dải Ngân Hà',   icon: '✨', dark: true,  pCol: '#e9d5ff', leaf: false }
+      ];
 
+      const STORAGE_KEY = 'tv_v406_hdr_scene_idx';
+      const INTERVAL_MS = 30000; // 30 giây 1 cảnh
+
+      const header = document.getElementById('app-header');
+      const bgA = document.getElementById('v406-hdr-bg-a');
+      const bgB = document.getElementById('v406-hdr-bg-b');
+      const imgA = document.getElementById('v406-hdr-img-a');
+      const imgB = document.getElementById('v406-hdr-img-b');
+      const pill = document.getElementById('v406-hdr-scene-pill');
+      const particlesWrap = document.getElementById('v406-hdr-particles');
+      if (!header || !bgA || !bgB || !imgA || !imgB) return;
+
+      let idx = 0;
+      try {
+        const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        if (!isNaN(saved) && saved >= 0 && saved < SCENES.length) idx = saved;
+      } catch (e) {}
+
+      let activeBuf = 'a';
+      let isTransitioning = false;
+      let timerId = null;
+
+      function renderParticles(sc) {
+        if (!particlesWrap) return;
+        let html = '';
+        for (let i = 0; i < 8; i++) {
+          const left = 10 + i * 11;
+          const top = 12 + (i % 3) * 24;
+          const w = sc.leaf ? 5.5 : (sc.dark ? 3.2 : 4);
+          const h = sc.leaf ? 3.6 : w;
+          const delay = (i * 1.4).toFixed(2);
+          html += '<span class="v406-particle' + (sc.leaf ? ' is-leaf' : '') + '" style="left:' + left + '%;top:' + top + '%;width:' + w + 'px;height:' + h + 'px;background:' + sc.pCol + ';box-shadow:0 0 ' + (sc.dark ? 7 : 3) + 'px ' + sc.pCol + ';animation-delay:-' + delay + 's;"></span>';
+        }
+        particlesWrap.innerHTML = html;
+      }
+
+      function preloadNext(nextIndex) {
+        const sc = SCENES[(nextIndex + SCENES.length) % SCENES.length];
+        const pre = new Image();
+        pre.decoding = 'async';
+        pre.src = sc.img;
+      }
+
+      function applyInitial(startIdx) {
+        const sc = SCENES[startIdx];
+        imgA.src = sc.img;
+        bgA.classList.add('is-active');
+        bgB.classList.remove('is-active');
+        activeBuf = 'a';
+        header.classList.toggle('is-dark-scene', !!sc.dark);
+        if (pill) pill.textContent = sc.icon + ' ' + sc.label;
+        renderParticles(sc);
+        preloadNext(startIdx + 1);
+      }
+
+      function switchTo(targetIdx) {
+        if (isTransitioning) return;
+        const nextIdx = (targetIdx + SCENES.length) % SCENES.length;
+        const sc = SCENES[nextIdx];
+        const nextBuf = activeBuf === 'a' ? 'b' : 'a';
+        const curEl = activeBuf === 'a' ? bgA : bgB;
+        const nextEl = nextBuf === 'a' ? bgA : bgB;
+        const nextImg = nextBuf === 'a' ? imgA : imgB;
+
+        isTransitioning = true;
+        const finishSwap = () => {
+          nextImg.src = sc.img;
+          requestAnimationFrame(() => {
+            nextEl.classList.add('is-active');
+            curEl.classList.remove('is-active');
+            activeBuf = nextBuf;
+            idx = nextIdx;
+            header.classList.toggle('is-dark-scene', !!sc.dark);
+            if (pill) pill.textContent = sc.icon + ' ' + sc.label;
+            renderParticles(sc);
+            try { localStorage.setItem(STORAGE_KEY, String(idx)); } catch (e) {}
+            preloadNext(idx + 1);
+            setTimeout(() => { isTransitioning = false; }, 450);
+          });
+        };
+
+        const loader = new Image();
+        loader.decoding = 'async';
+        loader.src = sc.img;
+        if (typeof loader.decode === 'function') {
+          loader.decode().then(finishSwap).catch(finishSwap);
+        } else {
+          loader.onload = finishSwap;
+          loader.onerror = finishSwap;
+        }
+      }
+
+      function resetTimer() {
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(() => {
+          if (document.hidden) return;
+          if (document.body.classList.contains('zen-mode') || document.body.classList.contains('v341-focus-desk')) return;
+          switchTo(idx + 1);
+        }, INTERVAL_MS);
+      }
+
+      // Chạm/click vào bất kỳ vùng nền trống nào của Header (hoặc nhãn tên cảnh) để đổi cảnh mượt ngay
+      header.addEventListener('click', (e) => {
+        const clickedPill = e.target.closest('#v406-hdr-scene-pill');
+        const clickedControl = e.target.closest('button, a, input, select, nav');
+        if (clickedControl && !clickedPill) return;
+        switchTo(idx + 1);
+        resetTimer();
+      });
+
+      if (pill) {
+        pill.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            switchTo(idx + 1);
+            resetTimer();
+          }
+        });
+      }
+
+      applyInitial(idx);
+      resetTimer();
+    })();
+  </script>
 </body>
 </html>
