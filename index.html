@@ -46,6 +46,7 @@
     <div id="v406-hdr-bg-a" class="v406-hdr-bg-layer is-active" aria-hidden="true"><img id="v406-hdr-img-a" src="images/owl/hdr_ho_guom.webp" alt="" decoding="async" /></div>
     <div id="v406-hdr-bg-b" class="v406-hdr-bg-layer" aria-hidden="true"><img id="v406-hdr-img-b" src="" alt="" decoding="async" /></div>
     <div class="v406-hdr-veil" aria-hidden="true"></div>
+    <div class="v407-hdr-shimmer" aria-hidden="true"></div>
     <div id="v406-hdr-particles" class="v406-hdr-particles" aria-hidden="true"></div>
     <div id="app-header-inner" class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-3 transition-all">
       <div class="flex items-center gap-2 shrink-0">
@@ -1076,7 +1077,7 @@
                 </div>
                 <div id="v384-bubble-text" class="v384-bubble-text">Chạm vào Cú Mực để nhận lời nhắn mới nhé!</div>
                 <div class="v384-bubble-actions">
-                  <span id="v384-bubble-counter" class="text-xs font-semibold text-muted">Câu 1/80</span>
+                  
                   <button type="button" id="v384-bubble-next" class="v384-bubble-next-btn">↻ Đổi lời</button>
                 </div>
                 <div class="v384-bubble-progress-track"><div id="v384-bubble-progress-bar" class="v384-bubble-progress-bar"></div></div>
@@ -3276,7 +3277,7 @@
     <div class="v3933-note-shell rounded-2xl max-w-md w-full shadow-xl p-5 sm:p-6 space-y-4 text-center fx-fade-up">
       <div class="v3933-note-meta">
         <span id="v3933-note-tag" class="v3933-note-tag">💌 Bình tâm</span>
-        <span id="v3933-note-counter" class="text-xs font-semibold text-muted tabular-nums">Lời nhắn 1/40</span>
+        
       </div>
       <div class="space-y-1">
         <div class="text-xs font-bold uppercase tracking-wider text-crimson">Lời nhắn dành riêng cho con</div>
@@ -25122,7 +25123,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           if (panelId === 'mot-badges-panel' && typeof window.renderV3933Badges === 'function') {
             window.renderV3933Badges();
           }
-          document.getElementById(panelId)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          document.getElementById(panelId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 80);
       }
 
@@ -25155,7 +25156,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         box.className = 'v3933-praise-card space-y-2.5';
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-semibold text-xs text-ink">💬 Gợi ý câu động viên gửi con (${idx + 1}/${list.length})</div>
+            <div class="font-semibold text-xs text-ink">💬 Gợi ý câu động viên gửi con</div>
             <div class="flex items-center gap-1.5">
               <button type="button" id="v3933-praise-next" class="v3933-qbtn">↻ Đổi câu</button>
               <button type="button" id="v3933-praise-copy" class="v3933-qbtn v3933-qbtn-accent">📋 Copy Zalo</button>
@@ -25446,7 +25447,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       ];
 
       const STORAGE_KEY = 'tv_v406_hdr_scene_idx';
-      const INTERVAL_MS = 30000; // 30 giây 1 cảnh
+      const INTERVAL_MS = 10000; // 10 giây 1 cảnh động
 
       const header = document.getElementById('app-header');
       const bgA = document.getElementById('v406-hdr-bg-a');
@@ -25470,13 +25471,14 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       function renderParticles(sc) {
         if (!particlesWrap) return;
         let html = '';
-        for (let i = 0; i < 8; i++) {
-          const left = 10 + i * 11;
-          const top = 12 + (i % 3) * 24;
-          const w = sc.leaf ? 5.5 : (sc.dark ? 3.2 : 4);
-          const h = sc.leaf ? 3.6 : w;
-          const delay = (i * 1.4).toFixed(2);
-          html += '<span class="v406-particle' + (sc.leaf ? ' is-leaf' : '') + '" style="left:' + left + '%;top:' + top + '%;width:' + w + 'px;height:' + h + 'px;background:' + sc.pCol + ';box-shadow:0 0 ' + (sc.dark ? 7 : 3) + 'px ' + sc.pCol + ';animation-delay:-' + delay + 's;"></span>';
+        for (let i = 0; i < 14; i++) {
+          const left = 6 + ((i * 7.1) % 90);
+          const top = 8 + ((i * 23) % 72);
+          const w = sc.leaf ? (5.5 + (i % 3) * 1.2) : (sc.dark ? (2.8 + (i % 3) * 0.9) : (3.8 + (i % 3) * 0.9));
+          const h = sc.leaf ? (w * 0.62) : w;
+          const dur = (7.5 + (i % 5) * 1.4).toFixed(1);
+          const delay = (i * 0.85).toFixed(2);
+          html += '<span class="v406-particle' + (sc.leaf ? ' is-leaf' : '') + '" style="left:' + left.toFixed(1) + '%;top:' + top + '%;width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px;background:' + sc.pCol + ';box-shadow:0 0 ' + (sc.dark ? 8 : 4) + 'px ' + sc.pCol + ';animation-duration:' + dur + 's;animation-delay:-' + delay + 's;"></span>';
         }
         particlesWrap.innerHTML = html;
       }
@@ -25513,7 +25515,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         const finishSwap = () => {
           nextImg.src = sc.img;
           requestAnimationFrame(() => {
-            nextEl.classList.add('is-active');
+            nextImg.style.animation = 'none'; void nextImg.offsetWidth; nextImg.style.animation = ''; nextEl.classList.add('is-active');
             curEl.classList.remove('is-active');
             activeBuf = nextBuf;
             idx = nextIdx;
@@ -25567,6 +25569,67 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
       applyInitial(idx);
       resetTimer();
+    })();
+  </script>
+
+  <!-- ==================== v40.7: TỰ ĐỘNG CUỘN MƯỢT KHI MỞ ĐỔI QUÀ / HUY HIỆU / GIAO DIỆN ==================== -->
+  <script id="v407-auto-scroll-script">
+    (function () {
+      function smoothScrollToEl(el) {
+        if (!el || el.classList.contains('hidden')) return;
+        setTimeout(() => {
+          if (!el.classList.contains('hidden')) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 70);
+      }
+
+      const btnToPanel = {
+        'mot-rewards-toggle-btn': 'mot-rewards-panel',
+        'mot-badges-toggle-btn': 'mot-badges-panel',
+        'mot-themes-toggle-btn': 'mot-themes-panel',
+        'v22-open-blitz-btn': 'v22-blitz-panel',
+        'v22-open-puzzle-btn': 'v22-puzzle-panel',
+        'v22-open-upgrade-btn': 'v22-upgrade-panel',
+        'v24-open-review-btn': 'v24-review-panel',
+        'v282-open-doctor-btn': 'v282-doctor-panel'
+      };
+
+      document.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target : null;
+        if (!t) return;
+
+        // 1. Nút Đổi quà, Huy hiệu, Giao diện và các mini-game panel
+        for (const [btnId, panelId] of Object.entries(btnToPanel)) {
+          if (t.closest('#' + btnId)) {
+            setTimeout(() => {
+              const panel = document.getElementById(panelId);
+              if (panel && !panel.classList.contains('hidden')) {
+                smoothScrollToEl(panel);
+              }
+            }, 40);
+            return;
+          }
+        }
+
+        // 2. Các phân khu Bạn Cú (Sân chơi / Cốt truyện / Toa tàu / Kho quà)
+        const subBtn = t.closest('#v26-owl-subtabs [data-owl-subtab]');
+        if (subBtn) {
+          const key = subBtn.getAttribute('data-owl-subtab');
+          const pane = document.getElementById('v26-owl-pane-' + key);
+          if (pane) smoothScrollToEl(pane);
+        }
+      });
+
+      // 3. Ngăn mở rộng Trang trí toa tàu / Hỏi Cú AI
+      ['v40-owl-decor-hub', 'v385-owl-tools-drawer'].forEach((id) => {
+        const det = document.getElementById(id);
+        if (det) {
+          det.addEventListener('toggle', () => {
+            if (det.open) smoothScrollToEl(det);
+          });
+        }
+      });
     })();
   </script>
 </body>

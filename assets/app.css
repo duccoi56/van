@@ -8947,11 +8947,12 @@ header.v406-scenic-header a {
   display: block;
 }
 .v406-hdr-bg-layer.is-active img {
-  animation: v406GentlePan 24s ease-in-out infinite alternate;
+  animation: v407LiveMotion 11.5s ease-in-out infinite alternate;
 }
-@keyframes v406GentlePan {
-  0%   { transform: translate3d(0%, -4%, 0) scale(1.03); }
-  100% { transform: translate3d(-6%, -1%, 0) scale(1.08); }
+@keyframes v407LiveMotion {
+  0%   { transform: translate3d(0%, -5%, 0) scale(1.04); filter: brightness(1.00) saturate(1.04); }
+  50%  { transform: translate3d(-4.2%, -2%, 0) scale(1.10); filter: brightness(1.06) saturate(1.10); }
+  100% { transform: translate3d(-8.5%, 0%, 0) scale(1.15); filter: brightness(1.02) saturate(1.06); }
 }
 
 /* Lớp phủ chuyển sắc giữ chữ rõ nét 100% ở cả Nắng Sáng & Tàu Đêm */
@@ -9092,4 +9093,61 @@ body.v341-focus-desk .v406-particle {
   .v406-hdr-bg-layer {
     transition-duration: 0.25s !important;
   }
+}
+
+/* ==================== v40.7: ÁNH SÁNG ĐỘNG HEADER & CUỘN MƯỢT PANEL ==================== */
+.v407-hdr-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(112deg,
+    transparent 20%,
+    rgba(255, 251, 235, 0.24) 45%,
+    rgba(254, 243, 199, 0.14) 52%,
+    transparent 74%);
+  background-size: 220% 100%;
+  animation: v407LightSweep 10s ease-in-out infinite;
+  will-change: background-position;
+}
+body.theme-night .v407-hdr-shimmer,
+body.theme-lofi .v407-hdr-shimmer,
+header.v406-scenic-header.is-dark-scene .v407-hdr-shimmer {
+  background: linear-gradient(112deg,
+    transparent 20%,
+    rgba(253, 224, 71, 0.14) 46%,
+    rgba(147, 197, 253, 0.12) 54%,
+    transparent 75%);
+  background-size: 220% 100%;
+}
+@keyframes v407LightSweep {
+  0%   { background-position: 140% 0; }
+  100% { background-position: -80% 0; }
+}
+body.zen-mode .v407-hdr-shimmer,
+body.v341-focus-desk .v407-hdr-shimmer {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v407-hdr-shimmer { animation: none !important; }
+}
+
+/* Căn phải nút "Đổi lời" trong ô thoại Cú sau khi bỏ bộ đếm Câu X/80 */
+.v384-bubble-actions {
+  justify-content: flex-end !important;
+}
+
+/* Khoảng đệm cuộn mượt để panel không bị Header cố định che khuất */
+#mot-rewards-panel,
+#mot-badges-panel,
+#mot-themes-panel,
+.v26-owl-pane,
+#v40-owl-decor-hub,
+#v385-owl-tools-drawer,
+#v22-blitz-panel,
+#v22-puzzle-panel,
+#v22-upgrade-panel,
+#v24-review-panel,
+#v282-doctor-panel {
+  scroll-margin-top: 84px;
 }

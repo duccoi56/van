@@ -3,7 +3,7 @@
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v40.6'; // v40.2: vá lỗi chặn script chính + các lỗi chức năng
+const CACHE_VERSION = 'v40.7'; // v40.2: vá lỗi chặn script chính + các lỗi chức năng
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
   './index.html',
