@@ -124,27 +124,33 @@
     <!-- ==================== TAB 1: HÔM NAY (FOCUS MODE) ==================== -->
     <section id="tab-today" class="tab-panel active space-y-6 max-w-3xl mx-auto">
 
-      <!-- v23.1 Compact 1-Line Cú Mực Strip on Hôm nay (Click -> Tab 🦉 Bạn Cú) -->
-      <button type="button" id="v231-today-owl-strip" class="w-full text-left rounded-2xl border border-slate-200 bg-white px-4 py-3 flex items-center justify-between gap-3 hover:border-royal/50 transition-colors">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <img id="v350-mini-owl-avatar" src="images/owl/owl_study.webp" alt="Cú Mực" class="v350-mini-owl-img" />
-          <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-bold text-ink truncate">Góc Bạn Cú · Giải trí &amp; Kho Sao</div>
-            <div id="v231-mini-owl-stats" class="text-[11px] text-muted truncate">⭐ 0 sao · 🔥 0 ngày · 🛡️ 0 khiên</div>
+      <!-- v39.19 Phương án 1: Sân Ga Nhật Ký Ấm Áp · Thẻ Chào Cú Mực (Click -> Tab 🦉 Bạn Cú) -->
+      <button type="button" id="v231-today-owl-strip" class="tv-station-hero w-full text-left px-4 py-3.5 flex items-center justify-between gap-3">
+        <img id="v3919-hero-scene-bg" src="images/owl/scene_morning.webp" alt="" class="tv-station-scenic-bg" aria-hidden="true" />
+        <div class="relative z-10 flex items-center gap-3 min-w-0 flex-1">
+          <img id="v350-mini-owl-avatar" src="images/owl/owl_study.webp" alt="Cú Mực" class="v350-mini-owl-img shrink-0 ring-2 ring-amber-300/70" />
+          <div class="min-w-0 flex-1">
+            <div id="v3919-hero-greeting" class="tv-station-greeting truncate">Chào con lên chuyến tàu hôm nay ✨</div>
+            <div class="text-xs sm:text-sm font-serif font-bold text-ink truncate">Góc Bạn Cú · Kho Sao &amp; Tủ đồ</div>
+            <div id="v231-mini-owl-stats" class="flex flex-wrap items-center gap-1 mt-1.5">
+              <span class="tv-station-stat-chip">⭐ 0</span>
+              <span class="tv-station-stat-chip">🔥 0 ngày</span>
+              <span class="tv-station-stat-chip">🛡️ 0</span>
+            </div>
           </div>
         </div>
-        <span class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-royal whitespace-nowrap">Mở góc Cú</span>
+        <span class="relative z-10 shrink-0 px-3 py-1.5 rounded-xl tv-station-cta-pill text-xs font-bold whitespace-nowrap">Mở góc Cú</span>
       </button>
 
-      <!-- v38.0 Daily Mood Check-in 1-Tap Strip (Auto-collapses once tapped) -->
-      <div id="v380-mood-checkin-bar" class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 space-y-2.5"></div>
+      <!-- v39.19 Thẻ Cảm Xúc Nhật Ký (Auto-collapses into Cú Mực reply card once tapped) -->
+      <div id="v380-mood-checkin-bar" class="tv-mood-journal p-4 sm:p-5 space-y-3"></div>
 
-      <!-- Single Primary Focus Card: Today's 15-Minute Mission -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+      <!-- v39.19 Thẻ Vé Tàu Nhiệm Vụ 15 Phút -->
+      <div class="tv-mission-ticket p-5 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
-              <div id="mission-kicker" class="text-xs font-semibold text-royal">Nhiệm vụ 15 phút hôm nay</div>
+              <div id="mission-kicker" class="text-xs font-bold text-royal">Nhiệm vụ 15 phút hôm nay</div>
               <span id="v385-exam-countdown-pill" class="v385-countdown-pill hidden"></span>
             </div>
             <h1 id="mission-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
@@ -154,7 +160,7 @@
               Lật 8 thẻ ghi nhớ mẹo 5 giây và làm bài kiểm tra 5 câu cực cơ bản để nắm chắc nền tảng Ngữ văn 9.
             </p>
           </div>
-          <button type="button" id="mission-cta-btn" class="btn-tactile shrink-0 px-5 py-3 rounded-xl bg-royal text-white text-sm font-bold hover:bg-blue-800">
+          <button type="button" id="mission-cta-btn" class="btn-tactile tv-mission-cta shrink-0 px-5 py-3 rounded-xl text-white text-sm font-bold">
             Bắt đầu ngay
           </button>
         </div>
@@ -2326,8 +2332,8 @@
 
   <!-- v39.17 Modal Học cùng Cú Mực (Phòng học Toa tàu 4 cảnh quan · 8 Bảo vật Triển lãm · Nút nổi Ghost Mode) -->
   <div id="v381-costudy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-paper border border-slate-200/80 rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-4 sm:px-5 py-3 border-b border-slate-200/70 flex items-center justify-between gap-2">
+    <div class="v381-modal-shell bg-paper border border-slate-200/80 rounded-2xl shadow-2xl w-full max-w-xl">
+      <div class="shrink-0 px-4 sm:px-5 py-3 border-b border-slate-200/70 flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="font-serif font-bold text-base sm:text-lg text-ink truncate">Học cùng Cú Mực</div>
           <div id="v381-modal-subtitle" class="text-xs text-muted truncate">Tập trung cùng toa tàu · Tích trà ấm mở 8 bảo vật màu nước</div>
@@ -2338,12 +2344,12 @@
         </div>
       </div>
 
-      <div id="v381-tabs-row" class="px-4 sm:px-5 pt-3 flex items-center gap-2">
+      <div id="v381-tabs-row" class="shrink-0 px-4 sm:px-5 pt-3 pb-1 flex items-center gap-2">
         <button type="button" id="v381-tab-timer-btn" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border border-amber-500/60 bg-amber-50 text-amber-950">Phiên tập trung</button>
         <button type="button" id="v381-tab-treasures-btn" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-paper text-muted">Tủ Bảo vật (0/8)</button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+      <div id="v381-modal-body" class="v381-modal-body p-4 sm:p-5 space-y-3.5">
         <!-- Pane 1: Immersive Co-Study Cabin -->
         <div id="v381-pane-timer" class="space-y-3.5">
           <div id="v381-cabin-stage" class="v381-cabin-stage">
@@ -2441,7 +2447,7 @@
             <span class="text-[11px] font-semibold text-muted">Hiển thị khi thu gọn:</span>
             <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Chế độ nút nổi khi thu gọn">
               <button type="button" data-v381-pillmode="ghost" class="v381-pillmode-btn is-active">Mờ nhẹ</button>
-              <button type="button" data-v381-pillmode="topbar" class="v381-pillmode-btn">Thanh 2px trên đỉnh</button>
+              <button type="button" data-v381-pillmode="topbar" class="v381-pillmode-btn">Thanh trên đỉnh</button>
               <button type="button" data-v381-pillmode="hidden" class="v381-pillmode-btn">Ẩn hoàn toàn</button>
             </div>
           </div>
@@ -2509,6 +2515,7 @@
   <!-- v39.17 Thanh tiến độ mảnh 2.5px trên đỉnh màn hình (tùy chọn không nút nổi) -->
   <div id="v381-top-progress-bar" class="hidden" title="Nhấn để mở lại phiên Học cùng Cú">
     <div id="v381-top-progress-fill"></div>
+    <span id="v381-topbar-chip">⏱ 25:00</span>
   </div>
 
   <div id="v380-postbox-modal" class="hidden fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="v380-postbox-title">
@@ -12775,7 +12782,27 @@ Trình bày ngắn gọn, rõ ràng:
         const epUnlocked = (typeof V314_TRAIN_DIARY !== 'undefined')
           ? V314_TRAIN_DIARY.filter(e => ((typeof getTotalEarnedStars === 'function') ? getTotalEarnedStars() : totalStars) >= e.reqStars).length
           : 1;
-        miniStats.textContent = `⭐ ${totalStars} sao · 🔥 ${streak} ngày · 🛡️ ${sh} khiên · 📖 ${epUnlocked}/16 tập`;
+        miniStats.innerHTML =
+          `<span class="tv-station-stat-chip">⭐ ${totalStars}</span>` +
+          `<span class="tv-station-stat-chip">🔥 ${streak} ngày</span>` +
+          `<span class="tv-station-stat-chip">🛡️ ${sh}</span>` +
+          `<span class="tv-station-stat-chip">📖 ${epUnlocked}/16</span>`;
+      }
+      const greetEl = document.getElementById('v3919-hero-greeting');
+      const heroSceneEl = document.getElementById('v3919-hero-scene-bg');
+      if (greetEl || heroSceneEl) {
+        const hr = new Date().getHours();
+        let gText = 'Tối nay lên tàu cùng Cú 🌙';
+        let gScene = 'images/owl/scene_night.webp';
+        if (hr >= 5 && hr < 12) {
+          gText = 'Chào buổi sáng trên sân ga ☀️';
+          gScene = 'images/owl/scene_morning.webp';
+        } else if (hr >= 12 && hr < 18) {
+          gText = 'Chào buổi chiều ấm áp 🌇';
+          gScene = 'images/owl/scene_sunset.webp';
+        }
+        if (greetEl) greetEl.textContent = gText;
+        if (heroSceneEl && !heroSceneEl.src.endsWith(gScene)) heroSceneEl.src = gScene;
       }
 
       // v23.5: Sync 3-tier Evolution bar & 4-scene pill
@@ -18797,24 +18824,32 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         const pickedId = appState.moodHistory[todayKey] || '';
         const picked = V380_MOODS.find(x => x.id === pickedId);
 
+        const MOOD_META = {
+          ready:   { icon: '🌤️', hint: 'Vào đề thi thử' },
+          tired:   { icon: '🍵', hint: 'Ôn nhẹ 5 phút' },
+          blocked: { icon: '✍️', hint: 'Mở khung gỡ bí' },
+          anxious: { icon: '🫂', hint: 'Rà nhanh mẹo thi' }
+        };
+
         if (picked && !forceExpand) {
           applyV380MoodVisuals(picked.id);
+          const meta = MOOD_META[picked.id] || { icon: '✨', hint: '' };
           const dayHash = todayKey.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
           const msg = picked.messages[dayHash % picked.messages.length];
           const art = (typeof window.getV350Art === 'function') ? window.getV350Art() : null;
           bar.innerHTML = `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-start gap-2.5 min-w-0">
-                ${art ? `<img src="${art[picked.artKey]}" alt="Cú Mực" class="w-10 h-10 rounded-full object-cover border border-amber-300 shrink-0 mt-0.5" />` : ''}
-                <div class="min-w-0 space-y-0.5">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-bold text-royal">Tâm trạng hôm nay: ${picked.label}</span>
-                    <button type="button" id="v380-mood-change-btn" class="text-[11px] text-muted hover:text-royal underline">Đổi</button>
+            <div class="tv-mood-reply-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                ${art ? `<img src="${art[picked.artKey]}" alt="Cú Mực" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shadow-sm shrink-0 mt-0.5" />` : ''}
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="tv-mood-badge">${meta.icon} ${picked.label}</span>
+                    <button type="button" id="v380-mood-change-btn" class="text-[11px] font-semibold text-muted hover:text-royal underline">Đổi tâm trạng</button>
                   </div>
                   <p class="text-xs sm:text-sm text-ink leading-relaxed">${msg}</p>
                 </div>
               </div>
-              <button type="button" id="v380-mood-cta-btn" class="shrink-0 px-3 py-2 rounded-xl bg-royal text-white text-xs font-semibold hover:bg-blue-800 whitespace-nowrap">${picked.ctaLabel}</button>
+              <button type="button" id="v380-mood-cta-btn" class="shrink-0 px-3.5 py-2.5 rounded-xl tv-station-cta-pill text-xs font-bold whitespace-nowrap">${picked.ctaLabel}</button>
             </div>
           `;
           document.getElementById('v380-mood-change-btn')?.addEventListener('click', () => renderV380MoodCheckin(true));
@@ -18824,11 +18859,23 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
         bar.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <div class="text-xs sm:text-sm font-serif font-bold text-ink">Hôm nay trước khi lên tàu, con thấy thế nào?</div>
-            ${picked ? '<button type="button" id="v380-mood-cancel-btn" class="text-[11px] text-muted hover:text-ink">Thu gọn</button>' : '<span class="text-[11px] text-muted shrink-0">1 chạm</span>'}
+            <div>
+              <div class="text-sm sm:text-base font-serif font-bold text-ink leading-snug">Hôm nay trước khi lên tàu, con thấy thế nào?</div>
+              <div class="text-[11px] text-muted mt-0.5">Chạm một thẻ để Cú Mực gợi ý nhịp học vừa sức nhất</div>
+            </div>
+            ${picked ? '<button type="button" id="v380-mood-cancel-btn" class="text-[11px] font-semibold text-muted hover:text-ink shrink-0">Thu gọn</button>' : '<span class="tv-mood-badge shrink-0">✨ 1 chạm</span>'}
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            ${V380_MOODS.map(m => `<button type="button" data-v380-mood="${m.id}" class="v380-mood-btn${pickedId === m.id ? ' active' : ''}">${m.label}</button>`).join('')}
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${V380_MOODS.map(m => {
+              const meta = MOOD_META[m.id] || { icon: '✨', hint: '' };
+              return `<button type="button" data-v380-mood="${m.id}" class="tv-mood-card is-${m.id}${pickedId === m.id ? ' active' : ''}">
+                <span class="tv-mood-card-icon" aria-hidden="true">${meta.icon}</span>
+                <span class="min-w-0">
+                  <span class="block text-xs font-bold text-ink leading-tight truncate">${m.label}</span>
+                  <span class="block text-[10.5px] text-muted leading-tight mt-0.5 truncate">${meta.hint}</span>
+                </span>
+              </button>`;
+            }).join('')}
           </div>
         `;
         bar.querySelectorAll('[data-v380-mood]').forEach(btn => {
@@ -19240,6 +19287,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         const pillEl = document.getElementById('v381-floating-pill');
         const topBar = document.getElementById('v381-top-progress-bar');
         const topFill = document.getElementById('v381-top-progress-fill');
+        const topChip = document.getElementById('v381-topbar-chip');
         const fillEl = document.getElementById('v381-rail-fill');
         const trainEl = document.getElementById('v381-rail-train');
         const ringEl = document.getElementById('v381-ring-progress');
@@ -19257,6 +19305,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         const formatted = formatClock(remainingSec);
         if (clockEl) clockEl.textContent = formatted;
         if (pillClock) pillClock.textContent = formatted;
+        if (topChip) topChip.textContent = '⏱ ' + formatted;
 
         const pct = totalSec > 0 ? Math.min(100, Math.max(0, ((totalSec - remainingSec) / totalSec) * 100)) : 0;
         if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
@@ -19599,6 +19648,8 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             : 'flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-paper text-muted';
         }
         if (activePane === 'treasures') renderTreasuresGrid();
+        const bodyEl = document.getElementById('v381-modal-body');
+        if (bodyEl) bodyEl.scrollTop = 0;
       }
 
       function openV381Modal(pane) {
@@ -19660,10 +19711,19 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           btn.addEventListener('click', () => {
             const cs = ensureCoStudyState();
             if (!cs) return;
-            cs.pillMode = btn.getAttribute('data-v381-pillmode') || 'ghost';
+            const mode = btn.getAttribute('data-v381-pillmode') || 'ghost';
+            cs.pillMode = mode;
             if (typeof saveState === 'function') saveState();
             applyCabinVisuals();
             updateTimerUI();
+            if (typeof showToast === 'function') {
+              const msgs = {
+                ghost: 'Đã chọn: Mờ nhẹ — khi thu gọn phiên đang chạy, nút nhỏ mờ sẽ hiện ở góc dưới.',
+                topbar: 'Đã chọn: Thanh trên đỉnh — khi thu gọn phiên đang chạy, thanh tiến độ & đồng hồ mảnh sẽ hiện sát đỉnh màn hình.',
+                hidden: 'Đã chọn: Ẩn hoàn toàn — phiên vẫn chạy ngầm không hiện nút nổi (mở lại ở tab Bạn Cú).'
+              };
+              showToast(msgs[mode] || msgs.ghost);
+            }
           });
         });
 

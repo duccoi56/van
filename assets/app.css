@@ -5586,22 +5586,67 @@ body.v391-exam-locked #v381-top-progress-bar {
   display: none !important;
 }
 
-/* Chế độ thanh tiến độ mảnh 2.5px trên đỉnh màn hình */
+/* v39.19 Khung cuộn Modal Học cùng Cú Mực (Fix kẹt cuộn Tủ Bảo vật trên iOS/Mobile) */
+.v381-modal-shell {
+  max-height: 90vh;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.v381-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* v39.19 Thanh tiến độ mảnh trên đỉnh màn hình (an toàn dưới tai thỏ iPhone + chip chạm mở lại) */
 #v381-top-progress-bar {
   position: fixed;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   left: 0;
   right: 0;
-  height: 3px;
-  z-index: 46;
-  background: rgba(148, 163, 184, 0.2);
+  height: 4px;
+  z-index: 48;
+  background: rgba(148, 163, 184, 0.28);
   cursor: pointer;
 }
 #v381-top-progress-fill {
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
   transition: width 0.5s linear;
+}
+#v381-topbar-chip {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fef3c7;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+  opacity: 0.78;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#v381-top-progress-bar:hover #v381-topbar-chip,
+#v381-top-progress-bar:active #v381-topbar-chip {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.03);
 }
 
 /* Khung Cửa sổ Toa tàu 4 cảnh quan trong Modal Cùng học */
@@ -5791,4 +5836,201 @@ body.v391-exam-locked #v381-top-progress-bar {
   background: rgba(15, 23, 42, 0.68);
   color: #fef3c7;
   backdrop-filter: blur(4px);
+}
+
+
+/* ==================== v39.19 PHƯƠNG ÁN 1: SÂN GA NHẬT KÝ ẤM ÁP (TAB HÔM NAY) ==================== */
+.tv-station-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(217, 119, 6, 0.24);
+  background: linear-gradient(135deg, #fffdf7 0%, #fef7e6 58%, #f8f1df 100%);
+  box-shadow: 0 4px 18px -6px rgba(180, 120, 30, 0.14);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.tv-station-hero:hover {
+  border-color: rgba(217, 119, 6, 0.48);
+  box-shadow: 0 8px 24px -8px rgba(180, 120, 30, 0.22);
+}
+.tv-station-scenic-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.9) 100%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.9) 100%);
+}
+.tv-station-greeting {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #b45309;
+}
+.tv-station-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  white-space: nowrap;
+}
+.tv-station-cta-pill {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 3px 10px -2px rgba(180, 83, 9, 0.35);
+}
+
+/* Thẻ Cảm Xúc Nhật Ký */
+.tv-mood-journal {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+  box-shadow: 0 3px 14px -6px rgba(15, 23, 42, 0.08);
+}
+.tv-mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  white-space: nowrap;
+}
+.tv-mood-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: #ffffff;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+.tv-mood-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.14);
+}
+.tv-mood-card:active {
+  transform: scale(0.985);
+}
+.tv-mood-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.tv-mood-card.is-ready { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: rgba(245, 158, 11, 0.35); }
+.tv-mood-card.is-ready .tv-mood-card-icon { background: rgba(245, 158, 11, 0.18); }
+.tv-mood-card.is-tired { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-color: rgba(34, 197, 94, 0.32); }
+.tv-mood-card.is-tired .tv-mood-card-icon { background: rgba(34, 197, 94, 0.16); }
+.tv-mood-card.is-blocked { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border-color: rgba(244, 63, 94, 0.28); }
+.tv-mood-card.is-blocked .tv-mood-card-icon { background: rgba(244, 63, 94, 0.14); }
+.tv-mood-card.is-anxious { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: rgba(99, 102, 241, 0.32); }
+.tv-mood-card.is-anxious .tv-mood-card-icon { background: rgba(99, 102, 241, 0.15); }
+.tv-mood-card.active {
+  box-shadow: 0 0 0 2px #d97706;
+  border-color: #d97706;
+}
+.tv-mood-reply-card {
+  border-radius: 0.95rem;
+  padding: 12px;
+  background: linear-gradient(135deg, #fffdf7 0%, #fef6e4 100%);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+
+/* Thẻ Vé Tàu Nhiệm Vụ 15 Phút */
+.tv-mission-ticket {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf6 100%);
+  box-shadow: 0 8px 26px -12px rgba(15, 23, 42, 0.12);
+}
+.tv-mission-ticket::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb 0%, #d97706 55%, #f59e0b 100%);
+}
+.tv-mission-cta {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.42);
+}
+.tv-mission-cta:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+}
+
+/* Dark Theme Harmony (Night & Lo-Fi) */
+body.theme-night .tv-station-hero,
+body.theme-lofi .tv-station-hero {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.96) 0%, rgba(23, 28, 45, 0.98) 100%);
+  border-color: rgba(251, 191, 36, 0.28);
+  box-shadow: 0 6px 22px -8px rgba(0, 0, 0, 0.5);
+}
+body.theme-night .tv-station-greeting,
+body.theme-lofi .tv-station-greeting {
+  color: #fbbf24;
+}
+body.theme-night .tv-station-stat-chip,
+body.theme-lofi .tv-station-stat-chip {
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+body.theme-night .tv-mood-journal,
+body.theme-lofi .tv-mood-journal,
+body.theme-night .tv-mission-ticket,
+body.theme-lofi .tv-mission-ticket {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(22, 30, 46, 0.96) 100%);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+body.theme-night .tv-mood-badge,
+body.theme-lofi .tv-mood-badge {
+  color: #fde68a;
+  background: rgba(180, 83, 9, 0.28);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+body.theme-night .tv-mood-card.is-ready,
+body.theme-lofi .tv-mood-card.is-ready { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.32); }
+body.theme-night .tv-mood-card.is-tired,
+body.theme-lofi .tv-mood-card.is-tired { background: rgba(34, 197, 94, 0.13); border-color: rgba(34, 197, 94, 0.3); }
+body.theme-night .tv-mood-card.is-blocked,
+body.theme-lofi .tv-mood-card.is-blocked { background: rgba(244, 63, 94, 0.13); border-color: rgba(244, 63, 94, 0.3); }
+body.theme-night .tv-mood-card.is-anxious,
+body.theme-lofi .tv-mood-card.is-anxious { background: rgba(99, 102, 241, 0.15); border-color: rgba(129, 140, 248, 0.32); }
+body.theme-night .tv-mood-reply-card,
+body.theme-lofi .tv-mood-reply-card {
+  background: rgba(180, 83, 9, 0.14);
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+/* v39.18 Hotfix: Bảo đảm lớp tiện ích .hidden luôn thắng display:flex/inline-flex của mọi thành phần trong app.css */
+.hidden,
+[hidden] {
+  display: none !important;
 }

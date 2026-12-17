@@ -1,3 +1,11 @@
+BẢN CẬP NHẬT TRẠM VĂN v39.19 (Sân Ga Nhật Ký Ấm Áp + Sửa lỗi Tủ Bảo vật & Chế độ thu gọn):
+- Nâng cấp giao diện Tab Hôm nay theo Phương án 1 ("Sân Ga Nhật Ký Ấm Áp"):
+  + Thẻ chào Cú Mực có ảnh cảnh quan màu nước theo buổi trong ngày (Sáng / Chiều / Tối), lời chào ấm áp và các chip chỉ số gọn gàng không bị cắt chữ trên iPhone.
+  + Thẻ cảm xúc "Hôm nay trước khi lên tàu, con thấy thế nào?" nâng cấp thành 4 thẻ màu pastel có biểu tượng và gợi ý ngắn, khi chạm mở thẻ lời nhắn ấm áp của Cú Mực.
+  + Thẻ Nhiệm vụ 15 phút thiết kế theo phong cách Vé Tàu Chặng tinh tế, tương thích trọn vẹn cả 7 giao diện Sáng/Tối.
+- Sửa triệt để lỗi Tủ Bảo vật không kéo cuộn lên xuống được trên điện thoại (thêm khung cuộn chuẩn Flexbox dvh + -webkit-overflow-scrolling: touch).
+- Sửa lỗi 3 chế độ "Hiển thị khi thu gọn" trong Học cùng Cú Mực (Mờ nhẹ / Thanh trên đỉnh / Ẩn hoàn toàn): bổ sung chip đồng hồ nhỏ dễ chạm dưới tai thỏ iPhone cho chế độ Thanh trên đỉnh và thông báo xác nhận ngay khi chọn.
+
 ====================================================================
 BẢN CẬP NHẬT v39.17 (NÂNG CẤP TOÀN DIỆN HỌC CÙNG CÚ MỰC — GÓI A + GÓI B)
 ====================================================================
