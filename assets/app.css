@@ -8819,8 +8819,8 @@ body.theme-matcha {
 }
 
 /* Optimal 65ch measure & relaxed line-height for long Literature reading passages */
-#reading-fullpassage-view .font-serif,
-#v310-modal-body .font-serif,
+#reading-fullpassage-view .font-serif:not(h1):not(h2):not(h3):not(h4),
+#v310-modal-body .font-serif:not(h1):not(h2):not(h3):not(h4),
 #v391-prompt-sheet-body,
 #builder-prompt-box,
 .v341-prompt-sheet,

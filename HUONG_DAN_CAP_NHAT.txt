@@ -1,3 +1,9 @@
+=== CẬP NHẬT TRẠM VĂN v40.1 (BẢN VÁ 3 LỖI KỸ THUẬT GIAI ĐOẠN 4) ===
+- Di chuyển thanh chỉnh cỡ chữ đọc bài A / A+ / A++ lên thanh tiêu đề cố định (#header-utility-bar) để dùng xuyên suốt cả 5 tab.
+- Sửa quy tắc CSS .font-serif loại trừ tiêu đề h1–h4 để giữ nguyên phân cấp cỡ chữ tiêu đề bài đọc & đề thi.
+- Bổ sung đủ 21 ảnh WebP còn thiếu (Nhật ký, Bưu thiếp, Bảo vật) vào CORE_ASSETS của sw.js và nâng CACHE_VERSION = 'v40.1'.
+- Sửa lỗi ký tự hiển thị ở tooltip nút âm thanh hiệu ứng.
+
 === CẬP NHẬT TRẠM VĂN v40.0 (GIAI ĐOẠN 4: NÂNG CHUẨN ĐỌC, TƯƠNG PHẢN & GIAO DIỆN TẬP TRUNG) ===
 - Nâng sàn cỡ chữ toàn app từ 10px–11px (309 vị trí) lên tối thiểu 12px (text-xs) giúp đọc dấu tiếng Việt rõ nét.
 - Bổ sung thanh chỉnh cỡ chữ đọc bài nhanh A / A+ / A++ trên tiêu đề (tự lưu localStorage).

@@ -3,7 +3,7 @@
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v40.0'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
+const CACHE_VERSION = 'v40.1'; // Đã nâng phiên bản để làm mới cache sau vá lỗi SW
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
   './',
@@ -74,7 +74,29 @@ const CORE_ASSETS = [
   './images/owl/pano_lavender.webp',
   './images/owl/pano_lotus.webp',
   './images/owl/pano_venice.webp',
-  './images/owl/pano_cloudsea.webp'
+  './images/owl/pano_cloudsea.webp',
+  // v40.1: bổ sung 21 ảnh màu nước còn thiếu để chạy offline 100%
+  './images/owl/diary_ch1.webp',
+  './images/owl/diary_ch2.webp',
+  './images/owl/diary_ch3.webp',
+  './images/owl/diary_ch4.webp',
+  './images/owl/postcard_1.webp',
+  './images/owl/postcard_2.webp',
+  './images/owl/postcard_3.webp',
+  './images/owl/postcard_4.webp',
+  './images/owl/treasure_compass.webp',
+  './images/owl/treasure_lantern.webp',
+  './images/owl/treasure_musicbox.webp',
+  './images/owl/treasure_notebook.webp',
+  './images/owl/treasure_pen.webp',
+  './images/owl/treasure_teacup.webp',
+  './images/owl/treasure_ticket.webp',
+  './images/owl/treasure_watch.webp',
+  './images/owl/tree_stage2.webp',
+  './images/owl/tree_stage3.webp',
+  './images/owl/tree_stage4.webp',
+  './images/owl/tree_stage5.webp',
+  './images/owl/tree_stage6.webp',
 ];
 const EXTERNAL_UI_HOSTS = [
   'fonts.googleapis.com',
