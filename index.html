@@ -1072,6 +1072,7 @@
                   <span id="v384-bubble-counter" class="text-[10px] font-semibold text-muted">Câu 1/80</span>
                   <button type="button" id="v384-bubble-next" class="v384-bubble-next-btn">↻ Đổi lời</button>
                 </div>
+                <div class="v384-bubble-progress-track"><div id="v384-bubble-progress-bar" class="v384-bubble-progress-bar"></div></div>
               </div>
             </div>
           </div>
@@ -1128,10 +1129,17 @@
               <span id="v380-owl-mood-label" class="v383-hub-tile-sub">Check-in hôm nay</span>
             </button>
           </div>
-          <!-- Dải chạm nhanh đồ vật siêu gọn 1 dòng -->
-          <div class="flex items-center justify-between gap-2 px-1">
-            <span class="text-[11px] font-medium text-muted shrink-0">✨ Chạm Cú &amp; đồ vật</span>
-            <div id="v236-cabin-quickbar" class="flex items-center gap-1 overflow-x-auto v300-no-scrollbar"></div>
+          <!-- v39.33: Dải chạm nhanh đồ vật & lối tắt tinh tế 1 hàng -->
+          <div class="v3933-quick-row">
+            <div class="flex items-center gap-1.5 min-w-0 overflow-x-auto v300-no-scrollbar">
+              <span class="text-[11px] font-medium text-muted shrink-0">✨ Chạm Cú &amp; đồ vật</span>
+              <div id="v236-cabin-quickbar" class="flex items-center gap-1 shrink-0"></div>
+            </div>
+            <div class="v3933-quick-shortcuts">
+              <button type="button" id="v3933-q-note" class="v3933-qbtn v3933-qbtn-accent" title="Đọc lời nhắn từ Bố Mẹ">💌 Lời nhắn</button>
+              <button type="button" id="v3933-q-badges" class="v3933-qbtn" title="Xem kho 16 huy hiệu">🏅 Huy hiệu</button>
+              <button type="button" id="v3933-q-gift" class="v3933-qbtn" title="Mở nhanh Kho quà">🎁 Đổi quà</button>
+            </div>
           </div>
         </div>
 
@@ -1790,27 +1798,25 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" id="mot-parent-note-btn" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-crimson hover:bg-rose-100 transition-colors">
-              💌 Lời nhắn
+          <div class="v3933-mot-grid">
+            <button type="button" id="mot-parent-note-btn" class="v3933-mot-btn is-primary">
+              <span>💌</span><span>Lời nhắn</span>
             </button>
-            <button type="button" id="mot-rewards-toggle-btn" class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 hover:bg-amber-100 transition-colors">
-              🎁 Đổi sao
+            <button type="button" id="mot-rewards-toggle-btn" class="v3933-mot-btn">
+              <span>🎁</span><span>Đổi quà</span>
             </button>
-            <button type="button" id="mot-themes-toggle-btn" class="px-2.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-semibold text-royal hover:bg-blue-100 transition-colors">
-              🎨 Giao diện
+            <button type="button" id="mot-badges-toggle-btn" class="v3933-mot-btn relative">
+              <span>🏅</span><span>Huy hiệu</span>
+              <span id="mot-box-dot" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-bold">1</span>
             </button>
-            <button type="button" id="mot-badges-toggle-btn" class="relative px-2.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-chalk hover:bg-teal-100 transition-colors">
-              🏅 Huy hiệu <span id="mot-box-dot" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-bold">1</span>
+            <button type="button" id="mot-themes-toggle-btn" class="v3933-mot-btn">
+              <span>🎨</span><span>Giao diện</span>
             </button>
-            <button type="button" id="mot-pomo-toggle-btn" class="px-2.5 py-1.5 rounded-xl bg-notebook border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-200 transition-colors">
-              ⏱️ <span id="mot-pomo-btn-label">25:00</span>
+            <button type="button" id="v23-wrapped-open-btn" class="v3933-mot-btn" title="Xem thẻ tổng kết tiến bộ tuần kiểu Wrapped">
+              <span>📊</span><span>Tổng kết tuần</span>
             </button>
-            <button type="button" id="v23-wrapped-open-btn" class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 hover:bg-amber-100 transition-colors" title="Xem thẻ tổng kết tiến bộ tuần kiểu Wrapped">
-              📊 Tổng kết tuần
-            </button>
-            <button type="button" id="mot-zalo-report-btn" class="px-2.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-semibold text-royal hover:bg-blue-100 transition-colors" title="Tạo báo cáo nhanh gửi Zalo cho Bố Mẹ">
-              📤 Chia sẻ
+            <button type="button" id="mot-zalo-report-btn" class="v3933-mot-btn" title="Tạo báo cáo nhanh gửi Zalo cho Bố Mẹ">
+              <span>📤</span><span>Chia sẻ</span>
             </button>
           </div>
         </div>
@@ -1869,37 +1875,10 @@
           <div id="mot-privilege-history" class="hidden text-xs bg-paper border border-slate-200 rounded-xl p-3 space-y-1"></div>
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-ink">🏅 Bộ sưu tập 8 Huy hiệu 8–9đ</span>
+              <span class="text-xs font-bold text-ink">🏅 Bộ sưu tập 16 Huy hiệu 8–9đ</span>
               <span id="mot-badges-count" class="text-xs font-semibold text-chalk">0/8 huy hiệu</span>
             </div>
-            <div id="mot-badges-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-          </div>
-        </div>
-
-        <!-- PA3: Collapsible Pomodoro 25/5 & Library Focus Audio -->
-        <div id="mot-pomo-panel" class="hidden pt-3 border-t border-slate-100 space-y-3 fx-fade-up">
-          <div class="p-4 rounded-xl bg-paper border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-royal uppercase tracking-wide" id="pomo-phase-label">Phiên tập trung 25 phút (+3⭐)</span>
-                <span id="pomo-done-pill" class="px-2 py-0.5 rounded-full bg-teal-50 text-chalk text-[11px] font-semibold">0 phiên</span>
-              </div>
-              <div class="flex items-baseline gap-3">
-                <span id="pomo-timer-display" class="font-serif text-3xl font-bold text-ink tabular-nums">25:00</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" id="pomo-mode-focus" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-royal text-white">25p học</button>
-                  <button type="button" id="pomo-mode-break" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-muted">5p nghỉ</button>
-                </div>
-              </div>
-              <div class="w-48 sm:w-64 h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                <div id="pomo-progress-bar" class="h-full bg-chalk transition-all duration-500" style="width: 0%"></div>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="pomo-start-btn" class="btn-tactile px-4 py-2 rounded-xl bg-royal text-white text-xs font-bold hover:bg-blue-800">▶ Bắt đầu</button>
-              <button type="button" id="pomo-reset-btn" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-50">↺ Đặt lại</button>
-              <button type="button" class="focus-ambient-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-colors">🌧️ Tập trung: Tắt</button>
-            </div>
+            <div id="mot-badges-grid" class="space-y-3"></div>
           </div>
         </div>
 
@@ -3275,18 +3254,25 @@
     </div>
   </div>
 
-  <!-- Secret Parent Note Modal (v20) -->
-  <div id="parent-note-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full border border-amber-200 shadow-xl p-6 space-y-4 text-center fx-fade-up">
-      <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-2xl flex items-center justify-center mx-auto">💌</div>
+  <!-- Secret Parent Note Modal (v39.33 upgraded) -->
+  <div id="parent-note-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="v3933-note-shell rounded-2xl max-w-md w-full shadow-xl p-5 sm:p-6 space-y-4 text-center fx-fade-up">
+      <div class="v3933-note-meta">
+        <span id="v3933-note-tag" class="v3933-note-tag">💌 Bình tâm</span>
+        <span id="v3933-note-counter" class="text-[11px] font-semibold text-muted tabular-nums">Lời nhắn 1/40</span>
+      </div>
       <div class="space-y-1">
-        <div class="text-xs font-bold uppercase tracking-wider text-crimson">Lời nhắn dành riêng cho con</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-crimson">Lời nhắn dành riêng cho con</div>
         <h3 class="font-serif text-lg font-bold text-ink">Từ Bố Mẹ đồng hành vào lớp 10</h3>
       </div>
-      <div id="parent-note-modal-text" class="ruled-paper rounded-xl p-4 pl-5 font-serif italic text-base text-ink text-left"></div>
-      <div class="flex items-center justify-center gap-2 pt-1">
-        <button type="button" id="parent-note-next-btn" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-ink hover:bg-slate-50">Xem lời nhắn khác</button>
-        <button type="button" id="parent-note-close-btn" class="px-4 py-2 rounded-xl bg-royal text-white text-xs font-semibold hover:bg-blue-800">Con cảm ơn Bố Mẹ!</button>
+      <div id="parent-note-modal-text" class="ruled-paper rounded-xl p-4 pl-5 font-serif italic text-[15.5px] leading-relaxed text-ink text-left"></div>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="v3933-note-fav-btn" class="v3933-note-fav">♡ Lưu yêu thích</button>
+        <button type="button" id="v3933-note-fav-filter" class="v3933-note-fav">♥ Đã lưu (0)</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" id="parent-note-next-btn" class="v3933-mot-btn">↻ Xem lời khác</button>
+        <button type="button" id="parent-note-close-btn" class="v3933-mot-btn is-primary">Con cảm ơn Bố Mẹ!</button>
       </div>
     </div>
   </div>
@@ -3302,6 +3288,7 @@
   <script src="./data/exams-data.js"></script>
   <script src="./data/handbook-data.js"></script>
   <script src="./data/owl-data.js"></script>
+  <script src="./data/v3933_content_pack.js"></script>
 <script>
     // ===================== CORE DATASETS =====================
 
@@ -8558,9 +8545,14 @@ Trình bày ngắn gọn, rõ ràng:
         if (!safeRemote.v3912EconomyMigrated) safeRemote.v3912EconomyMigrated = false;
         const _prevTs = (appState.itemTimestamps && typeof appState.itemTimestamps === 'object') ? appState.itemTimestamps : {};
         const _prevLog = Array.isArray(appState.activityLog) ? appState.activityLog : [];
+        const _prevBadgeTs = (appState.badgeUnlockedAt && typeof appState.badgeUnlockedAt === 'object') ? appState.badgeUnlockedAt : {};
+        const _prevFavNotes = Array.isArray(appState.favoriteParentNotes) ? appState.favoriteParentNotes : [];
         appState = Object.assign(appState, safeRemote, { aiApiKey: keepKey, aiModel: keepModel, syncCode: code });
         if (typeof window.mergeV3931ActivityState === 'function') {
           window.mergeV3931ActivityState(_prevTs, _prevLog, safeRemote.itemTimestamps, safeRemote.activityLog);
+        }
+        if (typeof window.mergeV3933State === 'function') {
+          window.mergeV3933State(_prevBadgeTs, _prevFavNotes, safeRemote.badgeUnlockedAt, safeRemote.favoriteParentNotes);
         }
         if (!appState.starLedger || typeof appState.starLedger !== 'object') appState.starLedger = {};
         if (!Array.isArray(appState.studyDates)) appState.studyDates = [];
@@ -11775,8 +11767,7 @@ Trình bày ngắn gọn, rõ ràng:
       // Collapsible drawer toggles (mutually clean)
       const drawers = [
         { btn: 'mot-themes-toggle-btn', panel: 'mot-themes-panel' },
-        { btn: 'mot-badges-toggle-btn', panel: 'mot-badges-panel' },
-        { btn: 'mot-pomo-toggle-btn', panel: 'mot-pomo-panel' }
+        { btn: 'mot-badges-toggle-btn', panel: 'mot-badges-panel' }
       ];
       drawers.forEach(d => {
         const b = document.getElementById(d.btn);
@@ -22846,7 +22837,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         textEl.textContent = item.text;
         if (cntEl) cntEl.textContent = 'Câu ' + shownCount + '/' + window.V384_OWL_BUBBLE_LINES.length;
 
-        bubble.classList.remove('hidden');
+        bubble.classList.remove('hidden', 'is-fading');
         bubble.style.animation = 'none';
         void bubble.offsetWidth;
         bubble.style.animation = '';
@@ -22857,10 +22848,15 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           void win.offsetWidth;
           win.classList.add('owl-hop');
         }
+        if (typeof window.scheduleV3933BubbleFade === 'function') {
+          window.scheduleV3933BubbleFade(item.text || '');
+        }
       }
 
       function closeOwlBubble() {
-        document.getElementById('v384-owl-bubble')?.classList.add('hidden');
+        if (typeof window.cancelV3933BubbleFade === 'function') window.cancelV3933BubbleFade();
+        const b = document.getElementById('v384-owl-bubble');
+        if (b) { b.classList.remove('is-fading'); b.classList.add('hidden'); }
       }
 
       document.addEventListener('DOMContentLoaded', () => {
@@ -24910,5 +24906,406 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       });
     })();
   </script>
+
+  <script>
+    /* =========================================================================
+       Trạm Văn v39.33 Engine:
+       1. Auto-fading Owl Speech Bubble (smart read time + progress bar + touch pause)
+       2. Quick Shortcuts next to "Chạm Cú & đồ vật"
+       3. Upgraded Parent Praise (36 scripts × 4 situations)
+       4. Upgraded Parent-to-Child Notes (40 curated + custom + favorites synced to Cloud)
+       5. Upgraded 16 Badges across 4 Journeys with progress & Cloud-merged unlock dates
+       ========================================================================= */
+    (function () {
+      'use strict';
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      window.ensureV3933State = function () {
+        if (typeof appState === 'undefined' || !appState) return;
+        if (!appState.badgeUnlockedAt || typeof appState.badgeUnlockedAt !== 'object') appState.badgeUnlockedAt = {};
+        if (!Array.isArray(appState.favoriteParentNotes)) appState.favoriteParentNotes = [];
+        if (!appState.praiseCat || typeof appState.praiseCat !== 'string') appState.praiseCat = 'effort';
+      };
+
+      window.mergeV3933State = function (localBadgeTs, localFavs, remoteBadgeTs, remoteFavs) {
+        window.ensureV3933State();
+        const mergedBadges = Object.assign({}, localBadgeTs || {});
+        if (remoteBadgeTs && typeof remoteBadgeTs === 'object') {
+          Object.keys(remoteBadgeTs).forEach(id => {
+            const a = Number(mergedBadges[id]) || 0;
+            const b = Number(remoteBadgeTs[id]) || 0;
+            if (!b) return;
+            mergedBadges[id] = a ? Math.min(a, b) : b;
+          });
+        }
+        appState.badgeUnlockedAt = mergedBadges;
+
+        const favSet = new Set();
+        (Array.isArray(localFavs) ? localFavs : []).forEach(x => { if (typeof x === 'string' && x) favSet.add(x); });
+        (Array.isArray(remoteFavs) ? remoteFavs : []).forEach(x => { if (typeof x === 'string' && x) favSet.add(x); });
+        appState.favoriteParentNotes = Array.from(favSet).slice(0, 80);
+      };
+
+      // --- 1. Smart Auto-Fading Owl Speech Bubble ---
+      let _fadeTimer = null;
+      let _hideTimer = null;
+      let _lastBubbleText = '';
+
+      window.cancelV3933BubbleFade = function () {
+        if (_fadeTimer) { clearTimeout(_fadeTimer); _fadeTimer = null; }
+        if (_hideTimer) { clearTimeout(_hideTimer); _hideTimer = null; }
+      };
+
+      window.scheduleV3933BubbleFade = function (text) {
+        window.cancelV3933BubbleFade();
+        _lastBubbleText = String(text || '');
+        const bubble = document.getElementById('v384-owl-bubble');
+        const bar = document.getElementById('v384-bubble-progress-bar');
+        if (!bubble) return;
+        bubble.classList.remove('is-fading');
+
+        // Smart duration: 6.5s to 11s based on character count so student can read comfortably
+        const totalMs = Math.min(11000, Math.max(6500, 5200 + _lastBubbleText.length * 45));
+        const fadeMs = 1500;
+
+        if (bar) {
+          bar.style.transition = 'none';
+          bar.style.transform = 'scaleX(1)';
+          void bar.offsetWidth;
+          bar.style.transition = `transform ${totalMs}ms linear`;
+          bar.style.transform = 'scaleX(0)';
+        }
+
+        _fadeTimer = setTimeout(() => {
+          bubble.classList.add('is-fading');
+        }, Math.max(1000, totalMs - fadeMs));
+
+        _hideTimer = setTimeout(() => {
+          bubble.classList.add('hidden');
+          bubble.classList.remove('is-fading');
+        }, totalMs);
+      };
+
+      // Touching / clicking the bubble box resets timer so it never disappears mid-read
+      document.addEventListener('pointerdown', (e) => {
+        const box = e.target && e.target.closest ? e.target.closest('.v384-bubble-box') : null;
+        if (!box) return;
+        if (e.target.closest('#v384-bubble-close') || e.target.closest('#v384-bubble-next')) return;
+        if (_lastBubbleText) window.scheduleV3933BubbleFade(_lastBubbleText);
+      });
+
+      // --- 2. Quick Shortcuts next to "Chạm Cú & đồ vật" ---
+      function openRewardsSubPanel(panelId) {
+        if (typeof switchTab === 'function') switchTab('owl');
+        const rewardsBtn = document.querySelector('#v26-owl-subtabs [data-owl-subtab="rewards"]');
+        if (rewardsBtn) rewardsBtn.click();
+        else {
+          document.querySelectorAll('.v26-owl-pane').forEach(p => p.classList.add('hidden'));
+          document.getElementById('v26-owl-pane-rewards')?.classList.remove('hidden');
+        }
+        setTimeout(() => {
+          ['mot-rewards-panel', 'mot-themes-panel', 'mot-badges-panel'].forEach(pid => {
+            const el = document.getElementById(pid);
+            if (!el) return;
+            if (pid === panelId) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          });
+          if (panelId === 'mot-badges-panel' && typeof window.renderV3933Badges === 'function') {
+            window.renderV3933Badges();
+          }
+          document.getElementById(panelId)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 80);
+      }
+
+      document.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target : null;
+        if (!t) return;
+        if (t.closest('#v3933-q-note')) {
+          if (typeof window.openV3933ParentNoteModal === 'function') window.openV3933ParentNoteModal();
+        } else if (t.closest('#v3933-q-badges')) {
+          openRewardsSubPanel('mot-badges-panel');
+        } else if (t.closest('#v3933-q-gift')) {
+          openRewardsSubPanel('mot-rewards-panel');
+        }
+      });
+
+      // --- 3. Upgraded Parent Praise Box (36 scripts × 4 categories) ---
+      let _praiseIdx = 0;
+      window.renderV3933PraiseBox = function () {
+        window.ensureV3933State();
+        const box = document.getElementById('parent-praise-box');
+        const cats = window.V3933_PRAISE_CATS || [];
+        const bank = window.V3933_PARENT_PRAISE || {};
+        if (!box || !cats.length) return;
+
+        const activeCat = bank[appState.praiseCat] ? appState.praiseCat : cats[0].id;
+        const list = bank[activeCat] || [];
+        const idx = list.length ? (_praiseIdx % list.length) : 0;
+        const current = list[idx] || '';
+
+        box.className = 'v3933-praise-card space-y-2.5';
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-semibold text-xs text-ink">💬 Gợi ý câu động viên gửi con (${idx + 1}/${list.length})</div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="v3933-praise-next" class="v3933-qbtn">↻ Đổi câu</button>
+              <button type="button" id="v3933-praise-copy" class="v3933-qbtn v3933-qbtn-accent">📋 Copy Zalo</button>
+            </div>
+          </div>
+          <div class="v3933-praise-cats">
+            ${cats.map(c => `<button type="button" data-v3933-pcat="${c.id}" class="v3933-praise-cat ${c.id === activeCat ? 'is-active' : ''}">${esc(c.label)}</button>`).join('')}
+          </div>
+          <div id="v315-praise-text" class="v3933-praise-quote">"${esc(current)}"</div>
+        `;
+
+        box.querySelectorAll('[data-v3933-pcat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            appState.praiseCat = btn.getAttribute('data-v3933-pcat') || 'effort';
+            _praiseIdx = 0;
+            if (typeof saveState === 'function') saveState();
+            window.renderV3933PraiseBox();
+          });
+        });
+        box.querySelector('#v3933-praise-next')?.addEventListener('click', () => {
+          _praiseIdx++;
+          window.renderV3933PraiseBox();
+        });
+        box.querySelector('#v3933-praise-copy')?.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(current).catch(() => {});
+          }
+          if (typeof showToast === 'function') showToast('Đã sao chép câu động viên để gửi Zalo cho con!');
+        });
+      };
+
+      // --- 4. Upgraded Parent-to-Child Notes Modal (40 curated + custom + favorites) ---
+      let _noteCursor = 0;
+      let _favOnlyMode = false;
+
+      function getAllParentNotes() {
+        window.ensureV3933State();
+        const custom = Array.isArray(appState.parentNotes)
+          ? appState.parentNotes.filter(s => typeof s === 'string' && s.trim().length > 2).map(s => ({ tag: 'Từ Bố Mẹ', text: s.trim() }))
+          : [];
+        const curated = Array.isArray(window.V3933_PARENT_NOTES) ? window.V3933_PARENT_NOTES : [];
+        // Deduplicate by text while keeping custom notes first
+        const seen = new Set();
+        const out = [];
+        custom.concat(curated).forEach(n => {
+          if (!n || !n.text || seen.has(n.text)) return;
+          seen.add(n.text);
+          out.push(n);
+        });
+        return out.length ? out : [{ tag: 'Yêu thương', text: 'Bố mẹ luôn tự hào vì sự cố gắng mỗi ngày của con!' }];
+      }
+
+      window.openV3933ParentNoteModal = function (advance) {
+        window.ensureV3933State();
+        const all = getAllParentNotes();
+        const favs = appState.favoriteParentNotes || [];
+        const pool = _favOnlyMode ? all.filter(n => favs.includes(n.text)) : all;
+        const activePool = pool.length ? pool : all;
+        if (!pool.length) _favOnlyMode = false;
+
+        if (advance) _noteCursor = (_noteCursor + 1) % activePool.length;
+        else _noteCursor = _noteCursor % activePool.length;
+
+        const cur = activePool[_noteCursor];
+        const isFav = favs.includes(cur.text);
+
+        const tagEl = document.getElementById('v3933-note-tag');
+        const cntEl = document.getElementById('v3933-note-counter');
+        const txtEl = document.getElementById('parent-note-modal-text');
+        const favBtn = document.getElementById('v3933-note-fav-btn');
+        const filterBtn = document.getElementById('v3933-note-fav-filter');
+
+        if (tagEl) tagEl.textContent = '💌 ' + (cur.tag || 'Yêu thương');
+        if (cntEl) cntEl.textContent = `Lời nhắn ${_noteCursor + 1}/${activePool.length}`;
+        if (txtEl) txtEl.textContent = '"' + cur.text + '"';
+        if (favBtn) {
+          favBtn.textContent = isFav ? '♥ Đã lưu yêu thích' : '♡ Lưu yêu thích';
+          favBtn.classList.toggle('is-fav', isFav);
+          favBtn.dataset.noteText = cur.text;
+        }
+        if (filterBtn) {
+          filterBtn.textContent = _favOnlyMode ? `Xem tất cả (${all.length})` : `♥ Đã lưu (${favs.length})`;
+          filterBtn.classList.toggle('is-fav', _favOnlyMode);
+        }
+
+        document.getElementById('parent-note-modal')?.classList.remove('hidden');
+      };
+
+      // Wire favorite & next controls cleanly (prevent double-firing from legacy listener)
+      document.addEventListener('DOMContentLoaded', () => {
+        const rebind = (id, fn) => {
+          const el = document.getElementById(id);
+          if (!el || !el.parentNode) return;
+          const clone = el.cloneNode(true);
+          el.parentNode.replaceChild(clone, el);
+          clone.addEventListener('click', fn);
+        };
+        rebind('mot-parent-note-btn', () => { _favOnlyMode = false; window.openV3933ParentNoteModal(false); });
+        rebind('parent-note-next-btn', () => window.openV3933ParentNoteModal(true));
+        rebind('parent-note-close-btn', () => document.getElementById('parent-note-modal')?.classList.add('hidden'));
+
+        document.getElementById('v3933-note-fav-btn')?.addEventListener('click', (e) => {
+          window.ensureV3933State();
+          const txt = e.currentTarget.dataset.noteText;
+          if (!txt) return;
+          const idx = appState.favoriteParentNotes.indexOf(txt);
+          if (idx >= 0) appState.favoriteParentNotes.splice(idx, 1);
+          else appState.favoriteParentNotes.unshift(txt);
+          if (typeof saveState === 'function') saveState();
+          window.openV3933ParentNoteModal(false);
+        });
+
+        document.getElementById('v3933-note-fav-filter')?.addEventListener('click', () => {
+          window.ensureV3933State();
+          if (!_favOnlyMode && !(appState.favoriteParentNotes || []).length) {
+            if (typeof showToast === 'function') showToast('Con chưa lưu lời nhắn yêu thích nào — bấm ♡ để lưu nhé!');
+            return;
+          }
+          _favOnlyMode = !_favOnlyMode;
+          _noteCursor = 0;
+          window.openV3933ParentNoteModal(false);
+        });
+      });
+
+      // --- 5. Upgraded 16 Badges Showcase (4 journeys + progress bars + Cloud dates) ---
+      function collectBadgeMetrics() {
+        const totalStars = typeof getTotalStars === 'function' ? Number(getTotalStars()) || 0 : 0;
+        const streak = typeof computeStreak === 'function' ? Number(computeStreak()) || 0 : 0;
+        const bestStreak = Math.max(streak, Number(appState.maxStreak) || 0);
+        const fcDone = typeof BASIC_FLASHCARDS !== 'undefined'
+          ? BASIC_FLASHCARDS.filter(f => appState.fcMastered && appState.fcMastered[f.id]).length
+          : Object.keys(appState.fcMastered || {}).filter(k => appState.fcMastered[k]).length;
+
+        let modMastered = 0;
+        if (typeof READING_MODULES !== 'undefined' && typeof getModuleStats === 'function') {
+          READING_MODULES.forEach(m => { if (getModuleStats(m).mastered) modMastered++; });
+        }
+
+        const fpDone = Object.keys(appState.fpProgress || {}).filter(k => {
+          const p = appState.fpProgress[k];
+          return p && (p.done || p.submitted || Object.keys(p.checks || {}).length >= 2);
+        }).length;
+
+        let write120 = 0;
+        let maxWriteWords = 0;
+        Object.values(appState.drafts || {}).forEach(val => {
+          const txt = typeof val === 'string' ? val : (val && typeof val.text === 'string' ? val.text : '');
+          const wc = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+          if (wc >= 120) write120++;
+          if (wc > maxWriteWords) maxWriteWords = wc;
+        });
+
+        let clinicRight = 0;
+        if (typeof CLINIC_QUIZ_ITEMS !== 'undefined' && appState.clinicQuizAnswers) {
+          CLINIC_QUIZ_ITEMS.forEach(q => {
+            if (appState.clinicQuizAnswers[q.id] === q.correct) clinicRight++;
+          });
+        }
+
+        const v310Done = Object.values(appState.v310MockExams || {}).filter(x => x && x.submitted).length;
+        const histDone = Array.isArray(appState.mockHistory) ? appState.mockHistory.length : 0;
+        const mockDone = Math.max(v310Done, histDone);
+
+        return { totalStars, bestStreak, fcDone, modMastered, fpDone, write120, maxWriteWords, clinicRight, mockDone };
+      }
+
+      function fmtBadgeDate(ts) {
+        if (!ts) return 'Đã mở';
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return 'Đã mở';
+        return `Đạt ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      window.renderV3933Badges = function () {
+        window.ensureV3933State();
+        const grid = document.getElementById('mot-badges-grid');
+        const cntEl = document.getElementById('mot-badges-count');
+        const groups = window.V3933_BADGE_GROUPS || [];
+        const badges = window.V3933_BADGES || [];
+        if (!grid || !badges.length) return;
+
+        const ctx = collectBadgeMetrics();
+        let unlocked = 0;
+        let dirty = false;
+
+        const html = groups.map(g => {
+          const items = badges.filter(b => b.group === g.id);
+          let gDone = 0;
+          const cards = items.map(b => {
+            const pr = b.progress(ctx);
+            const ok = pr.cur >= pr.target;
+            if (ok) {
+              unlocked++;
+              gDone++;
+              if (!appState.badgeUnlockedAt[b.id]) {
+                appState.badgeUnlockedAt[b.id] = Date.now();
+                dirty = true;
+              }
+            }
+            const pct = pr.target ? Math.min(100, Math.round((pr.cur / pr.target) * 100)) : 0;
+            return `
+              <div class="v3933-badge-card ${ok ? 'is-unlocked' : 'is-locked'}">
+                <div class="v3933-badge-icon">${b.icon}</div>
+                <div class="v3933-badge-name">${esc(b.name)}</div>
+                <div class="v3933-badge-desc">${esc(b.desc)}</div>
+                ${ok
+                  ? `<div class="v3933-badge-foot">✓ ${fmtBadgeDate(appState.badgeUnlockedAt[b.id])}</div>`
+                  : `<div class="v3933-badge-bar"><div class="v3933-badge-bar-fill" style="width:${pct}%"></div></div>
+                     <div class="text-[10px] text-muted tabular-nums">${pr.cur}/${pr.target} ${esc(pr.unit)}</div>`
+                }
+              </div>`;
+          }).join('');
+
+          return `
+            <div class="space-y-2">
+              <div class="v3933-badge-group-hdr">
+                <span>${g.icon} ${esc(g.title)}</span>
+                <span class="text-[11px] font-sans font-semibold text-muted tabular-nums">${gDone}/${items.length}</span>
+              </div>
+              <div class="v3933-badge-grid">${cards}</div>
+            </div>`;
+        }).join('');
+
+        grid.innerHTML = html;
+        if (cntEl) cntEl.textContent = `${unlocked}/${badges.length} huy hiệu`;
+        if (dirty && typeof saveState === 'function') saveState();
+      };
+
+      // Hook cleanly into renderParentSummary & renderMotivationHub
+      window.addEventListener('load', () => {
+        window.ensureV3933State();
+
+        if (typeof window.renderV315PraiseBox === 'function') {
+          window.renderV315PraiseBox = function () { window.renderV3933PraiseBox(); };
+        }
+        if (typeof window.renderParentSummary === 'function') {
+          const origParent = window.renderParentSummary;
+          window.renderParentSummary = function () {
+            origParent.apply(this, arguments);
+            window.renderV3933PraiseBox();
+          };
+        }
+        if (typeof window.renderMotivationHub === 'function') {
+          const origMot = window.renderMotivationHub;
+          window.renderMotivationHub = function () {
+            origMot.apply(this, arguments);
+            window.renderV3933Badges();
+          };
+        }
+        setTimeout(() => {
+          window.renderV3933Badges();
+          window.renderV3933PraiseBox();
+        }, 250);
+      });
+    })();
+  </script>
+
 </body>
 </html>
