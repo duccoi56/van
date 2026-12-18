@@ -282,13 +282,13 @@ window.V27_MINI_QUIZ = [
             "exp": "Dẫn chứng phải chính xác, tiêu biểu và phân tích nhanh ý nghĩa thay vì kể lể."
       },
       {
-            "q": "Phương thức biểu đạt chính của văn bản cung cấp số liệu khoa học về môi trường là gì?",
+            "q": "Văn bản cung cấp số liệu khoa học và hướng dẫn quy trình bảo vệ môi trường thuộc kiểu văn bản nào?",
             "opts": [
-                  "Thuyết minh",
-                  "Nghị luận"
+                  "Văn bản thông tin",
+                  "Văn bản nghị luận"
             ],
             "ans": 0,
-            "exp": "Văn bản thông tin dùng phương thức Thuyết minh là chính."
+            "exp": "Văn bản cung cấp số liệu khách quan và hướng dẫn quy trình thuộc kiểu Văn bản thông tin (GDPT 2018)."
       },
       {
             "q": "Trong văn bản kịch, dòng chữ \"(bước nhanh ra cửa, vẻ lo lắng)\" gọi là gì?",
@@ -327,13 +327,13 @@ window.V27_MINI_QUIZ = [
             "exp": "\"Ôi, Chao ôi, Trời ơi\" trực tiếp bộc lộ cảm xúc là thành phần cảm thán."
       },
       {
-            "q": "Câu \"Đêm tháng năm chưa nằm đã sáng\" dùng biện pháp tu từ nào?",
+            "q": "Câu ca dao \"Bà già đi chợ Cầu Đông / Bói xem một quẻ lấy chồng lợi chăng / Thầy bói gieo quẻ nói rằng / Lợi thì có lợi nhưng răng không còn\" dùng biện pháp tu từ nào?",
             "opts": [
-                  "Nói quá",
-                  "Nhân hóa"
+                  "Chơi chữ",
+                  "Điệp ngữ"
             ],
             "ans": 0,
-            "exp": "Phóng đại độ ngắn của đêm mùa hạ để gây ấn tượng mạnh."
+            "exp": "Dùng từ đồng âm \"lợi\" (lợi ích / lợi răng) để tạo tiếng cười dí dỏm, châm biếm → Chơi chữ."
       },
       {
             "q": "Cụm từ \"Bàn tay ta làm nên tất cả\" chứa biện pháp tu từ gì ở \"Bàn tay\"?",

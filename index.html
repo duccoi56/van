@@ -51,7 +51,7 @@
     <div id="app-header-inner" class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-3 transition-all">
       <div class="flex items-center gap-2 shrink-0">
         <span class="font-serif font-bold text-sm sm:text-lg text-ink tracking-tight v406-hdr-brand">Trạm Văn</span>
-        <span id="v406-hdr-scene-pill" class="v406-hdr-scene-pill hidden lg:inline-flex" role="button" tabindex="0" title="Chạm để đổi sang phong cảnh tiếp theo">🏛️ Hồ Gươm</span>
+        <span id="v406-hdr-scene-pill" class="v406-hdr-scene-pill" role="button" tabindex="0" title="Chạm để đổi sang phong cảnh tiếp theo">🏛️ Hồ Gươm</span>
       </div>
 
       <!-- 4 Core Student Tabs (Desktop) -->
@@ -130,6 +130,18 @@
 
     <!-- ==================== TAB 1: HÔM NAY (FOCUS MODE) ==================== -->
     <section id="tab-today" class="tab-panel active space-y-6 max-w-3xl mx-auto">
+
+      <!-- v40.9 (5.5 E7/H): Chế độ Ôn thi tập trung (ẩn bớt game, không xóa tính năng) -->
+      <div id="v409-focus-bar" class="v409-focus-bar">
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-bold text-ink">🎯 Chế độ Ôn thi tập trung <span id="v409-focus-suggest" class="hidden ml-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">Gợi ý cận thi</span></div>
+          <div id="v409-focus-desc" class="text-xs text-muted">Tạm ẩn khối trò chơi &amp; trang trí để tập trung luyện Đọc hiểu, Viết và Phòng thi.</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="v409-quick-exam-btn" class="px-3 py-1.5 rounded-xl bg-royal text-white text-xs font-bold hover:opacity-95">Vào Phòng thi →</button>
+          <button type="button" id="v409-focus-toggle-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-ink hover:bg-slate-50">Tắt</button>
+        </div>
+      </div>
 
       <!-- v39.19 Phương án 1: Sân Ga Nhật Ký Ấm Áp · Thẻ Chào Cú Mực (Click -> Tab 🦉 Bạn Cú) -->
       <button type="button" id="v231-today-owl-strip" class="tv-station-hero w-full text-left px-4 py-3.5 flex items-center justify-between gap-3">
@@ -566,10 +578,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4">
           <div class="space-y-2 w-full min-w-0">
             <div id="fp-cat-filters" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto"></div>
-            <input type="text" id="v372-fp-search" class="v372-search-input" placeholder="Tìm nhanh 16 đề đọc hiểu (thơ, truyện, kịch, thông tin, truyền kỳ...)..." />
+            <input type="text" id="v372-fp-search" class="v372-search-input" placeholder="Tìm nhanh 20 đề đọc hiểu (thơ, truyện, kịch, thông tin, truyền kỳ...)..." />
             <div id="fp-pills" class="flex flex-wrap gap-1.5 w-full"></div>
             <div class="text-xs text-muted flex items-center justify-between px-0.5">
-              <span>Vuốt ngang danh mục · Kéo xuống khung đề để xem đủ 16 đề</span>
+              <span>Vuốt ngang danh mục · Kéo xuống khung đề để xem đủ 20 đề</span>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
@@ -637,12 +649,12 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="v390-step-kicker">Bước 1 · Chọn đề &amp; Khung ý</span>
-            <span class="text-xs text-muted">25 đề chuẩn GDPT 2018</span>
+            <span class="text-xs text-muted">28 đề chuẩn GDPT 2018</span>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
             <div class="w-full sm:w-auto space-y-1.5">
-              <div class="grid grid-cols-3 gap-1.5">
+              <div class="grid grid-cols-2 gap-1.5">
                 <button type="button" data-mode="nlxh-bai" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-ink text-white">NLXH Vấn đề (4đ)</button>
                 <button type="button" data-mode="nlxh-tu-tuong" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLXH Tư tưởng (4đ)</button>
                 <button type="button" data-mode="nlvh-tho" class="mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200">NLVH Thơ (4đ)</button>
@@ -1010,7 +1022,7 @@
         </details>
 
         <!-- v39.13 Unified Bridge: Bộ 10 Đề Luyện Chuyên Sâu theo 3 mức (7.0-9.0+) -->
-        <details id="v3913-legacy-mock-bridge" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5">
+        <details id="v3913-legacy-mock-bridge" data-legacy-hidden="true" class="hidden bg-white border border-slate-200 rounded-2xl p-4 sm:p-5">
           <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 select-none">
             <div>
               <div class="text-xs sm:text-sm font-bold text-ink">📚 Kho mở rộng: 10 Đề Luyện Chuyên Sâu phân mức (7.0 – 9.0+)</div>
@@ -1099,7 +1111,7 @@
                   <span class="v383-hub-dot bg-amber-500" aria-hidden="true"></span>
                   <span class="truncate">Học cùng</span>
                 </span>
-                <span class="text-xs font-bold text-amber-700 dark:text-amber-300 shrink-0">25 phút</span>
+                <span class="text-xs font-bold text-amber-700 shrink-0">25 phút</span>
               </span>
               <span id="v381-hero-tea-badge" class="v383-hub-tile-sub">0 tách trà · 0/8 đồ</span>
             </button>
@@ -1110,7 +1122,7 @@
                   <span class="v383-hub-dot bg-blue-600" aria-hidden="true"></span>
                   <span class="truncate">Cuối tuần</span>
                 </span>
-                <span class="text-xs font-bold text-blue-700 dark:text-blue-300 shrink-0">T7–CN</span>
+                <span class="text-xs font-bold text-blue-700 shrink-0">T7–CN</span>
               </span>
               <span id="v382-hero-status-badge" class="v383-hub-tile-sub">0/4 bưu thiếp</span>
             </button>
@@ -1965,9 +1977,9 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="font-serif text-2xl font-bold text-ink">Sổ tay bứt phá 8+ → 9+</h2>
-          <p class="text-sm text-muted mt-0.5">Phòng khám 20 ca cứu điểm thực chiến, kho 71 dẫn chứng xác thực và nhánh phân hóa 9+.</p>
+          <p class="text-sm text-muted mt-0.5">Phòng khám 20 ca cứu điểm thực chiến, kho 67 dẫn chứng xác thực và nhánh phân hóa 9+.</p>
         </div>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-notebook p-1.5 rounded-xl w-full">
+        <div class="v409-hb-sticky sticky top-0 grid grid-cols-3 sm:grid-cols-6 gap-1 bg-notebook p-1.5 rounded-xl w-full">
           <button type="button" data-hb-view="guide" class="hb-view-btn hb-guide-featured px-2 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Cẩm nang</button>
           <button type="button" data-hb-view="clinic" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">Khám (20)</button>
           <button type="button" data-hb-view="fixquiz" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Cứu câu</button>
@@ -2249,7 +2261,7 @@
     <div class="bg-paper border border-slate-200/80 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200/70 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <div class="font-serif font-bold text-base sm:text-lg text-ink truncate">Ôn gấp 5 phút trước giờ thi</div>
+          <div class="font-serif font-bold text-sm sm:text-lg text-ink leading-snug">Ôn gấp 5 phút trước giờ thi</div>
           <div class="text-xs text-muted truncate">Đọc chậm, chốt chắc ý cốt lõi — giữ đầu óc thật bình tĩnh</div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2361,13 +2373,13 @@
 
         <!-- Pane 2: 4 Collectible Watercolor Postcards & Gold Passport -->
         <div id="v382-pane-postcards" class="hidden space-y-3.5">
-          <div class="p-3 rounded-xl border border-amber-300/60 bg-amber-50/70 dark:bg-amber-950/25 flex items-center justify-between gap-3">
+          <div class="p-3 rounded-xl border border-amber-300/60 bg-amber-50/70 flex items-center justify-between gap-3">
             <div>
               <div class="text-xs font-bold text-ink">Hộ chiếu Cuối tuần &amp; 4 Bưu thiếp Nhà ga</div>
               <div class="text-xs text-muted">Mỗi cuối tuần (T7–CN) hoàn thành trọn 3 chặng để đóng 1 Con dấu Vàng và mở khóa Bưu thiếp mới.</div>
             </div>
             <div class="text-right shrink-0">
-              <div id="v382-stamps-total" class="font-serif font-bold text-base text-amber-800 dark:text-amber-300">0 dấu vàng</div>
+              <div id="v382-stamps-total" class="font-serif font-bold text-base text-amber-800">0 dấu vàng</div>
               <div id="v382-postcards-total" class="text-xs text-muted">0/4 bưu thiếp</div>
             </div>
           </div>
@@ -2513,13 +2525,13 @@
 
         <!-- Pane 2: Museum Exhibition Cabinet (8 Watercolor Treasures · 2 Shelves) -->
         <div id="v381-pane-treasures" class="hidden space-y-3.5">
-          <div class="p-3 rounded-xl border border-amber-300/60 bg-amber-50/70 dark:bg-amber-950/25 flex items-center justify-between gap-3">
+          <div class="p-3 rounded-xl border border-amber-300/60 bg-amber-50/70 flex items-center justify-between gap-3">
             <div>
               <div class="text-xs font-bold text-ink">Tủ Kính Triển Lãm Bảo Vật</div>
               <div class="text-xs text-muted">8 bảo vật màu nước độc quyền — chỉ mở bằng tách trà ấm khi học thật cùng Cú. Chạm ảnh đã mở để xem thẻ triển lãm.</div>
             </div>
             <div class="text-right shrink-0">
-              <div id="v381-tea-total-num" class="font-serif font-bold text-lg text-amber-800 dark:text-amber-300">0 tách</div>
+              <div id="v381-tea-total-num" class="font-serif font-bold text-lg text-amber-800">0 tách</div>
               <div id="v381-minutes-total-num" class="text-xs text-muted">0 phút tập trung</div>
             </div>
           </div>
@@ -3018,7 +3030,7 @@
       <div id="parent-pin-fields" class="space-y-3">
         <!-- Step 1: First-time Firebase Sync Setup -->
         <div id="parent-onboard-sync-wrap" class="hidden space-y-3">
-          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 space-y-1.5">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
             <div class="text-xs font-bold text-ink">☁️ Lưu tiến độ của con an toàn trên mây</div>
             <p class="text-xs text-muted leading-relaxed">Đặt một mã dễ nhớ cho riêng con (ví dụ: <code class="font-bold text-ink">hotencuacon</code> hoặc <code class="font-bold text-ink">minhan2012</code>). Nếu mã đã từng dùng trên máy khác, ứng dụng sẽ tự tải lại toàn bộ bài học của con.</p>
           </div>
@@ -3321,7 +3333,7 @@
       { id: 'fc4e', category: 'Biện pháp tu từ', term: 'Nói giảm nói tránh', quickRule: 'Diễn đạt tế nhị, uyển chuyển để tránh gây cảm giác quá đau buồn, ghê sợ, nặng nề hoặc thiếu lịch sự.', example: 'Ví dụ: "Bác đã đi rồi sao, Bác ơi!" (thay cho từ "mất/chết").', mantra: 'Mẹo 5 giây: Thay từ đau buồn/nặng nề bằng cách nói nhẹ nhàng, trang trọng -> Nói giảm nói tránh!' },
       { id: 'fc5', category: 'Thể loại thơ', term: 'Cách nhận diện Thể thơ', quickRule: 'Chỉ cần đếm số chữ trong từng dòng thơ của đoạn trích.', example: '6 xen 8 -> Lục bát | Đều 5 chữ -> Thơ 5 chữ | Đều 7 chữ -> Thơ 7 chữ | Dài ngắn khác nhau -> Thơ tự do.', mantra: 'Mẹo 5 giây: Đếm 4 dòng đầu tiên bằng đầu ngón tay là ăn chắc câu 0.5 điểm này!' },
       { id: 'fc6', category: 'Thể loại truyện', term: 'Ngôi kể 1 vs Ngôi kể 3', quickRule: 'Chỉ nhìn lời người kể chuyện (bên ngoài dấu ngoặc kép), không tính lời thoại nhân vật.', example: 'Xưng "tôi / chúng tôi" -> Ngôi thứ nhất | Gọi tên riêng "Minh, ông lão, cậu bé" -> Ngôi thứ ba.', mantra: 'Mẹo 5 giây: Che hết lời trong dấu ngoặc kép "..." đi rồi mới tìm chữ "tôi"!' },
-      { id: 'fc7', category: 'Đọc hiểu', term: '5 Phương thức biểu đạt', quickRule: 'Kể chuyện (Tự sự), Tả cảnh (Miêu tả), Cảm xúc/Thơ (Biểu cảm), Bàn luận (Nghị luận), Thông tin khách quan (Thuyết minh).', example: 'Thơ trữ tình -> Biểu cảm | Truyện ngắn -> Tự sự | Bài báo khuyên học sinh -> Nghị luận.', mantra: 'Mẹo 5 giây: Đề hỏi phương thức CHÍNH thì chỉ ghi ĐÚNG 1 tên duy nhất!' },
+      { id: 'fc7', category: 'Đọc hiểu', term: '3 Kiểu văn bản GDPT 2018', quickRule: 'Văn bản văn học (thơ, truyện, kí, kịch), Văn bản nghị luận (nêu quan điểm, lí lẽ, bằng chứng), Văn bản thông tin (tri thức, số liệu, quy trình khách quan).', example: 'Thơ/Truyện -> Văn học | Bài báo nêu quan điểm -> Nghị luận | Báo cáo khoa học/hướng dẫn -> Thông tin.', mantra: 'Mẹo 5 giây: Hỏi mục đích viết để chốt đúng 1 kiểu văn bản GDPT 2018!' },
       { id: 'fc8', category: 'Ngữ pháp', term: 'Đặt câu đủ Chủ – Vị', quickRule: 'Mọi câu phải trả lời đủ 2 câu hỏi: "Ai / Cái gì?" (Chủ ngữ) và "Làm gì / Như thế nào?" (Vị ngữ).', example: 'Sai: "Qua đoạn thơ đã cho thấy..." -> Đúng: "Qua đoạn thơ, tác giả đã cho thấy..."', mantra: 'Mẹo 5 giây: Mở đầu bằng "Qua...", "Bằng...", nhớ đặt dấu phẩy rồi thêm chủ ngữ!' },
       { id: 'fc9', category: 'Thực hành Tiếng Việt', term: '4 Thành phần biệt lập', quickRule: 'Không tham gia nghĩa sự việc của câu, gồm: Tình thái (chắc chắn, có lẽ), Cảm thán (ôi, chao ơi), Gọi–đáp (này, thưa bác), Phụ chú (đặt trong ngoặc đơn hoặc 2 dấu gạch ngang).', example: 'Ví dụ: "Có lẽ (tình thái) hôm nay trời sẽ mưa." | "Minh — cậu học trò lớp 9 (phụ chú) — đang ôn thi."', mantra: 'Mẹo 5 giây: Thấy dấu ngoặc đơn (...) hoặc giữa 2 dấu gạch ngang — ... — là Thành phần phụ chú ngay!' },
       { id: 'fc10', category: 'Thực hành Tiếng Việt', term: '4 Phép liên kết câu', quickRule: 'Giúp các câu trong đoạn dính chặt nhau: Phép lặp (lặp lại từ), Phép thế (dùng đại từ "anh ấy, điều đó"), Phép nối (tuy nhiên, vì vậy, ngoài ra), Phép đồng nghĩa/trái nghĩa.', example: 'Ví dụ: "Áp lực thi cử rất lớn. Điều đó (phép thế) khiến nhiều bạn mất ngủ. Tuy nhiên (phép nối), ta có thể vượt qua."', mantra: 'Mẹo 5 giây: Đầu câu 2 có "Tuy nhiên / Vì vậy / Nhưng" -> Phép nối; có "điều đó / họ / nó" -> Phép thế!' },
@@ -3368,16 +3380,16 @@
         sample: 'Đoạn trích trên được kể theo ngôi thứ ba (người kể giấu mình, gọi nhân vật là "cậu bé" và "ông ngoại").'
       },
       {
-        id: 'ptbd',
-        name: 'Phương thức biểu đạt',
+        id: 'kieu-van-ban',
+        name: 'Kiểu văn bản & Mục đích',
         weight: '0.5 điểm',
         formula: [
-          'Tự sự (kể chuyện) · Miêu tả (tả cảnh/vật) · Biểu cảm (thơ/cảm xúc).',
-          'Nghị luận (bàn luận, khuyên nhủ, lí lẽ) · Thuyết minh (tri thức, số liệu).',
-          'Đề hỏi phương thức CHÍNH thì chỉ trả lời duy nhất 1 phương thức.'
+          'Văn bản văn học (thơ, truyện, kí, kịch): khắc họa hình tượng, gửi gắm cảm xúc & thông điệp.',
+          'Văn bản nghị luận: nêu rõ luận đề, luận điểm, lí lẽ và bằng chứng để thuyết phục.',
+          'Văn bản thông tin: cung cấp tri thức khách quan, số liệu, quy trình hoặc phương tiện phi ngôn ngữ.'
         ],
-        trap: 'Liệt kê 3–4 phương thức cùng lúc khi đề chỉ hỏi 1 phương thức chính.',
-        sample: 'Phương thức biểu đạt chính của văn bản là nghị luận.'
+        trap: 'Nhầm văn bản nghị luận (có quan điểm/lời khuyên) với văn bản thông tin (chỉ đưa dữ liệu khách quan).',
+        sample: 'Đoạn trích thuộc kiểu văn bản nghị luận, nhằm thuyết phục người đọc về giá trị của sự tự học.'
       },
       {
         id: 'y-nghia',
@@ -3933,10 +3945,85 @@
 
     const INITIAL_APP_STATE_SNAPSHOT = JSON.parse(JSON.stringify(appState));
 
+
+    // v40.9 (4.1 & 4.2): Cơ chế phiên bản nội dung Phòng thi (rev/archive/redo) + migration 1 lần cho Cẩm nang
+    window.migrateV310ContentRev = function migrateV310ContentRev() {
+      if (typeof appState !== 'object' || !appState) return;
+      // 4.2: Migration 1 lần xóa cờ câu core.quiz[1] đã đổi sang Kiểu văn bản GDPT 2018
+      if (!appState.migrationsDone || typeof appState.migrationsDone !== 'object') appState.migrationsDone = {};
+      if (!appState.migrationsDone.v409_guideCoreQ1) {
+        if (appState.guideQuizDone && appState.guideQuizDone.core && typeof appState.guideQuizDone.core === 'object') {
+          delete appState.guideQuizDone.core[1];
+          delete appState.guideQuizDone.core['1'];
+        }
+        appState.migrationsDone.v409_guideCoreQ1 = true;
+      }
+      // 4.3: Migration 1 lần sửa chuỗi cũ sai môn thi đấu của Lê Văn Công trong Sổ tay dẫn chứng (savedQuotes)
+      if (!appState.migrationsDone.v4010_fixLeVanCongQuote) {
+        if (Array.isArray(appState.savedQuotes)) {
+          appState.savedQuotes = appState.savedQuotes.map((q) => {
+            if (typeof q === 'string') return q.replace(/VĐV bơi khuyết tật Lê Văn Công/g, 'Lực sĩ cử tạ khuyết tật Lê Văn Công');
+            if (q && typeof q === 'object') {
+              const c = Object.assign({}, q);
+              ['text', 'person', 'title', 'quote', 'detail'].forEach((k) => {
+                if (typeof c[k] === 'string') c[k] = c[k].replace(/VĐV bơi khuyết tật Lê Văn Công/g, 'Lực sĩ cử tạ khuyết tật Lê Văn Công');
+              });
+              return c;
+            }
+            return q;
+          });
+        }
+        appState.migrationsDone.v4010_fixLeVanCongQuote = true;
+      }
+      // 4.1: Di chuyển bài làm Phòng thi khi đề tăng rev (lưu nguyên bài cũ vào st.archive)
+      const examsList = (typeof V310_MOCK_EXAMS !== 'undefined' && Array.isArray(V310_MOCK_EXAMS))
+        ? V310_MOCK_EXAMS
+        : (Array.isArray(window.V310_MOCK_EXAMS) ? window.V310_MOCK_EXAMS : []);
+      if (!examsList.length || !appState.mockExams || typeof appState.mockExams !== 'object') return;
+      let changed = false;
+      examsList.forEach((ex) => {
+        const st = appState.mockExams[ex.id];
+        if (!st) return;
+        const rev = ex.rev || 1;
+        if ((st.rev || 1) === rev) return;
+        const hasWork = Object.values(st.answers || {}).some((v) => String(v || '').trim())
+          || String(st.write1 || '').trim() || String(st.write2 || '').trim();
+        if (hasWork) {
+          st.archive = Array.isArray(st.archive) ? st.archive : [];
+          const snap = {
+            rev: st.rev || 1,
+            answers: st.answers || {},
+            write1: st.write1 || '',
+            write2: st.write2 || '',
+            submittedAt: st.submittedAt || '',
+            selfScore: st.selfScore || '',
+            aiFeedback: st.aiFeedback || '',
+            archivedAt: new Date().toISOString()
+          };
+          const key = JSON.stringify([snap.answers, snap.write1, snap.write2]);
+          if (!st.archive.some((a) => JSON.stringify([a.answers, a.write1, a.write2]) === key)) {
+            st.archive.push(snap);
+          }
+        }
+        st.answers = {};
+        st.write1 = '';
+        st.write2 = '';
+        st.aiFeedback = '';
+        st.peeked = false;
+        st.redo = !!st.submitted;
+        st.rev = rev;
+        changed = true;
+      });
+      if (changed && typeof saveState === 'function') {
+        try { saveState(); } catch (e) {}
+      }
+    };
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) appState = Object.assign(appState, JSON.parse(raw));
+        if (typeof window.migrateV310ContentRev === 'function') window.migrateV310ContentRev();
         if (!appState.aiModel || appState.aiModel.trim().toLowerCase() === 'hydrogen') {
           appState.aiModel = 'gemini-4-hydrogen';
         }
@@ -4129,6 +4216,7 @@
           : 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-lg text-xs font-medium text-muted';
       });
 
+      if (tabId === 'owl' && typeof checkV23MilestoneEnvelopes === 'function') { setTimeout(() => checkV23MilestoneEnvelopes(true), 350); }
       if (tabId === 'today' && typeof window.syncAllRoadmapViews === 'function') {
         window.syncAllRoadmapViews();
       }
@@ -4846,14 +4934,15 @@
                   <div class="p-4 rounded-xl border border-slate-200 bg-paper/50 space-y-2.5">
                     <p class="text-sm font-semibold text-ink whitespace-pre-line"><span class="text-royal">Câu ${qi + 1}:</span> ${q.q}</p>
                     <div class="grid gap-2">
-                      ${q.options.map((opt, oi) => {
+                      ${(typeof window.v3911ShuffleOrder === 'function' ? window.v3911ShuffleOrder(q.options.length, 'mq:' + q.id) : q.options.map((_, i) => i)).map((oi, dispIdx) => {
+                        const opt = q.options[oi];
                         let cls = 'bg-white border-slate-200 text-ink hover:bg-slate-50';
                         if (answered) {
                           if (oi === q.answer) cls = 'bg-emerald-50 border-emerald-400 text-chalk font-semibold';
                           else if (oi === picked) cls = 'bg-rose-50 border-rose-300 text-rose-700';
                           else cls = 'bg-white border-slate-200 text-muted opacity-75';
                         }
-                        return `<button type="button" data-qid="${q.id}" data-oi="${oi}" class="rmod-opt-btn text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-colors ${cls}">${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+                        return `<button type="button" data-qid="${q.id}" data-oi="${oi}" class="rmod-opt-btn text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-colors ${cls}">${String.fromCharCode(65 + dispIdx)}. ${opt}</button>`;
                       }).join('')}
                     </div>
                     ${answered ? `
@@ -5313,7 +5402,7 @@ Trình bày ngắn gọn, rõ ràng:
       const hasPick = pick !== undefined;
       const optOrder = (window.__tv398DrillOptOrder[d.id] && window.__tv398DrillOptOrder[d.id].length === d.options.length)
         ? window.__tv398DrillOptOrder[d.id]
-        : d.options.map((_, i) => i);
+        : (typeof window.v3911ShuffleOrder === 'function' ? window.v3911ShuffleOrder(d.options.length, 'dr:' + d.id) : d.options.map((_, i) => i));
       const displayLetters = ['A', 'B', 'C', 'D', 'E'];
 
       const correct = list.filter(item => {
@@ -5424,8 +5513,8 @@ Trình bày ngắn gọn, rõ ràng:
       document.querySelectorAll('.mode-btn').forEach(btn => {
         const active = btn.dataset.mode === appState.builderMode;
         btn.className = active
-          ? 'mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-ink text-white'
-          : 'mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-notebook text-ink hover:bg-slate-200';
+          ? 'mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold leading-tight bg-ink text-white'
+          : 'mode-btn w-full px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium leading-tight bg-notebook text-ink hover:bg-slate-200';
       });
 
       const sel = document.getElementById('topic-select');
@@ -5838,15 +5927,9 @@ Trình bày ngắn gọn, rõ ràng:
       appState.handbookView = view;
       document.querySelectorAll('.hb-view-btn').forEach(b => {
         const active = b.dataset.hbView === view;
-        if (b.dataset.hbView === 'guide') {
-          b.className = active
-            ? 'hb-view-btn hb-guide-featured hb-guide-active px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all'
-            : 'hb-view-btn hb-guide-featured px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all';
-        } else {
-          b.className = active
-            ? 'hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm'
-            : 'hb-view-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink';
-        }
+        b.className = active
+          ? 'hb-view-btn v409-hb-active px-2 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-ink shadow-sm transition-all'
+          : 'hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink transition-all';
       });
       const gView = document.getElementById('hb-guide-view');
       if (gView) {
@@ -6009,6 +6092,7 @@ Trình bày ngắn gọn, rõ ràng:
         nghiluc: 'Nghị lực',
         sechia: 'Cộng đồng',
         congnghe: 'Tự học & AI',
+        tuhoc: 'Tự học & AI',
         bansac: 'Bản sắc & Văn hóa',
         moitruong: 'Môi trường & Sống xanh',
         trungthuc: 'Trung thực',
@@ -6045,6 +6129,7 @@ Trình bày ngắn gọn, rõ ràng:
 
     function renderEvidenceBank() {
       const themes = ['Tất cả', 'Nghị lực', 'Tự học & AI', 'Gia đình', 'Trung thực', 'Mạng xã hội', 'Cộng đồng', 'Bản sắc & Văn hóa', 'Môi trường & Sống xanh'];
+      if (!themes.includes(appState.evidenceTheme)) appState.evidenceTheme = 'Tất cả';
       const fEl = document.getElementById('evidence-filters');
       fEl.innerHTML = themes.map(th => {
         const active = appState.evidenceTheme === th;
@@ -6175,9 +6260,9 @@ Trình bày ngắn gọn, rõ ràng:
       const wc = countWords(text);
 
       const needsQuote = /(biện pháp|tu từ|phép liên kết|phép nối|phụ chú|tình thái|từ ngữ|chi tiết|dấu|nhan đề|chỉ ra|trích)/.test(qLower);
-      const needsReason = /(vì sao|lí giải|bài học|thông điệp|đồng tình|suy nghĩ|tác dụng|ý nghĩa|1\.5đ|1\.0đ)/.test(qLower);
+      const needsReason = /(vì sao|lí giải|lý giải|bài học|thông điệp|đồng tình|suy nghĩ|tác dụng|ý nghĩa|1[.,]5 ?đ|1[.,]0 ?đ)/.test(qLower);
       const isBptt = /(biện pháp|tu từ|nhân hóa|ẩn dụ|so sánh|điệp ngữ|hoán dụ|liệt kê|nói giảm|nói quá|câu hỏi tu từ)/.test(qLower);
-      const isApply = /(1\.5đ|bài học|thông điệp|đồng tình|rút ra)/.test(qLower);
+      const isApply = /(1[.,]5 ?đ|bài học|thông điệp|đồng tình|rút ra)/.test(qLower);
 
       const quoteMatches = Array.from(text.matchAll(/["“«]([^"”»]{2,120})["”»]/g)).map(m => m[1].trim());
       const hasQuote = quoteMatches.length > 0 || /["“”«»]/.test(text);
@@ -7697,6 +7782,7 @@ Trình bày ngắn gọn, rõ ràng:
               'dac-trung-the-loai': 'm2',
               'the-loai': 'm2',
               'ptbd': 'm3',
+        'kieu-van-ban': 'm3',
               'tieng-viet': 'm4',
               'tieng-viet-nang-cao': 'm4',
               'y-nghia': 'm5',
@@ -7849,7 +7935,7 @@ Trình bày ngắn gọn, rõ ràng:
         <div class="space-y-2.5 pt-2 border-t border-slate-100">
           <div class="text-xs font-bold text-royal">PHẦN II. CÂU 2 — BÀI VĂN (4.0 ĐIỂM — 60 PHÚT)</div>
           <p class="text-sm sm:text-base font-medium text-ink">${exam.essayPrompt}</p>
-          <textarea data-mfield="p3" rows="7" placeholder="Chia đủ các đoạn Mở bài – Thân bài – Kết bài (~400–600 chữ)..." class="mock-ta w-full rounded-xl border border-slate-200 bg-paper px-4 py-3 text-sm sm:text-base text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal leading-relaxed">${ans.p3 || ''}</textarea>
+          <textarea data-mfield="p3" rows="7" placeholder="Chia đủ các đoạn Mở bài – Thân bài – Kết bài (~400 chữ)..." class="mock-ta w-full rounded-xl border border-slate-200 bg-paper px-4 py-3 text-sm sm:text-base text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal leading-relaxed">${ans.p3 || ''}</textarea>
         </div>
       `;
 
@@ -8601,6 +8687,7 @@ Trình bày ngắn gọn, rõ ràng:
         if (!Array.isArray(appState.studyDates)) appState.studyDates = [];
         if (!Array.isArray(appState.rewardHistory)) appState.rewardHistory = [];
         if (typeof ensureFreeThemesUnlocked === 'function') ensureFreeThemesUnlocked();
+        if (typeof window.migrateV310ContentRev === 'function') window.migrateV310ContentRev();
         if (typeof migrateV3912Economy === 'function') migrateV3912Economy();
         saveState(true);
         // Re-render all views with pulled data
@@ -10091,7 +10178,7 @@ Trình bày ngắn gọn, rõ ràng:
       function updateButtons() {
         window.__v21AmbientMode = mode;
         if (typeof renderV21Companion === 'function') renderV21Companion();
-      if (typeof checkV23MilestoneEnvelopes === 'function') checkV23MilestoneEnvelopes();
+      /* v40.9 (4.7): không tự bật phong bì khi khởi động */
         document.querySelectorAll('.focus-ambient-btn').forEach(btn => {
           const lblSpan = btn.querySelector('span'); if (lblSpan) lblSpan.textContent = labels[mode]; else btn.textContent = labels[mode];
           btn.className = mode === 'off'
@@ -10226,6 +10313,7 @@ Trình bày ngắn gọn, rõ ràng:
       if (cat === 'study' && !String(key).startsWith('day:')) recordStudyDay(); // v40.2: chỉ học thật mới tính ngày học
       const todayKey = (typeof getTodayDateKey === 'function') ? getTodayDateKey() : '';
       if (!Array.isArray(appState.starLog)) appState.starLog = [];
+      setTimeout(() => { if (typeof checkV23MilestoneEnvelopes === 'function') checkV23MilestoneEnvelopes(true); }, 650);
       appState.starLog.unshift({
         key,
         amount: finalAmt,
@@ -10754,14 +10842,15 @@ Trình bày ngắn gọn, rõ ràng:
       viewsToRender.forEach(vk => {
         const sec = GUIDE_DATA[vk];
         let secBlocksHtml = '';
-        sec.blocks.forEach(blk => {
+        sec.blocks.forEach((blk, blkIdx) => {
+          const _isOpen = (blkIdx === 0 || !!q) ? 'open' : '';
           if (blk.type === 'table') {
             const rows = q ? blk.rows.filter(r => r.join(' ').toLowerCase().includes(q) || blk.heading.toLowerCase().includes(q)) : blk.rows;
             if (!rows.length) return;
             secBlocksHtml += `
-              <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-                <h3 class="font-serif text-lg font-bold text-ink">${blk.heading}</h3>
-                <div class="overflow-x-auto">
+              <details class="v409-guide-acc bg-white border border-slate-200 rounded-2xl p-4 sm:p-5" ${_isOpen}>
+                <summary class="flex items-center justify-between gap-2 font-serif text-base sm:text-lg font-bold text-ink"><span>${blk.heading}</span><span class="v409-acc-chev text-xs text-muted shrink-0">▾</span></summary>
+                <div class="overflow-x-auto mt-3">
                   <table class="w-full text-left border-collapse text-xs sm:text-sm">
                     <thead>
                       <tr class="border-b border-slate-200 bg-paper text-ink">
@@ -10773,14 +10862,14 @@ Trình bày ngắn gọn, rõ ràng:
                     </tbody>
                   </table>
                 </div>
-              </div>`;
+              </details>`;
           } else if (blk.type === 'pairs') {
             const items = q ? blk.items.filter(it => (it.pair + ' ' + it.rule).toLowerCase().includes(q)) : blk.items;
             if (!items.length) return;
             secBlocksHtml += `
-              <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-                <h3 class="font-serif text-lg font-bold text-ink">${blk.heading}</h3>
-                <div class="space-y-2.5">
+              <details class="v409-guide-acc bg-white border border-slate-200 rounded-2xl p-4 sm:p-5" ${_isOpen}>
+                <summary class="flex items-center justify-between gap-2 font-serif text-base sm:text-lg font-bold text-ink"><span>${blk.heading}</span><span class="v409-acc-chev text-xs text-muted shrink-0">▾</span></summary>
+                <div class="space-y-2.5 mt-3">
                   ${items.map(it => `
                     <div class="p-3.5 rounded-xl bg-paper border border-slate-200/80 space-y-1">
                       <div class="text-xs sm:text-sm font-bold text-crimson">${it.pair}</div>
@@ -10788,17 +10877,17 @@ Trình bày ngắn gọn, rõ ràng:
                     </div>
                   `).join('')}
                 </div>
-              </div>`;
+              </details>`;
           } else if (blk.type === 'bullets') {
             const items = q ? blk.items.filter(it => it.toLowerCase().includes(q) || blk.heading.toLowerCase().includes(q)) : blk.items;
             if (!items.length) return;
             secBlocksHtml += `
-              <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-                <h3 class="font-serif text-lg font-bold text-ink">${blk.heading}</h3>
-                <ul class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed list-disc pl-5">
+              <details class="v409-guide-acc bg-white border border-slate-200 rounded-2xl p-4 sm:p-5" ${_isOpen}>
+                <summary class="flex items-center justify-between gap-2 font-serif text-base sm:text-lg font-bold text-ink"><span>${blk.heading}</span><span class="v409-acc-chev text-xs text-muted shrink-0">▾</span></summary>
+                <ul class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed list-disc pl-5 mt-3">
                   ${items.map(it => `<li>${it}</li>`).join('')}
                 </ul>
-              </div>`;
+              </details>`;
           } else if (blk.type === 'cards') {
             const items = q ? blk.items.filter(it => (it.tag + ' ' + it.title + ' ' + it.formula + ' ' + (it.weakEx || '') + ' ' + (it.goodEx || '')).toLowerCase().includes(q)) : blk.items;
             if (!items.length) return;
@@ -10943,12 +11032,13 @@ Trình bày ngắn gọn, rõ ràng:
                   <div class="p-3.5 rounded-xl bg-paper border border-slate-200/80 space-y-2.5" data-gq-box="${qIdx}">
                     <div class="text-xs sm:text-sm font-semibold text-ink">Câu ${qIdx + 1}: ${item.q}</div>
                     <div class="space-y-1.5">
-                      ${item.options.map((opt, oIdx) => {
+                      ${(typeof window.v3911ShuffleOrder === 'function' ? window.v3911ShuffleOrder(item.options.length, 'gq:' + view + ':' + qIdx) : item.options.map((_, i) => i)).map((oIdx, dispIdx) => {
+                        const opt = item.options[oIdx];
                         let optCls = 'bg-white border-slate-200 text-ink hover:bg-slate-50';
                         if (isDone && oIdx === item.answer) {
                           optCls = 'bg-teal-50 border-teal-400 text-chalk font-semibold';
                         }
-                        return `<button type="button" data-gq-idx="${qIdx}" data-gq-opt="${oIdx}" class="guide-quiz-opt w-full text-left px-3 py-2 rounded-xl border text-xs sm:text-sm transition-colors ${optCls}">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+                        return `<button type="button" data-gq-idx="${qIdx}" data-gq-opt="${oIdx}" class="guide-quiz-opt w-full text-left px-3 py-2 rounded-xl border text-xs sm:text-sm transition-colors ${optCls}">${String.fromCharCode(65 + dispIdx)}. ${opt}</button>`;
                       }).join('')}
                     </div>
                     <div id="gq-fb-${qIdx}" class="text-xs leading-relaxed ${isDone ? 'text-chalk font-medium' : 'hidden'}">${isDone ? '✓ ' + item.explain : ''}</div>
@@ -16319,8 +16409,13 @@ ${tier.icon} Danh hiệu: ${tier.name}
     }
 
     let _v23ActiveEnvelope = null;
+    const _v409AppBootAt = Date.now();
 
-    function checkV23MilestoneEnvelopes() {
+    function checkV23MilestoneEnvelopes(allowShow) {
+      if (!allowShow) return;
+      if (Date.now() - _v409AppBootAt < 4000) return;
+      const examModal = document.getElementById('v310-mock-modal');
+      if (examModal && !examModal.classList.contains('hidden')) return;
       if (!appState.openedEnvelopes) appState.openedEnvelopes = {};
       const stats = {
         totalStars: typeof getTotalEarnedStars === 'function' ? getTotalEarnedStars() : 0,
@@ -16772,7 +16867,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
       });
 
       renderV24QuestsAndReview();
-      setTimeout(checkV23MilestoneEnvelopes, 1200);
+      /* v40.9 (4.7): đưa phong bì thưởng vào hàng đợi */
     }
 
 
@@ -17752,7 +17847,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
           modalPills.querySelectorAll('.v310-exam-pill').forEach(btn => {
             btn.addEventListener('click', () => {
               _v310ActiveExamIdx = Number(btn.getAttribute('data-v310-exam-idx')) || 0;
-              _v310ShowRubric = !!ensureV310State(V310_MOCK_EXAMS[_v310ActiveExamIdx].id).submitted;
+              const _stPill = ensureV310State(V310_MOCK_EXAMS[_v310ActiveExamIdx].id); _v310ShowRubric = !!_stPill.submitted && !_stPill.redo;
               renderV310ModalBody();
               renderV310BannerPills();
             });
@@ -17793,7 +17888,29 @@ ${tier.icon} Danh hiệu: ${tier.name}
              </div>`
           : `<div id="v310-ai-result" class="hidden v310-card rounded-xl p-3.5 space-y-1.5"></div>`;
 
+        const redoBannerHtml = st.redo
+          ? `<div class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs sm:text-sm text-amber-900 font-medium">🔄 Đề này đã được cập nhật theo cấu trúc mới (GDPT 2018). Con làm lại nhé, bài làm cũ vẫn được giữ nguyên bên dưới!</div>`
+          : '';
+        const archiveHtml = (Array.isArray(st.archive) && st.archive.length)
+          ? `<details class="rounded-xl border border-slate-200 bg-paper p-3 text-xs space-y-2">
+               <summary class="cursor-pointer font-bold text-ink">📦 Bài làm cũ (trước khi đề cập nhật · ${st.archive.length} bản)</summary>
+               <div class="space-y-2.5 pt-2 border-t border-slate-200/70">
+                 ${st.archive.map((a, idx) => {
+                   const ansEntries = Object.entries(a.answers || {}).filter(([, v]) => String(v || '').trim()).map(([k, v]) => `Câu ${Number(k)+1}: ${v}`).join('\n');
+                   return `<div class="p-2.5 rounded-lg bg-white border border-slate-200 space-y-1">
+                     <div class="font-semibold text-muted">Bản lưu #${idx + 1} (phiên bản đề v${escapeHtml(String(a.rev || 1))}${a.selfScore ? ' · Tự chấm: ' + escapeHtml(String(a.selfScore)) : ''})</div>
+                     ${ansEntries ? `<div class="whitespace-pre-line text-ink"><strong>Đọc hiểu:</strong>\n${escapeHtml(ansEntries)}</div>` : ''}
+                     ${a.write1 ? `<div class="whitespace-pre-line text-ink"><strong>Câu 1 (200 chữ):</strong>\n${escapeHtml(a.write1)}</div>` : ''}
+                     ${a.write2 ? `<div class="whitespace-pre-line text-ink"><strong>Câu 2 (400 chữ):</strong>\n${escapeHtml(a.write2)}</div>` : ''}
+                   </div>`;
+                 }).join('')}
+               </div>
+             </details>`
+          : '';
+
         body.innerHTML = `
+          ${redoBannerHtml}
+          ${archiveHtml}
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h4 class="font-serif text-base font-bold text-ink">PHẦN I. ĐỌC HIỂU (4,0 điểm)</h4>
@@ -17826,13 +17943,13 @@ ${tier.icon} Danh hiệu: ${tier.name}
             <div class="v310-card rounded-xl p-3.5 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs sm:text-sm font-bold text-ink">${escapeHtml(exam.write2Prompt)}</div>
-                <span id="v310-w2-count" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${w2Count} / ~500 chữ</span>
+                <span id="v310-w2-count" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${w2Count} / ~400 chữ</span>
               </div>
               <details class="text-xs text-muted ${_v310ShowRubric ? '' : 'hidden'}">
                 <summary class="cursor-pointer font-semibold text-indigo-700">📌 Xem gợi ý dàn ý chi tiết</summary>
                 <div class="mt-1.5 whitespace-pre-line leading-relaxed pl-2">${escapeHtml(exam.write2Outline)}</div>
               </details>
-              <textarea id="v310-write2-input" rows="8" placeholder="Viết bài văn nghị luận khoảng 400–600 chữ tại đây..." class="w-full rounded-lg p-2.5 text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-400">${escapeHtml(st.write2 || '')}</textarea>
+              <textarea id="v310-write2-input" rows="8" placeholder="Viết bài văn nghị luận khoảng 400 chữ tại đây..." class="w-full rounded-lg p-2.5 text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-400">${escapeHtml(st.write2 || '')}</textarea>
               <div class="v310-rubric rounded-lg p-3 text-xs text-emerald-900 whitespace-pre-line leading-relaxed ${_v310ShowRubric ? '' : 'hidden'}"><span class="font-bold">✨ Bài mẫu tham khảo 8,5–9+:</span>\n${escapeHtml(exam.write2Model)}</div>
             </div>
 
@@ -17871,7 +17988,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         w2El?.addEventListener('input', () => {
           st.write2 = w2El.value;
           const c = document.getElementById('v310-w2-count');
-          if (c) c.textContent = `${countV310Words(w2El.value)} / ~500 chữ`;
+          if (c) c.textContent = `${countV310Words(w2El.value)} / ~400 chữ`;
           saveState();
         });
         document.getElementById('v311-save-score-btn')?.addEventListener('click', () => {
@@ -17894,7 +18011,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const modal = document.getElementById('v310-mock-modal');
         if (!modal) return;
         const exam = V310_MOCK_EXAMS[_v310ActiveExamIdx] || V310_MOCK_EXAMS[0];
-        _v310ShowRubric = !!ensureV310State(exam.id).submitted;
+        if (typeof window.migrateV310ContentRev === 'function') window.migrateV310ContentRev(); const _stOpen = ensureV310State(exam.id); _v310ShowRubric = !!_stOpen.submitted && !_stOpen.redo;
         // Restore per-exam timer draft if present
         if (typeof window.v391GetTimerDraft === 'function') {
           const td = window.v391GetTimerDraft(exam.id);
@@ -17952,7 +18069,7 @@ ${tier.icon} Danh hiệu: ${tier.name}
       async function gradeV310WithAI() {
         const exam = V310_MOCK_EXAMS[_v310ActiveExamIdx] || V310_MOCK_EXAMS[0];
         const st = ensureV310State(exam.id);
-        const ansList = exam.readingQuestions.map((q, i) => `${q.q}\n-> Bài làm: ${(st.answers && st.answers[i]) ? st.answers[i] : '(Chưa trả lời)'}`).join('\n');
+        const ansList = exam.readingQuestions.map((q, i) => `${q.q}\n[Biểu điểm: ${q.rubric || ''}]\n-> Bài làm: ${(st.answers && st.answers[i]) ? st.answers[i] : '(Chưa trả lời)'}`).join('\n');
         const hasAny = Object.values(st.answers || {}).some(v => (v || '').trim()) || (st.write1 || '').trim() || (st.write2 || '').trim();
         if (!hasAny) {
           if (typeof showToast === 'function') showToast('Con hãy viết ít nhất 1 câu trả lời trước khi nhờ Cú Mực AI chấm nhé!');
@@ -17970,6 +18087,9 @@ ${tier.icon} Danh hiệu: ${tier.name}
         const prompt = `Bạn là giám khảo chấm thi tuyển sinh vào lớp 10 Sở GD&ĐT Hà Nội (GDPT 2018), giọng văn ấm áp, khích lệ học sinh lớp 9.
 Hãy chấm bài thi thử sau theo thang 10 điểm (Đọc hiểu 4đ + Đoạn 200 chữ 2đ + Bài văn 400 chữ 4đ). Trình bày ngắn gọn theo đúng 4 mục: (1) Điểm ước lượng chi tiết từng ý theo bậc 0,25đ; (2) 2 điểm sáng nên giữ; (3) 2 lỗi mất điểm cụ thể kèm câu sửa mẫu ngay tại chỗ; (4) 1 việc cần sửa lại trong 5 phút.
 ĐỀ BÀI: ${exam.title}
+NGỮ LIỆU ĐỌC HIỂU (${exam.passageSource || ''}):
+${exam.passageText || '(Không có ngữ liệu)'}
+
 PHẦN I - ĐỌC HIỂU:
 ${ansList}
 PHẦN II - CÂU 1 (2đ): ${exam.write1Prompt}
@@ -17985,8 +18105,16 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
 
         try {
           if (typeof callHydrogenAI !== 'function') throw new Error('Chưa sẵn sàng AI');
-          const reply = await callHydrogenAI(prompt);
-          st.aiFeedback = (reply || '').trim() || 'Cú Mực chưa nhận được phản hồi, con thử lại sau vài giây nhé!';
+          const out = await callHydrogenAI(prompt);
+          const replyText = (typeof out === 'string') ? out : (out && out.ok && typeof out.text === 'string' ? out.text : '');
+          if (!replyText || !replyText.trim()) {
+            const errMsg = (out && out.error) ? out.error : 'Chưa kết nối được Cú Mực AI lúc này. Con có thể bấm "Hiện Biểu điểm & Bài mẫu" để tự chấm chuẩn từng 0,25đ nhé!';
+            if (resBox) {
+              resBox.innerHTML = '<div class="text-xs text-rose-600 font-semibold">⚠️ ' + escapeHtml(errMsg) + '</div>';
+            }
+            return;
+          }
+          st.aiFeedback = replyText.trim();
           saveState();
           renderV310ModalBody();
           document.getElementById('v310-ai-result')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -18025,6 +18153,14 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
           renderV310BannerPills();
         });
         document.getElementById('v310-toggle-rubric-btn')?.addEventListener('click', () => {
+          const exam = V310_MOCK_EXAMS[_v310ActiveExamIdx] || V310_MOCK_EXAMS[0];
+          const st = ensureV310State(exam.id);
+          if (!_v310ShowRubric && (!st.submitted || st.redo) && !st.peeked) {
+            const ok = window.confirm('Con chưa nộp bài! Nếu mở Biểu điểm & Bài mẫu trước khi nộp, đề này sẽ không được cộng +40⭐ khi nộp bài. Con vẫn muốn xem chứ?');
+            if (!ok) return;
+            st.peeked = true;
+            saveState();
+          }
           _v310ShowRubric = !_v310ShowRubric;
           renderV310ModalBody();
         });
@@ -18032,14 +18168,18 @@ Hãy trả lời ngắn gọn, rõ ràng theo 4 mục:
         document.getElementById('v310-submit-exam-btn')?.addEventListener('click', () => {
           const exam = V310_MOCK_EXAMS[_v310ActiveExamIdx] || V310_MOCK_EXAMS[0];
           const st = ensureV310State(exam.id);
-          const readingWords = Object.values(st.answers || {}).reduce((sum, val) => sum + countV310Words(val || ''), 0);
-          const totalWordsWritten =
-            readingWords +
-            countV310Words(st.write1 || '') +
-            countV310Words(st.write2 || '');
+          const allText = [
+            ...Object.values(st.answers || {}),
+            st.write1 || '',
+            st.write2 || ''
+          ].join(' ').trim();
+          const allTokens = allText ? allText.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean) : [];
+          const totalWordsWritten = allTokens.length;
+          const uniqueRatio = totalWordsWritten > 0 ? (new Set(allTokens).size / totalWordsWritten) : 0;
           const paperGraded = window._v391InputMode === 'paper' && !!(st.aiFeedback && String(st.aiFeedback).trim().length > 40);
-          const eligibleForStars = totalWordsWritten >= 80 || paperGraded;
+          const eligibleForStars = !st.peeked && ((totalWordsWritten >= 80 && uniqueRatio >= 0.20) || paperGraded);
           st.submitted = true;
+          st.redo = false;
           st.submittedAt = new Date().toISOString();
           _v310ShowRubric = true;
           stopV310Timer();
@@ -20989,9 +21129,9 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               <div class="p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-amber-200/60">
                   <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-muted">
-                    <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">⭐ ${totalStarsNow} sao</span>
-                    <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">🔥 ${active.ctx.streak} ngày</span>
-                    <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80">📝 ${active.ctx.mockDone} đề</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80">⭐ ${totalStarsNow} sao</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80">🔥 ${active.ctx.streak} ngày</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80">📝 ${active.ctx.mockDone} đề</span>
                   </div>
                   <div class="v380-postmark">
                     <span>GA VĂN</span>
@@ -21005,8 +21145,8 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                 <!-- Quà Chữ Nghĩa 9+ đính kèm -->
                 <div class="v380-gift-card space-y-2">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200">🎁 Quà Chữ Nghĩa 9+: ${meta.giftTitle}</span>
-                    <button type="button" id="v380-copy-gift-btn" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-800 border border-emerald-300 text-xs font-bold text-emerald-800 dark:text-emerald-200">✨ Chép mẫu</button>
+                    <span class="text-xs font-bold text-emerald-900">🎁 Quà Chữ Nghĩa 9+: ${meta.giftTitle}</span>
+                    <button type="button" id="v380-copy-gift-btn" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/85 border border-emerald-300 text-xs font-bold text-emerald-800">✨ Chép mẫu</button>
                   </div>
                   <p class="font-serif italic text-xs sm:text-sm text-ink leading-relaxed">${meta.giftText}</p>
                 </div>
@@ -21020,10 +21160,10 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                 </div>
 
                 <!-- Hồi âm 1 dòng cho Cú Mực (Nhật ký trưởng thành) -->
-                <div class="p-3 rounded-xl bg-amber-50/55 dark:bg-slate-800/60 border border-amber-200/70 space-y-2">
+                <div class="p-3 rounded-xl bg-amber-50/55 border border-amber-200/70 space-y-2">
                   <label for="v380-reply-input" class="block text-xs font-bold text-ink">✍️ Nhắn lại 1 dòng cho Cú Mực (lưu vào nhật ký lá thư này):</label>
                   <div class="flex gap-2">
-                    <input id="v380-reply-input" type="text" maxlength="160" value="${myReply.replace(/"/g, '&quot;')}" placeholder="Ví dụ: Tối nay con quyết tâm viết trọn 1 đoạn NLXH..." class="flex-1 min-w-0 rounded-xl border border-amber-300/80 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    <input id="v380-reply-input" type="text" maxlength="160" value="${myReply.replace(/"/g, '&quot;')}" placeholder="Ví dụ: Tối nay con quyết tâm viết trọn 1 đoạn NLXH..." class="flex-1 min-w-0 rounded-xl border border-amber-300/80 bg-white px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-amber-500" />
                     <button type="button" id="v380-reply-save-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-royal text-white text-xs font-bold">Gửi Cú</button>
                   </div>
                 </div>
@@ -21654,7 +21794,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
                   (equipped ? 'Đang đặt trên bàn Cú' : 'Đặt lên bàn học Cú') +
                   '</button>'
                 : '<div class="mt-1 space-y-1">' +
-                    '<div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">' +
+                    '<div class="h-1.5 rounded-full bg-slate-200 overflow-hidden">' +
                       '<div class="h-full bg-amber-500 rounded-full" style="width:' + pct + '%"></div>' +
                     '</div>' +
                     '<div class="text-xs text-muted text-right">Thiếu ' + Math.max(0, t.reqCups - cs.teaCups) + ' tách trà ấm</div>' +
@@ -21712,18 +21852,18 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         box.innerHTML =
           '<div class="flex items-center justify-between gap-2">' +
             '<div class="font-serif font-bold text-sm text-ink">Nhịp tập trung Học cùng Cú</div>' +
-            '<span class="text-xs font-bold text-amber-700 dark:text-amber-300">' + cs.teaCups + ' tách trà ấm</span>' +
+            '<span class="text-xs font-bold text-amber-700">' + cs.teaCups + ' tách trà ấm</span>' +
           '</div>' +
           '<div class="grid grid-cols-3 gap-2 text-center">' +
-            '<div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70">' +
+            '<div class="p-2 rounded-xl bg-slate-50 border border-slate-200/70">' +
               '<div class="text-sm font-bold text-ink">' + cs.sessionsCompleted + '</div>' +
               '<div class="text-xs text-muted">Phiên hoàn tất</div>' +
             '</div>' +
-            '<div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70">' +
+            '<div class="p-2 rounded-xl bg-slate-50 border border-slate-200/70">' +
               '<div class="text-sm font-bold text-ink">' + cs.totalMinutes + 'p</div>' +
               '<div class="text-xs text-muted">Tổng phút học</div>' +
             '</div>' +
-            '<div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70">' +
+            '<div class="p-2 rounded-xl bg-slate-50 border border-slate-200/70">' +
               '<div class="text-sm font-bold text-ink">' + unlocked.length + '/' + V381_TREASURES.length + '</div>' +
               '<div class="text-xs text-muted">Bảo vật mở</div>' +
             '</div>' +
@@ -22180,18 +22320,18 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         const setObj = getActiveSet();
 
         if (weekend && !doneThisWeek) {
-          banner.className = 'p-3 rounded-xl border border-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-100 text-xs leading-relaxed';
+          banner.className = 'p-3 rounded-xl border border-emerald-300 bg-emerald-50/80 text-emerald-950 text-xs leading-relaxed';
           banner.innerHTML =
             '<div class="font-bold">Sự kiện Cuối tuần đang mở (T7–CN) — Chặng: ' + setObj.title + '</div>' +
             '<div>Hoàn thành trọn 3 chặng bên dưới để nhận <strong>+25⭐ Học thật</strong>, đóng <strong>1 Con dấu Hộ chiếu Vàng</strong> và mở khóa Bưu thiếp màu nước!</div>';
         } else if (weekend && doneThisWeek) {
-          banner.className = 'p-3 rounded-xl border border-amber-300 bg-amber-50/80 dark:bg-amber-950/30 text-amber-950 dark:text-amber-100 text-xs leading-relaxed';
+          banner.className = 'p-3 rounded-xl border border-amber-300 bg-amber-50/80 text-amber-950 text-xs leading-relaxed';
           banner.innerHTML =
             '<div class="font-bold">Con đã hoàn thành Sự kiện Cuối tuần (' + weekKey + ')!</div>' +
             '<div>Phần thưởng +25⭐ &amp; Con dấu Vàng tuần này đã được ghi nhận. Con vẫn có thể luyện lại 3 chặng để rèn tay bút nhé.</div>';
         } else {
           const days = daysUntilSaturday();
-          banner.className = 'p-3 rounded-xl border border-blue-200 bg-blue-50/75 dark:bg-blue-950/30 text-blue-950 dark:text-blue-100 text-xs leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+          banner.className = 'p-3 rounded-xl border border-blue-200 bg-blue-50/75 text-blue-950 text-xs leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2';
           banner.innerHTML =
             '<div>' +
               '<div class="font-bold">Còn ' + days + ' ngày tới Sự kiện Cuối tuần (Thứ Bảy – Chủ Nhật)</div>' +
@@ -22267,9 +22407,9 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 
         if (completionMsg) {
           body.innerHTML =
-            '<div class="p-4 rounded-2xl border border-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/30 space-y-3">' +
-              '<div class="font-serif font-bold text-base text-emerald-950 dark:text-emerald-100">Hoàn thành Chặng: ' + setObj.title + '</div>' +
-              '<p class="text-xs sm:text-sm text-emerald-900 dark:text-emerald-200 leading-relaxed">' + completionMsg + '</p>' +
+            '<div class="p-4 rounded-2xl border border-emerald-300 bg-emerald-50/80 space-y-3">' +
+              '<div class="font-serif font-bold text-base text-emerald-950">Hoàn thành Chặng: ' + setObj.title + '</div>' +
+              '<p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">' + completionMsg + '</p>' +
               '<div class="flex flex-wrap gap-2">' +
                 '<button type="button" id="v382-go-album-btn" class="px-4 py-2 rounded-xl bg-royal text-white text-xs font-bold">Mở Album Bưu thiếp</button>' +
                 '<button type="button" id="v382-retry-btn" class="px-4 py-2 rounded-xl border border-slate-300 bg-paper text-ink text-xs font-semibold">Luyện lại 3 chặng</button>' +
@@ -22289,7 +22429,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             const chosen = stage1Answers[qIdx];
             const hasAnswered = chosen !== undefined;
             return (
-              '<div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 dark:bg-slate-800/40 space-y-2">' +
+              '<div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 space-y-2">' +
                 '<div class="text-xs sm:text-sm font-bold text-ink">Câu ' + (qIdx + 1) + '/3: ' + item.q + '</div>' +
                 '<div class="space-y-1.5">' +
                   item.opts.map((opt, oIdx) => {
@@ -22339,7 +22479,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           const hasAns = stage2Answer !== null;
           const isCorrect = stage2Answer === s2.ans;
           body.innerHTML =
-            '<div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 dark:bg-slate-800/40 space-y-2.5">' +
+            '<div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 space-y-2.5">' +
               '<div class="text-xs font-bold uppercase tracking-wider text-royal">Chặng 2 · Nâng cấp câu văn 5đ → 9đ</div>' +
               '<div class="font-serif text-xs sm:text-sm text-ink p-2.5 rounded-lg bg-paper border border-slate-200/80">' + s2.base + '</div>' +
               '<div class="text-xs text-muted">Chọn cách diễn đạt đạt chuẩn 9+ giàu hình ảnh và chiều sâu nhất:</div>' +
@@ -22380,16 +22520,16 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         const s3 = setObj.stage3;
         const wc = countViWords(stage3Draft);
         body.innerHTML =
-          '<div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 dark:bg-slate-800/40 space-y-2.5">' +
+          '<div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 space-y-2.5">' +
             '<div class="text-xs font-bold uppercase tracking-wider text-royal">Chặng 3 · Thực chiến Mở/Kết bài (≥ 40 chữ)</div>' +
             '<div class="font-serif font-semibold text-xs sm:text-sm text-ink leading-relaxed">' + s3.prompt + '</div>' +
-            '<details class="rounded-lg border border-amber-300/60 bg-amber-50/60 dark:bg-amber-950/20 px-3 py-2 text-xs text-ink">' +
+            '<details class="rounded-lg border border-amber-300/60 bg-amber-50/60 px-3 py-2 text-xs text-ink">' +
               '<summary class="cursor-pointer font-bold select-none">Gợi ý khung 3 bước từ Cú Mực</summary>' +
               '<div class="pt-1.5 text-muted leading-relaxed">' + s3.scaffold + '</div>' +
             '</details>' +
             '<textarea id="v382-s3-textarea" rows="5" placeholder="Viết đoạn Mở/Kết bài của con tại đây (tối thiểu 40 chữ)..." class="w-full rounded-xl border border-slate-300 bg-paper p-3 text-sm font-serif text-ink leading-relaxed focus:outline-none focus:border-royal"></textarea>' +
             '<div class="flex items-center justify-between text-xs">' +
-              '<span id="v382-s3-wc" class="font-bold ' + (wc >= 40 ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300') + '">' + wc + ' / 40 chữ</span>' +
+              '<span id="v382-s3-wc" class="font-bold ' + (wc >= 40 ? 'text-emerald-700' : 'text-amber-700') + '">' + wc + ' / 40 chữ</span>' +
               '<span class="text-muted">Viết đủ 40 chữ có nghĩa để chốt chặng</span>' +
             '</div>' +
           '</div>' +
@@ -22408,7 +22548,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             const n = countViWords(stage3Draft);
             if (wcEl) {
               wcEl.textContent = n + ' / 40 chữ';
-              wcEl.className = 'font-bold ' + (n >= 40 ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300');
+              wcEl.className = 'font-bold ' + (n >= 40 ? 'text-emerald-700' : 'text-amber-700');
             }
             if (finBtn) finBtn.disabled = n < 40;
           });
@@ -22522,7 +22662,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         box.innerHTML =
           '<div class="flex items-center justify-between gap-2">' +
             '<div class="font-serif font-bold text-sm text-ink">Sự kiện Cuối tuần &amp; Hộ chiếu Vàng</div>' +
-            '<span class="text-xs font-bold text-blue-700 dark:text-blue-300">' + wk.goldStamps.length + ' dấu vàng · ' + wk.unlockedPostcards.length + '/4 bưu thiếp</span>' +
+            '<span class="text-xs font-bold text-blue-700">' + wk.goldStamps.length + ' dấu vàng · ' + wk.unlockedPostcards.length + '/4 bưu thiếp</span>' +
           '</div>' +
           '<div class="text-xs text-muted">Con hoàn thành ' + wk.completedWeeks.length + ' tuần thử thách chính thức (T7–CN) và ' + wk.practiceRuns + ' lượt luyện thử trong tuần.</div>';
       }
@@ -23115,7 +23255,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
       const V387_FALLBACK_QUOTES = [
         '“Văn chương gây cho ta những tình cảm ta không có, luyện những tình cảm ta sẵn có.” — Hoài Thanh',
         '“Một tác phẩm nghệ thuật chân chính bao giờ cũng kết thúc ở trang giấy, nhưng lại bắt đầu ngân vang trong suy ngẫm của người đọc.” — Trạm Văn',
-        '“Chi tiết nhỏ làm nên nhà văn lớn.” — Maxim Gorky',
+        '“Nghệ thuật không cần phải là ánh trăng lừa dối... nghệ thuật có thể chỉ là tiếng đau khổ kia, thoát ra từ những kiếp lầm than.” — Nam Cao',
         '“Bản lĩnh của tuổi trẻ không đo bằng những ngày biển lặng, mà đo bằng cách ta giữ vững tay chèo khi gặp gió ngược.” — Trạm Văn',
         '“Thời gian qua đi có thể xóa nhòa nhiều thứ, nhưng những trang văn thấm đẫm tình người thì ở lại mãi với mai sau.” — Trạm Văn'
       ];
@@ -23191,7 +23331,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               const title = m.question || m.title || m.prompt || ('Lỗi cần lưu ý #' + (idx + 1));
               const fix = m.explain || m.correctText || m.fix || 'Đọc kỹ lại câu hỏi và đối chiếu công thức chuẩn.';
               return (
-                '<div class="p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/25 border border-rose-200/70 space-y-1">' +
+                '<div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200/70 space-y-1">' +
                   '<div class="text-xs font-bold text-ink">' + (idx + 1) + '. ' + escHtml(title) + '</div>' +
                   '<div class="text-xs text-muted leading-relaxed"><strong>Cách né:</strong> ' + escHtml(fix) + '</div>' +
                 '</div>'
@@ -23200,7 +23340,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           } else {
             if (mSrc) mSrc.textContent = '3 lỗi hay mất điểm nhất kỳ thi vào 10';
             mBox.innerHTML = V387_FALLBACK_MISTAKES.map((m, idx) =>
-              '<div class="p-3 rounded-xl bg-amber-50/55 dark:bg-amber-950/20 border border-amber-200/70 space-y-1">' +
+              '<div class="p-3 rounded-xl bg-amber-50/55 border border-amber-200/70 space-y-1">' +
                 '<div class="text-xs font-bold text-ink">' + (idx + 1) + '. ' + m.title + '</div>' +
                 '<div class="text-xs text-muted leading-relaxed"><strong>Cách né:</strong> ' + m.fix + '</div>' +
               '</div>'
@@ -23219,7 +23359,7 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           V387_FALLBACK_QUOTES.forEach((s) => { if (merged.length < 5 && !merged.includes(s)) merged.push(s); });
 
           qBox.innerHTML = merged.map((text, idx) =>
-            '<div class="p-2.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/70 flex items-start justify-between gap-2.5">' +
+            '<div class="v4011-sprint-quote-card p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2.5">' +
               '<div class="font-serif text-xs text-ink leading-relaxed">' + escHtml(text) + '</div>' +
               '<button type="button" data-v387-copy="' + idx + '" class="shrink-0 px-2.5 py-1 rounded-lg border border-slate-300 bg-paper text-xs font-bold text-royal hover:border-royal">Chép</button>' +
             '</div>'
@@ -24509,6 +24649,14 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
               if (typeof refreshSyncUI === 'function') refreshSyncUI();
               if (typeof showToast === 'function') showToast(`Đã tải tiến độ của mã "${code}" từ Firebase! Tiếp tục tạo mã PIN.`);
             } else {
+              const _isWeakNameYear = /^[a-z]+[-_.]?(19|20)\d{2}$/i.test(code);
+              if (code.length < 12 || _isWeakNameYear) {
+                if (typeof appState === 'object' && appState) { appState.syncCode = ''; appState.autoSync = false; }
+                if (syncInputMain) syncInputMain.value = '';
+                updatePinModalView();
+                showPinError('Mã đồng bộ tạo mới cần dài tối thiểu 12 ký tự và không dùng dạng "tên + năm sinh" để bảo vệ dữ liệu của con.');
+                return;
+              }
               if (typeof pushStateToFirebase === 'function') await pushStateToFirebase(true);
               if (typeof saveState === 'function') saveState(true);
               if (typeof refreshSyncUI === 'function') refreshSyncUI();
@@ -25627,6 +25775,72 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
         if (det) {
           det.addEventListener('toggle', () => {
             if (det.open) smoothScrollToEl(det);
+          });
+        }
+      });
+    })();
+  </script>
+
+  <script id="v409-enhancements-script">
+    (function () {
+      // 4.6: Ẩn ảnh lỗi nếu chưa kịp cache khi mất mạng (không hiện khung ảnh vỡ)
+      window.addEventListener('error', function (e) {
+        if (e && e.target && e.target.tagName === 'IMG') {
+          e.target.style.opacity = '0';
+          e.target.setAttribute('data-v409-img-fallback', '1');
+        }
+      }, true);
+
+      // 5.5 (E7/H): Chế độ Ôn thi tập trung (appState.focusMode -> body.tv-focus)
+      function applyV409FocusMode() {
+        const on = !!(typeof appState === 'object' && appState && appState.focusMode);
+        document.body.classList.toggle('tv-focus', on);
+        const btn = document.getElementById('v409-focus-toggle-btn');
+        if (btn) {
+          btn.textContent = on ? 'Đang bật · Tắt' : 'Bật tập trung';
+          btn.className = on
+            ? 'px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-bold hover:opacity-90'
+            : 'px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-ink hover:bg-slate-50';
+        }
+        // Gợi ý bật khi còn dưới 60 ngày đến ngày thi (nếu có đặt ngày thi)
+        const sug = document.getElementById('v409-focus-suggest');
+        if (sug && typeof appState === 'object' && appState && appState.examDate) {
+          const d = Math.ceil((new Date(appState.examDate).getTime() - Date.now()) / 86400000);
+          sug.classList.toggle('hidden', !(d > 0 && d <= 60 && !on));
+        }
+      }
+      window.applyV409FocusMode = applyV409FocusMode;
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (typeof window.migrateV310ContentRev === 'function') {
+          window.migrateV310ContentRev();
+        }
+        applyV409FocusMode();
+
+        const toggleBtn = document.getElementById('v409-focus-toggle-btn');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            if (typeof appState !== 'object' || !appState) return;
+            appState.focusMode = !appState.focusMode;
+            if (typeof saveState === 'function') saveState();
+            applyV409FocusMode();
+            if (typeof showToast === 'function') {
+              showToast(appState.focusMode
+                ? '🎯 Đã bật Chế độ Ôn thi tập trung (tạm ẩn khối giải trí).'
+                : '🦉 Đã tắt Chế độ tập trung — mọi trò chơi & tủ đồ đã hiện lại.');
+            }
+          });
+        }
+
+        const quickExamBtn = document.getElementById('v409-quick-exam-btn');
+        if (quickExamBtn) {
+          quickExamBtn.addEventListener('click', function () {
+            if (typeof switchTab === 'function') switchTab('writing');
+            setTimeout(function () {
+              const examTabBtn = document.getElementById('v390-mode-exam-btn');
+              if (examTabBtn) examTabBtn.click();
+              document.getElementById('v310-mock-banner')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 80);
           });
         }
       });

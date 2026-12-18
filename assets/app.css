@@ -9151,3 +9151,121 @@ body.v341-focus-desk .v407-hdr-shimmer {
 #v282-doctor-panel {
   scroll-margin-top: 84px;
 }
+
+/* ==================== v40.8: TƯƠNG PHẢN DARK MODE & NHÃN CẢNH HEADER ==================== */
+body.theme-night .text-indigo-800,
+body.theme-lofi .text-indigo-800 {
+  color: #c7d2fe !important;
+}
+/* Hiển thị nhãn tên cảnh Header bằng CSS thuần (thay thế lg:inline-flex không có trong bản Tailwind build) */
+.v406-hdr-scene-pill {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .v406-hdr-scene-pill {
+    display: inline-flex;
+  }
+}
+
+
+/* ==================== v40.9 GIAO DIỆN 5.5 (E4, E5, E7/H) ==================== */
+/* E4: Giữ đúng tỷ lệ 16:9 cho khung cảnh Bạn Cú trên màn hình PC để không hở dải đen */
+@media (min-width: 1024px) {
+  .v3924-live-stage {
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+  }
+}
+
+/* E5: Accordion Sổ tay gọn gàng trên điện thoại & thống nhất nút đang chọn */
+details.v409-guide-acc > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+details.v409-guide-acc > summary::-webkit-details-marker {
+  display: none;
+}
+details.v409-guide-acc > summary .v409-acc-chev {
+  transition: transform 0.2s ease;
+}
+details.v409-guide-acc[open] > summary .v409-acc-chev {
+  transform: rotate(180deg);
+}
+.v409-hb-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+/* Thống nhất duy nhất 1 kiểu nút đang chọn cho hàng 6 nút Sổ tay */
+.hb-view-btn.hb-guide-featured:not(.v409-hb-active) {
+  background: transparent !important;
+  color: var(--muted, #475569) !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  font-weight: 500 !important;
+}
+.hb-view-btn.v409-hb-active {
+  background: #ffffff !important;
+  color: #171926 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12) !important;
+  font-weight: 700 !important;
+}
+body.theme-night .hb-view-btn.v409-hb-active,
+body.theme-lofi .hb-view-btn.v409-hb-active {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* E7/H: Chế độ Ôn thi tập trung (tv-focus) — chỉ ẩn khối giải trí/game, không xóa tính năng */
+body.tv-focus #v231-today-owl-strip,
+body.tv-focus #v380-mood-checkin-bar,
+body.tv-focus #v314-order-card,
+body.tv-focus #v22-puzzle-card,
+body.tv-focus #v22-blitz-card,
+body.tv-focus #v225-upgrade-card,
+body.tv-focus #v27-mini-quiz-card,
+body.tv-focus #v388-decor-hub,
+body.tv-focus #v3914-reward-shop-card {
+  display: none !important;
+}
+.v409-focus-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+}
+body.theme-night .v409-focus-bar,
+body.theme-lofi .v409-focus-bar {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+body.tv-focus .v409-focus-bar {
+  border-color: #2563eb;
+  background: rgba(239, 246, 255, 0.92);
+}
+body.theme-night.tv-focus .v409-focus-bar,
+body.theme-lofi.tv-focus .v409-focus-bar {
+  background: rgba(30, 58, 138, 0.45);
+}
+
+/* ==================== v40.11 SỬA LỖI TƯƠNG PHẢN DARK MODE HỆ THỐNG ==================== */
+.v4011-sprint-quote-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+body.theme-night .v4011-sprint-quote-card,
+body.theme-lofi .v4011-sprint-quote-card {
+  background: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+body.theme-night .v4011-sprint-quote-card .text-ink,
+body.theme-lofi .v4011-sprint-quote-card .text-ink {
+  color: #f1f5f9 !important;
+}

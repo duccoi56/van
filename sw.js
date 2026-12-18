@@ -1,9 +1,9 @@
 // =========================================================================
-// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v40.2)
+// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v40.11)
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v40.7'; // v40.2: vá lỗi chặn script chính + các lỗi chức năng
+const CACHE_VERSION = 'v40.11'; // v40.9: Đợt 2A (4.1, 4.2, 4.6, 4.7, 4.8, 5.1d, 5.5)
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
   './index.html',
@@ -30,6 +30,8 @@ const CORE_ASSETS = [
   './images/owl/owl_mood_tired.webp',
   './images/owl/owl_mood_blocked.webp',
   './images/owl/owl_mood_anxious.webp',
+];
+const LAZY_ASSETS = [
   './images/owl/scene_morning.webp',
   './images/owl/scene_sunset.webp',
   './images/owl/scene_rain.webp',
@@ -82,7 +84,6 @@ const CORE_ASSETS = [
   './images/owl/pano_lotus.webp',
   './images/owl/pano_venice.webp',
   './images/owl/pano_cloudsea.webp',
-  // v40.1: bổ sung 21 ảnh màu nước còn thiếu để chạy offline 100%
   './images/owl/diary_ch1.webp',
   './images/owl/diary_ch2.webp',
   './images/owl/diary_ch3.webp',
@@ -105,6 +106,7 @@ const CORE_ASSETS = [
   './images/owl/tree_stage5.webp',
   './images/owl/tree_stage6.webp',
 ];
+
 const EXTERNAL_UI_HOSTS = [
   'fonts.googleapis.com',
   'fonts.gstatic.com'
@@ -140,7 +142,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Kích hoạt: Tự động dọn sạch toàn bộ cache phiên bản cũ
+// Kích hoạt: Dọn cache phiên bản cũ & tải nền LAZY_ASSETS (không chặn cài đặt)
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -150,6 +152,9 @@ self.addEventListener('activate', (event) => {
           .map((oldKey) => caches.delete(oldKey))
       )
     ).then(() => self.clients.claim())
+     .then(() => caches.open(CACHE_NAME).then((cache) =>
+       Promise.allSettled(LAZY_ASSETS.map((u) => cache.add(u)))
+     ).catch(() => {}))
   );
 });
 
@@ -192,10 +197,10 @@ self.addEventListener('fetch', (event) => {
   const isSameOrigin = url.origin === self.location.origin;
   const isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
 
-  // Network-First cho HTML và bộ tệp lõi cùng phiên bản để không bị lệch HTML mới vs CSS/JS cũ
+  // Network-First cho HTML và bộ tệp lõi cùng phiên bản (cache: no-cache chống kẹt cache 10p GitHub Pages)
   if (isHtml || (isSameOrigin && isVersionedAppAsset(url.pathname))) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.status === 200) {
             safeCachePut(event, req, res);

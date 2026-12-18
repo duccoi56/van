@@ -607,16 +607,16 @@ window.EVIDENCE_BANK = [
     "id": "e3",
     "theme": "Tự học & AI",
     "person": "Nhà bác học Marie Curie",
-    "detail": "Tự học trong điều kiện thiếu thốn tại quê nhà Ba Lan rồi sang Pháp miệt mài bốn năm trong phòng thí nghiệm đơn sơ để tìm ra nguyên tố radium, trở thành người đầu tiên giành 2 giải Nobel ở 2 lĩnh vực khoa học khác nhau.",
-    "usage": "Đề: Đọc sâu, đam mê tri thức, vượt định kiến, tự học.",
+    "detail": "Vượt qua định kiến giới và điều kiện phòng thí nghiệm thô sơ tại Pháp, bà kiên trì tự học, nghiên cứu để tìm ra nguyên tố radium và trở thành người đầu tiên trong lịch sử giành 2 giải Nobel ở 2 lĩnh vực khoa học khác nhau (Vật lý và Hóa học).",
+    "usage": "Đề: Đam mê tri thức, tự học, bền bỉ vượt định kiến, phá bỏ giới hạn.",
     "sample": "Cách lồng 1 câu: \"Bốn năm miệt mài nghiên cứu trong căn phòng thí nghiệm chật hẹp của Marie Curie chứng minh mọi thành tựu lớn đều được đúc kết từ tinh thần tự học và nghiền ngẫm bền bỉ.\""
   },
   {
     "id": "e4",
     "theme": "Tự học & AI",
     "person": "Giáo sư Ngô Bảo Châu",
-    "detail": "Rèn thói quen tự đào sâu suy nghĩ từ thời học sinh chuyên Toán, ông kiên trì nhiều năm chứng minh Bổ đề cơ bản và trở thành nhà toán học Việt Nam đầu tiên giành Huy chương Fields (2010).",
-    "usage": "Đề: Tinh thần tự học, tư duy độc lập, giá trị tri thức.",
+    "detail": "Rèn thói quen tự đào sâu suy nghĩ độc lập từ thời học sinh chuyên Toán, ông kiên trì nhiều năm chứng minh Bổ đề cơ bản Langlands và trở thành nhà toán học Việt Nam đầu tiên giành Huy chương Fields (2010).",
+    "usage": "Đề: Tinh thần tự học, tư duy độc lập, chiều sâu học thuật và sự kiên nhẫn.",
     "sample": "Cách lồng 1 câu: \"Thành công của Giáo sư Ngô Bảo Châu với Huy chương Fields bắt nguồn từ thói quen tự đào sâu bản chất vấn đề thay vì học vẹt chạy theo khuôn mẫu.\""
   },
   {
@@ -678,18 +678,10 @@ window.EVIDENCE_BANK = [
   {
     "id": "e12",
     "theme": "Cộng đồng",
-    "person": "Nhóm tình nguyện \"Sài Gòn Xanh\" (TP.HCM)",
-    "detail": "Từ đầu năm 2023 đến nay, nhóm bạn trẻ tự nguyện lội xuống hàng loạt tuyến kênh rạch ô nhiễm tại TP.HCM để vớt hàng chục tấn rác thải, lan tỏa phong trào bảo vệ môi trường tới nhiều tỉnh thành.",
-    "usage": "Đề: Lối sống xanh, bảo vệ môi trường, sức mạnh hành động tuổi trẻ.",
+    "person": "Nhóm tình nguyện \"Sài Gòn Xanh\" và \"Hà Nội Xanh\"",
+    "detail": "Từ năm 2023, nhiều bạn trẻ tự nguyện lội xuống các tuyến kênh rạch ô nhiễm tại TP.HCM và Hà Nội để vớt hàng chục tấn rác thải, trả lại dòng nước sạch và lan tỏa ý thức bảo vệ môi trường tới nhiều địa phương.",
+    "usage": "Đề: Trách nhiệm công dân trẻ, lối sống xanh, bảo vệ môi trường, sức mạnh hành động cộng đồng.",
     "sample": "Cách lồng 1 câu: \"Những buổi cuối tuần lội kênh dọn rác của nhóm bạn trẻ Sài Gòn Xanh đã chứng minh ý thức bảo vệ môi trường chỉ thật sự có sức mạnh khi biến thành hành động cụ thể.\""
-  },
-  {
-    "id": "e13",
-    "theme": "Cộng đồng",
-    "person": "Dự án \"Nuôi Em\" (Hoàng Hoa Trung và cộng đồng tình nguyện)",
-    "detail": "Kết nối hàng chục nghìn nhà hảo tâm chung tay mang bữa cơm trưa có thịt tới trẻ em vùng cao nhiều tỉnh miền núi, giúp giảm rõ rệt tỉ lệ học sinh bỏ học.",
-    "usage": "Đề: Lòng nhân ái, sẻ chia, trách nhiệm với cộng đồng.",
-    "sample": "Cách lồng 1 câu: \"Dự án Nuôi Em mang bữa trưa ấm áp tới học sinh vùng cao cho thấy sự sẻ chia bền bỉ của cộng đồng có thể thắp sáng con đường đến trường cho biết bao em nhỏ.\""
   },
   {
     "id": "e14",
@@ -710,7 +702,7 @@ window.EVIDENCE_BANK = [
   {
     "id": "e16",
     "theme": "Nghị lực",
-    "person": "VĐV bơi khuyết tật Lê Văn Công",
+    "person": "Lực sĩ cử tạ khuyết tật Lê Văn Công",
     "detail": "Vượt qua khiếm khuyết cơ thể và chấn thương vai dai dẳng, anh giành HCV Paralympic Rio 2016, HCB Tokyo 2020 và HCĐ Paris 2024 cho thể thao Việt Nam.",
     "usage": "Đề: Bền bỉ, bản lĩnh, khát vọng cống hiến cho Tổ quốc.",
     "sample": "Cách lồng 1 câu: \"Ba kỳ Paralympic liên tiếp giành huy chương của lực sĩ Lê Văn Công chứng minh giới hạn lớn nhất không nằm ở cơ thể mà nằm ở ý chí con người.\""
@@ -722,14 +714,6 @@ window.EVIDENCE_BANK = [
     "detail": "Từng là bà mẹ đơn thân túng thiếu, bản thảo \"Harry Potter\" bị 12 nhà xuất bản từ chối trước khi trở thành bộ sách bán chạy nhất lịch sử.",
     "usage": "Đề: Đối diện thất bại, kiên trì theo đuổi đam mê.",
     "sample": "Cách lồng 1 câu: \"Nếu J.K. Rowling bỏ cuộc sau 12 lần bị từ chối bản thảo, thế giới đã không bao giờ có bộ truyện Harry Potter truyền cảm hứng cho hàng trăm triệu độc giả.\""
-  },
-  {
-    "id": "e18",
-    "theme": "Nghị lực",
-    "person": "Nhà khoa học Marie Curie",
-    "detail": "Vượt qua định kiến giới và điều kiện phòng thí nghiệm thô sơ, bà là người đầu tiên trong lịch sử giành hai giải Nobel ở hai lĩnh vực khác nhau (Vật lý và Hóa học).",
-    "usage": "Đề: Đam mê khoa học, bền bỉ, phá bỏ giới hạn.",
-    "sample": "Cách lồng 1 câu: \"Cuộc đời miệt mài bên phòng thí nghiệm của Marie Curie cho thấy đam mê chân chính và sự bền bỉ có thể mở ra những chân trời khoa học vĩ đại.\""
   },
   {
     "id": "e19",
@@ -754,14 +738,6 @@ window.EVIDENCE_BANK = [
     "detail": "Giữa công việc phụ bếp vất vả trên tàu biển, Người tranh thủ viết từ mới lên cánh tay, đọc báo mỗi ngày để làm chủ tiếng Pháp, Anh, Hoa, Nga.",
     "usage": "Đề: Tinh thần tự học, kỷ luật thời gian, khát vọng vươn lên.",
     "sample": "Cách lồng 1 câu: \"Tấm gương tự học ngoại ngữ bền bỉ của Chủ tịch Hồ Chí Minh từ những dòng chữ viết trên cánh tay là bài học quý giá về sức mạnh tự học suốt đời.\""
-  },
-  {
-    "id": "e22",
-    "theme": "Tự học & AI",
-    "person": "GS. Ngô Bảo Châu (Huy chương Fields 2010)",
-    "detail": "Dành nhiều năm miệt mài suy ngẫm độc lập để chứng minh Bổ đề cơ bản Langlands, ông từng nhấn mạnh niềm vui lớn nhất của người học là tự mình tìm ra lời giải.",
-    "usage": "Đề: Tư duy độc lập, chiều sâu học thuật, kiên nhẫn.",
-    "sample": "Cách lồng 1 câu: \"Thành tựu Huy chương Fields của GS. Ngô Bảo Châu bắt nguồn từ năng lực suy ngẫm sâu và niềm say mê tự tìm lời giải thay vì học vẹt.\""
   },
   {
     "id": "e23",
@@ -822,9 +798,9 @@ window.EVIDENCE_BANK = [
   {
     "id": "e30",
     "theme": "Cộng đồng",
-    "person": "Chương trình \"Cặp lá yêu thương\" và \"Nuôi em\"",
-    "detail": "Hàng chục nghìn nhà hảo tâm góp những khoản nhỏ hằng tháng giúp học sinh vùng cao có bữa cơm có thịt và tiếp tục đến trường.",
-    "usage": "Đề: Sẻ chia, lòng nhân ái, sức mạnh của việc tốt nhỏ bé.",
+    "person": "Chương trình \"Cặp lá yêu thương\" (VTV & cộng đồng)",
+    "detail": "Kết nối hàng chục nghìn nhà hảo tâm đóng góp đều đặn hằng tháng để hỗ trợ học sinh có hoàn cảnh khó khăn trên cả nước có điều kiện tiếp tục đến trường.",
+    "usage": "Đề: Sẻ chia, lòng nhân ái, trách nhiệm cộng đồng và sức mạnh của việc tốt bền bỉ.",
     "sample": "Cách lồng 1 câu: \"Những bữa cơm ấm nóng từ dự án Nuôi em cho thấy khi hàng vạn tấm lòng cùng góp một phần nhỏ, ta có thể thay đổi tương lai của biết bao trẻ thơ.\""
   },
   {
@@ -834,14 +810,6 @@ window.EVIDENCE_BANK = [
     "detail": "Mỗi mùa thi vào 10 và tốt nghiệp THPT, hàng nghìn sinh viên tình nguyện đứng dưới nắng hè phát nước, che ô, hỗ trợ thí sinh quên giấy tờ hoặc hỏng xe.",
     "usage": "Đề: Tuổi trẻ cống hiến, tinh thần tương trợ, sống đẹp.",
     "sample": "Cách lồng 1 câu: \"Màu áo xanh tình nguyện kiên nhẫn che ô, tiếp nước cho thí sinh giữa trưa hè đã trở thành hình ảnh đẹp đẽ về tinh thần sẻ chia của tuổi trẻ Việt Nam.\""
-  },
-  {
-    "id": "e32",
-    "theme": "Cộng đồng",
-    "person": "Nhóm bạn trẻ \"Sài Gòn Xanh\" và \"Hà Nội Xanh\"",
-    "detail": "Các bạn trẻ tự nguyện lội xuống những con kênh ô nhiễm vớt hàng tấn rác thải để trả lại dòng nước trong sạch và đánh thức ý thức cộng đồng.",
-    "usage": "Đề: Trách nhiệm công dân trẻ, hành động vì cộng đồng, bảo vệ môi trường.",
-    "sample": "Cách lồng 1 câu: \"Hành động dấn thân lội kênh vớt rác của nhóm bạn trẻ Sài Gòn Xanh chứng minh tình yêu quê hương đẹp nhất khi được thể hiện bằng việc làm cụ thể.\""
   },
   {
     "id": "e33",
@@ -990,8 +958,8 @@ window.EVIDENCE_BANK = [
   {
     "id": "e51",
     "theme": "Tự học & AI",
-    "person": "Đội tuyển Việt Nam tại Olympic Trí tuệ nhân tạo quốc tế (IOAI) 2026",
-    "detail": "Ngay lần đầu tiên tham dự kỳ thi Olympic Trí tuệ nhân tạo quốc tế năm 2026, 7/8 học sinh đội tuyển Việt Nam đã xuất sắc đoạt huy chương.",
+    "person": "Đội tuyển học sinh Việt Nam tại Olympic Trí tuệ nhân tạo quốc tế (IOAI)",
+    "detail": "Các học sinh Việt Nam tự tin tranh tài ở đấu trường Trí tuệ nhân tạo quốc tế (IOAI) và giành nhiều huy chương ấn tượng, khẳng định năng lực tự học và làm chủ công nghệ mới của thế hệ trẻ.",
     "usage": "Đề: Làm chủ AI, tự học công nghệ, khát vọng vươn tầm quốc tế của thế hệ trẻ.",
     "sample": "Cách lồng 1 câu: \"Thành tích 7/8 học sinh Việt Nam giành huy chương ngay lần đầu dự Olympic Trí tuệ nhân tạo quốc tế (IOAI) 2026 cho thấy người trẻ hoàn toàn có thể làm chủ công nghệ bằng tư duy sáng tạo.\""
   },
@@ -1028,14 +996,6 @@ window.EVIDENCE_BANK = [
     "sample": "Cách lồng 1 câu: \"Những kỷ vật được giới thiệu dịp kỷ niệm 80 năm Ngày Toàn quốc kháng chiến tại Hà Nội cuối năm 2026 nhắc nhở người trẻ hôm nay trân quý giá trị của hòa bình và độc lập.\""
   },
   {
-    "id": "e56",
-    "theme": "Môi trường & Sống xanh",
-    "person": "Mục tiêu trồng 500.000 cây xanh tại Hà Nội năm 2027 & phong trào Trường học xanh",
-    "detail": "Hà Nội đặt mục tiêu trồng 500.000 cây xanh trong năm 2027 để cải thiện chất lượng không khí đô thị, gắn liền với hoạt động trồng chăm sóc cây xanh và giảm rác thải nhựa tại các trường THCS trên địa bàn.",
-    "usage": "Đề: Bảo vệ môi trường đô thị, lối sống xanh, trách nhiệm công dân trẻ.",
-    "sample": "Cách lồng 1 câu: \"Hưởng ứng mục tiêu trồng 500.000 cây xanh năm 2027 của Thủ đô, mỗi học sinh hoàn toàn có thể bắt đầu bằng việc giữ gìn mảng xanh sân trường và nói không với nhựa dùng một lần.\""
-  },
-  {
     "id": "e57",
     "theme": "Tự học & AI",
     "person": "Nguyễn Hữu Tuấn (THPT Chuyên KHTN, ĐHQG Hà Nội) – HCV Olympic Tin học quốc tế (IOI) 2026",
@@ -1056,7 +1016,7 @@ window.EVIDENCE_BANK = [
 window.GUIDE_DATA = {
   "core": {
     "title": "1. Kiến thức gốc GDPT 2018 (Mất gốc học từ đây)",
-    "subtitle": "Nắm trọn 8 thể loại, 10 biện pháp tu từ, 6 phương thức biểu đạt, 5 cặp dễ nhầm và Tiếng Việt lớp 6–9.",
+    "subtitle": "Nắm trọn 8 thể loại, 10 biện pháp tu từ, kiểu văn bản GDPT 2018, 5 cặp dễ nhầm và Tiếng Việt lớp 6–9.",
     "blocks": [
       {
         "heading": "8 Thể loại văn học trọng tâm (Nhận diện 5 giây)",
@@ -1171,7 +1131,7 @@ window.GUIDE_DATA = {
         ]
       },
       {
-        "heading": "6 Phương thức biểu đạt (Ăn chắc câu 1 · 0.5đ)",
+        "heading": "Thể thơ & Kiểu văn bản GDPT 2018 (Ăn chắc câu 1 · 0,5đ)",
         "type": "table",
         "headers": [
           "Phương thức",
@@ -1262,14 +1222,14 @@ window.GUIDE_DATA = {
         "explain": "Chính xác! \"Áo nâu\" (nông dân) và \"áo xanh\" (công nhân) dựa trên quan hệ gần gũi đi liền giữa trang phục và con người → Hoán dụ."
       },
       {
-        "q": "Một đoạn văn kể lại buổi sáng đầu tiên đi học của nhân vật An, có mở đầu, diễn biến và kết thúc. Phương thức biểu đạt chính là gì?",
+        "q": "Một văn bản cung cấp số liệu khoa học về ô nhiễm nhựa đại dương và hướng dẫn các bước phân loại rác tại nhà thuộc kiểu văn bản nào?",
         "options": [
-          "Biểu cảm",
-          "Nghị luận",
-          "Tự sự"
+          "Văn bản văn học (thơ trữ tình)",
+          "Văn bản nghị luận",
+          "Văn bản thông tin"
         ],
         "answer": 2,
-        "explain": "Đúng rồi! Kể lại chuỗi sự việc có nhân vật và diễn biến là phương thức Tự sự."
+        "explain": "Đúng rồi! Văn bản cung cấp tri thức khách quan, số liệu và hướng dẫn quy trình thuộc kiểu Văn bản thông tin."
       },
       {
         "q": "Trong câu \"Chắc hẳn tối nay trời sẽ mưa to\", cụm từ \"Chắc hẳn\" là thành phần biệt lập nào?",
@@ -1675,52 +1635,12 @@ window.GUIDE_DATA = {
 
 window.V281_EVIDENCE_24 = [
   {
-    "id": "ev01",
-    "cat": "nghiluc",
-    "catLbl": "🔥 Nghị lực",
-    "who": "Đội tuyển Olympic Toán quốc tế (IMO) Việt Nam 2026",
-    "fact": "6/6 học sinh Việt Nam đoạt huy chương tại IMO 2026, đưa đoàn Việt Nam xếp thứ 5/119 quốc gia và vùng lãnh thổ.",
-    "angle": "Khẳng định nghị lực rèn luyện bền bỉ và bản lĩnh học sinh Việt Nam trên đấu trường trí tuệ quốc tế."
-  },
-  {
-    "id": "ev02",
-    "cat": "nghiluc",
-    "catLbl": "🔥 Nghị lực",
-    "who": "Diễn giả Nick Vujicic",
-    "fact": "Sinh ra không có tay chân, từng đối mặt nỗi tuyệt vọng nhưng đã vượt qua mặc cảm để tự lập và trở thành diễn giả truyền động lực khắp thế giới.",
-    "angle": "Khẳng định giá trị con người nằm ở thái độ sống kiên cường trước nghịch cảnh."
-  },
-  {
-    "id": "ev03",
-    "cat": "nghiluc",
-    "catLbl": "🔥 Nghị lực",
-    "who": "Nhà phát minh Thomas Edison",
-    "fact": "Kiên trì trải qua hàng nghìn lần thử nghiệm thất bại để tìm ra vật liệu dây tóc phù hợp, đưa bóng đèn điện vào đời sống nhân loại.",
-    "angle": "Cho thấy thất bại không phải dấu chấm hết mà là những bước đệm cần thiết dẫn tới thành công."
-  },
-  {
-    "id": "ev04",
-    "cat": "nghiluc",
-    "catLbl": "🔥 Nghị lực",
-    "who": "Đội tuyển Olympic Hóa học (IChO) & Vật lý (IPhO) 2026",
-    "fact": "Học sinh Việt Nam giành 4/4 HCV Hóa học và 4 HCV, 1 HCB Vật lý quốc tế trong mùa hè 2026.",
-    "angle": "Minh chứng thuyết phục rằng kỷ luật tự học và đam mê khoa học tạo nên những thành tích bứt phá."
-  },
-  {
     "id": "ev05",
     "cat": "sechia",
     "catLbl": "💛 Sẻ chia",
     "who": "Sáng kiến \"Cây ATM gạo\" (Hoàng Tuấn Anh)",
     "fact": "Thiết kế máy phát gạo tự động miễn phí giúp hàng nghìn người lao động khó khăn có bữa cơm ấm lòng trong thời điểm giãn cách.",
     "angle": "Thể hiện tinh thần tương thân tương ái kết hợp sáng tạo thiết thực vì cộng đồng."
-  },
-  {
-    "id": "ev06",
-    "cat": "sechia",
-    "catLbl": "💛 Sẻ chia",
-    "who": "Đội tuyển Olympic Khoa học trẻ quốc tế (IJSO) 2026",
-    "fact": "Tháng 12/2026, 6/6 học sinh Việt Nam lứa tuổi dưới 16 đều giành huy chương nhờ sự phối hợp ăn ý trong phần thi thực hành nhóm.",
-    "angle": "Cho thấy tinh thần sẻ chia, lắng nghe và hợp tác nhóm giúp tập thể cùng tỏa sáng."
   },
   {
     "id": "ev07",
@@ -1771,22 +1691,6 @@ window.V281_EVIDENCE_24 = [
     "angle": "Cho thấy sức mạnh của sáng tạo cá nhân trong kỷ nguyên số khi dám đi con đường riêng."
   },
   {
-    "id": "ev13",
-    "cat": "bansac",
-    "catLbl": "🏛️ Bản sắc",
-    "who": "Xu hướng đưa chất liệu văn học – dân gian vào âm nhạc trẻ",
-    "fact": "Nhiều nghệ sĩ Việt kết hợp thơ ca, ca dao và nhạc cụ dân tộc với âm nhạc hiện đại, thu hút hàng chục triệu lượt nghe.",
-    "angle": "Chứng minh truyền thống không hề cũ kỹ nếu thế hệ trẻ biết thổi vào đó hơi thở sáng tạo mới."
-  },
-  {
-    "id": "ev14",
-    "cat": "bansac",
-    "catLbl": "🏛️ Bản sắc",
-    "who": "Các nhóm trẻ nghiên cứu & phục dựng Việt Phục",
-    "fact": "Kiên trì tìm hiểu sử liệu để tái hiện trang phục truyền thống của cha ông và đưa vào đời sống văn hóa đương đại.",
-    "angle": "Thể hiện ý thức trân trọng cội nguồn bằng tri thức nghiêm túc chứ không chỉ dừng ở khẩu hiệu."
-  },
-  {
     "id": "ev15",
     "cat": "bansac",
     "catLbl": "🏛️ Bản sắc",
@@ -1801,30 +1705,6 @@ window.V281_EVIDENCE_24 = [
     "who": "Làng gốm Bát Tràng đổi mới gắn với du lịch trải nghiệm",
     "fact": "Giữ gìn kỹ thuật làm gốm cổ truyền đồng thời sáng tạo mẫu mã hiện đại để xuất khẩu và đón khách tham quan.",
     "angle": "Bài học hài hòa giữa bảo tồn bản sắc văn hóa dân tộc và hội nhập phát triển bền vững."
-  },
-  {
-    "id": "ev17",
-    "cat": "tuhoc",
-    "catLbl": "📖 Tự học",
-    "who": "Chủ tịch Hồ Chí Minh tự học ngoại ngữ khi bôn ba",
-    "fact": "Người kiên trì viết từ mới lên cánh tay, tranh thủ mọi thời gian rảnh để tự học và làm chủ nhiều ngôn ngữ quốc tế.",
-    "angle": "Tấm gương mẫu mực về tinh thần tự học suốt đời và ý chí làm chủ tri thức."
-  },
-  {
-    "id": "ev18",
-    "cat": "tuhoc",
-    "catLbl": "📖 Tự học",
-    "who": "Đội tuyển Việt Nam tại Olympic AI quốc tế (IOAI) 2026",
-    "fact": "Ngay lần đầu tiên tham dự kỳ thi Olympic Trí tuệ nhân tạo quốc tế năm 2026, 7/8 học sinh Việt Nam đã xuất sắc đoạt huy chương.",
-    "angle": "Khẳng định năng lực tự học công nghệ mới và làm chủ AI của thế hệ học sinh Việt Nam."
-  },
-  {
-    "id": "ev19",
-    "cat": "tuhoc",
-    "catLbl": "📖 Tự học",
-    "who": "Nguyễn Hữu Tuấn – HCV Olympic Tin học quốc tế (IOI) 2026",
-    "fact": "Học sinh Trường THPT Chuyên KHTN (ĐHQG Hà Nội) xuất sắc giành Huy chương Vàng tại IOI lần thứ 38 năm 2026.",
-    "angle": "Tấm gương gần gũi về tư duy độc lập và tinh thần tự rèn luyện bền bỉ của học sinh Thủ đô."
   },
   {
     "id": "ev20",

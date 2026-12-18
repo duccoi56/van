@@ -726,7 +726,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Từ tình cảm của người con trong khổ thơ cuối, em rút ra bài học gì về cách đền đáp công ơn cha mẹ của học sinh lớp 9 hôm nay? (Trình bày 4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) phân tích hình ảnh người cha tảo tần, giàu đức hi sinh trong hai khổ thơ đầu của bài thơ trên.",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) bàn về cách rèn luyện bản lĩnh cho học sinh lớp 9 trước những lời chê bai, so sánh trên mạng xã hội và trong cuộc sống.",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) bàn về cách rèn luyện bản lĩnh cho học sinh lớp 9 trước những lời chê bai, so sánh trên mạng xã hội và trong cuộc sống.",
     "rubric": [
       {
         "id": "e1r1",
@@ -794,7 +794,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Từ nhận thức của Huy ở cuối truyện, em rút ra thông điệp gì về thái độ làm việc và học tập của người trẻ trong thời đại chuộng tốc độ nhanh? (Trình bày 4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) bàn về giá trị của sự kiên nhẫn và tận tâm trong học tập, công việc.",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) phân tích vẻ đẹp nhân vật ông Hòa và nghệ thuật kể chuyện trong đoạn trích truyện ngắn trên.",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) phân tích vẻ đẹp nhân vật ông Hòa và nghệ thuật kể chuyện trong đoạn trích truyện ngắn trên.",
     "rubric": [
       {
         "id": "e2r1",
@@ -857,7 +857,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Theo em, công cụ tóm tắt bằng trí tuệ nhân tạo (AI) có thể thay thế hoàn toàn việc tự đọc sách không? Lí giải ngắn gọn (4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) phân tích tác hại của thói quen chỉ lướt nội dung ngắn mà ngại đọc sâu đối với học sinh hiện nay.",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) đề xuất giải pháp xây dựng thói quen đọc sách hiệu quả cho học sinh THCS trong thời đại trí tuệ nhân tạo (AI).",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) đề xuất giải pháp xây dựng thói quen đọc sách hiệu quả cho học sinh THCS trong thời đại trí tuệ nhân tạo (AI).",
     "rubric": [
       {
         "id": "e3r1",
@@ -920,7 +920,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Từ lời nhắn nhủ dám bước ra khỏi \"vũng lặng\" của bài thơ, em rút ra bài học gì cho hành trình chuẩn bị kỳ thi vào lớp 10 sắp tới? (Trình bày 4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) phân tích vẻ đẹp của khát vọng dấn thân và bản lĩnh tuổi trẻ được thể hiện qua bài thơ trên.",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) đề xuất giải pháp giúp học sinh lớp 9 vượt qua thói quen trì hoãn và làm chủ cảm xúc căng thẳng trong giai đoạn ôn thi nước rút.",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) đề xuất giải pháp giúp học sinh lớp 9 vượt qua thói quen trì hoãn và làm chủ cảm xúc căng thẳng trong giai đoạn ôn thi nước rút.",
     "rubric": [
       {
         "id": "e4r1",
@@ -982,7 +982,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Từ sự thức tỉnh của nhân vật Minh, em rút ra bài học gì về cách ứng xử với cha mẹ khi bản thân đang chịu nhiều áp lực học tập? (Trình bày 4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) bàn về giá trị của sự thấu hiểu giữa các thành viên trong gia đình.",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) phân tích diễn biến tâm lí nhân vật Minh và những nét đặc sắc về nghệ thuật kể chuyện trong truyện ngắn \"Chiếc đèn bàn góc bếp\".",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) phân tích diễn biến tâm lí nhân vật Minh và những nét đặc sắc về nghệ thuật kể chuyện trong truyện ngắn \"Chiếc đèn bàn góc bếp\".",
     "rubric": [
       {
         "id": "e5r1",
@@ -1045,7 +1045,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Em có đồng tình với quan niệm \"Năm lớp 9 muốn đỗ nguyện vọng 1 thì buộc phải hy sinh giấc ngủ, thức đến 1–2 giờ sáng\" không? Trình bày quan điểm theo hướng phân tích 2 mặt (4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) phân tích tác hại của thói quen thức khuya kéo dài đối với sức khỏe tinh thần và hiệu quả học tập của học sinh.",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) đề xuất giải pháp giúp học sinh lớp 9 xây dựng nhịp sinh học khoa học và chăm sóc sức khỏe tinh thần trong mùa thi chuyển cấp.",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) đề xuất giải pháp giúp học sinh lớp 9 xây dựng nhịp sinh học khoa học và chăm sóc sức khỏe tinh thần trong mùa thi chuyển cấp.",
     "rubric": [
       {
         "id": "e6r1",
@@ -1107,7 +1107,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Từ lời nhắn nhủ \"Năm châu rộng mở bước chân rạng ngời / Xin đừng quên tiếng ru hời\", em hãy nêu 2 việc làm thiết thực để học sinh hôm nay vừa hội nhập vừa giữ gìn bản sắc văn hóa dân tộc (4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) phân tích vẻ đẹp âm điệu và hệ thống hình ảnh giàu sức gợi trong bài thơ lục bát \"Lời ru từ mái đình xưa\".",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) bàn về trách nhiệm của thế hệ trẻ trong việc giữ gìn và phát huy bản sắc văn hóa dân tộc trong kỷ nguyên hội nhập toàn cầu.",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) bàn về trách nhiệm của thế hệ trẻ trong việc giữ gìn và phát huy bản sắc văn hóa dân tộc trong kỷ nguyên hội nhập toàn cầu.",
     "rubric": [
       {
         "id": "e7r1",
@@ -1168,7 +1168,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Từ cách giữ chữ tín của nhân vật thầy thuốc họ Lê, em suy nghĩ như thế nào về giá trị của chữ tín trong đời sống hiện đại? (Trình bày 4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) bàn về giá trị của đạo đức nghề nghiệp và chữ tín trong xã hội ngày nay.",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) phân tích vai trò của các chi tiết kỳ ảo và giá trị nhân đạo sâu sắc trong truyện truyền kỳ \"Ngọn đèn đá bến Tràng An\".",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) phân tích vai trò của các chi tiết kỳ ảo và giá trị nhân đạo sâu sắc trong truyện truyền kỳ \"Ngọn đèn đá bến Tràng An\".",
     "rubric": [
       {
         "id": "e8r1",
@@ -1230,7 +1230,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Từ câu chuyện trong trích đoạn kịch, em suy nghĩ như thế nào về cách dung hòa giữa phát triển kinh tế – hạ tầng với bảo vệ thiên nhiên và ký ức văn hóa? (Trình bày 4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) trình bày quan điểm phản biện đa chiều trước ý kiến: \"Để phát triển nhanh, đôi khi con người buộc phải đánh đổi những giá trị truyền thống và cảnh quan cũ.\"",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) phân tích xung đột kịch, nghệ thuật xây dựng lời thoại – chỉ dẫn sân khấu và vẻ đẹp nhân vật Ông Ba trong trích đoạn kịch \"Bản vẽ cây cầu mới\".",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) phân tích xung đột kịch, nghệ thuật xây dựng lời thoại – chỉ dẫn sân khấu và vẻ đẹp nhân vật Ông Ba trong trích đoạn kịch \"Bản vẽ cây cầu mới\".",
     "rubric": [
       {
         "id": "e9r1",
@@ -1292,7 +1292,7 @@ window.MOCK_EXAMS = {
       "Câu 4 (1.5đ): Là một học sinh lớp 9 đang bước vào thế giới số, em hãy đề xuất 3 nguyên tắc \"vàng\" để tự bảo vệ tư duy độc lập trước tin giả và hiệu ứng đám đông trên mạng (Trình bày 4–5 dòng)."
     ],
     "paraPrompt": "Phần II — Câu 1 (2.0đ): Viết đoạn văn (~200 chữ) so sánh ý nghĩa biểu tượng của hai hình ảnh \"chiếc đèn pin rọi đường\" và \"ngọn đèn tự thắp trong tâm trí\" trong văn bản nghị luận trên.",
-    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (400–600 chữ) bàn về bản lĩnh và trách nhiệm của một \"công dân số\" trẻ tuổi trong kỷ nguyên mạng xã hội và trí tuệ nhân tạo (AI).",
+    "essayPrompt": "Phần II — Câu 2 (4.0đ): Viết bài văn nghị luận (khoảng 400 chữ) bàn về bản lĩnh và trách nhiệm của một \"công dân số\" trẻ tuổi trong kỷ nguyên mạng xã hội và trí tuệ nhân tạo (AI).",
     "rubric": [
       {
         "id": "e10r1",
@@ -2467,7 +2467,7 @@ window.V310_MOCK_EXAMS = [
       },
       {
         "q": "Câu 2 (0,5 điểm): Tìm những từ ngữ, hình ảnh miêu tả trang phục và sự vất vả của người mẹ trong khổ thơ thứ hai.",
-        "rubric": "0,5đ: Nêu được ít nhất 3 chi tiết: không có yếm đào, nón mê, rối ren tay bí tay bầu, váy nhuộm bùn, áo nhuộm nâu bốn mùa (mỗi ý 0,15–0,2đ)."
+        "rubric": "0,5đ: Nêu được ít nhất 3 chi tiết: không có yếm đào, nón mê, rối ren tay bí tay bầu, váy nhuộm bùn, áo nhuộm nâu bốn mùa (đủ 3 ý đạt 0,5đ; nêu được 1–2 ý đạt 0,25đ)."
       },
       {
         "q": "Câu 3 (1,0 điểm): Phân tích tác dụng của biện pháp tu từ tương phản (đối lập) trong hai câu thơ: \"Mẹ ta không có yếm đào / Nón mê thay nón quai thao đội đầu\".",
@@ -2532,7 +2532,7 @@ window.V310_MOCK_EXAMS = [
     "genre": "nghiluan",
     "shortLabel": "Đề 3 · Nghị luận số",
     "title": "Đề 3: Tập trung thời đại số & Cảm nhận \"Nói với em\" (Vũ Quần Phương)",
-    "tag": "Chuẩn HN 2027 · Ngoài SGK · Nghị luận + NLVH Thơ",
+    "tag": "Luyện mở rộng (khác cấu trúc HN) · Ngoài SGK · Nghị luận + NLVH Thơ",
     "passageTitle": "Đọc đoạn trích văn bản nghị luận sau và thực hiện các yêu cầu:",
     "passageSource": "(Tổng hợp từ chuyên đề \"Kỹ năng tự học thời đại số\" – Tạp chí Giáo dục)",
     "passageText": "Chúng ta đang sống trong kỷ nguyên mà thông tin chưa bao giờ dồi dào đến thế, nhưng sự tập trung lại trở thành tài nguyên khan hiếm nhất. Chỉ một tiếng chuông thông báo, một đoạn video ngắn dài ba mươi giây cũng đủ cắt đứt mạch suy nghĩ sâu kéo dài hàng chục phút của người học. Nhiều bạn trẻ lầm tưởng rằng \"lướt nhanh\" là cách tiếp nhận tri thức hiện đại, nhưng thực chất đó chỉ là sự tích lũy những mảnh vụn rời rạc. Muốn biến thông tin thành trí tuệ, người học buộc phải rèn luyện kỷ luật tắt bớt tiếng ồn bên ngoài để lắng nghe chiều sâu tư duy của chính mình.",
@@ -2605,17 +2605,18 @@ window.V310_MOCK_EXAMS = [
   },
   {
     "id": "mock5",
+    "rev": 2,
     "genre": "thongtin",
     "shortLabel": "Đề 5 · VB Thông tin",
     "title": "Đề 5: Rác thải nhựa & Khát vọng dựng xây trong \"Mùa thu mới\" (Tố Hữu)",
-    "tag": "Chuẩn HN 2027 · Ngoài SGK · Thông tin + NLVH Thơ",
+    "tag": "Luyện mở rộng (khác cấu trúc HN) · Ngoài SGK · Thông tin + NLVH Thơ",
     "passageTitle": "Đọc đoạn trích văn bản thông tin sau và thực hiện các yêu cầu:",
     "passageSource": "(Tổng hợp từ Báo cáo Môi trường Liên Hợp Quốc – UNEP)",
     "passageText": "Mỗi năm, thế giới thải ra khoảng 400 triệu tấn rác thải nhựa, trong đó gần một nửa là đồ nhựa dùng một lần chỉ phục vụ con người trong vài phút nhưng cần từ 200 đến 500 năm để phân hủy ngoài tự nhiên. Khi trôi ra đại dương, nhựa không biến mất mà vỡ thành hàng tỉ hạt vi nhựa xâm nhập vào sinh vật biển và quay trở lại chính chuỗi thức ăn của con người. Bảo vệ đại dương vì thế không chỉ là câu chuyện của các nhà khoa học mà bắt đầu từ quyết định từ chối một chiếc túi nilon hay một ống hút nhựa trong sinh hoạt hằng ngày.",
     "readingQuestions": [
       {
-        "q": "Câu 1 (0,5 điểm): Xác định phương thức biểu đạt chính của đoạn trích trên.",
-        "rubric": "0,5đ: Thuyết minh (văn bản thông tin cung cấp số liệu và kiến thức khách quan về rác thải nhựa)."
+        "q": "Câu 1 (0,5 điểm): Đoạn trích trên thuộc kiểu văn bản nào? Nêu một dấu hiệu nhận biết tiêu biểu.",
+        "rubric": "0,5đ: Văn bản thông tin; dấu hiệu: cung cấp số liệu khách quan (400 triệu tấn, 200–500 năm) và tri thức khoa học về rác thải nhựa."
       },
       {
         "q": "Câu 2 (0,5 điểm): Theo đoạn trích, đồ nhựa dùng một lần cần bao lâu để phân hủy ngoài tự nhiên?",
@@ -2719,6 +2720,7 @@ window.V310_MOCK_EXAMS = [
   },
   {
     "id": "mock8",
+    "rev": 2,
     "genre": "tuybut",
     "shortLabel": "Đề 8 · Tùy bút",
     "title": "Đề 8: Hương cốm mùa thu & Trân trọng điều bình dị",
@@ -2728,8 +2730,8 @@ window.V310_MOCK_EXAMS = [
     "passageText": "Cốm không phải là thức quà của người vội; ăn cốm phải ăn từng chút ít, thong thả và ngẫm nghĩ. Lúc bấy giờ ta mới thấy thu lại cả trong hương vị ấy, cái mùi thơm phức của lúa mới, của hoa cỏ dại ven bờ: trong màu xanh của cốm, cái tươi mát của lá non, và trong chất ngọt của cốm, cái dịu dàng thanh đạm của loài thảo mộc. Thêm vào cái mùi hơi ngát của lá sen già, ướp lấy từng hạt cốm một, còn giữ lại cái ấm áp của những ngày mùa hạ trên hồ.",
     "readingQuestions": [
       {
-        "q": "Câu 1 (0,5 điểm): Xác định phương thức biểu đạt chính của đoạn trích trên.",
-        "rubric": "0,5đ: Biểu cảm (kết hợp miêu tả tinh tế đặc trưng của thể loại tùy bút)."
+        "q": "Câu 1 (0,5 điểm): Xác định thể loại của đoạn trích trên và nêu một dấu hiệu nhận biết tiêu biểu.",
+        "rubric": "0,5đ: Thể loại tùy bút (văn xuôi trữ tình); dấu hiệu: ghi chép tự do, giàu cảm xúc, miêu tả tinh tế hương vị cốm qua nhiều giác quan."
       },
       {
         "q": "Câu 2 (0,5 điểm): Theo tác giả, cách thưởng thức cốm đúng điệu phải như thế nào?",
@@ -2798,7 +2800,7 @@ window.V310_MOCK_EXAMS = [
     "genre": "nghiluan",
     "shortLabel": "Đề 10 · NL Vấp ngã",
     "title": "Đề 10: Vượt qua thất bại & Giá trị lao động trong \"Hạt gạo làng ta\" (Trần Đăng Khoa)",
-    "tag": "Chuẩn HN 2027 · Ngoài SGK · Nghị luận + NLVH Thơ",
+    "tag": "Luyện mở rộng (khác cấu trúc HN) · Ngoài SGK · Nghị luận + NLVH Thơ",
     "passageTitle": "Đọc đoạn trích văn bản nghị luận sau và thực hiện các yêu cầu:",
     "passageSource": "(Tổng hợp từ chuyên đề kỹ năng sống \"Nghệ thuật đứng dậy sau vấp ngã\")",
     "passageText": "Không ai trưởng thành mà chưa từng nếm trải cảm giác thất bại. Một bài kiểm tra điểm thấp, một cuộc thi dừng chân sớm hay một kế hoạch đổ vỡ đều dễ khiến người trẻ hoài nghi chính mình. Thế nhưng, thất bại chỉ thực sự là dấu chấm hết khi ta chọn cách bỏ cuộc. Nếu biết bình tĩnh nhìn thẳng vào nguyên nhân, mỗi vết nứt của thất bại lại chính là khe hở để ánh sáng kinh nghiệm lọt vào, giúp ta sửa sai và vững vàng hơn ở lần bước tiếp.",
@@ -2874,7 +2876,7 @@ window.V310_MOCK_EXAMS = [
     "genre": "thongtin",
     "shortLabel": "Đề 12 · Văn hóa đọc",
     "title": "Đề 12: Văn hóa đọc Gen Z & Tình mẫu tử trong \"Đợi mẹ\" (Vũ Quần Phương)",
-    "tag": "Chuẩn HN 2027 · Ngoài SGK · Thông tin + NLVH Thơ",
+    "tag": "Luyện mở rộng (khác cấu trúc HN) · Ngoài SGK · Thông tin + NLVH Thơ",
     "passageTitle": "Đọc đoạn trích văn bản thông tin sau và thực hiện các yêu cầu:",
     "passageSource": "(Tổng hợp từ Báo cáo Ngày Sách và Văn hóa đọc Việt Nam)",
     "passageText": "Theo thống kê của Bộ Văn hóa, Thể thao và Du lịch, trung bình mỗi người Việt Nam đọc khoảng 4 cuốn sách mỗi năm, nhưng phần lớn trong số đó là sách giáo khoa và sách tham khảo phục vụ thi cử; số sách đọc tự chọn để mở rộng tri thức và nuôi dưỡng tâm hồn vẫn còn rất khiêm tốn. Nhiều nghiên cứu thần kinh học chỉ ra rằng việc đọc sâu từ 15 đến 20 phút mỗi ngày giúp cải thiện vốn từ vựng, tăng khả năng thấu cảm và giảm căng thẳng tới 68%. Xây dựng văn hóa đọc vì thế không phải phong trào nhất thời mà là nền móng cho năng lực tự học suốt đời.",
@@ -2995,7 +2997,7 @@ window.V310_MOCK_EXAMS = [
     "readingQuestions": [
       {
         "q": "Câu 1 (0,5 điểm): Xác định thể thơ và cách gieo vần trong hai dòng thơ đầu.",
-        "rubric": "0,25đ: Thể thơ lục bát.\n0,25đ: Gieo vần chân ở tiếng thứ 6 câu lục (\"sông\") vần với tiếng thứ 6 câu bát (\"dòng\")."
+        "rubric": "0,25đ: Thể thơ lục bát.\n0,25đ: Gieo vần lưng ở tiếng thứ 6 câu lục (\"sông\") vần với tiếng thứ 6 câu bát (\"dòng\")."
       },
       {
         "q": "Câu 2 (0,5 điểm): Những kỷ niệm đẹp nào của tình bạn được gợi nhắc trong hai câu thơ \"Nhớ ngày chung một mái nhà / Chia nhau trang vở, chia ba nụ cười\"?",

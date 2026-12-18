@@ -8,12 +8,12 @@ window.BASICS_QUIZ = [
       {
         "text": "Thơ lục bát biến thể (kết hợp dòng 6–8 chữ xen kẽ một số câu ngắt nhịp tự do để tạo nhạc điệu)",
         "correct": false,
-        "note": "Chưa đúng! Số chữ các dòng lần lượt là 4 – 9 – 5 – 9, không theo cặp 6–8 và không gieo vần lục bát."
+        "note": "Chưa đúng! Số chữ các dòng lần lượt là 4 – 8 – 5 – 9, không theo cặp 6–8 và không gieo vần lục bát."
       },
       {
         "text": "Thơ tự do (số chữ các dòng dài ngắn linh hoạt, không gò bó niêm luật)",
         "correct": true,
-        "note": "Chuẩn xác! Số chữ biến đổi tự do 4 – 9 – 5 – 9 nên chắc chắn là Thơ tự do."
+        "note": "Chuẩn xác! Số chữ biến đổi tự do 4 – 8 – 5 – 9 nên chắc chắn là Thơ tự do."
       }
     ]
   },
@@ -2545,7 +2545,7 @@ window.FULL_READING_PASSAGES = [
       {
         "id": "r1",
         "pts": 0.5,
-        "label": "Câu 1: Xác định đúng thể thơ lục bát và chỉ đúng 1 cặp vần lưng ở khổ 1 (\"ngang\" – \"vàng\" hoặc \"tan\" – \"sàn\").",
+        "label": "Câu 1: Xác định đúng thể thơ lục bát và chỉ đúng 1 cặp vần lưng ở khổ 1 (\"ngang\" – \"vàng\" hoặc \"sàn\" – \"đàn\").",
         "strict": "Thiếu trích cặp tiếng bắt vần chỉ đạt 0.25đ."
       },
       {
@@ -2572,7 +2572,7 @@ window.FULL_READING_PASSAGES = [
         "strict": "Tránh viết khẩu hiệu chung chung."
       }
     ],
-    "sample": "Câu 1: Bài thơ viết theo thể thơ lục bát. Một cặp vần lưng tiêu biểu ở khổ thơ thứ nhất là \"ngang\" (tiếng thứ 6 dòng lục) hiệp vần với \"vàng\" (tiếng thứ 6 dòng bát) — hoặc \"tan\" – \"sàn\".\nCâu 2: Hai dòng thơ sử dụng biện pháp nhân hóa qua các hình ảnh \"Nồi bánh chưng thức\" và \"Lửa hồng sưởi ấm bộn bề lo toan\". Về nghệ thuật, giúp sự vật vô tri trở nên gần gũi, giàu sức sống và ấm áp như có tâm hồn. Về nội dung, khắc họa khung cảnh đêm giao thừa sum vầy, nơi hơi ấm gia đình xua tan bao nhọc nhằn mưu sinh, đồng thời bộc lộ tình yêu thương, nâng niu nếp nhà của tác giả.\nCâu 3: Cách ngắt nhịp 3/3 ở dòng lục (\"Tóc mẹ bạc / dáng mẹ gầy\") tạo âm điệu lắng lại, nhấn mạnh dấu vết thời gian và nỗi vất vả in hằn lên mẹ. Kết hợp với phép tương phản giữa ngoại hình \"bạc, gầy\" và thành quả \"giữ đủ đầy mùa xuân\", tác giả ca ngợi đức hi sinh thầm lặng, lớn lao của người mẹ: mẹ sẵn sàng chịu phần nhọc nhằn để giữ vẹn nguyên niềm vui cho cả gia đình.\nCâu 4: Giữa nhịp sống hiện đại bận rộn và sự cuốn hút của thiết bị số, những khoảnh khắc sum họp gia đình mang giá trị không gì thay thế được. Trước hết, bữa cơm chung hay đêm thức canh bánh chưng là sợi dây gắn kết thế hệ, giúp con cái thấu hiểu sự vất vả của cha mẹ. Thứ hai, ký ức ấm áp ấy trở thành điểm tựa tinh thần vững vàng giúp mỗi người đi qua gian truân mà không lạc lối. Vì vậy, em luôn chủ động gác điện thoại sang một bên khi ở cạnh gia đình và phụ giúp mẹ những việc nhỏ mỗi ngày."
+    "sample": "Câu 1: Bài thơ viết theo thể thơ lục bát. Một cặp vần lưng tiêu biểu ở khổ thơ thứ nhất là \"ngang\" (tiếng thứ 6 dòng lục) hiệp vần với \"vàng\" (tiếng thứ 6 dòng bát) — hoặc \"sàn\" – \"đàn\".\nCâu 2: Hai dòng thơ sử dụng biện pháp nhân hóa qua các hình ảnh \"Nồi bánh chưng thức\" và \"Lửa hồng sưởi ấm bộn bề lo toan\". Về nghệ thuật, giúp sự vật vô tri trở nên gần gũi, giàu sức sống và ấm áp như có tâm hồn. Về nội dung, khắc họa khung cảnh đêm giao thừa sum vầy, nơi hơi ấm gia đình xua tan bao nhọc nhằn mưu sinh, đồng thời bộc lộ tình yêu thương, nâng niu nếp nhà của tác giả.\nCâu 3: Cách ngắt nhịp 3/3 ở dòng lục (\"Tóc mẹ bạc / dáng mẹ gầy\") tạo âm điệu lắng lại, nhấn mạnh dấu vết thời gian và nỗi vất vả in hằn lên mẹ. Kết hợp với phép tương phản giữa ngoại hình \"bạc, gầy\" và thành quả \"giữ đủ đầy mùa xuân\", tác giả ca ngợi đức hi sinh thầm lặng, lớn lao của người mẹ: mẹ sẵn sàng chịu phần nhọc nhằn để giữ vẹn nguyên niềm vui cho cả gia đình.\nCâu 4: Giữa nhịp sống hiện đại bận rộn và sự cuốn hút của thiết bị số, những khoảnh khắc sum họp gia đình mang giá trị không gì thay thế được. Trước hết, bữa cơm chung hay đêm thức canh bánh chưng là sợi dây gắn kết thế hệ, giúp con cái thấu hiểu sự vất vả của cha mẹ. Thứ hai, ký ức ấm áp ấy trở thành điểm tựa tinh thần vững vàng giúp mỗi người đi qua gian truân mà không lạc lối. Vì vậy, em luôn chủ động gác điện thoại sang một bên khi ở cạnh gia đình và phụ giúp mẹ những việc nhỏ mỗi ngày."
   },
   {
     "id": "fp18",
@@ -2873,21 +2873,21 @@ window.READING_DRILLS = [
     ]
   },
   {
-    "id": "d3",
+    "id": "d3b",
     "excerpt": "Ngữ liệu: \"Mạng xã hội không xấu, điều khiến chúng ta mệt mỏi là thói quen so sánh cuộc sống bình thường của mình với những khoảnh khắc lộng lẫy nhất của người khác.\"",
-    "question": "Xác định phương thức biểu đạt chính của đoạn văn trên (0.5đ).",
+    "question": "Xác định kiểu văn bản và mục đích chính của đoạn văn trên (0.5đ).",
     "options": [
       {
         "label": "A",
-        "text": "Biểu cảm kết hợp nghị luận, vì đoạn văn vừa bộc lộ nỗi mệt mỏi của người viết vừa nêu suy nghĩ về mạng xã hội hiện nay.",
+        "text": "Văn bản thông tin, vì đoạn văn cung cấp dữ liệu khách quan về tác hại của mạng xã hội hiện nay.",
         "correct": false,
-        "feedback": "Mất điểm vì đề hỏi 1 phương thức biểu đạt CHÍNH! Cảm giác \"mệt mỏi\" chỉ là đối tượng được bàn luận, không biến cả đoạn thành văn bản biểu cảm."
+        "feedback": "Chưa chính xác! Đoạn văn không đưa số liệu hay quy trình khách quan mà nêu quan điểm, bàn luận về thói quen so sánh trên mạng xã hội."
       },
       {
         "label": "B",
-        "text": "Nghị luận (trình bày quan điểm và lí giải nguyên nhân một vấn đề xã hội).",
+        "text": "Văn bản nghị luận (trình bày quan điểm và lí giải nguyên nhân một vấn đề xã hội).",
         "correct": true,
-        "feedback": "Chính xác 0.5/0.5 điểm! Đoạn văn trình bày quan điểm, lí giải nguyên nhân một vấn đề xã hội → Nghị luận."
+        "feedback": "Chính xác 0.5/0.5 điểm! Đoạn văn nêu rõ quan điểm và lí giải nguyên nhân một vấn đề đời sống → Văn bản nghị luận."
       },
       {
         "label": "C",
@@ -4556,7 +4556,7 @@ window.READING_MODULES = [
     "summary": "Phân biệt chính xác kiểu Văn bản Nghị luận & Văn bản Thông tin theo GDPT 2018, sơ đồ 4 tầng lập luận (Luận đề – Luận điểm – Lí lẽ – Bằng chứng) và vai trò yếu tố tự sự, miêu tả, biểu cảm, phi ngôn ngữ.",
     "sections": [
       {
-        "heading": "Phần A — 5 Phương thức biểu đạt hay hỏi nhất (Quy tắc chọn 1 PT CHÍNH)",
+        "heading": "Phần A — Phân biệt kiểu văn bản & mục đích viết (GDPT 2018)",
         "table": {
           "headers": [
             "Phương thức",
@@ -4642,16 +4642,16 @@ window.READING_MODULES = [
     "trap": "Rất hay nhầm Luận đề (vấn đề lớn của cả bài) với Luận điểm (1 ý nhỏ trong 1 đoạn), hoặc quên chỉ rõ yếu tố phi ngôn ngữ cụ thể (biểu đồ/số liệu nào) khi nêu tác dụng.",
     "quiz": [
       {
-        "id": "m3q1",
-        "q": "Một văn bản giải thích cấu tạo của rác thải nhựa đại dương, thời gian phân hủy (450 năm) và các bước phân loại rác tại nhà sử dụng phương thức biểu đạt chính nào?",
+        "id": "m3q1b",
+        "q": "Một văn bản giải thích cấu tạo của rác thải nhựa đại dương, thời gian phân hủy (450 năm) và các bước phân loại rác tại nhà thuộc kiểu văn bản nào?",
         "options": [
-          "Biểu cảm",
-          "Tự sự",
-          "Thuyết minh",
-          "Miêu tả"
+          "Văn bản văn học (thơ trữ tình)",
+          "Văn bản nghị luận xã hội",
+          "Văn bản thông tin",
+          "Văn bản kịch"
         ],
         "answer": 2,
-        "explain": "Văn bản cung cấp tri thức khoa học, số liệu khách quan và hướng dẫn quy trình → phương thức biểu đạt chính là Thuyết minh."
+        "explain": "Văn bản cung cấp tri thức khoa học, số liệu khách quan và hướng dẫn quy trình → thuộc kiểu Văn bản thông tin."
       },
       {
         "id": "m3q2",
