@@ -1977,11 +1977,11 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="font-serif text-2xl font-bold text-ink">Sổ tay bứt phá 8+ → 9+</h2>
-          <p class="text-sm text-muted mt-0.5">Phòng khám 20 ca cứu điểm thực chiến, kho 67 dẫn chứng xác thực và nhánh phân hóa 9+.</p>
+          <p class="text-sm text-muted mt-0.5">Phòng khám 32 ca cứu điểm thực chiến, kho 67 dẫn chứng xác thực và nhánh phân hóa 9+.</p>
         </div>
         <div class="v409-hb-sticky sticky top-0 grid grid-cols-3 sm:grid-cols-6 gap-1 bg-notebook p-1.5 rounded-xl w-full">
           <button type="button" data-hb-view="guide" class="hb-view-btn hb-guide-featured px-2 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Cẩm nang</button>
-          <button type="button" data-hb-view="clinic" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">Khám (20)</button>
+          <button type="button" data-hb-view="clinic" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-sm">Khám (32)</button>
           <button type="button" data-hb-view="fixquiz" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Cứu câu</button>
           <button type="button" data-hb-view="mistakes" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Sổ lỗi (<span id="mistake-count-badge">0</span>)</button>
           <button type="button" data-hb-view="evidence" class="hb-view-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink">Dẫn chứng</button>
@@ -5948,77 +5948,244 @@ Trình bày ngắn gọn, rõ ràng:
       saveState();
     }
 
+    let _v4012ClinicFilter = 'all';
+    let _v4012ClinicQuery = '';
+    const _v4012ClinicOpenSet = new Set();
+    const _v4012ClinicRevealedSet = new Set();
+
     function renderClinicCases() {
       const wrap = document.getElementById('hb-clinic-view');
       if (!wrap) return;
-      const doneMap = appState.readingFixDone || {};
-      const rfDoneCount = READING_FIX_CASES.filter(c => doneMap[c.id]).length;
+      if (!appState.readingFixDone || typeof appState.readingFixDone !== 'object') appState.readingFixDone = {};
+      if (!appState.clinicWriteDone || typeof appState.clinicWriteDone !== 'object') appState.clinicWriteDone = {};
 
-      const writeHtml = CLINIC_CASES.map(c => `
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-serif text-lg font-bold text-ink">${c.title}</h3>
-            <span class="text-xs font-semibold text-crimson bg-rose-50 px-2.5 py-0.5 rounded-full">${c.tag}</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm leading-relaxed">
-            <div class="rounded-xl bg-rose-50/50 border border-rose-200/70 p-4 space-y-1.5">
-              <div class="text-xs font-semibold text-crimson">Bài mức 5 điểm</div>
-              <p class="font-serif text-ink">${c.weakHtml}</p>
-              <p class="text-xs text-muted">${c.why}</p>
-            </div>
-            <div class="rounded-xl bg-teal-50/50 border border-teal-200/70 p-4 space-y-1.5">
-              <div class="text-xs font-semibold text-chalk">Cách nâng lên 8+</div>
-              <p class="font-serif text-ink">${c.strongHtml}</p>
-            </div>
-          </div>
-        </div>
-      `).join('');
+      const writeItems = (typeof CLINIC_CASES !== 'undefined' ? CLINIC_CASES : []).map((c, idx) => {
+        const id = c.id || ('cw_' + (idx + 1));
+        return {
+          kind: 'write',
+          id,
+          num: idx + 1,
+          title: c.title,
+          tag: c.tag || 'Viết văn',
+          question: '',
+          badHtml: c.weakHtml,
+          whyText: c.why,
+          goodHtml: c.strongHtml,
+          badLabel: 'Bài mức 5 điểm (đang bị trừ điểm)',
+          goodLabel: 'Toa nâng lên 8+ (đủ ý, sắc nét)',
+          revealLabel: '🩺 Xem toa nâng lên 8+',
+          isDone: Boolean(appState.clinicWriteDone[id])
+        };
+      });
 
-      const readHtml = READING_FIX_CASES.map(c => {
-        const isDone = Boolean(doneMap[c.id]);
-        return `
-          <div class="bg-white border border-amber-200/90 rounded-2xl p-5 sm:p-6 space-y-3">
+      const readItems = (typeof READING_FIX_CASES !== 'undefined' ? READING_FIX_CASES : []).map((c, idx) => ({
+        kind: 'read',
+        id: c.id || ('rf_' + (idx + 1)),
+        num: writeItems.length + idx + 1,
+        title: c.title,
+        tag: 'Đọc hiểu · 0.5đ → 1.0đ',
+        question: c.question || '',
+        badHtml: c.badAnswer,
+        whyText: c.whyLost,
+        goodHtml: c.goodAnswer,
+        badLabel: 'Câu trả lời bị trừ điểm (0.25–0.5đ)',
+        goodLabel: 'Toa sửa ăn trọn 1.0đ',
+        revealLabel: '🩺 Xem cách sửa ăn trọn 1.0đ',
+        isDone: Boolean(appState.readingFixDone[c.id])
+      }));
+
+      const allItems = writeItems.concat(readItems);
+      const totalCount = allItems.length;
+      const doneCount = allItems.filter(it => it.isDone).length;
+      const undoneCount = totalCount - doneCount;
+      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      // Sync tab badge text dynamically
+      const tabBtn = document.querySelector('[data-hb-view="clinic"]');
+      if (tabBtn) tabBtn.textContent = 'Khám (' + totalCount + ')';
+
+      // Build static shell once so search input never loses focus while typing
+      let listBox = document.getElementById('v4012-clinic-list');
+      if (!listBox) {
+        wrap.innerHTML = `
+          <div class="v4012-clinic-toolbar space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="font-serif text-base sm:text-lg font-bold text-ink">${c.title}</h4>
-              <button type="button" data-rfid="${c.id}" class="rf-done-btn px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${isDone ? 'bg-teal-50 text-chalk border border-teal-200' : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'}">
-                ${isDone ? '✓ Đã nhớ cách tránh' : 'Đánh dấu đã nhớ'}
-              </button>
+              <div>
+                <div class="font-serif text-base sm:text-lg font-bold text-ink">🩺 Phòng khám Bắt bệnh Chủ động</div>
+                <p class="text-xs text-muted mt-0.5">Mở từng ca → tự soi lỗi trong 5 giây → chạm xem toa nâng lên 8+ để nhớ sâu.</p>
+              </div>
+              <span id="v4012-clinic-progress-pill" class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-xs font-bold text-chalk shrink-0"></span>
             </div>
-            <p class="text-xs sm:text-sm font-medium text-royal">${c.question}</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm leading-relaxed">
-              <div class="rounded-xl bg-rose-50/50 border border-rose-200/70 p-4 space-y-1.5">
-                <div class="text-xs font-semibold text-crimson">Câu trả lời bị trừ điểm (0.25–0.5đ)</div>
-                <p class="font-serif text-ink">${c.badAnswer}</p>
-                <p class="text-xs text-muted">${c.whyLost}</p>
-              </div>
-              <div class="rounded-xl bg-teal-50/50 border border-teal-200/70 p-4 space-y-1.5">
-                <div class="text-xs font-semibold text-chalk">Cách sửa ăn trọn 1.0đ</div>
-                <p class="font-serif text-ink">${c.goodAnswer}</p>
-              </div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="v4012-clinic-progress-bar" class="h-full bg-chalk transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div id="v4012-clinic-filters" class="flex flex-wrap gap-1.5"></div>
+              <input id="v4012-clinic-search" type="text" placeholder="Tìm nhanh: mở bài, biện pháp, diễn đạt..." class="sm:w-64 rounded-xl border border-slate-200 bg-paper px-3 py-1.5 text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
             </div>
           </div>
+          <div id="v4012-clinic-list" class="space-y-2.5"></div>
+        `;
+        const searchEl = document.getElementById('v4012-clinic-search');
+        if (searchEl) {
+          searchEl.value = _v4012ClinicQuery;
+          searchEl.addEventListener('input', (e) => {
+            _v4012ClinicQuery = e.target.value || '';
+            renderClinicCases();
+          });
+        }
+        listBox = document.getElementById('v4012-clinic-list');
+      }
+
+      const pillEl = document.getElementById('v4012-clinic-progress-pill');
+      if (pillEl) pillEl.textContent = 'Đã nắm: ' + doneCount + '/' + totalCount + ' ca (' + pct + '%)';
+      const barEl = document.getElementById('v4012-clinic-progress-bar');
+      if (barEl) barEl.style.width = pct + '%';
+
+      const filtersEl = document.getElementById('v4012-clinic-filters');
+      if (filtersEl) {
+        const fDefs = [
+          { key: 'all', label: 'Tất cả (' + totalCount + ')' },
+          { key: 'write', label: 'Viết văn (' + writeItems.length + ')' },
+          { key: 'read', label: 'Đọc hiểu (' + readItems.length + ')' },
+          { key: 'undone', label: 'Chưa nhớ (' + undoneCount + ')' }
+        ];
+        filtersEl.innerHTML = fDefs.map(f =>
+          `<button type="button" data-cfilter="${f.key}" class="v4012-clinic-pill ${_v4012ClinicFilter === f.key ? 'is-active' : ''}">${f.label}</button>`
+        ).join('');
+        filtersEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            _v4012ClinicFilter = btn.dataset.cfilter || 'all';
+            renderClinicCases();
+          });
+        });
+      }
+
+      const norm = (typeof window.v372NormVi === 'function')
+        ? window.v372NormVi
+        : (s) => String(s || '').toLowerCase().trim();
+      const q = norm(_v4012ClinicQuery);
+
+      const filtered = allItems.filter(it => {
+        if (_v4012ClinicFilter === 'write' && it.kind !== 'write') return false;
+        if (_v4012ClinicFilter === 'read' && it.kind !== 'read') return false;
+        if (_v4012ClinicFilter === 'undone' && it.isDone) return false;
+        if (q) {
+          const hay = norm(it.title + ' ' + it.tag + ' ' + it.question + ' ' + it.whyText + ' ' + it.badHtml + ' ' + it.goodHtml);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        listBox.innerHTML = '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-sm text-muted">Không có ca nào khớp bộ lọc hiện tại.</div>';
+        return;
+      }
+
+      // Open the first unmastered case automatically only on very first render when nothing opened yet
+      if (_v4012ClinicOpenSet.size === 0 && !q) {
+        const firstUndone = filtered.find(it => !it.isDone) || filtered[0];
+        if (firstUndone) _v4012ClinicOpenSet.add(firstUndone.id);
+      }
+
+      listBox.innerHTML = filtered.map((it) => {
+        const isOpen = _v4012ClinicOpenSet.has(it.id) || !!q;
+        const isRevealed = _v4012ClinicRevealedSet.has(it.id);
+        const numStr = String(it.num).padStart(2, '0');
+        const kindBadge = it.kind === 'write'
+          ? '<span class="px-2 py-0.5 rounded-md bg-blue-50 text-royal text-xs font-semibold shrink-0">Viết văn</span>'
+          : '<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 text-xs font-semibold shrink-0">Đọc hiểu</span>';
+        const statusBadge = it.isDone
+          ? '<span class="px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-chalk text-xs font-bold shrink-0">✓ Đã nhớ</span>'
+          : `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-crimson text-xs font-semibold shrink-0">${it.tag}</span>`;
+
+        return `
+          <details class="v4012-clinic-card ${it.isDone ? 'is-done' : ''}" data-cid="${it.id}" ${isOpen ? 'open' : ''}>
+            <summary>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-muted tabular-nums">#${numStr}</span>
+                  ${kindBadge}
+                  ${statusBadge}
+                </div>
+                <div class="font-serif text-sm sm:text-base font-bold text-ink leading-snug">${it.title}</div>
+              </div>
+              <span class="v4012-chev text-xs text-muted shrink-0">▾</span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-3 text-sm leading-relaxed">
+              ${it.question ? `<p class="text-xs sm:text-sm font-semibold text-royal">${it.question}</p>` : ''}
+              <div class="rounded-xl bg-rose-50/50 border border-rose-200/70 p-3.5 space-y-1.5">
+                <div class="text-xs font-bold text-crimson">🔴 ${it.badLabel}</div>
+                <p class="font-serif text-ink">${it.badHtml}</p>
+              </div>
+              ${!isRevealed ? `
+                <div class="space-y-2">
+                  <div class="text-xs text-muted italic">🔍 Con thử dừng 5 giây tự tìm lỗi sai trong đoạn trên trước khi bấm xem toa sửa nhé!</div>
+                  <button type="button" data-reveal-id="${it.id}" class="v4012-clinic-reveal-btn">${it.revealLabel}</button>
+                </div>
+              ` : `
+                <div class="v4012-rx-box space-y-2.5">
+                  <div class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 text-xs sm:text-sm text-ink">
+                    <strong class="text-amber-900">💡 Vì sao mất điểm:</strong> ${it.whyText}
+                  </div>
+                  <div class="rounded-xl bg-teal-50/60 border border-teal-200/80 p-3.5 space-y-1.5">
+                    <div class="text-xs font-bold text-chalk">🟢 ${it.goodLabel}</div>
+                    <p class="font-serif text-ink">${it.goodHtml}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button type="button" data-hide-id="${it.id}" class="text-xs font-semibold text-muted hover:text-ink">Ẩn lại để tự thử sau</button>
+                    <button type="button" data-done-kind="${it.kind}" data-done-id="${it.id}" class="v4012-done-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${it.isDone ? 'bg-teal-50 text-chalk border border-teal-200' : 'bg-chalk text-white hover:opacity-95'}">
+                      ${it.isDone ? '✓ Đã nhớ cách tránh (chạm để bỏ)' : '✓ Con đã nhớ cách tránh'}
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+          </details>
         `;
       }).join('');
 
-      wrap.innerHTML = `
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-royal">Phần A · 4 lỗi viết văn &amp; diễn đạt hay bị trừ điểm</h3>
-          </div>
-          ${writeHtml}
-          <div class="pt-4 flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900">Phần B · 4 ca bắt bệnh Đọc hiểu 0.5đ → 1.0đ</h3>
-            <span class="text-xs font-semibold text-chalk">Đã nắm vững: ${rfDoneCount}/${READING_FIX_CASES.length} ca</span>
-          </div>
-          ${readHtml}
-        </div>
-      `;
+      // Track open/close state
+      listBox.querySelectorAll('details.v4012-clinic-card').forEach(det => {
+        det.addEventListener('toggle', () => {
+          const cid = det.dataset.cid;
+          if (!cid) return;
+          if (det.open) _v4012ClinicOpenSet.add(cid);
+          else _v4012ClinicOpenSet.delete(cid);
+        });
+      });
 
-      wrap.querySelectorAll('.rf-done-btn').forEach(btn => {
+      // Reveal prescription button
+      listBox.querySelectorAll('[data-reveal-id]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = btn.dataset.rfid;
-          if (!appState.readingFixDone) appState.readingFixDone = {};
-          appState.readingFixDone[id] = !appState.readingFixDone[id];
+          const id = btn.dataset.revealId;
+          _v4012ClinicOpenSet.add(id);
+          _v4012ClinicRevealedSet.add(id);
+          renderClinicCases();
+        });
+      });
+
+      // Hide prescription button
+      listBox.querySelectorAll('[data-hide-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.hideId;
+          _v4012ClinicRevealedSet.delete(id);
+          renderClinicCases();
+        });
+      });
+
+      // Mark done button (both Viết văn & Đọc hiểu)
+      listBox.querySelectorAll('.v4012-done-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const kind = btn.dataset.doneKind;
+          const id = btn.dataset.doneId;
+          if (kind === 'read') {
+            appState.readingFixDone[id] = !appState.readingFixDone[id];
+          } else {
+            appState.clinicWriteDone[id] = !appState.clinicWriteDone[id];
+          }
+          _v4012ClinicOpenSet.add(id);
+          _v4012ClinicRevealedSet.add(id);
           saveState();
           renderClinicCases();
         });

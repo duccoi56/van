@@ -9269,3 +9269,109 @@ body.theme-night .v4011-sprint-quote-card .text-ink,
 body.theme-lofi .v4011-sprint-quote-card .text-ink {
   color: #f1f5f9 !important;
 }
+
+/* ==================== v40.12 PHÒNG KHÁM BẮT BỆNH CHỦ ĐỘNG (PA2) ==================== */
+.v4012-clinic-toolbar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+body.theme-night .v4012-clinic-toolbar,
+body.theme-lofi .v4012-clinic-toolbar {
+  background: rgba(30, 41, 59, 0.88);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+.v4012-clinic-pill {
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  transition: all 0.15s ease;
+}
+.v4012-clinic-pill.is-active {
+  background: #171926;
+  color: #ffffff;
+  border-color: #171926;
+}
+body.theme-night .v4012-clinic-pill,
+body.theme-lofi .v4012-clinic-pill {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #cbd5e1;
+}
+body.theme-night .v4012-clinic-pill.is-active,
+body.theme-lofi .v4012-clinic-pill.is-active {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+details.v4012-clinic-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+details.v4012-clinic-card[open] {
+  border-color: #93c5fd;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+details.v4012-clinic-card.is-done {
+  border-color: rgba(15, 118, 110, 0.35);
+}
+body.theme-night details.v4012-clinic-card,
+body.theme-lofi details.v4012-clinic-card {
+  background: rgba(30, 41, 59, 0.88);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+details.v4012-clinic-card > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.v4012-clinic-card > summary::-webkit-details-marker {
+  display: none;
+}
+details.v4012-clinic-card > summary .v4012-chev {
+  transition: transform 0.2s ease;
+}
+details.v4012-clinic-card[open] > summary .v4012-chev {
+  transform: rotate(180deg);
+}
+.v4012-clinic-reveal-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.v4012-clinic-reveal-btn:hover {
+  background: #ccfbf1;
+}
+body.theme-night .v4012-clinic-reveal-btn,
+body.theme-lofi .v4012-clinic-reveal-btn {
+  background: rgba(15, 118, 110, 0.2);
+  color: #5eead4;
+  border-color: #2dd4bf;
+}
+.v4012-rx-box {
+  animation: v4012RxFade 0.22s ease;
+}
+@keyframes v4012RxFade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
