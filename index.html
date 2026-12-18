@@ -3216,6 +3216,48 @@
             </div>
           </div>
 
+          <!-- v40.13: Kết nối lớp học của thầy/cô (Học sinh nhập Mã lớp) -->
+          <div id="v4013-class-card" class="p-4 sm:p-5 rounded-xl bg-paper border border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-serif font-bold text-sm sm:text-base text-ink">🏫 Kết nối lớp học của thầy/cô</div>
+                <p class="text-xs text-muted mt-0.5">Nhập Mã lớp do thầy/cô cung cấp để gửi tiến độ tự học, lỗi hay sai và bài Phòng thi lên lớp.</p>
+              </div>
+              <span id="v4013-class-status" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-muted text-xs font-semibold">Chưa tham gia lớp</span>
+            </div>
+
+            <div id="v4013-class-join-form" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="v4013-class-code-input" type="text" placeholder="Mã lớp (VD: TV9A-7K2M)" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-ink uppercase focus:outline-none focus:ring-2 focus:ring-royal" />
+                <input id="v4013-student-name-input" type="text" placeholder="Họ tên học sinh (VD: Nguyễn Minh Anh)" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-royal" />
+              </div>
+              <label class="flex items-start gap-2 text-xs text-muted cursor-pointer">
+                <input id="v4013-class-consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-700" />
+                <span>Tôi đồng ý chia sẻ tiến độ học tập, lỗi sai và bài làm Phòng thi của con với giáo viên phụ trách lớp này (có thể rời lớp bất kỳ lúc nào).</span>
+              </label>
+              <button type="button" id="v4013-join-class-btn" class="px-4 py-2 rounded-xl bg-royal text-white text-xs sm:text-sm font-bold hover:opacity-95">Tham gia lớp học</button>
+            </div>
+
+            <div id="v4013-class-connected-box" class="hidden space-y-2.5">
+              <div id="v4013-class-info-text" class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs text-ink leading-relaxed"></div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="v4013-sync-class-now-btn" class="px-3.5 py-1.5 rounded-xl bg-chalk text-white text-xs font-bold hover:opacity-95">🔄 Đồng bộ lớp &amp; nhận lời phê</button>
+                <button type="button" id="v4013-leave-class-btn" class="px-3.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-crimson text-xs font-semibold hover:bg-rose-100">Rời lớp</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- v40.13: Lối tắt sang Cổng Giáo Viên (HTML độc lập, yêu cầu đăng nhập) -->
+          <div id="v4013-teacher-portal-card" class="p-4 sm:p-5 rounded-xl bg-blue-50/60 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="font-serif font-bold text-sm sm:text-base text-ink">👩‍🏫 Cổng Giáo Viên (Quản lý lớp &amp; Chấm bài)</div>
+              <p class="text-xs text-muted leading-relaxed">Trang độc lập dành riêng cho thầy/cô theo dõi tiến độ cả lớp, bản đồ lỗi sai và chấm bài bậc 0,25đ. <strong>Yêu cầu đăng nhập tài khoản Giáo viên.</strong></p>
+            </div>
+            <a href="./teacher.html" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-ink text-white text-xs sm:text-sm font-bold hover:opacity-90 whitespace-nowrap">
+              Mở Cổng Giáo Viên →
+            </a>
+          </div>
+
           <!-- AI Grading Config Box (Cloudflare Worker Proxy Default — No Hardcoded Key) -->
           <div class="p-4 sm:p-5 rounded-xl bg-paper border border-slate-200 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -18048,12 +18090,24 @@ ${tier.icon} Danh hiệu: ${tier.name}
 
         const w1Count = countV310Words(st.write1);
         const w2Count = countV310Words(st.write2);
-        const aiHtml = st.aiFeedback
+        const tfb = (appState.teacherFeedbackCache && appState.teacherFeedbackCache[exam.id]) ? appState.teacherFeedbackCache[exam.id] : null;
+        const teacherFbHtml = tfb
+          ? `<div class="v310-card rounded-xl p-3.5 border-blue-300 bg-blue-50/60 space-y-1.5">
+               <div class="flex flex-wrap items-center justify-between gap-2">
+                 <div class="text-xs font-bold text-royal">👩‍🏫 Điểm &amp; lời phê của ${escapeHtml(tfb.teacherName || 'Thầy/Cô')}</div>
+                 <span class="px-2.5 py-0.5 rounded-full bg-royal text-white text-xs font-bold">${Number(tfb.totalScore || 0).toFixed(2)} / 10đ</span>
+               </div>
+               <div class="text-xs text-muted">Đọc hiểu: <strong>${Number(tfb.scoreReading || 0).toFixed(2)}đ</strong> · Câu 1: <strong>${Number(tfb.scoreWrite1 || 0).toFixed(2)}đ</strong> · Câu 2: <strong>${Number(tfb.scoreWrite2 || 0).toFixed(2)}đ</strong></div>
+               ${(Array.isArray(tfb.quickTags) && tfb.quickTags.length) ? `<div class="flex flex-wrap gap-1">${tfb.quickTags.map(t => `<span class="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-xs font-semibold text-royal">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+               ${tfb.comment ? `<div class="text-xs sm:text-sm text-ink whitespace-pre-line leading-relaxed pt-1">${escapeHtml(tfb.comment)}</div>` : ''}
+             </div>`
+          : '';
+        const aiHtml = teacherFbHtml + (st.aiFeedback
           ? `<div id="v310-ai-result" class="v310-card rounded-xl p-3.5 border-amber-300 space-y-1.5">
                <div class="text-xs font-bold text-amber-700">🦉 Nhận xét &amp; Điểm dự kiến từ Cú Mực AI</div>
                <div class="text-xs sm:text-sm text-ink whitespace-pre-line leading-relaxed">${escapeHtml(st.aiFeedback)}</div>
              </div>`
-          : `<div id="v310-ai-result" class="hidden v310-card rounded-xl p-3.5 space-y-1.5"></div>`;
+          : `<div id="v310-ai-result" class="hidden v310-card rounded-xl p-3.5 space-y-1.5"></div>`);
 
         const redoBannerHtml = st.redo
           ? `<div class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs sm:text-sm text-amber-900 font-medium">🔄 Đề này đã được cập nhật theo cấu trúc mới (GDPT 2018). Con làm lại nhé, bài làm cũ vẫn được giữ nguyên bên dưới!</div>`
@@ -23663,7 +23717,8 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, getDocs, collection, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBdI7p-sbrSwLjdm7JGmzBk0Q8mopH4sZY",
@@ -23690,6 +23745,43 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
           const ref = doc(db, "tram_van_8plus_progress", syncCode);
           const snap = await getDoc(ref);
           return snap.exists() ? (snap.data().state || null) : null;
+        }
+      };
+
+      const auth = getAuth(app);
+      window.ClassSync = {
+        isReady: true,
+        async ensureUid() {
+          if (auth.currentUser) return auth.currentUser.uid;
+          const cred = await signInAnonymously(auth);
+          return cred.user.uid;
+        },
+        async lookupCode(classCode) {
+          await this.ensureUid();
+          const code = String(classCode || '').trim().toUpperCase();
+          const snap = await getDoc(doc(db, "classCodes", code));
+          return snap.exists() ? snap.data() : null;
+        },
+        async pushMemberAndSubs(classId, memberPayload, submissions) {
+          const uid = await this.ensureUid();
+          await setDoc(doc(db, "classes", classId, "members", uid), { ...memberPayload, studentUid: uid, updatedAt: new Date().toISOString() }, { merge: true });
+          for (const sub of submissions) {
+            const subId = uid + '_' + sub.examId;
+            await setDoc(doc(db, "classes", classId, "submissions", subId), { ...sub, studentUid: uid, updatedAt: new Date().toISOString() }, { merge: true });
+          }
+          return uid;
+        },
+        async leaveClass(classId) {
+          const uid = await this.ensureUid();
+          await setDoc(doc(db, "classes", classId, "members", uid), { active: false, leftAt: new Date().toISOString() }, { merge: true });
+        },
+        async fetchMyFeedback(classId) {
+          const uid = await this.ensureUid();
+          const q = query(collection(db, "classes", classId, "feedback"), where("studentUid", "==", uid));
+          const snap = await getDocs(q);
+          const out = {};
+          snap.docs.forEach(d => { const data = d.data(); if (data && data.examId) out[data.examId] = data; });
+          return out;
         }
       };
     } catch (err) {
@@ -26010,6 +26102,157 @@ document.addEventListener('DOMContentLoaded', () => { initApp(); initMotivationV
             }, 80);
           });
         }
+      });
+    })();
+  </script>
+
+  <script id="v4013-classroom-script">
+    (function () {
+      function renderClassLinkUI() {
+        const link = (typeof appState === 'object' && appState && appState.classLink) ? appState.classLink : null;
+        const statusEl = document.getElementById('v4013-class-status');
+        const joinForm = document.getElementById('v4013-class-join-form');
+        const connBox = document.getElementById('v4013-class-connected-box');
+        const infoEl = document.getElementById('v4013-class-info-text');
+        if (!statusEl || !joinForm || !connBox) return;
+        if (link && link.classId) {
+          statusEl.textContent = 'Đã kết nối lớp';
+          statusEl.className = 'px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-chalk text-xs font-bold';
+          joinForm.classList.add('hidden');
+          connBox.classList.remove('hidden');
+          if (infoEl) {
+            infoEl.innerHTML = 'Học sinh <strong>' + escapeHtml(link.studentName || 'Con') + '</strong> đang tham gia lớp <strong>' +
+              escapeHtml(link.className || link.classCode) + '</strong> (Mã: <code>' + escapeHtml(link.classCode) + '</code> · GV: ' +
+              escapeHtml(link.teacherName || 'Thầy/Cô') + ').';
+          }
+        } else {
+          statusEl.textContent = 'Chưa tham gia lớp';
+          statusEl.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-muted text-xs font-semibold';
+          joinForm.classList.remove('hidden');
+          connBox.classList.add('hidden');
+        }
+      }
+
+      function buildStudentClassroomPayload() {
+        const link = appState.classLink || {};
+        const clinicWriteDone = Object.values(appState.clinicWriteDone || {}).filter(Boolean).length;
+        const readingFixDone = Object.values(appState.readingFixDone || {}).filter(Boolean).length;
+        const readingDrillsDone = Object.keys(appState.drillAnswers || {}).length;
+        const mockEntries = Object.entries(appState.mockExams || {});
+        const submittedMocks = mockEntries.filter(([, st]) => st && st.submitted);
+        const scores = submittedMocks.map(([, st]) => parseFloat(st.selfScore)).filter(n => !isNaN(n) && n > 0);
+        const avgSelfScore = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+
+        // Collect top mistakes from smartMistakes / mistakes
+        const rawMistakes = Object.entries(appState.smartMistakes || appState.mistakes || {}).map(([k, v]) => ({
+          key: k,
+          label: (v && (v.question || v.title || v.promptText || v.topic)) ? String(v.question || v.title || v.promptText || v.topic).slice(0, 140) : k,
+          wrongCount: Number((v && v.wrongCount) || 1)
+        })).sort((a, b) => b.wrongCount - a.wrongCount).slice(0, 15);
+
+        const memberPayload = {
+          displayName: link.studentName || 'Học sinh',
+          active: true,
+          consent: true,
+          lastActiveAt: new Date().toISOString(),
+          streak: (typeof computeCurrentStreak === 'function') ? computeCurrentStreak() : 0,
+          studyDatesCount: Array.isArray(appState.studyDates) ? appState.studyDates.length : 0,
+          studyStars: (typeof getTotalEarnedStars === 'function') ? getTotalEarnedStars() : 0,
+          readingDrillsDone,
+          clinicDoneCount: clinicWriteDone + readingFixDone,
+          mockSubmittedCount: submittedMocks.length,
+          avgSelfScore,
+          topMistakes: rawMistakes
+        };
+
+        const submissions = mockEntries
+          .filter(([, st]) => st && (st.submitted || String(st.write1 || '').trim() || String(st.write2 || '').trim()))
+          .map(([examId, st]) => ({
+            examId,
+            examRev: st.rev || 1,
+            answers: st.answers || {},
+            write1: st.write1 || '',
+            write2: st.write2 || '',
+            archive: Array.isArray(st.archive) ? st.archive : [],
+            selfScore: st.selfScore || '',
+            aiFeedback: st.aiFeedback || '',
+            submitted: !!st.submitted,
+            submittedAt: st.submittedAt || ''
+          }));
+
+        return { memberPayload, submissions };
+      }
+
+      async function syncToClassRoom(showMsg) {
+        if (!navigator.onLine) return;
+        if (typeof appState !== 'object' || !appState || !appState.classLink || !appState.classLink.classId) return;
+        if (!window.ClassSync || !window.ClassSync.isReady) return;
+        try {
+          const { memberPayload, submissions } = buildStudentClassroomPayload();
+          await window.ClassSync.pushMemberAndSubs(appState.classLink.classId, memberPayload, submissions);
+          const fb = await window.ClassSync.fetchMyFeedback(appState.classLink.classId);
+          appState.teacherFeedbackCache = fb || {};
+          if (typeof saveState === 'function') saveState();
+          if (showMsg && typeof showToast === 'function') {
+            showToast('🏫 Đã đồng bộ bài làm lên lớp và cập nhật ' + Object.keys(appState.teacherFeedbackCache).length + ' lời phê từ thầy/cô!');
+          }
+        } catch (err) {
+          if (showMsg && typeof showToast === 'function') {
+            showToast('Chưa đồng bộ được với lớp học lúc này: ' + (err && err.message ? err.message : 'kiểm tra mạng & Firebase Auth Anonymous'));
+          }
+        }
+      }
+      window.syncToClassRoom = syncToClassRoom;
+
+      document.addEventListener('DOMContentLoaded', function () {
+        renderClassLinkUI();
+
+        document.getElementById('v4013-join-class-btn')?.addEventListener('click', async function () {
+          const code = (document.getElementById('v4013-class-code-input')?.value || '').trim().toUpperCase();
+          const name = (document.getElementById('v4013-student-name-input')?.value || '').trim();
+          const consent = !!document.getElementById('v4013-class-consent')?.checked;
+          if (!code || code.length < 4) { if (typeof showToast === 'function') showToast('Vui lòng nhập đúng Mã lớp do thầy/cô cung cấp!'); return; }
+          if (!name) { if (typeof showToast === 'function') showToast('Vui lòng nhập họ tên học sinh!'); return; }
+          if (!consent) { if (typeof showToast === 'function') showToast('Cần tích xác nhận đồng ý chia sẻ với giáo viên trước khi tham gia lớp.'); return; }
+          if (!window.ClassSync || !window.ClassSync.isReady) { if (typeof showToast === 'function') showToast('Firebase chưa sẵn sàng, hãy kiểm tra kết nối mạng.'); return; }
+          try {
+            const info = await window.ClassSync.lookupCode(code);
+            if (!info || !info.classId) {
+              if (typeof showToast === 'function') showToast('Không tìm thấy Mã lớp "' + code + '". Hãy kiểm tra lại với thầy/cô!');
+              return;
+            }
+            appState.classLink = {
+              classId: info.classId,
+              classCode: code,
+              className: info.className || code,
+              teacherName: info.teacherName || 'Thầy/Cô',
+              studentName: name,
+              joinedAt: new Date().toISOString()
+            };
+            if (typeof saveState === 'function') saveState();
+            renderClassLinkUI();
+            await syncToClassRoom(true);
+          } catch (err) {
+            if (typeof showToast === 'function') showToast('Không thể tham gia lớp: ' + (err && err.message ? err.message : 'Hãy bật Anonymous Auth & cập nhật firestore.rules'));
+          }
+        });
+
+        document.getElementById('v4013-sync-class-now-btn')?.addEventListener('click', () => syncToClassRoom(true));
+
+        document.getElementById('v4013-leave-class-btn')?.addEventListener('click', async function () {
+          if (!window.confirm('Con muốn rời khỏi lớp học này và ngừng chia sẻ tiến độ với giáo viên?')) return;
+          const cid = appState.classLink && appState.classLink.classId;
+          if (cid && window.ClassSync && window.ClassSync.isReady && navigator.onLine) {
+            try { await window.ClassSync.leaveClass(cid); } catch (e) {}
+          }
+          appState.classLink = null;
+          if (typeof saveState === 'function') saveState();
+          renderClassLinkUI();
+          if (typeof showToast === 'function') showToast('Đã rời khỏi lớp học.');
+        });
+
+        window.addEventListener('online', () => syncToClassRoom(false));
+        setTimeout(() => syncToClassRoom(false), 4500);
       });
     })();
   </script>

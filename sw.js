@@ -1,9 +1,9 @@
 // =========================================================================
-// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v40.12)
+// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v40.13)
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v40.12'; // v40.9: Đợt 2A (4.1, 4.2, 4.6, 4.7, 4.8, 5.1d, 5.5)
+const CACHE_VERSION = 'v40.13'; // v40.9: Đợt 2A (4.1, 4.2, 4.6, 4.7, 4.8, 5.1d, 5.5)
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
   './index.html',
