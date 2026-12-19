@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isClassTeacher(classId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/classes/$(classId))
+        && get(/databases/$(database)/documents/classes/$(classId)).data.teacherUid == request.auth.uid;
+    }
+
+    // ==================== 0. APP IELTS GỐC (GIỮ NGUYÊN 100%, KHÔNG XUNG ĐỘT) ====================
+    match /users/{userId} {
+      allow read: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.auth.uid == "vMeVAtFobCh0Z5UNaoXt0osXe6c2"
+      );
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ==================== 1. TRẠM VĂN · HỒ SƠ GIÁO VIÊN ====================
+    match /teachers/{teacherUid} {
+      allow read, write: if isSignedIn() && request.auth.uid == teacherUid;
+    }
+
+    // ==================== 2. TRẠM VĂN · TRA CỨU MÃ LỚP ====================
+    // Chỉ cho phép get đúng mã lớp (cấm list toàn bộ mã lớp)
+    match /classCodes/{code} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if isSignedIn()
+        && resource.data.teacherUid == request.auth.uid;
+    }
+
+    // ==================== 3. TRẠM VĂN · LỚP HỌC, BÀI LÀM & LỜI PHÊ ====================
+    match /classes/{classId} {
+      // QUAN TRỌNG: Dùng resource.data.teacherUid (không dùng get()) để truy vấn where() danh sách lớp hoạt động
+      allow read: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
+
+      // Tiến độ thành viên: học sinh chỉ đọc/ghi đúng uid của mình; giáo viên lớp đọc/chỉnh/xóa (dọn trùng)
+      match /members/{studentUid} {
+        allow read: if (isSignedIn() && request.auth.uid == studentUid) || isClassTeacher(classId);
+        allow create: if isSignedIn()
+          && request.auth.uid == studentUid
+          && request.resource.data.consent == true;
+        allow update: if (isSignedIn()
+          && request.auth.uid == studentUid
+          && (request.resource.data.consent == true || request.resource.data.active == false))
+          || isClassTeacher(classId);
+        allow delete: if isClassTeacher(classId);
+      }
+
+      // Bài làm chi tiết (Phòng thi + Xưởng viết + Luyện nhanh): học sinh ghi bài của mình; giáo viên lớp đọc & dọn trùng
+      match /submissions/{subId} {
+        allow read: if isClassTeacher(classId)
+          || (isSignedIn() && resource.data.studentUid == request.auth.uid);
+        allow create, update: if isSignedIn()
+          && request.resource.data.studentUid == request.auth.uid;
+        allow delete: if isClassTeacher(classId);
+      }
+
+      // Điểm & lời phê giáo viên: CHỈ giáo viên lớp ghi; học sinh chỉ đọc lời phê của chính mình
+      match /feedback/{subId} {
+        allow read: if isClassTeacher(classId)
+          || (isSignedIn() && resource.data.studentUid == request.auth.uid);
+        allow create, update, delete: if isClassTeacher(classId)
+          && request.resource.data.teacherUid == request.auth.uid;
+      }
+    }
+
+    // ==================== 4. TRẠM VĂN · ĐỒNG BỘ MÃ CÁ NHÂN (syncCode) ====================
+    match /tram_van_8plus_progress/{syncCode} {
+      allow read, update: if syncCode.size() >= 6;
+      allow create: if syncCode.size() >= 12;
+      allow delete: if false;
+    }
+  }
+}
