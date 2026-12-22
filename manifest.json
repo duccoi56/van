@@ -1,0 +1,44 @@
+{
+  "name": "Trạm Văn — Ôn thi Ngữ văn vào lớp 10",
+  "short_name": "Trạm Văn",
+  "description": "Ứng dụng tự học Ngữ văn lớp 9 ôn thi vào lớp 10 Hà Nội 2027 chuẩn GDPT 2018: 6 Chuyên đề Đọc hiểu, 20 Đề Đọc hiểu 4đ, 6 khuôn Xưởng viết, 16 Đề thi thử 120p, 67 Dẫn chứng chuẩn xác và Chấm AI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3F7FC",
+  "theme_color": "#171926",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
