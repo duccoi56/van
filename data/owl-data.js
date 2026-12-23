@@ -2225,7 +2225,7 @@ window.V22_BLITZ_QUESTIONS = [
       {
             "id": "bay-22",
             "pack": "bay",
-            "q": "Cặp từ nào sau đây thường bị học sinh viết sai chính tả hoặc dùng nhầm trong bài thi Văn?",
+            "q": "Từ nào sau đây thường bị học sinh viết sai chính tả trong bài thi Văn?",
             "opts": [
                   "\"xán lạn\"",
                   "\"học sinh\"",

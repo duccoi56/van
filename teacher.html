@@ -301,6 +301,7 @@
       search: '',
       activeStudentUid: '',
       activeSubmissionId: '',
+      gradingDirty: false,
       pickedTags: new Set()
     };
 
@@ -323,10 +324,59 @@
       el._tid = setTimeout(() => el.classList.add('hidden'), 3000);
     }
 
-    function daysSince(iso) {
-      if (!iso) return 999;
-      const ms = Date.now() - new Date(iso).getTime();
-      return isNaN(ms) ? 999 : Math.floor(ms / 86400000);
+    // Số ngày kể từ ngày học thật gần nhất (0 = hôm nay, 999 = chưa có ngày học nào)
+    function daysSinceStudy(m) {
+      const last = (Array.isArray(m.studyDatesRecent) ? m.studyDatesRecent : []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop();
+      if (!last) return 999;
+      const [y, mo, d] = last.split('-').map(Number), now = new Date();
+      return Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, mo - 1, d)) / 86400000));
+    }
+    function lastStudyText(m) {
+      const d = daysSinceStudy(m);
+      return d === 999 ? 'chưa học buổi nào' : (d === 0 ? 'học hôm nay' : (d === 1 ? 'học hôm qua' : `học ${d} ngày trước`));
+    }
+
+    // Dấu của nội dung bài nộp, dùng để biết bài đã đổi sau khi chấm. PHẢI giống hệt submissionPrint trong index.html
+    function submissionPrint(s) {
+      const clean = v => String(v || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+      const a = s.answers || {};
+      const str = (s.subType || 'mock') === 'mock'
+        ? JSON.stringify([Object.keys(a).filter(k => clean(a[k])).sort().map(k => [k, clean(a[k])]), clean(s.write1), clean(s.write2)])
+        : clean(s.essayText);
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      return (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36) + str.length.toString(36);
+    }
+    function subHasText(s) {
+      return Object.values(s.answers || {}).concat(s.write1, s.write2, s.essayText).some(v => String(v || '').trim());
+    }
+    // Đã nộp thật: không tính bài đã rút và bài thi trắng (bản cũ của app cho nộp giấy trắng)
+    function isHandedIn(s) {
+      return !!s.submitted && !s.withdrawn && (subHasText(s) || !!s.paper || !!s.aiFeedback || Number(s.selfScore) > 0);
+    }
+    function changedSinceGraded(s) {
+      const fb = state.feedbackMap[s.id];
+      if (!fb || s.withdrawn) return false;
+      if (fb.gradedPrint) return fb.gradedPrint !== submissionPrint(s);
+      // Lời phê chấm bằng bản cũ không lưu dấu bài: chỉ biết được khi em bấm nộp lại sau lúc chấm
+      return ((s.subType || 'mock') === 'mock' || s.explicit === true) && String(s.submittedAt || '') > String(fb.gradedAt || '');
+    }
+    // Bài làm trên giấy không có chữ để chấm trên máy nên không nằm trong hàng chờ
+    function needsGrading(s) {
+      return isHandedIn(s) && subHasText(s) && (!state.feedbackMap[s.id] || changedSinceGraded(s));
+    }
+    function drillStats(m) {
+      const done = Number(m.readingDrillsDone || 0);
+      const right = m.readingDrillsCorrect == null ? null : Number(m.readingDrillsCorrect);
+      return { done, right, text: right == null ? `đã làm ${done}/42` : `đúng ${right}, đã làm ${done}/42` };
+    }
+    // Bản app cũ gộp mọi loại sao vào studyStars và không gửi phần tự chấm
+    function starText(m) {
+      return `${Number(m.studyStars || 0)}${Number(m.selfStars) > 0 ? ` (tự chấm ${Number(m.selfStars)})` : ''}`;
     }
 
     function genClassCode() {
@@ -426,6 +476,38 @@
     });
 
     // ==================== CLASS MANAGEMENT ====================
+    const STUDENT_BOX_EMPTY = document.getElementById('student-detail-box').innerHTML;
+    const GRADING_BOX_EMPTY = document.getElementById('grading-workspace').innerHTML;
+
+    // Đổi lớp: bỏ hết học sinh/bài đang mở của lớp cũ để không chấm hay sửa nhầm sang lớp mới
+    function resetClassView() {
+      state.activeStudentUid = '';
+      state.activeSubmissionId = '';
+      state.gradingDirty = false;
+      state.allMembers = [];
+      state.members = [];
+      state.submissions = [];
+      state.feedbackMap = {};
+      document.getElementById('student-detail-box').innerHTML = STUDENT_BOX_EMPTY;
+      document.getElementById('grading-workspace').innerHTML = GRADING_BOX_EMPTY;
+      renderOverview();
+      renderMistakesAndReport();
+      document.getElementById('students-list-container').innerHTML = '<div class="py-8 text-center text-sm text-muted">Đang tải dữ liệu lớp…</div>';
+      switchView('overview');
+    }
+
+    function confirmLeaveGrading() {
+      return !state.gradingDirty || window.confirm('Bài đang chấm có điểm hoặc lời phê CHƯA GỬI. Bấm OK để bỏ phần chưa gửi và chuyển lớp, bấm Hủy để ở lại.');
+    }
+
+    // Tên và trạng thái do giáo viên đặt được lưu riêng, nên lần đồng bộ sau của học sinh không ghi đè được
+    function readMember(classId, d) {
+      const m = { ...d.data(), uid: d.id, classId };
+      if (m.displayNameByTeacher) m.displayName = m.displayNameByTeacher;
+      if (m.hiddenByTeacher || m.removed) m.active = false;
+      return m;
+    }
+
     async function loadTeacherClasses() {
       if (!state.user) return;
       try {
@@ -436,6 +518,7 @@
         if (state.classes.length) {
           document.getElementById('no-class-empty').classList.add('hidden');
           if (!state.activeClassId || !state.classes.some(c => c.id === state.activeClassId)) {
+            resetClassView();
             state.activeClassId = state.classes[0].id;
           }
           document.getElementById('class-select').value = state.activeClassId;
@@ -475,16 +558,23 @@
           getDocs(collection(db, 'classes', cls.id, 'submissions')),
           getDocs(collection(db, 'classes', cls.id, 'feedback'))
         ]);
-        state.allMembers = memSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
+        if (state.activeClassId !== cls.id) return; // đã chuyển sang lớp khác trong lúc tải
+        state.allMembers = memSnap.docs.map(d => readMember(cls.id, d));
         state.members = state.allMembers.filter(m => m.active !== false);
-        state.submissions = subSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const removedUids = new Set(state.allMembers.filter(m => m.removed).map(m => m.uid));
+        state.submissions = subSnap.docs.map(d => ({ ...d.data(), id: d.id, classId: cls.id })).filter(x => !removedUids.has(x.studentUid));
         state.feedbackMap = {};
         fbSnap.docs.forEach(d => { state.feedbackMap[d.id] = d.data(); });
+        state.submissions = state.submissions.filter(x => !x.withdrawn || state.feedbackMap[x.id]);
 
         renderOverview();
         renderMistakesAndReport();
         if (state.activeStudentUid) renderStudentDetail(state.activeStudentUid);
       } catch (err) {
+        if (state.activeClassId !== cls.id) return;
+        if (!state.allMembers || !state.allMembers.length) {
+          document.getElementById('students-list-container').innerHTML = '<div class="py-8 text-center text-sm text-muted">Chưa tải được dữ liệu lớp. Bấm "Tải lại" để thử lại.</div>';
+        }
         showToast('Không tải được dữ liệu lớp: ' + (err.message || ''));
       }
     }
@@ -535,6 +625,7 @@
     document.getElementById('confirm-create-class-btn').addEventListener('click', async () => {
       const name = document.getElementById('new-class-name').value.trim();
       if (!name) { showToast('Vui lòng nhập tên lớp!'); return; }
+      if (!confirmLeaveGrading()) return;
       const code = genClassCode();
       const classId = 'cls_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
       const teacherName = state.user.displayName || state.user.email || 'Giáo viên';
@@ -558,6 +649,7 @@
         document.getElementById('new-class-name').value = '';
         closeCreateModal();
         state.activeClassId = classId;
+        resetClassView();
         await loadTeacherClasses();
         showToast('Đã tạo lớp "' + name + '" · Mã lớp: ' + code);
       } catch (err) {
@@ -566,8 +658,9 @@
     });
 
     document.getElementById('class-select').addEventListener('change', async (e) => {
+      if (!confirmLeaveGrading()) { e.target.value = state.activeClassId; return; }
       state.activeClassId = e.target.value;
-      state.activeStudentUid = '';
+      resetClassView();
       await loadActiveClassData();
     });
 
@@ -599,19 +692,22 @@
     document.getElementById('export-csv-btn')?.addEventListener('click', () => {
       const cls = state.classes.find(c => c.id === state.activeClassId);
       const rows = [
-        ['Họ tên', 'Chuỗi ngày', 'Tổng ngày học', 'Sao học thật', 'Đọc hiểu (/42)', 'Phòng khám (/32)', 'Phòng thi (/16)', 'Xưởng viết (bài)', 'Điểm tự chấm TB', 'Điểm GV chấm TB', 'Lỗi sai nổi bật']
+        ['Họ tên', 'Chuỗi ngày', 'Tổng ngày học', 'Ngày học gần nhất', 'Sao học thật', 'Trong đó tự chấm', 'Trắc nghiệm Đọc hiểu đúng (/42)', 'Trắc nghiệm Đọc hiểu đã làm (/42)', 'Phòng khám (/32)', 'Phòng thi (/16)', 'Xưởng viết (bài)', 'Điểm tự chấm TB', 'Điểm GV chấm TB', 'Lỗi sai nổi bật']
       ];
       (state.members || []).forEach(m => {
         const mySubs = state.submissions.filter(s => s.studentUid === m.uid);
-        const mockDone = mySubs.filter(s => (s.subType || 'mock') === 'mock' && s.submitted).length;
-        const wsDone = mySubs.filter(s => s.subType === 'workshop').length;
+        const mockDone = mySubs.filter(s => (s.subType || 'mock') === 'mock' && isHandedIn(s)).length;
+        const wsDone = mySubs.filter(s => s.subType === 'workshop' && isHandedIn(s)).length;
         const tAvg = getTeacherAvgForStudent(m.uid);
         const topErr = (m.topMistakes && m.topMistakes[0]) ? (m.topMistakes[0].label || m.topMistakes[0].key || '') : '';
         rows.push([
           m.displayName || 'Học sinh',
           Number(m.streak || 0),
           Number(m.studyDatesCount || 0),
+          (Array.isArray(m.studyDatesRecent) ? m.studyDatesRecent : []).slice().sort().pop() || '',
           Number(m.studyStars || 0),
+          m.selfStars == null ? '' : Number(m.selfStars),
+          m.readingDrillsCorrect == null ? '' : Number(m.readingDrillsCorrect),
           Number(m.readingDrillsDone || 0),
           Number(m.clinicDoneCount || 0),
           mockDone,
@@ -638,22 +734,23 @@
       const sourceMembers = showInactive ? (state.allMembers || state.members) : state.members;
       const dupSet = getDuplicateStudentUids(sourceMembers);
 
-      const activeToday = state.members.filter(m => daysSince(m.lastActiveAt) === 0).length;
-      const inactiveCount = state.members.filter(m => daysSince(m.lastActiveAt) > 3).length;
-      const pendingSubs = state.submissions.filter(s => s.submitted && !state.feedbackMap[s.id]).length;
+      const activeToday = state.members.filter(m => daysSinceStudy(m) === 0).length;
+      const inactiveCount = state.members.filter(m => daysSinceStudy(m) > 3).length;
+      const pendingSubs = state.submissions.filter(needsGrading).length;
+      const regrade = state.submissions.filter(s => needsGrading(s) && state.feedbackMap[s.id]).length;
 
       document.getElementById('kpi-strip').innerHTML = `
         <div class="tv-card p-4"><div class="text-xs text-muted font-semibold">Sĩ số lớp</div><div class="font-serif text-2xl font-bold text-ink mt-1">${state.members.length}</div></div>
         <div class="tv-card p-4"><div class="text-xs text-muted font-semibold">Học hôm nay</div><div class="font-serif text-2xl font-bold text-chalk mt-1">${activeToday}</div></div>
-        <div class="tv-card p-4"><div class="text-xs text-muted font-semibold">Bài chờ chấm</div><div class="font-serif text-2xl font-bold text-royal mt-1">${pendingSubs}</div></div>
+        <div class="tv-card p-4"><div class="text-xs text-muted font-semibold">Bài chờ chấm</div><div class="font-serif text-2xl font-bold text-royal mt-1">${pendingSubs}</div>${regrade ? `<div class="text-xs text-muted mt-0.5">${regrade} bài đã sửa sau khi chấm</div>` : ''}</div>
         <div class="tv-card p-4"><div class="text-xs text-muted font-semibold">&gt;3 ngày chưa học</div><div class="font-serif text-2xl font-bold text-crimson mt-1">${inactiveCount}</div></div>
       `;
 
       const q = state.search.toLowerCase().trim();
       const filtered = sourceMembers.filter(m => {
         if (q && !String(m.displayName || '').toLowerCase().includes(q)) return false;
-        if (state.filter === 'inactive') return daysSince(m.lastActiveAt) > 3;
-        if (state.filter === 'pending') return state.submissions.some(s => s.studentUid === m.uid && s.submitted && !state.feedbackMap[s.id]);
+        if (state.filter === 'inactive') return daysSinceStudy(m) > 3;
+        if (state.filter === 'pending') return state.submissions.some(s => s.studentUid === m.uid && needsGrading(s));
         if (state.filter === 'high') {
           const tAvg = getTeacherAvgForStudent(m.uid);
           return (tAvg != null ? tAvg : Number(m.avgSelfScore || 0)) >= 8;
@@ -682,17 +779,17 @@
           </thead>
           <tbody class="divide-y divide-slate-100">
             ${filtered.map(m => {
-              const d = daysSince(m.lastActiveAt);
-              const mySubs = state.submissions.filter(s => s.studentUid === m.uid && s.submitted);
+              const d = daysSinceStudy(m);
+              const mySubs = state.submissions.filter(s => s.studentUid === m.uid && isHandedIn(s));
               const mockSubs = mySubs.filter(s => (s.subType || 'mock') === 'mock');
               const wsSubs = mySubs.filter(s => s.subType === 'workshop');
-              const ungraded = mySubs.filter(s => !state.feedbackMap[s.id]).length;
+              const ungraded = mySubs.filter(needsGrading).length;
               const tAvg = getTeacherAvgForStudent(m.uid);
               const isInactive = m.active === false;
               const statusHtml = isInactive
-                ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-muted text-xs font-bold">Đã ẩn/rời</span>`
+                ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-muted text-xs font-bold">${m.removed ? 'Đã xóa' : 'Đã ẩn/rời'}</span>`
                 : (d > 3
-                    ? `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-crimson text-xs font-bold">Nghỉ ${d === 999 ? 'lâu' : d + ' ngày'}</span>`
+                    ? `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-crimson text-xs font-bold">${d === 999 ? 'Chưa học buổi nào' : 'Nghỉ ' + d + ' ngày'}</span>`
                     : (ungraded > 0
                         ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 text-xs font-bold">${ungraded} bài chờ chấm</span>`
                         : `<span class="px-2 py-0.5 rounded-full bg-teal-50 text-chalk text-xs font-bold">Đang giữ nhịp</span>`));
@@ -702,7 +799,7 @@
                     ${esc(m.displayName || 'Học sinh')}
                     ${dupSet.has(m.uid) ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-bold">Trùng thiết bị</span>' : ''}
                   </td>
-                  <td class="py-3 px-3">🔥 ${Number(m.streak || 0)} ngày · ⭐ ${Number(m.studyStars || 0)}</td>
+                  <td class="py-3 px-3">🔥 ${Number(m.streak || 0)} ngày · ⭐ ${starText(m)}<div class="text-xs text-muted">${lastStudyText(m)}</div></td>
                   <td class="py-3 px-3">${Number(m.clinicDoneCount || 0)}/32 ca</td>
                   <td class="py-3 px-3">${mockSubs.length}/16 đề · ${wsSubs.length} bài viết</td>
                   <td class="py-3 px-3 font-bold text-royal">${tAvg != null ? tAvg.toFixed(2) + ' (GV)' : (m.avgSelfScore ? Number(m.avgSelfScore).toFixed(2) : '—')}</td>
@@ -745,6 +842,28 @@
       const m = (state.allMembers || state.members).find(x => x.uid === uid);
       const box = document.getElementById('student-detail-box');
       if (!m) { box.innerHTML = 'Không tìm thấy học sinh.'; return; }
+      const memberRef = doc(db, 'classes', m.classId, 'members', uid);
+
+      if (m.removed) {
+        box.innerHTML = `
+          <div class="space-y-3">
+            <h2 class="font-serif text-xl font-bold text-ink">${esc(m.displayName || 'Học sinh')} <span class="text-xs font-normal text-muted">(Đã xóa khỏi lớp)</span></h2>
+            <p class="text-xs text-muted">Thiết bị này không gửi bài vào lớp được nữa. Cho vào lại lớp thì học sinh nhập lại Mã lớp để tham gia, các bài còn trên máy của em sẽ được gửi lên lại.</p>
+            <button type="button" id="readmit-stu-btn" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-ink text-xs font-semibold">Cho vào lại lớp</button>
+          </div>`;
+        document.getElementById('readmit-stu-btn').addEventListener('click', async () => {
+          try {
+            await deleteDoc(memberRef);
+            state.activeStudentUid = '';
+            showToast('Đã cho vào lại. Nhờ em nhập lại Mã lớp trên máy.');
+            await loadActiveClassData();
+            switchView('overview');
+          } catch (err) {
+            showToast('Chưa cho vào lại được: ' + (err.message || ''));
+          }
+        });
+        return;
+      }
 
       const allMySubs = state.submissions.filter(s => s.studentUid === uid);
       const mockSubs = allMySubs.filter(s => (s.subType || 'mock') === 'mock');
@@ -759,18 +878,23 @@
       });
 
       const clinicPct = Math.min(100, Math.round((Number(m.clinicDoneCount || 0) / 32) * 100));
-      const mockPct = Math.min(100, Math.round((mockSubs.filter(s => s.submitted).length / 16) * 100));
-      const drillPct = Math.min(100, Math.round((Number(m.readingDrillsDone || 0) / 42) * 100));
-      const wsPct = Math.min(100, Math.round((wsSubs.length / 28) * 100));
+      const mockDone = mockSubs.filter(isHandedIn).length;
+      const wsDone = wsSubs.filter(isHandedIn).length;
+      const mockPct = Math.min(100, Math.round((mockDone / 16) * 100));
+      const drill = drillStats(m);
+      const drillPct = Math.min(100, Math.round(((drill.right == null ? drill.done : drill.right) / 42) * 100));
+      const wsPct = Math.min(100, Math.round((wsDone / 28) * 100));
       const mistakes = Array.isArray(m.topMistakes) ? m.topMistakes : [];
       const tAvg = getTeacherAvgForStudent(uid);
+
+      const pill = (text, tone) => `<span class="px-2.5 py-1 rounded-full ${tone === 'amber' ? 'bg-amber-50 border border-amber-200 text-amber-900' : 'bg-slate-100 text-muted'} text-xs font-bold">${text}</span>`;
 
       box.innerHTML = `
         <div class="space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
               <h2 class="font-serif text-xl font-bold text-ink">${esc(m.displayName || 'Học sinh')} ${m.active === false ? '<span class="text-xs font-normal text-muted">(Đã ẩn/rời lớp)</span>' : ''}</h2>
-              <div class="text-xs text-muted mt-0.5">Chuỗi 🔥 ${Number(m.streak || 0)} ngày · Tổng ${Number(m.studyDatesCount || 0)} ngày học · ⭐ ${Number(m.studyStars || 0)} sao học thật${tAvg != null ? ' · Điểm GV TB: ' + tAvg.toFixed(2) + 'đ' : ''}</div>
+              <div class="text-xs text-muted mt-0.5">Chuỗi 🔥 ${Number(m.streak || 0)} ngày · Tổng ${Number(m.studyDatesCount || 0)} ngày học · ⭐ ${Number(m.studyStars || 0)} sao học thật${Number(m.selfStars) > 0 ? ` (em tự chấm ${Number(m.selfStars)})` : ''} · ${lastStudyText(m)}${tAvg != null ? ' · Điểm GV TB: ' + tAvg.toFixed(2) + 'đ' : ''}</div>
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="copy-zalo-stu-btn" class="px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-chalk text-xs font-bold">📋 Chép báo cáo Zalo</button>
@@ -783,15 +907,16 @@
           <div class="p-3.5 rounded-xl bg-paper border border-slate-200 space-y-2">
             <div class="flex items-center justify-between text-xs">
               <span class="font-bold text-ink">📅 Nhịp học 14 ngày gần nhất</span>
-              <span class="text-muted">Ô xanh đậm = ngày có vào học</span>
+              <span class="text-muted">Ô xanh đậm = ngày có làm bài</span>
             </div>
             ${build14DayHeatmapHtml(m.studyDatesRecent)}
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="p-3.5 rounded-xl bg-paper border border-slate-200 space-y-1.5">
-              <div class="flex justify-between text-xs font-bold text-ink"><span>Đọc hiểu</span><span>${Number(m.readingDrillsDone || 0)}/42</span></div>
+              <div class="flex justify-between text-xs font-bold text-ink"><span>Trắc nghiệm Đọc hiểu</span><span>${drill.right == null ? drill.done : drill.right}/42</span></div>
               <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-royal" style="width:${drillPct}%"></div></div>
+              <div class="text-[11px] text-muted">${drill.right == null ? 'Số câu đã làm, gồm cả câu sai' : `Đúng ${drill.right} · đã làm ${drill.done}`}</div>
             </div>
             <div class="p-3.5 rounded-xl bg-paper border border-slate-200 space-y-1.5">
               <div class="flex justify-between text-xs font-bold text-ink"><span>Phòng khám</span><span>${Number(m.clinicDoneCount || 0)}/32</span></div>
@@ -799,11 +924,11 @@
               <div class="text-[11px] text-muted">Viết: ${Number(m.clinicWriteDoneCount || 0)}/20 · Đọc: ${Number(m.readingFixDoneCount || 0)}/12</div>
             </div>
             <div class="p-3.5 rounded-xl bg-paper border border-slate-200 space-y-1.5">
-              <div class="flex justify-between text-xs font-bold text-ink"><span>Phòng thi</span><span>${mockSubs.filter(s => s.submitted).length}/16</span></div>
+              <div class="flex justify-between text-xs font-bold text-ink"><span>Phòng thi</span><span>${mockDone}/16</span></div>
               <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-amber-600" style="width:${mockPct}%"></div></div>
             </div>
             <div class="p-3.5 rounded-xl bg-paper border border-slate-200 space-y-1.5">
-              <div class="flex justify-between text-xs font-bold text-ink"><span>Xưởng viết</span><span>${wsSubs.length}/28</span></div>
+              <div class="flex justify-between text-xs font-bold text-ink"><span>Xưởng viết</span><span>${wsDone}/28</span></div>
               <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-indigo-600" style="width:${wsPct}%"></div></div>
             </div>
           </div>
@@ -848,7 +973,7 @@
                     <div class="text-xs text-muted mt-0.5">${metaLine}</div>
                   </div>
                   <div class="flex items-center gap-2">
-                    ${fb ? `<span class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-chalk text-xs font-bold">Đã chấm: ${Number(fb.totalScore).toFixed(2)}/${Number(fb.maxScore || maxSc)}đ</span>` : '<span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Chờ chấm</span>'}
+                    ${fb ? `<span class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-chalk text-xs font-bold">Đã chấm: ${Number(fb.totalScore).toFixed(2)}/${Number(fb.maxScore || maxSc)}đ</span>${sub.withdrawn ? pill('Em đã rút bài', 'slate') : (changedSinceGraded(sub) ? pill('Đã sửa sau khi chấm', 'amber') : '')}` : (isHandedIn(sub) ? (subHasText(sub) ? pill('Chờ chấm', 'amber') : pill('Làm trên giấy', 'slate')) : pill('Đang làm, chưa nộp', 'slate'))}
                     <button type="button" data-grade-sub="${esc(sub.id)}" class="px-3 py-1.5 rounded-lg bg-royal text-white text-xs font-bold">Chấm &amp; Nhận xét</button>
                   </div>
                 </div>
@@ -869,8 +994,8 @@
         const topErr = mistakes[0] ? mistakes[0].label : 'Chưa có lỗi nổi bật';
         const txt = [
           `📋 BÁO CÁO ÔN THI NGỮ VĂN — ${m.displayName || 'Học sinh'}`,
-          `• Nhịp tự học: Chuỗi ${m.streak || 0} ngày (tổng ${m.studyDatesCount || 0} ngày · ${m.studyStars || 0}⭐ học thật)`,
-          `• Tiến độ: Đọc hiểu ${m.readingDrillsDone || 0}/42 câu · Phòng khám lỗi ${m.clinicDoneCount || 0}/32 ca · Phòng thi ${mockSubs.filter(s => s.submitted).length}/16 đề · Xưởng viết ${wsSubs.length} bài`,
+          `• Nhịp tự học: Chuỗi ${m.streak || 0} ngày (tổng ${m.studyDatesCount || 0} ngày · ${Number(m.studyStars || 0)}⭐ học thật${Number(m.selfStars) > 0 ? `, trong đó con tự chấm ${Number(m.selfStars)}⭐` : ''} · ${lastStudyText(m)})`,
+          `• Tiến độ: Trắc nghiệm Đọc hiểu ${drill.text} câu · Phòng khám lỗi ${m.clinicDoneCount || 0}/32 ca · Phòng thi ${mockDone}/16 đề · Xưởng viết ${wsDone} bài`,
           `• Điểm trung bình: ${tAvg != null ? tAvg.toFixed(2) + 'đ (GV chấm)' : (m.avgSelfScore ? Number(m.avgSelfScore).toFixed(2) + 'đ (tự chấm)' : 'Chưa có')}`,
           `• Lưu ý cần rèn thêm: ${topErr}`
         ].join('\n');
@@ -882,7 +1007,7 @@
         const newName = window.prompt('Nhập tên hiển thị mới cho học sinh:', m.displayName || '');
         if (!newName || !newName.trim()) return;
         try {
-          await updateDoc(doc(db, 'classes', state.activeClassId, 'members', uid), { displayName: newName.trim() });
+          await updateDoc(memberRef, { displayNameByTeacher: newName.trim() });
           showToast('Đã đổi tên học sinh thành "' + newName.trim() + '"');
           await loadActiveClassData();
         } catch (err) {
@@ -893,7 +1018,7 @@
       document.getElementById('toggle-hide-stu-btn')?.addEventListener('click', async () => {
         const nextActive = (m.active === false);
         try {
-          await updateDoc(doc(db, 'classes', state.activeClassId, 'members', uid), { active: nextActive });
+          await updateDoc(memberRef, nextActive ? { hiddenByTeacher: false, active: true } : { hiddenByTeacher: true });
           showToast(nextActive ? 'Đã hiện lại học sinh trong lớp.' : 'Đã ẩn học sinh khỏi danh sách chính.');
           await loadActiveClassData();
         } catch (err) {
@@ -902,14 +1027,15 @@
       });
 
       document.getElementById('delete-stu-btn')?.addEventListener('click', async () => {
-        if (!window.confirm(`Xóa vĩnh viễn hồ sơ "${m.displayName || 'Học sinh'}" và các bài nộp thuộc thiết bị này khỏi lớp? (Dùng để dọn học sinh trùng thiết bị hoặc đã nghỉ)`)) return;
+        if (!window.confirm(`Xóa vĩnh viễn hồ sơ "${m.displayName || 'Học sinh'}" và các bài nộp thuộc thiết bị này khỏi lớp? (Dùng để dọn học sinh trùng thiết bị hoặc đã nghỉ)\n\nThiết bị này sẽ không gửi bài vào lớp được nữa, trừ khi thầy/cô cho vào lại.`)) return;
         try {
-          await deleteDoc(doc(db, 'classes', state.activeClassId, 'members', uid));
-          for (const s of allMySubs) {
-            try { await deleteDoc(doc(db, 'classes', state.activeClassId, 'submissions', s.id)); } catch (e) {}
-          }
+          // Giữ lại một dấu "đã xóa" thay cho hồ sơ, nếu không máy học sinh sẽ tự tạo lại ở lần đồng bộ sau
+          await setDoc(memberRef, { studentUid: uid, displayName: m.displayName || 'Học sinh', active: false, removed: true, removedAt: new Date().toISOString() });
+          const subSnap = await getDocs(query(collection(db, 'classes', m.classId, 'submissions'), where('studentUid', '==', uid)));
+          const results = await Promise.allSettled(subSnap.docs.map(d => deleteDoc(d.ref)));
+          const failed = results.filter(r => r.status === 'rejected').length;
           state.activeStudentUid = '';
-          showToast('Đã xóa hồ sơ học sinh khỏi lớp.');
+          showToast(failed ? `Đã xóa hồ sơ nhưng còn ${failed} bài chưa xóa được.` : 'Đã xóa hồ sơ học sinh khỏi lớp.');
           await loadActiveClassData();
           switchView('overview');
         } catch (err) {
@@ -938,6 +1064,7 @@
       const title = ex.title || sub.title || sub.examId;
       const maxSc = Number(sub.maxScore || (tp === 'mock' ? 10 : 4));
       const fb = state.feedbackMap[subId] || {};
+      state.gradingDirty = false;
       state.pickedTags = new Set(Array.isArray(fb.quickTags) ? fb.quickTags : []);
 
       let leftColHtml = '';
@@ -975,6 +1102,19 @@
           <div class="p-4 rounded-xl bg-paper border border-slate-200 text-sm text-ink whitespace-pre-line leading-relaxed font-serif">${esc(sub.essayText || '(Chưa có nội dung)')}</div>
         `;
       }
+
+      // Em sửa bài sau khi chấm: cho xem lại đúng bản đã chấm
+      const old = fb.gradedCopy;
+      const oldText = !old ? '' : (tp === 'mock'
+        ? Object.keys(old.answers || {}).sort().filter(k => String(old.answers[k] || '').trim()).map(k => `Câu ${Number(k) + 1}: ${old.answers[k]}`)
+            .concat(old.write1 ? 'Đoạn ~200 chữ:\n' + old.write1 : [], old.write2 ? 'Bài ~400 chữ:\n' + old.write2 : []).join('\n\n')
+        : String(old.essayText || ''));
+      const regradeHtml = changedSinceGraded(sub)
+        ? `<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 space-y-1.5">
+             <div class="font-bold">Em đã sửa bài sau khi thầy/cô chấm ${Number(fb.totalScore || 0).toFixed(2)}/${maxSc}đ. Bên dưới là bản mới; điểm và lời phê đang hiện là của bản cũ.</div>
+             ${oldText ? `<details><summary class="cursor-pointer font-semibold">Xem lại bản đã chấm</summary><div class="mt-2 whitespace-pre-line text-ink bg-white p-3 rounded-lg border border-slate-200">${esc(oldText)}</div></details>` : ''}
+           </div>`
+        : '';
 
       const scoreBoxHtml = tp === 'mock'
         ? `
@@ -1016,6 +1156,7 @@
             <button type="button" id="back-to-stu-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-muted hover:text-ink">← Về hồ sơ học sinh</button>
           </div>
 
+          ${regradeHtml}
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="space-y-3">${leftColHtml}</div>
             <div class="space-y-3">
@@ -1045,6 +1186,7 @@
       `;
 
       document.getElementById('back-to-stu-btn')?.addEventListener('click', () => switchView('student'));
+      box.oninput = () => { state.gradingDirty = true; };
 
       const calcTotal = () => {
         if (tp === 'mock') {
@@ -1071,6 +1213,7 @@
           if (state.pickedTags.has(t)) state.pickedTags.delete(t);
           else state.pickedTags.add(t);
           btn.classList.toggle('is-picked', state.pickedTags.has(t));
+          state.gradingDirty = true;
         });
       });
 
@@ -1091,12 +1234,16 @@
           totalScore: tot,
           quickTags: Array.from(state.pickedTags),
           comment,
+          gradedPrint: submissionPrint(sub),
+          gradedCopy: tp === 'mock' ? { answers: sub.answers || {}, write1: sub.write1 || '', write2: sub.write2 || '' } : { essayText: sub.essayText || '' },
           gradedAt: new Date().toISOString()
         };
         try {
-          await setDoc(doc(db, 'classes', state.activeClassId, 'feedback', sub.id), payload);
-          state.feedbackMap[sub.id] = payload;
+          await setDoc(doc(db, 'classes', sub.classId, 'feedback', sub.id), payload);
           showToast('Đã gửi điểm (' + tot.toFixed(2) + '/' + maxSc + 'đ) và lời phê về máy học sinh!');
+          if (state.activeClassId !== sub.classId) return;
+          state.gradingDirty = false;
+          state.feedbackMap[sub.id] = payload;
           renderOverview();
           renderStudentDetail(sub.studentUid);
         } catch (err) {
@@ -1155,15 +1302,17 @@
             </thead>
             <tbody class="divide-y divide-slate-100">
               ${state.members.map(m => {
-                const wsCount = state.submissions.filter(s => s.studentUid === m.uid && s.subType === 'workshop').length;
+                const mine = state.submissions.filter(s => s.studentUid === m.uid && isHandedIn(s));
+                const wsCount = mine.filter(s => s.subType === 'workshop').length;
+                const mockCount = mine.filter(s => (s.subType || 'mock') === 'mock').length;
                 const tAvg = getTeacherAvgForStudent(m.uid);
                 return `
                   <tr>
                     <td class="py-2 px-2 font-bold text-ink">${esc(m.displayName || 'Học sinh')}</td>
                     <td class="py-2 px-2">${Number(m.studyDatesCount || 0)} ngày (chuỗi ${Number(m.streak || 0)})</td>
-                    <td class="py-2 px-2">${Number(m.studyStars || 0)}⭐</td>
+                    <td class="py-2 px-2">${starText(m)}⭐</td>
                     <td class="py-2 px-2">${Number(m.clinicDoneCount || 0)}/32</td>
-                    <td class="py-2 px-2">${Number(m.mockSubmittedCount || 0)}/16</td>
+                    <td class="py-2 px-2">${mockCount}/16</td>
                     <td class="py-2 px-2">${wsCount} bài</td>
                     <td class="py-2 px-2 font-bold text-royal">${tAvg != null ? tAvg.toFixed(2) + ' (GV)' : (m.avgSelfScore ? Number(m.avgSelfScore).toFixed(2) : '—')}</td>
                   </tr>

@@ -353,6 +353,8 @@ body {
       top: 4.25rem;
       left: 50%;
       transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100vw - 1.5rem);
       z-index: 95;
       pointer-events: none;
       animation: fx-star-rise 1.65s ease-out forwards;
@@ -1448,6 +1450,7 @@ body {
       background-color: rgba(26, 29, 45, 0.94);
       border-color: #353B57;
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     body.theme-lofi .v26-owl-subtab-btn,
     body.theme-night .v26-owl-subtab-btn {
@@ -2768,7 +2771,7 @@ body {
     }
     #v26-owl-subtabs {
       position: sticky;
-      top: 56px;
+      top: calc(var(--hdr-h, 53px) + 4px);
       z-index: 20;
     }
     body.theme-lofi #v26-owl-subtabs,
@@ -4046,6 +4049,7 @@ html, body {
   background: rgba(15, 23, 42, 0.72);
   color: #fef3c7;
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .v3925-try-btn {
   padding: 5px 8px;
@@ -4640,6 +4644,7 @@ body.theme-night .v351-diary-cover {
       font-weight: 700;
       text-align: center;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
     .v381-floating-pill {
       position: fixed;
@@ -4962,6 +4967,7 @@ body.theme-night .v351-diary-cover {
       color: #451a03;
       border: 1px solid rgba(180, 134, 58, 0.42);
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
     body.theme-night .v381-treasure-lock-pill,
     body.theme-lofi .v381-treasure-lock-pill,
@@ -6400,6 +6406,7 @@ body.v391-exam-locked #v381-top-progress-bar {
   background: rgba(15, 23, 42, 0.68);
   color: #fef3c7;
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 
@@ -7290,6 +7297,7 @@ body.theme-lofi .v3921-water-done-btn {
   border: 1px solid rgba(253, 224, 71, 0.42);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.5);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 @media (min-width: 640px) {
   .v3925-desk-token {
@@ -7365,6 +7373,7 @@ body.theme-lofi .v3921-water-done-btn {
   border: 1px solid rgba(251, 191, 36, 0.65);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   pointer-events: none;
 }
 
@@ -7591,6 +7600,7 @@ body.theme-lofi .v3921-water-done-btn {
   color: #fef3c7;
   background: rgba(28, 25, 23, 0.78);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .v3926-acc-badge.is-active {
   background: #059669;
@@ -8004,6 +8014,7 @@ body.theme-sunset .v3927-scenery-card.is-active {
   background: rgba(15, 23, 42, 0.72);
   color: #f8fafc;
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .v3927-scenery-badge.is-live {
   background: rgba(5, 150, 105, 0.92);
@@ -8020,6 +8031,7 @@ body.theme-sunset .v3927-scenery-card.is-active {
   background: rgba(15, 23, 42, 0.62);
   color: #f1f5f9;
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .v3927-scenery-body {
   padding: 8px;
@@ -9169,14 +9181,6 @@ body.theme-lofi .text-indigo-800 {
 
 
 /* ==================== v40.9 GIAO DIỆN 5.5 (E4, E5, E7/H) ==================== */
-/* E4: Giữ đúng tỷ lệ 16:9 cho khung cảnh Bạn Cú trên màn hình PC để không hở dải đen */
-@media (min-width: 1024px) {
-  .v3924-live-stage {
-    aspect-ratio: 16 / 9;
-    height: auto !important;
-  }
-}
-
 /* E5: Accordion Sổ tay gọn gàng trên điện thoại & thống nhất nút đang chọn */
 details.v409-guide-acc > summary {
   list-style: none;
@@ -9197,6 +9201,7 @@ details.v409-guide-acc[open] > summary .v409-acc-chev {
   top: 0;
   z-index: 20;
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 /* Thống nhất duy nhất 1 kiểu nút đang chọn cho hàng 6 nút Sổ tay */
 .hb-view-btn.hb-guide-featured:not(.v409-hb-active) {
@@ -9431,4 +9436,148 @@ body.theme-night .v4014-sample-item,
 body.theme-lofi .v4014-sample-item {
   background: rgba(15, 23, 42, 0.55);
   border-color: rgba(148, 163, 184, 0.24);
+}
+
+
+/* ==================== v40.20: IPHONE VÀ IPAD ==================== */
+/* Hộp thoại cao hơn màn hình (iPhone xoay ngang): vẫn ở giữa khi vừa màn, khi không vừa thì cuộn tới được mọi nút */
+.fixed.inset-0.items-center.justify-center {
+  align-items: flex-start;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.fixed.inset-0.items-center.justify-center > * {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* Safari trên iPhone tự phóng to trang khi chạm vào ô nhập có chữ dưới 16px */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.text-lg):not(.text-xl):not(.text-2xl),
+  textarea,
+  select {
+    font-size: max(16px, 1rem) !important;
+  }
+}
+
+/* iPad ngang: gom các nút tùy chọn vào một nút để "Phụ huynh" luôn nằm trong màn hình */
+@media (min-width: 961px) and (max-width: 1299px) {
+  body.layout-pc #toggle-layout-btn,
+  body.layout-pc #toggle-zen-btn,
+  body.layout-pc #toggle-sound-btn,
+  body.layout-pc #toggle-fontsize-btn {
+    display: none !important;
+  }
+  body.layout-pc #v331-header-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Thanh 4 mục Bạn Cú: một hàng trên điện thoại; iPhone xoay ngang thì không dính để còn chỗ đọc */
+@media (max-width: 639px) {
+  .v26-owl-subtab-btn { padding: 0.45rem 0.1rem; }
+  .v26-owl-subtab-btn .v331-svg { display: none; }
+}
+@media (max-height: 500px) {
+  #v26-owl-subtabs { position: static; }
+}
+
+.v381-floating-pill.is-dodging {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Giao diện tối: các nền sáng và chữ sậm còn sót */
+body.theme-night .bg-paper\/75,
+body.theme-night .bg-paper\/90 { background-color: rgba(26, 31, 43, 0.92); }
+body.theme-lofi .bg-paper\/75,
+body.theme-lofi .bg-paper\/90 { background-color: rgba(29, 32, 49, 0.92); }
+body.theme-night .bg-white\/85,
+body.theme-night .bg-white\/90,
+body.theme-night .hover\:bg-white:hover { background-color: #232B3E; }
+body.theme-lofi .bg-white\/85,
+body.theme-lofi .bg-white\/90,
+body.theme-lofi .hover\:bg-white:hover { background-color: #2A2E45; }
+body.theme-night .bg-slate-50\/60,
+body.theme-night .bg-slate-200\/80,
+body.theme-night .bg-slate-200\/85,
+body.theme-night .hover\:bg-slate-100\/60:hover,
+body.theme-night .hover\:bg-slate-100\/70:hover { background-color: #2B3347; }
+body.theme-lofi .bg-slate-50\/60,
+body.theme-lofi .bg-slate-200\/80,
+body.theme-lofi .bg-slate-200\/85,
+body.theme-lofi .hover\:bg-slate-100\/60:hover,
+body.theme-lofi .hover\:bg-slate-100\/70:hover { background-color: #2E334D; }
+body.theme-night .v390-step-kicker,
+body.theme-lofi .v390-step-kicker,
+body.theme-night .text-blue-700,
+body.theme-lofi .text-blue-700 { color: #93C5FD; }
+body.theme-night .text-rose-600,
+body.theme-lofi .text-rose-600,
+body.theme-night .text-rose-800,
+body.theme-lofi .text-rose-800 { color: #FDA4AF; }
+body.theme-night :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-teal-700),
+body.theme-lofi :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-teal-700) { color: #6EE7B7; }
+body.theme-night .text-sky-700,
+body.theme-lofi .text-sky-700 { color: #7DD3FC; }
+body.theme-night .bg-white.text-slate-900,
+body.theme-lofi .bg-white.text-slate-900 { color: #F1EDE4; }
+body.theme-night .bg-emerald-50\/80,
+body.theme-lofi .bg-emerald-50\/80 { background-color: rgba(16, 185, 129, 0.16); }
+body.theme-night :is(.bg-amber-50\/55, .bg-amber-100\/90, .bg-yellow-50),
+body.theme-lofi :is(.bg-amber-50\/55, .bg-amber-100\/90, .bg-yellow-50) { background-color: rgba(245, 158, 11, 0.16); }
+body.theme-night .bg-blue-50\/75,
+body.theme-lofi .bg-blue-50\/75 { background-color: rgba(59, 130, 246, 0.16); }
+body.theme-night .hover\:bg-rose-50:hover,
+body.theme-lofi .hover\:bg-rose-50:hover { background-color: rgba(244, 63, 94, 0.18); }
+body.theme-night .text-indigo-700,
+body.theme-lofi .text-indigo-700 { color: #A5B4FC; }
+@media (min-width: 961px) and (max-width: 1299px) {
+  html.large-text .v406-hdr-scene-pill { display: none; }
+}
+/* Khung toa tàu rộng và thấp thì ảnh khung gỗ bị cắt trên dưới: cho phong cảnh phủ hết chiều cao để không hở dải tối */
+@media (min-width: 1024px) {
+  .v3924-pano-viewport { top: 0; bottom: 0; height: 100%; }
+}
+body.layout-mobile #app-main > section > #v26-owl-subtabs { padding: 0.25rem; }
+body.theme-lofi .text-crimson { color: #F58FA3; }
+
+/* ==================== v40.21: VÙNG CHẠM VÀ NHÃN TRÊN ĐIỆN THOẠI ==================== */
+@media (pointer: coarse) {
+  /* Nút chỉ có chữ ("Đặt lại", "Làm lại"…): nới vùng chạm, chỗ đứng trên trang giữ nguyên */
+  button.text-xs:not([class*="px-"]):not([class*="py-"]):not([class*=" p-"]),
+  #v212-roadmap-drawer > summary {
+    padding: 0.8rem 0.5rem;
+    margin: -0.8rem -0.5rem;
+  }
+  #app-main button.text-xs[class*="px-"],
+  .mode-btn, .bptt-flt-btn, .diag-toggle-btn, .voice-input-btn, .v281-ai-suggest,
+  .v262-pc-filter-btn, .v272-w-filter-btn, .v3927-mode-btn, .v3927-next-btn {
+    min-height: 36px;
+  }
+}
+
+/* Nhãn dài xuống dòng thay vì bị cắt */
+body.layout-mobile #app-main .truncate:not(#v301-bgm-title):not(#v301-bgm-status),
+body.layout-mobile .v3928-bgm-title {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+body.layout-mobile #v290-cabin-glass-dock { gap: 0.25rem; }
+body.layout-mobile #v290-cabin-glass-dock button {
+  padding-inline: 0.15rem;
+  line-height: 1.25;
+}
+body.layout-mobile .v383-hub-tile-sub,
+body.layout-mobile .v371-mod-stat-label { white-space: normal; }
+/* Trạng thái của Cú đã có ở hàng nhãn ngay trên khung tàu */
+body.layout-mobile .v3924-caption-tag { display: none; }
+/* iPhone nhỏ (320px): nút mua, nút chọn cảnh xuống hàng dưới thay vì bị ép còn vài chữ */
+@media (max-width: 359px) {
+  :has(> .v3925-try-btn),
+  :has(> .v3927-scenery-btn) { flex-wrap: wrap; }
+  :has(> .v3925-try-btn) > button.flex-1,
+  .v3927-scenery-btn { min-width: 5rem; }
 }

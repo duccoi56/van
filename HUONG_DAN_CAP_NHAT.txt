@@ -1,3 +1,67 @@
+=== CẬP NHẬT TRẠM VĂN v40.21 (QUÀ GIA ĐÌNH CẦN PIN BỐ MẸ, SỬA CÁC LỖI NHẸ) ===
+- firestore.rules KHÔNG đổi so với v40.20. Sao, xu và tiến độ cũ của con giữ nguyên.
+- Đổi quà gia đình: bố mẹ nhập mã PIN để đồng ý thì mới trừ sao. Máy chưa có mã PIN thì bố mẹ bấm nút "Phụ huynh" để tạo trước.
+- Mua món từ 100 xu trở lên: chạm lần thứ hai mới mua, tránh bấm nhầm.
+- Nâng cấp 5→9 và Bắt bệnh: chọn sai thì câu đó khóa 1 phút, đóng rồi mở lại cũng không chọn lại ngay được.
+- Đấu trường 60 giây: rời ván giữa chừng thì ván dừng; lịch sử hoạt động không còn ghi nhầm thành "Test chắc gốc".
+- 19 câu Chuyên đề và 8 câu Cẩm nang: viết lại đáp án cho dài gần bằng nhau, không đoán được bằng cách chọn câu dài nhất. Đáp án đúng không đổi.
+- Sửa lời câu hỏi về từ hay viết sai chính tả ở Đấu trường.
+- iPhone, iPad: nút nhỏ dễ chạm hơn; nhãn dài xuống dòng thay vì bị cắt; ẩn thanh âm lượng vì iOS không cho trang web chỉnh.
+- iPhone, iPad mở bằng trình duyệt: tab Hôm nay có hướng dẫn đưa app ra Màn hình chính và nhắc bật đồng bộ.
+- iPhone cũ (trước iOS 18): các khung mờ hiện đúng hiệu ứng.
+- Nâng sw.js lên CACHE_VERSION = v40.21.
+
+=== CẬP NHẬT TRẠM VĂN v40.20 (XU, KHIÊN, BƯU THIẾP; HIỂN THỊ IPHONE VÀ IPAD) ===
+- firestore.rules KHÔNG đổi so với v40.19. Sao, xu và tiến độ cũ của con giữ nguyên.
+- Bưu thiếp 04, 05, 10, 17, 18 và dấu mộc "Bậc thầy 200 chữ", "Nâng cấp 5→9đ" mở được khi đủ điều kiện. Con đã đủ từ trước thì mở ngay.
+- Tủ đồ và Đĩa nhạc luôn hiện đúng số xu; đủ xu là nút mua sáng ngay.
+- Khiên giữ chuỗi: xét cả khi app để mở qua đêm. Mỗi ngày nghỉ tốn 1 khiên; không đủ khiên cho cả đợt nghỉ thì khiên giữ nguyên.
+- Dùng hai máy: cùng một ngày nghỉ chỉ trừ 1 khiên; ngày đó con đã học trên máy kia thì khiên được trả lại.
+- Nhiều phần thưởng đến cùng lúc gộp thành một viên thông báo, không đè lên nhau và không tràn màn hình.
+- iPhone xoay ngang: Tổng kết tuần, ô nhập PIN và các hộp thoại khác cuộn được tới mọi nút; chạm nền tối để đóng Tổng kết tuần.
+- iPhone, iPad: ô nhập chữ từ 16px trở lên nên Safari không tự phóng to trang (cả Cổng giáo viên).
+- iPad xoay ngang: Bạn Cú hiện trọn trong khung tàu; nút "Phụ huynh" luôn nằm trong màn hình, các nút tùy chọn gom vào một nút.
+- iPhone: thanh 4 mục của Bạn Cú gọn thành một hàng; viên đếm giờ tự ẩn khi nằm đè lên nút hoặc đáp án.
+- Giao diện tối (Lo-fi, Ban đêm): Bảng tự chấm chuẩn Barem và các nhãn khác đọc rõ chữ.
+- Nâng sw.js lên CACHE_VERSION = v40.20.
+
+=== CẬP NHẬT TRẠM VĂN v40.19 (TRẮC NGHIỆM CHẤM MỘT LẦN, HẾT MÀN TRẮNG VÀ UNDEFINED) ===
+- firestore.rules KHÔNG đổi so với v40.18. Sao và tiến độ cũ của con giữ nguyên.
+- Trắc nghiệm (Test gốc, Đọc hiểu, Chuyên đề, Cứu câu, Chẩn đoán, Cẩm nang): chọn xong là khóa, không bấm từ sai sang đúng được nữa.
+- Sao: đúng ngay lần đầu nhận đủ, làm lại mới đúng nhận một nửa, mỗi câu chỉ nhận một lần. App ghi riêng số câu sai ở lần đầu.
+- Sổ lỗi và Cẩm nang: chọn sai thì câu đó khóa 1 phút rồi trộn lại đáp án. Vá đúng trong Sổ lỗi thì bài trắc nghiệm gốc cũng chuyển thành đúng.
+- Gói "Vá câu sai": mỗi lượt giữ nguyên danh sách câu, vá đúng vẫn đọc được lời giải.
+- Thử thách cuối tuần: "Làm lại" đổi sang câu khác; bài viết 40 chữ phải là bài tự viết, gõ bừa không nộp được.
+- Xếp mạch 60 giây: hết giờ hoặc xếp xong là khóa, bấm "Xếp lại" thì bắt đầu lại từ 60 giây.
+- Ôn nhanh và Kho ôn câu sai: đáp án được trộn vị trí.
+- Lỗi con tự ghi sau khi thi thử hiện thành ghi chú trong Sổ lỗi, không còn gây màn trắng và không tính vào nhiệm vụ vá lỗi.
+- Nhiệm vụ thứ Hai mở đúng Test gốc, nhiệm vụ thứ Năm mở đúng Cứu câu.
+- Sửa chữ "undefined" ở Test gốc và Sổ lỗi; sửa lời giải nhắc sai chữ cái đáp án.
+- Nâng sw.js lên CACHE_VERSION = v40.19.
+
+=== CẬP NHẬT TRẠM VĂN v40.18 (SỐ LIỆU ĐÁNG TIN CHO GIÁO VIÊN & PHỤ HUYNH) ===
+- firestore.rules KHÔNG đổi so với v40.17. Nếu chưa dán rules của v40.17 thì cần dán và bấm Publish trước.
+- Xưởng viết và Tự viết: bài chỉ lên lớp khi học sinh bấm "Nộp cho thầy cô"; có nút "Nộp bản mới" và "Rút bài". Bài mẫu và bản nháp quá ngắn không nộp được.
+- Lần đồng bộ lớp đầu tiên: bài viết thật và bài đã có điểm được giữ là đã nộp; bài mẫu, bản nháp ngắn, bài đã xóa được rút khỏi lớp.
+- Cổng giáo viên: bài sửa sau khi chấm hiện "Đã sửa sau khi chấm", quay lại hàng chờ và có nút xem bản đã chấm.
+- Cổng giáo viên: "Học hôm nay" và ">3 ngày chưa học" tính theo ngày có làm bài, không tính việc chỉ mở app.
+- Cổng giáo viên: trắc nghiệm Đọc hiểu tách "đúng" và "đã làm"; lỗi sai hiện đúng câu hỏi và số lần sai thật; bài thi trắng không được đếm.
+- Sao và điểm tự chấm chỉ tính khi câu trả lời là bài tự viết (đủ chữ, không gõ bừa, không chép bài mẫu). Sao tự chấm được ghi riêng.
+- Phòng thi: không nộp được giấy trắng, nộp xong thì khóa bài, có nút "Làm lại đề này" (bài cũ cất trong "Bài làm cũ").
+- Góc phụ huynh: kỹ năng Viết tính đủ Xưởng viết và Phòng khám; "điểm gần nhất" lấy theo thời gian nộp.
+- Nâng sw.js lên CACHE_VERSION = v40.18.
+
+=== CẬP NHẬT TRẠM VĂN v40.17 (SỬA 6 LỖI NẶNG: MẤT TIẾN ĐỘ & LỚP HỌC) ===
+- VIỆC CẦN LÀM: mở Firebase Console → Firestore Database → Rules, dán toàn bộ tệp firestore.rules mới rồi bấm Publish.
+- Đồng bộ nhiều máy: gộp tiến độ thay vì ghi đè. App tự lấy phần mới khi mở, khi quay lại và khi có mạng lại.
+- Hai máy cùng sửa một ô viết: giữ bản dài hơn, bản còn lại cất ở Phụ huynh → Đồng bộ để chép lại.
+- Mở app ở hai tab: không còn ghi đè bài của nhau.
+- Cổng giáo viên: đổi lớp thì đóng bài đang chấm, lời phê luôn vào đúng lớp của bài nộp.
+- Cổng giáo viên: đổi tên, ẩn, xóa học sinh không còn bị máy học sinh ghi ngược lại. Học sinh đã xóa có nút "Cho vào lại lớp".
+- Đồng bộ lớp chỉ gửi bài mới hoặc bài vừa sửa, tự gửi tối đa 1 lần/phút (bấm "Đồng bộ lớp & nhận lời phê" vẫn gửi liền).
+- Nút sao chép Rules lấy đúng tệp firestore.rules đi kèm (bản cũ thiếu quyền lớp học và app IELTS).
+- Nâng sw.js lên CACHE_VERSION = v40.17.
+
 === CẬP NHẬT TRẠM VĂN v40.5 (GỠ THANH CỠ CHỮ A/A+/A++ TRÊN HEADER) ===
 - Gỡ bỏ hoàn toàn thanh phóng to chữ A / A+ / A++ trên header (HTML, CSS và script liên quan) để thanh tiêu đề gọn thoáng hơn.
 - Nâng sw.js lên CACHE_VERSION = v40.5.

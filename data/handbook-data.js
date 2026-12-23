@@ -1300,9 +1300,9 @@ window.GUIDE_DATA = {
       {
         "q": "Khi trả lời câu hỏi tác dụng Biện pháp tu từ (1.0đ), học sinh mất gốc thường bị trừ nửa số điểm vì thiếu bước nào?",
         "options": [
-          "Gọi tên biện pháp tu từ",
-          "Chỉ viết chung chung \"sinh động, gợi hình\" mà quên nêu nội dung cụ thể & tình cảm tác giả",
-          "Quên gạch đầu dòng"
+          "Chỉ gọi đúng tên biện pháp tu từ mà quên gạch chân hoặc viết hoa tên biện pháp đó",
+          "Chỉ viết chung chung \"sinh động, gợi hình\" mà quên nêu nội dung & tình cảm tác giả",
+          "Chỉ trích dẫn từ ngữ chứa biện pháp tu từ mà quên gạch đầu dòng ở mỗi ý trả lời"
         ],
         "answer": 1,
         "explain": "Đúng rồi! Barem luôn chia điểm cho cả 2 vế: Nghệ thuật (0.25–0.5đ) và Nội dung cụ thể gắn ngữ liệu (0.5đ)."
@@ -1310,9 +1310,9 @@ window.GUIDE_DATA = {
       {
         "q": "Để đạt điểm tối đa (8.5–9đ) ở câu hỏi \"Em có đồng tình không? Vì sao?\", câu chốt cuối cùng nên thêm ý gì?",
         "options": [
-          "Lặp lại câu \"Em rất đồng tình\"",
+          "Một câu lặp lại nguyên văn: \"Em rất đồng tình với ý kiến\"",
           "Một câu mở rộng cân bằng (\"Tuy nhiên, cần tránh...\")",
-          "Kể thêm 1 câu chuyện dài"
+          "Một câu chuyện dài kể lại trải nghiệm của người thân"
         ],
         "answer": 1,
         "explain": "Chính xác! Câu mở rộng 2 chiều thể hiện tư duy chín chắn, giúp bài vượt mốc điểm trung bình."
@@ -1320,9 +1320,9 @@ window.GUIDE_DATA = {
       {
         "q": "Khi đề hỏi \"Rút ra 1 thông điệp sâu sắc nhất với em\", cách làm nào ăn trọn điểm nhất?",
         "options": [
-          "Liệt kê 4–5 bài học cho chắc ăn",
+          "Liệt kê 4–5 bài học khác nhau cho chắc ăn, không cần giải thích gì thêm",
           "Chọn 1 thông điệp rõ + lí giải ngắn + 1 hành động cụ thể của bản thân",
-          "Chép lại nguyên văn câu cuối của đoạn trích"
+          "Chép lại nguyên văn câu cuối của đoạn trích rồi khen đoạn trích rất hay"
         ],
         "answer": 1,
         "explain": "Chuẩn barem! Chọn đúng 1 thông điệp sâu, giải thích vì sao cần thiết và gắn 1 hành động cụ thể."
@@ -1483,9 +1483,9 @@ window.GUIDE_DATA = {
       {
         "q": "Để thoát lỗi \"diễn xuôi thơ\" khi phân tích 1 câu thơ, công thức 3 bước chuẩn là gì?",
         "options": [
-          "Chép lại cả khổ thơ → giải thích nghĩa từng chữ → khen hay",
-          "Trích từ/hình ảnh đắt \"...\" → gọi tên tín hiệu nghệ thuật/BPTT → giải mã tâm trạng/ý nghĩa",
-          "Kể lại hoàn cảnh ra đời của tác phẩm thật dài"
+          "Chép lại cả khổ thơ → giải thích nghĩa từng chữ một → khen đoạn thơ rất hay, rất xúc động",
+          "Trích từ/hình ảnh đắt → gọi tên tín hiệu nghệ thuật/BPTT → giải mã tâm trạng/ý nghĩa",
+          "Kể hoàn cảnh ra đời của tác phẩm → giới thiệu thật dài về tác giả → nêu nội dung cả bài thơ"
         ],
         "answer": 1,
         "explain": "Chuẩn xác! Luôn bám vào từ đắt + tín hiệu nghệ thuật rồi mới bình sang cảm xúc/ý nghĩa."
@@ -1493,9 +1493,9 @@ window.GUIDE_DATA = {
       {
         "q": "Khi viết Đoạn văn 200 chữ (2.0đ), lỗi hình thức nào khiến con bị trừ điểm trực tiếp ngay lập tức?",
         "options": [
-          "Viết đủ 8–10 câu",
+          "Viết 8–10 câu nối liền nhau trong cùng một đoạn duy nhất",
           "Xuống dòng tách thành 2–3 đoạn nhỏ (Mở – Thân – Kết riêng)",
-          "Đặt dẫn chứng trong câu ngắn 1–2 dòng"
+          "Đặt dẫn chứng gọn trong 1–2 dòng ở giữa đoạn, ngay sau phần lí lẽ"
         ],
         "answer": 1,
         "explain": "Đúng rồi! Yêu cầu \"đoạn văn\" bắt buộc chỉ lùi đầu dòng 1 lần duy nhất từ đầu đến cuối."
@@ -1503,9 +1503,9 @@ window.GUIDE_DATA = {
       {
         "q": "Trong Bài văn NLXH giải quyết vấn đề (4.0đ), trục giải pháp 3 tầng giúp bài đầy đủ và sắc sảo là gì?",
         "options": [
-          "Quá khứ → Hiện tại → Tương lai",
+          "Quá khứ của vấn đề → Hiện tại → Tương lai mười năm tới",
           "Bản thân → Gia đình/Nhà trường → Cộng đồng/Xã hội",
-          "Tác giả → Nhân vật → Người đọc"
+          "Tác giả → Nhân vật chính → Người đọc và nhà phê bình"
         ],
         "answer": 1,
         "explain": "Chính xác! Xoay theo trục Bản thân → Gia đình/Nhà trường → Cộng đồng giúp con không bao giờ bị bí giải pháp."
@@ -1602,9 +1602,9 @@ window.GUIDE_DATA = {
       {
         "q": "Câu \"Qua đoạn thơ trên đã cho thấy tình yêu quê hương sâu nặng.\" mắc lỗi diễn đạt nào?",
         "options": [
-          "Sai chính tả",
+          "Sai chính tả ở cụm từ \"tình yêu quê hương sâu nặng\"",
           "Câu thiếu Chủ ngữ (chỉ có Trạng ngữ + Vị ngữ)",
-          "Lặp từ quá nhiều"
+          "Lặp từ quá nhiều lần làm câu văn bị rườm rà"
         ],
         "answer": 1,
         "explain": "Đúng rồi! Cần thêm Chủ ngữ sau dấu phẩy: \"Qua đoạn thơ trên, tác giả đã cho thấy...\"."
@@ -1622,8 +1622,8 @@ window.GUIDE_DATA = {
       {
         "q": "Dẫn chứng nào dưới đây đạt chuẩn 8.5–9đ trong bài NLXH?",
         "options": [
-          "\"Nhiều bạn trẻ hiện nay rất chăm chỉ tự học.\"",
-          "\"Em nghe nói có một bạn học sinh rất giỏi ở nước ngoài.\"",
+          "\"Nhiều bạn trẻ hiện nay rất chăm chỉ tự học, không ngừng cố gắng vươn lên trong cuộc sống.\"",
+          "\"Em nghe nói có một bạn học sinh rất giỏi ở nước ngoài, nhà nghèo nhưng luôn đứng đầu cả trường.\"",
           "\"Kình ngư Nguyễn Thị Ánh Viên kiên trì tập luyện nhiều năm để giành hàng chục HCV SEA Games.\""
         ],
         "answer": 2,

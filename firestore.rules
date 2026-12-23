@@ -45,13 +45,20 @@ service cloud.firestore {
       allow update, delete: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
 
       // Tiến độ thành viên: học sinh chỉ đọc/ghi đúng uid của mình; giáo viên lớp đọc/chỉnh/xóa (dọn trùng)
+      // Học sinh không sửa được các ô của giáo viên và không ghi lại được khi đã bị xóa khỏi lớp
       match /members/{studentUid} {
+        function teacherFields() {
+          return ['displayNameByTeacher', 'hiddenByTeacher', 'removed', 'removedAt'];
+        }
         allow read: if (isSignedIn() && request.auth.uid == studentUid) || isClassTeacher(classId);
         allow create: if isSignedIn()
           && request.auth.uid == studentUid
-          && request.resource.data.consent == true;
+          && request.resource.data.consent == true
+          && !request.resource.data.keys().hasAny(teacherFields());
         allow update: if (isSignedIn()
           && request.auth.uid == studentUid
+          && resource.data.get('removed', false) != true
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(teacherFields())
           && (request.resource.data.consent == true || request.resource.data.active == false))
           || isClassTeacher(classId);
         allow delete: if isClassTeacher(classId);

@@ -1,9 +1,9 @@
 // =========================================================================
-// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v40.15)
+// TRẠM VĂN — SERVICE WORKER QUẢN LÝ CACHE TỰ ĐỘNG CẬP NHẬT (v40.21)
 // Mẹo nâng cấp: Mỗi lần cập nhật bản mới, chỉ cần tăng CACHE_VERSION
 // là mọi điện thoại/PC sẽ tự xóa cache cũ & tải bản mới.
 // =========================================================================
-const CACHE_VERSION = 'v40.16'; // v40.9: Đợt 2A (4.1, 4.2, 4.6, 4.7, 4.8, 5.1d, 5.5)
+const CACHE_VERSION = 'v40.21'; // v40.21: quà gia đình cần PIN bố mẹ; các lỗi nhẹ còn lại
 const CACHE_NAME = 'tram-van-8plus-' + CACHE_VERSION;
 const CORE_ASSETS = [
   './index.html',
@@ -127,6 +127,7 @@ function safeCachePut(event, req, res) {
 function isVersionedAppAsset(pathname) {
   return (
     pathname.endsWith('/index.html') ||
+    pathname.endsWith('/firestore.rules') ||
     pathname.endsWith('/assets/app.css') ||
     pathname.endsWith('/assets/tailwind.min.css') ||
     pathname.includes('/data/')

@@ -56,17 +56,17 @@ window.BASICS_QUIZ = [
       {
         "text": "Văn bản nghị luận (thuyết phục người đọc bằng lí lẽ và bằng chứng)",
         "correct": true,
-        "exp": "Chuẩn GDPT 2018! Mục đích chính là bàn luận, thuyết phục thay đổi nhận thức và hành động."
+        "note": "Chuẩn GDPT 2018! Mục đích chính là bàn luận, thuyết phục thay đổi nhận thức và hành động."
       },
       {
         "text": "Văn bản truyện kể (xây dựng cốt truyện và nhân vật hư cấu)",
         "correct": false,
-        "exp": "Bài viết không kể chuyện hư cấu mà nêu quan điểm và lí lẽ thuyết phục."
+        "note": "Bài viết không kể chuyện hư cấu mà nêu quan điểm và lí lẽ thuyết phục."
       },
       {
         "text": "Văn bản trữ tình (bộc lộ cảm xúc qua vần điệu thơ ca)",
         "correct": false,
-        "exp": "Không phải văn bản thơ trữ tình."
+        "note": "Không phải văn bản thơ trữ tình."
       }
     ]
   },
@@ -477,17 +477,17 @@ window.BASICS_QUIZ = [
       {
         "text": "Cung cấp tri thức, số liệu khách quan và rõ ràng cho người đọc",
         "correct": true,
-        "exp": "Đúng! Văn bản thông tin trong GDPT 2018 chú trọng tính chính xác, khách quan và trực quan."
+        "note": "Đúng! Văn bản thông tin trong GDPT 2018 chú trọng tính chính xác, khách quan và trực quan."
       },
       {
         "text": "Bộc lộ cảm xúc chủ quan, lãng mạn của tác giả về thiên nhiên",
         "correct": false,
-        "exp": "Đó là đặc trưng của văn bản thơ trữ tình hoặc tản văn."
+        "note": "Đó là đặc trưng của văn bản thơ trữ tình hoặc tản văn."
       },
       {
         "text": "Tạo tình huống kịch tính để khắc họa xung đột nhân vật",
         "correct": false,
-        "exp": "Đó là đặc trưng của văn bản truyện hoặc kịch."
+        "note": "Đó là đặc trưng của văn bản truyện hoặc kịch."
       }
     ]
   },
@@ -498,17 +498,17 @@ window.BASICS_QUIZ = [
       {
         "text": "Làm bằng chứng thực tế để tăng tính thuyết phục cho luận điểm",
         "correct": true,
-        "exp": "Chính xác! Trong sơ đồ Nghị luận GDPT 2018, câu chuyện có thật đóng vai trò bằng chứng minh họa cho lí lẽ."
+        "note": "Chính xác! Trong sơ đồ Nghị luận GDPT 2018, câu chuyện có thật đóng vai trò bằng chứng minh họa cho lí lẽ."
       },
       {
         "text": "Thay thế hoàn toàn phần giải thích và luận đề của bài viết",
         "correct": false,
-        "exp": "Bằng chứng chỉ hỗ trợ chứng minh, không thay thế luận đề hay lí lẽ."
+        "note": "Bằng chứng chỉ hỗ trợ chứng minh, không thay thế luận đề hay lí lẽ."
       },
       {
         "text": "Biến văn bản nghị luận thành truyện ngắn hiện đại",
         "correct": false,
-        "exp": "Yếu tố tự sự chỉ đóng vai trò bổ trợ trong văn bản nghị luận."
+        "note": "Yếu tố tự sự chỉ đóng vai trò bổ trợ trong văn bản nghị luận."
       }
     ]
   },
@@ -4284,10 +4284,10 @@ window.READING_MODULES = [
         "id": "m1q6",
         "q": "Điểm khác nhau cốt lõi giữa Điệp ngữ và Liệt kê là gì?",
         "options": [
-          "Điệp ngữ chỉ dùng trong thơ, Liệt kê chỉ dùng trong văn xuôi.",
-          "Điệp ngữ lặp lại nguyên từ/cụm từ để nhấn mạnh; Liệt kê kể ra loạt sự vật/hành động khác nhau cùng loại.",
-          "Điệp ngữ phóng đại sự việc; Liệt kê làm giảm nhẹ cảm xúc.",
-          "Hai biện pháp này giống hệt nhau, gọi tên nào cũng được điểm."
+          "Điệp ngữ chỉ dùng trong thơ, còn Liệt kê chỉ dùng trong văn xuôi và văn nghị luận.",
+          "Điệp ngữ lặp lại từ ngữ để nhấn mạnh; Liệt kê nối tiếp nhiều đối tượng cùng loại.",
+          "Điệp ngữ phóng đại quy mô của sự việc; Liệt kê làm giảm nhẹ mức độ của cảm xúc.",
+          "Hai biện pháp này giống hệt nhau, gọi tên nào trong bài làm cũng được trọn điểm."
         ],
         "answer": 1,
         "explain": "Điệp ngữ lặp lại nguyên từ/cụm từ (ví dụ: \"giữ... giữ... giữ...\"); còn Liệt kê nối tiếp nhiều đối tượng khác nhau cùng loại (\"làng, nước, mái nhà tranh, đồng lúa chín\")."
@@ -4469,10 +4469,10 @@ window.READING_MODULES = [
         "id": "m2q2",
         "q": "Trong đoạn truyện: \"Minh ngồi lặng trước trang giấy. Cậu khẽ nói: 'Tôi sẽ không bỏ cuộc đâu.'\" — đoạn trích sử dụng ngôi kể nào?",
         "options": [
-          "Ngôi thứ nhất vì có chữ \"Tôi\"",
-          "Ngôi thứ ba vì người kể gọi nhân vật là \"Minh\", \"Cậu\"",
-          "Kết hợp cả ngôi thứ nhất và ngôi thứ hai",
-          "Không xác định được"
+          "Ngôi thứ nhất, vì trong lời thoại nhân vật xưng \"Tôi\"",
+          "Ngôi thứ ba, vì người kể gọi nhân vật là \"Minh\", \"Cậu\"",
+          "Kết hợp ngôi thứ nhất và ngôi thứ hai trong cùng một đoạn",
+          "Không xác định được, vì đoạn trích quá ngắn để kết luận"
         ],
         "answer": 1,
         "explain": "Che lời thoại trong ngoặc kép (\"Tôi sẽ không bỏ cuộc đâu\"), lời người kể chuyện bên ngoài gọi nhân vật là \"Minh\", \"Cậu\" → Ngôi thứ ba."
@@ -4481,10 +4481,10 @@ window.READING_MODULES = [
         "id": "m2q3",
         "q": "Khi người kể chuyện ngôi thứ ba miêu tả rõ nỗi ân hận, dòng suy nghĩ giằng xé thầm kín bên trong tâm trí nhân vật, đó là biểu hiện của:",
         "options": [
-          "Điểm nhìn bên ngoài",
+          "Điểm nhìn bên ngoài (chỉ kể hành động, cử chỉ)",
           "Điểm nhìn bên trong (nhìn thấu nội tâm nhân vật)",
-          "Chỉ là lời đối thoại",
-          "Phương thức thuyết minh"
+          "Lời đối thoại (nhân vật nói với một nhân vật khác)",
+          "Phương thức thuyết minh (giới thiệu đặc điểm sự vật)"
         ],
         "answer": 1,
         "explain": "Điểm nhìn bên trong cho phép người đọc chạm tới suy nghĩ, cảm xúc giằng xé trong nội tâm nhân vật, tạo chiều sâu tâm lí."
@@ -4493,10 +4493,10 @@ window.READING_MODULES = [
         "id": "m2q4",
         "q": "Trong một bài thơ, \"nhân vật trữ tình\" là ai?",
         "options": [
-          "Nhân vật phản diện trong câu chuyện",
-          "Người trực tiếp bộc lộ cảm xúc, tâm trạng, suy tư trong bài thơ (xưng \"tôi/con\" hoặc ẩn mình)",
-          "Tên nhân vật xuất hiện ở nhan đề",
-          "Người đọc bài thơ"
+          "Nhân vật phản diện gây ra mâu thuẫn trong câu chuyện mà bài thơ kể lại",
+          "Người trực tiếp bộc lộ cảm xúc, suy tư trong bài thơ (có thể ẩn mình)",
+          "Người có tên xuất hiện ở nhan đề hoặc ở lời đề từ của bài thơ",
+          "Người đọc đang cảm nhận và tưởng tượng theo từng câu thơ"
         ],
         "answer": 1,
         "explain": "Nhân vật trữ tình là chủ thể bộc lộ cảm xúc, suy ngẫm trong tác phẩm thơ (có thể hiện diện qua đại từ xưng hô hoặc ẩn mình sau cảnh vật)."
@@ -4505,10 +4505,10 @@ window.READING_MODULES = [
         "id": "m2q5",
         "q": "Vai trò quan trọng nhất của \"tình huống truyện\" trong một truyện ngắn là gì?",
         "options": [
-          "Kéo dài số trang của tác phẩm",
-          "Liệt kê thời gian và địa điểm xảy ra câu chuyện",
-          "Đặt nhân vật vào bước ngoặt thử thách để bộc lộ rõ tính cách, phẩm chất và làm nổi bật chủ đề",
-          "Thay thế hoàn toàn lời thoại của nhân vật"
+          "Kéo dài số trang để câu chuyện có đủ mở đầu, diễn biến và kết thúc",
+          "Liệt kê đầy đủ thời gian, địa điểm xảy ra từng sự việc trong câu chuyện",
+          "Đặt nhân vật vào thử thách để bộc lộ tính cách, làm nổi bật chủ đề",
+          "Thay thế lời thoại để người đọc tự đoán suy nghĩ của từng nhân vật"
         ],
         "answer": 2,
         "explain": "Tình huống truyện là \"phép thử\" nghệ thuật giúp bộc lộ bản chất, sự chuyển biến tâm lí nhân vật và soi sáng chủ đề tư tưởng."
@@ -4669,10 +4669,10 @@ window.READING_MODULES = [
         "id": "m3q3",
         "q": "Câu nào sau đây là THÔNG TIN KHÁCH QUAN (không phải ý kiến chủ quan)?",
         "options": [
-          "\"Theo tôi, đọc sách giấy luôn thú vị hơn hẳn đọc trên màn hình.\"",
+          "\"Theo tôi, đọc sách giấy luôn thú vị hơn hẳn so với đọc trên màn hình điện thoại.\"",
           "\"Khảo sát năm 2024 trên 1.200 học sinh THCS cho thấy 68% em dùng điện thoại trước khi ngủ.\"",
-          "\"Việc học sinh ngủ muộn là một thói quen cực kỳ đáng báo động.\"",
-          "\"Mỗi bạn trẻ chắc chắn nên hạn chế mạng xã hội.\" "
+          "\"Việc học sinh ngủ muộn vì mải lướt mạng xã hội là một thói quen cực kỳ đáng báo động hiện nay.\"",
+          "\"Mỗi bạn trẻ chắc chắn nên hạn chế mạng xã hội để có cuộc sống ý nghĩa hơn.\""
         ],
         "answer": 1,
         "explain": "Câu có số liệu khảo sát cụ thể (năm 2024, 1.200 học sinh, 68%) có thể kiểm chứng thực tế là thông tin khách quan; 3 câu còn lại mang nhận định/khuyên nhủ chủ quan."
@@ -4681,10 +4681,10 @@ window.READING_MODULES = [
         "id": "m3q4",
         "q": "Mối quan hệ đúng giữa Luận đề và Luận điểm trong văn bản nghị luận là gì?",
         "options": [
-          "Luận đề là một ví dụ nhỏ nằm trong Luận điểm.",
-          "Luận đề là vấn đề trung tâm bao trùm cả bài; các Luận điểm là những ý lớn triển khai làm sáng tỏ Luận đề.",
-          "Luận đề chỉ nằm ở đoạn kết bài.",
-          "Luận đề và Bằng chứng là một."
+          "Luận đề là một ví dụ nhỏ dùng để chứng minh cho từng Luận điểm trong bài.",
+          "Luận đề là vấn đề trung tâm của cả bài; các Luận điểm triển khai, làm sáng tỏ Luận đề.",
+          "Luận đề chỉ xuất hiện ở đoạn kết bài, còn các Luận điểm chỉ được nêu ra ở đoạn mở bài.",
+          "Luận đề và Bằng chứng là một; Luận điểm là cách gọi khác của lời dẫn chứng đó."
         ],
         "answer": 1,
         "explain": "Mỗi bài nghị luận có 1 Luận đề xuyên suốt, được triển khai bằng hệ thống các Luận điểm, mỗi Luận điểm lại được củng cố bằng Lí lẽ và Bằng chứng."
@@ -4693,10 +4693,10 @@ window.READING_MODULES = [
         "id": "m3q5",
         "q": "Việc đưa thêm bảng số liệu hoặc biểu đồ (phương tiện phi ngôn ngữ) vào văn bản thông tin có tác dụng chính là gì?",
         "options": [
-          "Làm văn bản mang tính hư cấu như truyện cổ tích",
-          "Trực quan hóa dữ liệu, giúp người đọc dễ so sánh, dễ nhớ và tăng tính khách quan, thuyết phục",
-          "Thay thế hoàn toàn phần nhan đề",
-          "Tạo vần điệu cho văn bản"
+          "Làm văn bản mang tính hư cấu, tưởng tượng giống như một truyện cổ tích",
+          "Trực quan hóa dữ liệu, giúp người đọc dễ so sánh, dễ nhớ và tin cậy hơn",
+          "Thay thế hoàn toàn nhan đề và sa-pô để người đọc không cần đọc phần chữ",
+          "Tạo vần điệu, nhịp điệu để văn bản dễ ngâm nga và giàu cảm xúc hơn"
         ],
         "answer": 1,
         "explain": "Phương tiện phi ngôn ngữ giúp thông tin trở nên trực quan, sinh động, dễ tiếp nhận và tăng độ tin cậy khoa học."
@@ -4919,7 +4919,7 @@ window.READING_MODULES = [
         "options": [
           "Phép lặp",
           "Phép thế",
-          "Phép nối (từ \"Tuy nhiên\")",
+          "Phép nối",
           "Phép trái nghĩa"
         ],
         "answer": 2,
@@ -4941,10 +4941,10 @@ window.READING_MODULES = [
         "id": "m4q4",
         "q": "Khi mẹ nói với con lúc 23 giờ: \"Ngày mai con có tiết kiểm tra Toán đầu giờ đấy!\", hàm ý của câu nói là gì?",
         "options": [
-          "Mẹ chỉ thông báo thời khóa biểu ngày mai.",
-          "Mẹ nhắc khéo con nên đi ngủ sớm để mai giữ sức làm bài kiểm tra tốt.",
-          "Mẹ muốn con thức khuya học thêm môn Toán.",
-          "Mẹ quên lịch học của con."
+          "Mẹ chỉ thông báo thời khóa biểu ngày mai cho con biết trước.",
+          "Mẹ nhắc khéo con nên đi ngủ sớm để mai có sức làm bài.",
+          "Mẹ muốn con thức khuya hơn để học thêm môn Toán.",
+          "Mẹ quên lịch học nên hỏi lại con cho chắc chắn."
         ],
         "answer": 1,
         "explain": "Dựa vào ngữ cảnh (đã 23 giờ đêm), câu nói có hàm ý nhắc nhở con hãy nghỉ ngơi sớm để sáng mai tỉnh táo làm bài."
@@ -4965,10 +4965,10 @@ window.READING_MODULES = [
         "id": "m4q6",
         "q": "Trong câu \"Nghe tin đỗ nguyện vọng 1, em đứng lặng hồi lâu, cổ họng nghẹn lại... rồi òa khóc trong vòng tay mẹ\", dấu chấm lửng (...) có tác dụng gì?",
         "options": [
-          "Đánh dấu lời dẫn trực tiếp",
-          "Báo hiệu câu hỏi nghi vấn",
-          "Tạo khoảng lặng cảm xúc, diễn tả sự xúc động nghẹn ngào đến không nói thành lời",
-          "Thay thế cho dấu chấm hỏi"
+          "Đánh dấu lời dẫn trực tiếp của nhân vật em khi nghe tin đỗ nguyện vọng",
+          "Báo hiệu câu hỏi nghi vấn mà người viết muốn người đọc tự trả lời",
+          "Tạo khoảng lặng, diễn tả sự xúc động nghẹn ngào không nói thành lời",
+          "Cho biết còn nhiều sự vật cùng loại chưa được liệt kê hết trong câu"
         ],
         "answer": 2,
         "explain": "Dấu chấm lửng đặt giữa câu ở đây biểu đạt sự ngắt quãng của mạch cảm xúc, làm nổi bật niềm hạnh phúc vỡ òa, xúc động."
@@ -5098,22 +5098,22 @@ window.READING_MODULES = [
         "id": "m5q1",
         "q": "Nếu đề hỏi \"Em hiểu thế nào về ý nghĩa nhan đề 'Chiếc ô nghiêng về phía con'?\", cách trả lời nào đạt điểm tuyệt đối?",
         "options": [
-          "Chiếc ô bị nghiêng sang một bên khi trời mưa.",
-          "Trước hết là hình ảnh tả thực chiếc ô bố che mưa cho con; sâu xa hơn là biểu tượng cho tình phụ tử ấm áp và đức hi sinh thầm lặng của bố, góp phần làm nổi bật chủ đề tình cảm gia đình.",
-          "Nhan đề này rất hay và ngắn gọn, dễ nhớ.",
-          "Vì trong truyện có xuất hiện một chiếc ô."
+          "Chiếc ô bị nghiêng sang một bên khi trời mưa to, khiến người bố bị ướt hết một bên vai áo trên suốt đường đưa con về nhà.",
+          "Tả thực chiếc ô bố che mưa cho con; sâu xa là biểu tượng của tình phụ tử và đức hi sinh thầm lặng, làm nổi bật chủ đề gia đình.",
+          "Nhan đề này rất hay, ngắn gọn, dễ nhớ, tạo ấn tượng mạnh và gợi sự tò mò, khiến người đọc muốn đọc ngay câu chuyện.",
+          "Vì trong truyện có xuất hiện một chiếc ô, và chiếc ô ấy được nhắc lại nhiều lần từ đầu đến cuối truyện nên tác giả lấy làm nhan đề."
         ],
         "answer": 1,
-        "explain": "Đáp án B đủ trọn 3 tầng chuẩn barem: Nghĩa tả thực → Nghĩa biểu tượng (tình phụ tử, đức hi sinh) → Gắn với chủ đề gia đình."
+        "explain": "Đáp án đúng có đủ trọn 3 tầng chuẩn barem: Nghĩa tả thực → Nghĩa biểu tượng (tình phụ tử, đức hi sinh) → Gắn với chủ đề gia đình."
       },
       {
         "id": "m5q2",
         "q": "Một bài thơ mở đầu bằng cảnh đêm khuya tĩnh lặng bên ngọn đèn dầu, giữa bài hồi tưởng tuổi thơ ấm áp, cuối bài kết lại bằng ánh bình minh và lòng biết ơn mẹ. Cấu tứ bài thơ được tổ chức theo trục nào?",
         "options": [
           "Trục thời gian kết hợp mạch cảm xúc xoay quanh hình ảnh trung tâm \"ngọn đèn\"",
-          "Liệt kê số liệu khoa học",
-          "Đối thoại giữa hai nhân vật phản diện",
-          "Không có cấu tứ rõ ràng"
+          "Trục số liệu khoa học được liệt kê lần lượt từ khái quát đến chi tiết, cụ thể",
+          "Trục đối thoại giữa hai nhân vật có quan điểm trái ngược nhau về người mẹ",
+          "Trục không gian mở rộng dần từ căn nhà nhỏ ra làng quê rồi đến đất nước"
         ],
         "answer": 0,
         "explain": "Bài thơ vận động mạch lạc theo thời gian (đêm khuya → hồi tưởng quá khứ → bình minh) và gắn kết xuyên suốt quanh hình ảnh \"ngọn đèn\"."
@@ -5122,10 +5122,10 @@ window.READING_MODULES = [
         "id": "m5q3",
         "q": "Trong câu hỏi \"Nêu tình cảm, thái độ của tác giả thể hiện qua đoạn trích\", cách diễn đạt nào dưới đây chuẩn 8.5+ nhất?",
         "options": [
-          "Tác giả có tình cảm rất tốt đẹp.",
-          "Tác giả bày tỏ niềm trân trọng, xúc động và lòng biết ơn sâu sắc trước sự hi sinh thầm lặng của những người lao động bình dị.",
-          "Tác giả viết đoạn trích rất hay và giàu cảm xúc.",
-          "Tác giả thích nhân vật chính."
+          "Tác giả có tình cảm rất tốt đẹp, rất đáng quý và rất sâu sắc đối với mọi sự vật được nhắc đến trong đoạn trích.",
+          "Tác giả trân trọng, xúc động và biết ơn sâu sắc trước sự hi sinh thầm lặng của những người lao động bình dị.",
+          "Tác giả viết đoạn trích rất hay, giàu cảm xúc, dùng nhiều từ ngữ gợi hình gợi cảm nên người đọc rất thích.",
+          "Tác giả thích nhân vật chính, vì nhân vật chính là người tốt bụng và được mọi người trong truyện yêu quý."
         ],
         "answer": 1,
         "explain": "Gọi tên sắc nét các cung bậc cảm xúc (\"trân trọng, xúc động, biết ơn sâu sắc\") và gắn trực tiếp với đối tượng cụ thể trong ngữ liệu."
@@ -5134,10 +5134,10 @@ window.READING_MODULES = [
         "id": "m5q4",
         "q": "Tại sao khi phân tích một chi tiết nghệ thuật nhỏ (như \"bàn tay bà run run gói chiếc bánh chưng\"), học sinh không nên chỉ dừng ở nghĩa tả thực?",
         "options": [
-          "Vì đề thi không chấm phần nghĩa tả thực.",
-          "Vì chi tiết nghệ thuật trong văn học luôn mang tầng nghĩa biểu tượng, gửi gắm tình cảm và tư tưởng của tác giả (chiếm 0.50–0.75đ trong barem).",
-          "Vì viết càng dài càng tốt.",
-          "Vì nghĩa tả thực luôn sai."
+          "Vì đề thi không chấm phần nghĩa tả thực, nên học sinh có thể bỏ qua hoàn toàn bước này để tiết kiệm thời gian.",
+          "Vì chi tiết nghệ thuật luôn mang thêm tầng nghĩa biểu tượng, gửi gắm tình cảm và tư tưởng của tác giả.",
+          "Vì bài viết càng dài thì càng dễ được điểm cao, dù các ý viết thêm có thể không gắn với chi tiết.",
+          "Vì nghĩa tả thực của một chi tiết luôn sai lệch so với điều mà tác giả thật sự muốn nói."
         ],
         "answer": 1,
         "explain": "Nghĩa tả thực thường chỉ chiếm 0.25đ; phần giải mã nghĩa biểu tượng và tư tưởng tác giả mới là phần quyết định 0.75đ còn lại."
@@ -5257,10 +5257,10 @@ window.READING_MODULES = [
         "id": "m6q1",
         "q": "Với đề bài: \"Em có đồng tình với ý kiến 'Thất bại là dấu chấm hết của niềm tin' không?\", cách mở đầu nào tốt nhất?",
         "options": [
-          "Ý kiến này cũng có thể đúng hoặc sai tùy người.",
-          "Em không đồng tình với ý kiến trên, bởi thất bại thực chất là cơ hội quý giá để ta rút kinh nghiệm và trưởng thành hơn.",
-          "Theo văn bản thì thất bại rất buồn.",
-          "Em rất thích câu nói này."
+          "Ý kiến này có thể đúng hoặc sai tùy người, tùy hoàn cảnh, nên em xin phép không đưa ra câu trả lời dứt khoát.",
+          "Em không đồng tình, bởi thất bại thực chất là cơ hội quý giá để ta rút kinh nghiệm và trưởng thành hơn.",
+          "Theo văn bản thì thất bại rất buồn, ai cũng sợ thất bại và không ai muốn mình phải trải qua điều đó.",
+          "Em rất thích câu nói này vì câu nói ngắn gọn, dễ nhớ và thường được nhiều người chia sẻ trên mạng."
         ],
         "answer": 1,
         "explain": "Khẳng định dứt khoát quan điểm ngay câu đầu (\"Em không đồng tình...\") kèm lí do định hướng rõ ràng."
@@ -5269,10 +5269,10 @@ window.READING_MODULES = [
         "id": "m6q2",
         "q": "Với ý kiến mang tính hai mặt như \"Mạng xã hội khiến người trẻ ngày càng cô đơn hơn\", hướng trả lời nào dễ đạt điểm phân loại 1.0/1.0đ nhất?",
         "options": [
-          "Chỉ chê mạng xã hội toàn tác hại.",
-          "Chỉ khen mạng xã hội toàn lợi ích.",
-          "Đồng tình một phần: thừa nhận mặt trái nếu lạm dụng, nhưng chỉ ra nếu dùng có chừng mực thì mạng xã hội vẫn giúp kết nối và học tập hiệu quả.",
-          "Không trả lời đồng tình hay không, chỉ chép lại đề."
+          "Đồng tình hoàn toàn: chỉ nêu thật nhiều tác hại của mạng xã hội và khuyên mọi người xóa hết tài khoản ngay.",
+          "Phản đối hoàn toàn: chỉ nêu lợi ích của mạng xã hội và khẳng định người trẻ càng dùng nhiều càng bớt cô đơn.",
+          "Đồng tình một phần: thừa nhận mặt trái khi lạm dụng, nhưng chỉ ra lợi ích kết nối, học tập khi dùng chừng mực.",
+          "Không nói rõ đồng tình hay không, chỉ chép lại đề bài rồi kể một câu chuyện dài về mạng xã hội mà em biết được."
         ],
         "answer": 2,
         "explain": "Cách nhìn hai chiều (\"Đồng tình một phần\") thể hiện tư duy phản biện sâu sắc, khách quan và rất được giám khảo chấm cao."
@@ -5281,10 +5281,10 @@ window.READING_MODULES = [
         "id": "m6q3",
         "q": "Câu liên hệ bản thân nào sau đây cụ thể, chân thành và KHÔNG bị sáo rỗng?",
         "options": [
-          "Là học sinh, em sẽ cố gắng học thật giỏi để cống hiến cho đất nước.",
-          "Em sẽ luôn sống tốt và làm nhiều việc có ích.",
-          "Từ bài học này, mỗi tối em sẽ chủ động cất điện thoại 30 phút để trò chuyện cùng bố mẹ và lập sổ ghi lại những lỗi sai sau mỗi bài kiểm tra.",
-          "Bài học này rất có ích cho tất cả mọi người."
+          "Là học sinh, em sẽ cố gắng học thật giỏi, rèn luyện thật tốt để mai sau cống hiến cho quê hương, đất nước.",
+          "Em sẽ luôn sống tốt, sống đẹp, sống có ích và làm thật nhiều việc có ý nghĩa cho gia đình và cho xã hội.",
+          "Mỗi tối em sẽ cất điện thoại 30 phút để trò chuyện cùng bố mẹ và ghi lại lỗi sai sau mỗi bài kiểm tra.",
+          "Bài học này rất có ích cho tất cả mọi người, vì vậy ai cũng cần phải ghi nhớ và làm theo trong cuộc sống."
         ],
         "answer": 2,
         "explain": "Nêu hành động đo đếm được, gần gũi với đời sống học sinh lớp 9 (\"cất điện thoại 30 phút\", \"lập sổ ghi lỗi sai\") tạo độ tin cậy rất cao."
@@ -5293,10 +5293,10 @@ window.READING_MODULES = [
         "id": "m6q4",
         "q": "Độ dài và cấu trúc hợp lí nhất cho một câu hỏi Vận dụng 1.0 điểm trong phần Đọc hiểu là gì?",
         "options": [
-          "1 dòng ngắn gọn duy nhất.",
-          "Viết dài 2 trang giấy như bài văn nghị luận.",
-          "Khoảng 5–7 dòng, viết mạch lạc thành 1 đoạn ngắn gồm: Khẳng định → 2 lí lẽ giải thích → Liên hệ hành động cụ thể.",
-          "Chỉ gạch 2 từ khóa rời rạc."
+          "1 dòng duy nhất, ghi thẳng đáp án để dành hết thời gian còn lại cho phần viết đoạn và viết bài.",
+          "Khoảng 2 trang giấy, có đủ mở bài, thân bài, kết bài như một bài văn nghị luận xã hội hoàn chỉnh.",
+          "Khoảng 5–7 dòng thành 1 đoạn ngắn: khẳng định → 2 lí lẽ giải thích → liên hệ hành động cụ thể.",
+          "Vài gạch đầu dòng, mỗi gạch chỉ ghi một từ khóa, không cần viết thành câu có chủ ngữ và vị ngữ."
         ],
         "answer": 2,
         "explain": "Viết gọn trong 5–7 dòng đủ 3 phần giúp vừa trọn ý barem, vừa tiết kiệm thời gian để làm Phần II Viết (6.0đ)."
